@@ -7,9 +7,16 @@ description: Guide for creating Kuroco Content Structures (TopicsGroup) via MCP 
 
 Guide for creating Kuroco Content Structures (TopicsGroup) using an MCP tool.
 
+**Source of Truth**: The Zod schema file is the **authoritative source** for field types, parameter names, and validation rules. The description in this skill is a convenience snapshot and **may be outdated**. Always read the live schema in the Kuroco repository at the path:
+```
+Kuroco-opendev/rcms-vue/components/rcms-mng/src/common/zod_schemas/TopicsGroupSchema.js
+```
+The validation script (see [Schema & Validation Script](#schema--validation-script)) can also be used to get the current zod schema, with the correct field types and accepted values.
+
 ## Table of Contents
 
 - [Finding the MCP Tool](#finding-the-mcp-tool)
+- [Schema & Validation Script](#schema--validation-script)
 - [Basic Structure](#basic-structure)
 - [Common Field Properties](#common-field-properties)
 - [Field Type Reference](#field-type-reference)
@@ -28,6 +35,71 @@ To create a Content Structure, you need to locate the appropriate MCP tool for a
 3. Once identified, use that tool with the JSON structure described below.
 
 A Content Structure (TopicsGroup) defines the data schema for content items (Topics), including custom fields (extension columns).
+
+## Schema & Validation Script
+
+The Zod schema is the **single source of truth** for all field types, accepted `type` values, required parameters, and validation rules. A helper script is provided so you can read the live schema and validate JSON without having to parse the Zod file yourself.
+
+**Script location:**
+
+```
+kuroco-skills/skills/content-structure-creation/scripts/validate-content-structure.js
+```
+
+**Zod schema location (authoritative source):**
+
+```
+Kuroco-opendev/rcms-vue/components/rcms-mng/src/common/zod_schemas/TopicsGroupSchema.js
+```
+
+### Recommended workflow
+
+1. **Read the live schema** to get current field types and their exact `type` string values.
+2. **Build your JSON** using the schema's field definitions.
+3. **Validate** the JSON against the schema.
+4. **Send** the validated JSON to the MCP tool.
+
+### Reading the live schema
+
+**Before constructing your JSON, always read the schema first** to check the up-to-date field types, `type` literal values, and required parameters. The schema may have changed since this skill document was written.
+
+```bash
+node kuroco-skills/skills/content-structure-creation/scripts/validate-content-structure.js schema
+```
+
+This prints the full Zod schema source. Use it to determine:
+- Which `ext_type` / `type` pairs are valid
+- Which parameters each field type accepts
+- Which parameters are required vs optional
+
+### Validating JSON before sending to MCP
+
+**Always validate your JSON against the schema before calling the MCP tool.** This catches mismatched `ext_type`/`type` pairs, missing required fields, invalid option formats, and any other structural errors.
+
+Validate an inline JSON string:
+
+```bash
+node kuroco-skills/skills/content-structure-creation/scripts/validate-content-structure.js validate '{"name":"Articles","fields":[{"ext_title":"Title","ext_type":0,"type":"text"}]}'
+```
+
+Validate from a file:
+
+```bash
+node kuroco-skills/skills/content-structure-creation/scripts/validate-content-structure.js validate -f /path/to/structure.json
+```
+
+On success the script prints `Validation PASSED` and the parsed data. On failure it prints each validation error with its field path, for example:
+
+```
+Validation FAILED
+
+  [name] Topics Group name is required (too_small)
+  [fields.0] Invalid input (invalid_union)
+```
+
+If validation fails, fix the errors and re-validate before calling the MCP tool.
+
+**Note**: The script auto-detects the `Kuroco-opendev` directory by walking up the file tree. If it cannot find it, set the `KUROCO_OPENDEV_DIR` environment variable.
 
 ## Basic Structure
 
@@ -67,6 +139,8 @@ Properties shared by all field types:
 
 ## Field Type Reference
 
+> **Note**: This table is a static snapshot. Always verify `ext_type`/`type` pairs against the live Zod schema (run the `schema` command above) — values may have changed.
+
 | ext_type | type | Description |
 |----------|------|-------------|
 | 0 | `text` | Single-line text input |
@@ -97,6 +171,8 @@ Properties shared by all field types:
 | 38 | `block_editor` | Block-based content editor |
 
 ## Field Type Details
+
+> **Note**: The details below are a static snapshot for quick reference. If any value conflicts with what the live Zod schema defines, **the Zod schema takes precedence**. Read the schema first to confirm accepted values.
 
 ### Text (ext_type: 0, type: "text")
 
@@ -731,6 +807,8 @@ Field groups allow you to bundle multiple fields into a repeatable section.
 ```
 
 ## Practical Examples
+
+> **Reminder**: These examples use `type` values that were correct at the time of writing. Always validate against the live Zod schema before sending to the MCP tool.
 
 ### Example 1: News Articles
 
