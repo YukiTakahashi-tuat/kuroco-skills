@@ -243,6 +243,12 @@ import DOMPurify from 'dompurify'
 const sanitizedHtml = DOMPurify.sanitize(htmlContent)
 ```
 
+## 関連スキル
+
+- `/kuroco-api-integration` - API設計・認証パターン
+- `/kuroco-content-management` - コンテンツCRUD操作
+- `/kuroco-ai-deployment` - AI自動デプロイ（ビルド→アップロード→デプロイ）
+
 ## 関連ドキュメント
 
 - `docs/tutorials/integrate-kuroco-with-nuxt.md` - Nuxt.js統合

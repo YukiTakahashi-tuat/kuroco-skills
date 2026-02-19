@@ -1,6 +1,6 @@
 ---
 name: kuroco-webhook-processing
-description: Kuroco Webhook・バッチ処理・自動化のベストプラクティス。使用キーワード：「Webhook」「バッチ処理」「定期実行」「スケジュール実行」「cron」「15分毎」「1時間毎」「外部連携」「GitHub Actions」「repository_dispatch」「workflow_dispatch」「Slack通知」「slack_send」「Chatwork」「chatwork_send」「メール通知」「send_mail」「SendGrid」「sendgrid_send」「自動処理」「Smarty」「Smarty構文」「assign」「foreach」「if」「api_internal」「api_request」「外部API」「トリガー」「前処理」「後処理」「Function」「カスタム処理」「CSV出力」「write_file」「put_file」「json_encode」「date_format」「topics変数」「inquiry変数」。定期実行、外部通知、Smartyテンプレート、トリガー処理に関する質問で使用。
+description: Kuroco Webhook・バッチ処理・自動化のベストプラクティス。使用キーワード：「Webhook」「バッチ処理」「定期実行」「スケジュール実行」「cron」「15分毎」「1時間毎」「外部連携」「GitHub Actions」「repository_dispatch」「workflow_dispatch」「Slack通知」「slack_send」「Chatwork」「chatwork_send」「メール通知」「send_mail」「SendGrid」「sendgrid_send」「自動処理」「api_internal」「api_request」「外部API」「トリガー」「前処理」「後処理」「Function」「カスタム処理」「CSV出力」「topics変数」「inquiry変数」。定期実行、外部通知、トリガー処理に関する質問で使用。Smarty構文・プラグインの詳細は kuroco-smarty-plugins スキルを参照。
 ---
 
 # Kuroco Webhook・バッチ処理パターン
@@ -12,11 +12,12 @@ Kuroco HeadlessCMSでのWebhook、バッチ処理、外部連携に関するベ�
 ## 目次
 
 - [バッチ処理](#バッチ処理)
-- [Smarty構文の基本](#smarty構文の基本) → 詳細は [references/smarty.md](references/smarty.md)
 - [内部API呼び出し](#内部api呼び出し)
 - [外部API呼び出し](#外部api呼び出し)
 - [トリガー処理](#トリガー処理)
 - [外部サービス連携](#外部サービス連携) → 詳細は [references/integrations.md](references/integrations.md)
+
+> **Smarty構文について**: バッチ処理・トリガーはSmartyテンプレートで記述します。構文やプラグインの詳細は `/kuroco-smarty-plugins` スキルを参照してください。
 
 ## バッチ処理
 
@@ -50,38 +51,6 @@ Kuroco HeadlessCMSでのWebhook、バッチ処理、外部連携に関するベ�
 | 識別子 | ユニークな識別子（英数字） | csv_export |
 | 実行頻度 | 実行間隔 | 毎日 03:00 |
 | 実行内容 | Smarty構文で記述 | 下記参照 |
-
-## Smarty構文の基本
-
-**詳細な構文リファレンス**: [references/smarty.md](references/smarty.md) を参照
-
-### 変数操作
-
-```smarty
-{assign var="name" value="値"}
-{assign var="array" value=$dataSet.emptyArray}
-{append var="array" index="key" value="値"}
-```
-
-### 条件分岐
-
-```smarty
-{if $condition}
-  処理
-{elseif $other}
-  別の処理
-{else}
-  それ以外
-{/if}
-```
-
-### ループ
-
-```smarty
-{foreach from=$array item="item" key="key"}
-  {$item}
-{/foreach}
-```
 
 ## 内部API呼び出し
 
@@ -294,10 +263,15 @@ Kuroco HeadlessCMSでのWebhook、バッチ処理、外部連携に関するベ�
 {/while}
 ```
 
+## 関連スキル
+
+- `/kuroco-smarty-plugins` - Smartyプラグイン・構文リファレンス（バッチ処理・トリガーで使用する構文の詳細）
+- `/kuroco-content-management` - コンテンツ管理
+- `/kuroco-api-integration` - API設計・実装
+
 ## 関連ドキュメント
 
 - `docs/tutorials/how-to-use-batch.md` - バッチ処理の使い方
 - `docs/tutorials/auto-run-github-with-contents-update.md` - GitHub Actions連携
 - `docs/tutorials/send-slack-notification-after-a-form-has-been-submitted.md` - Slack通知
-- `docs/reference/smarty-plugin.md` - Smartyプラグイン
 - `docs/reference/trigger-variables.md` - トリガー変数
