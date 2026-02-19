@@ -22,23 +22,30 @@ Kurocoの管理API（mng_api）をclaude-in-chrome MCPツール経由で操作�
 
 **mng_apiの4つのモード:**
 - **whoami**: セッション情報の取得（GET） — member_id, name, group_ids, expiresAt を返す
-- **discover**: 利用可能なモデル・メソッドの探索（GET）
+- **discover**: 利用可能なモジュール・コントローラの探索（GET）
 - **schema**: コントローラ/サービスのリクエスト・レスポンススキーマ取得（GET）
 - **execute**: APIの実行（GET/POST） — `columns`パラメータでレスポンスカラム選択可能
 
 **認証方式:** ブラウザのセッションCookie（`__Host-rcms_api_access_token`、HttpOnly）を利用。`javascript_tool`でfetch()を実行すれば、Cookieが自動送信されるためトークンの抽出は不要。
 
 **前提条件:**
-- claude-in-chrome MCPが利用可能（未設定の場合は下記「環境確認フロー」で案内）
-- ユーザーがKuroco管理画面（`https://{site_key}.g.kuroco-mng.app`）にログイン済み
+- claude-in-chrome MCPが利用可能（未設定の場合は下記「操作フロー」Step 0 で案内）
+- ユーザーがKuroco管理画面（`https://*.*.kuroco-mng.app`）にログイン済み
 - 対象サイトが不明な場合は、サイトキーまたは管理画面URLをユーザーに確認して特定する
 - すべての操作はログイン中ユーザーの権限で実行される
 
+> **最小操作フロー（目安: 3-4回の tool call）:**
+> 1. `javascript_tool`: 認証チェック（MODE=whoami）
+> 2. `navigate` + `get_page_text`: llms.txt でモジュール/コントローラ特定
+> 3. `javascript_tool`: API実行（mt/ct形式）
+>
+> discoverモードは通常不要。llms.txtで十分な情報が得られる。
+
 ---
 
-## 環境確認・認証フロー
+## 操作フロー
 
-**すべてのAPI操作の前に必ず実行すること。**
+**すべてのAPI操作はこのフローに従うこと。**
 
 ### Step 0: claude-in-chrome MCP の確認
 
@@ -71,20 +78,20 @@ Kurocoの管理API（mng_api）をclaude-in-chrome MCPツール経由で操作�
 
 ### Step 1: 対象サイトの特定
 
-`mcp__claude-in-chrome__tabs_context_mcp`を呼び出し、URLパターン `*.g.kuroco-mng.app` に一致するタブを探す。
+`mcp__claude-in-chrome__tabs_context_mcp`を呼び出し、URLパターン `*.*.kuroco-mng.app` に一致するタブを探す。
 
-- **タブが1つ見つかった場合** → そのタブのURLからベースURL（`https://{site_key}.g.kuroco-mng.app`）を取得し、以降の操作で使用
+- **タブが1つ見つかった場合** → そのタブのURLからベースURL（`https://{site_key}.{env}.kuroco-mng.app`）を取得し、以降の操作で使用
 - **複数のKurocoタブが見つかった場合** → どのサイトを操作するかユーザーに確認
 - **タブが見つからない場合** → `AskUserQuestion` ツールでサイトキーまたは管理画面URLを確認：
 
 ```json
 {
   "questions": [{
-    "question": "操作対象のKuroco管理画面を特定できませんでした。サイトキーまたは管理画面URLを教えてください（例: demo / https://demo.g.kuroco-mng.app/management/）",
+    "question": "操作対象のKuroco管理画面を特定できませんでした。サイトキーまたは管理画面URLを教えてください（例: demo / https://demo.g.kuroco-mng.app/management/ / https://demo.stg.kuroco-mng.app/management/）",
     "header": "対象サイト",
     "options": [
-      { "label": "URLを入力する", "description": "管理画面のURL（https://***.g.kuroco-mng.app/management/）を入力" },
-      { "label": "サイトキーを入力する", "description": "サイトキー（例: demo）を入力 → https://{site_key}.g.kuroco-mng.app が対象になります" }
+      { "label": "URLを入力する", "description": "管理画面のURL（https://***.*.kuroco-mng.app/management/）を入力" },
+      { "label": "サイトキーを入力する", "description": "サイトキー（例: demo）を入力。環境はタブのURLまたはユーザーに確認" }
     ],
     "multiSelect": false
   }]
@@ -93,7 +100,7 @@ Kurocoの管理API（mng_api）をclaude-in-chrome MCPツール経由で操作�
 
 ユーザーの回答からベースURLを特定し、`mcp__claude-in-chrome__tabs_create_mcp` で管理画面を開く：
 - URLが提供された場合 → URLからホスト部分を抽出（例: `https://demo.g.kuroco-mng.app`）
-- サイトキーが提供された場合 → `https://{site_key}.g.kuroco-mng.app` を構築
+- サイトキーが提供された場合 → `https://{site_key}.{env}.kuroco-mng.app` を構築（envはユーザーに確認、デフォルトは `g`）
 
 > **注意**: すべての操作はブラウザでログイン中のユーザーの権限で実行されます。そのユーザーがアクセス権を持たないモデルやメソッドは操作できません。
 
@@ -109,29 +116,7 @@ JSON.stringify({status: r.status, ok: r.ok, member_id: d.member_id, name: (d.nam
 
 > `MODE=whoami` はセッション情報（member_id, name1, name2, group_ids, expiresAt）を返す軽量エンドポイント。認証確認と同時にログインユーザーの権限情報が取得できる。
 
-### Step 3: 認証失敗時の対応
-
-401または403が返った場合:
-1. ユーザーにログインが必要な旨を伝える
-2. ログインURL: `{base_url}/management/login/login/`（base_urlはタブのURLから取得）
-3. ユーザーがログインするまで待機
-4. ログイン後に再度認証チェック
-
-### Step 4: 操作中のセッション切れ
-
-複数ステップの操作中に401/403が発生した場合:
-1. **即座に操作を停止**
-2. どこまで成功したかをユーザーに報告
-3. 再認証を案内
-4. 再認証後、未完了の操作から再開
-
----
-
-## 情報収集の推奨フロー
-
-サイトの構造やデータを把握する際は、以下の順序で情報取得すること。
-
-### Step 1: llms.txt でサイト全体像を把握（最初に必ず実行）
+### Step 3: llms.txt でサイト構造把握（必須）
 
 `navigate` + `get_page_text` で llms.txt を読む。1回のリクエストで以下が得られる:
 - 全モジュール・コントローラ一覧
@@ -144,17 +129,19 @@ navigate → /llms.txt
 get_page_text → サイト全体の構造を取得
 ```
 
-> **重要**: 管理画面の各ページを巡回して情報を集める前に、必ずllms.txtを確認すること。大半の構造情報はここで得られる。
+> **重要**: 管理画面の各ページを巡回して情報を集める前に、必ずllms.txtを確認すること。大半の構造情報はここで得られる。discoverモードは通常不要。
 
-### Step 2: 個別モジュールの詳細が必要な場合
+### Step 4: 必要に応じて詳細情報取得
 
+llms.txtで十分な情報が得られない場合のみ実行。
+
+**個別モジュールの詳細:**
 ```
 navigate → /direct/rcms_api/llms/?mt=topics
 get_page_text → そのモジュールのパラメータ・フィールド仕様
 ```
 
-### Step 3: スキーマ定義のプログラム的取得が必要な場合
-
+**スキーマ定義のプログラム的取得:**
 ```javascript
 // javascript_tool
 (async () => {
@@ -164,22 +151,30 @@ get_page_text → そのモジュールのパラメータ・フィールド仕�
 })();
 ```
 
-### Step 4: 実データの取得
+### Step 5: API実行
 
-```javascript
-// javascript_tool
-(async () => {
-  const r = await fetch('/direct/rcms_api/mng_api/?mt=topics&ct=topics_list&topics_group_id[]=1&cnt=5', {credentials:'include'});
-  const data = await r.json();
-  return JSON.stringify(data.topics_list?.map(t => ({id: t.topics_id, subject: t.subject})), null, 2);
-})();
-```
+認証確認・構造把握が完了したら、[API実行パターン](#api実行パターン)に従ってAPIを実行する。
+
+### Step 6: 認証失敗・セッション切れ対応
+
+401または403が返った場合:
+1. ユーザーにログインが必要な旨を伝える
+2. ログインURL: `{base_url}/management/login/login/`（base_urlはタブのURLから取得）
+3. ユーザーがログインするまで待機
+4. ログイン後に再度認証チェック
+
+複数ステップの操作中に401/403が発生した場合:
+1. **即座に操作を停止**
+2. どこまで成功したかをユーザーに報告
+3. 再認証を案内
+4. 再認証後、未完了の操作から再開
 
 ### アンチパターン
 
 | やりがち | 問題 | 推奨 |
 |---------|------|------|
 | 管理画面を複数ページ巡回して情報収集 | 遅い・不完全 | llms.txt を1回読む |
+| discoverで全モジュール構造を取得してから操作 | tool call浪費 | llms.txtで十分 |
 | `fetch()` でHTMLを取得→DOMParserでパース | Vue.jsレンダリング部分が空になる | mng_api でJSON取得 |
 | `document.querySelector('main').textContent` で全文取得 | Cookieブロックのリスク | 必要なデータのみ抽出 |
 
@@ -187,13 +182,24 @@ get_page_text → そのモジュールのパラメータ・フィールド仕�
 
 ## API実行パターン
 
+### パラメータ形式
+
+mng_apiでは `mt`（モジュール）と `ct`（コントローラ）の形式を使用する。
+
+| パラメータ | 説明 | 例 |
+|-----------|------|-----|
+| `mt` | モジュール名（小文字） | `topics`, `member`, `inquiry` |
+| `ct` | コントローラ名 | `topics_list`, `topics_edit`, `member_list` |
+
+> **注意**: `model=Topics&method=list` 形式は使用しないこと。HTMLが返却される場合がある。必ず `mt/ct` 形式を使用する。
+
 ### GETリクエスト（一覧取得・検索）
 
 ```javascript
 // javascript_tool で実行
 const params = new URLSearchParams();
-params.append('model', 'Topics');
-params.append('method', 'list');
+params.append('mt', 'topics');
+params.append('ct', 'topics_list');
 params.append('topics_group_id[]', '1');
 params.append('cnt', '10');
 const r = await fetch(`/direct/rcms_api/mng_api/?${params}`, {credentials:'include'});
@@ -205,7 +211,7 @@ JSON.stringify(data, null, 2);
 
 ```javascript
 // javascript_tool で実行
-const r = await fetch('/direct/rcms_api/mng_api/?model=Topics&method=insert', {
+const r = await fetch('/direct/rcms_api/mng_api/?mt=topics&ct=topics_edit', {
   method: 'POST',
   credentials: 'include',
   headers: {'Content-Type': 'application/json'},
@@ -224,6 +230,7 @@ JSON.stringify(data, null, 2);
 | ルール | 説明 |
 |--------|------|
 | **credentials** | 全リクエストに `credentials: 'include'` 必須 |
+| **パラメータ形式** | 必ず `mt/ct` 形式を使用（`model/method` 形式は不可） |
 | **GET配列パラメータ** | `[]` suffix必須（例: `topics_group_id[]=1`） |
 | **POST配列パラメータ** | ネイティブJSON配列（例: `{"topics_group_id": [1]}`） |
 | **件数制限** | レスポンスが大きい場合は `cnt` パラメータで制限 |
@@ -237,10 +244,10 @@ JSON.stringify(data, null, 2);
 
 ```javascript
 // columnsでサーバー側フィルタリング（推奨）
-const r = await fetch('/direct/rcms_api/mng_api/?model=Topics&method=list&topics_group_id[]=1&cnt=10&columns=topics_id,subject,ymd', {credentials:'include'});
+const r = await fetch('/direct/rcms_api/mng_api/?mt=topics&ct=topics_list&topics_group_id[]=1&cnt=10&columns=topics_id,subject,ymd', {credentials:'include'});
 const data = await r.json();
 JSON.stringify(data, null, 2);
-// → list内の各アイテムが {topics_id, subject, ymd} のみになる
+// → topics_list内の各アイテムが {topics_id, subject, ymd} のみになる
 // → pageInfo等のメタ情報はそのまま保持される
 ```
 
@@ -252,7 +259,7 @@ JSON.stringify(data, null, 2);
 
 ```javascript
 // 件数制限 + カラム選択（最も効率的）
-const r = await fetch('/direct/rcms_api/mng_api/?model=Topics&method=list&topics_group_id[]=1&cnt=5&columns=topics_id,subject', {credentials:'include'});
+const r = await fetch('/direct/rcms_api/mng_api/?mt=topics&ct=topics_list&topics_group_id[]=1&cnt=5&columns=topics_id,subject', {credentials:'include'});
 const data = await r.json();
 JSON.stringify(data, null, 2);
 ```
@@ -261,10 +268,33 @@ JSON.stringify(data, null, 2);
 
 ```javascript
 // クライアント側フィルタリング（columnsで対応できない場合のフォールバック）
-const r = await fetch('/direct/rcms_api/mng_api/?model=Topics&method=list&topics_group_id[]=1&cnt=5', {credentials:'include'});
+const r = await fetch('/direct/rcms_api/mng_api/?mt=topics&ct=topics_list&topics_group_id[]=1&cnt=5', {credentials:'include'});
 const data = await r.json();
-JSON.stringify(data.list?.map(t => ({id: t.topics_id, subject: t.subject})), null, 2);
+JSON.stringify(data.topics_list?.map(t => ({id: t.topics_id, subject: t.subject})), null, 2);
 ```
+
+---
+
+## レスポンス構造が不明な場合
+
+APIレスポンスが想定と異なる場合（undefinedが返る等）:
+
+```javascript
+(async () => {
+  const r = await fetch(url, {credentials:'include'});
+  const data = await r.json();
+  const keys = Object.keys(data);
+  const firstArrayKey = keys.find(k => Array.isArray(data[k]));
+  const firstItem = firstArrayKey ? data[firstArrayKey][0] : null;
+  return JSON.stringify({
+    topLevelKeys: keys,
+    firstArrayKey,
+    firstItemKeys: firstItem ? Object.keys(firstItem) : null
+  }, null, 2);
+})();
+```
+
+> **原則**: `.map()` する前に `Object.keys()` で構造を確認する。プロパティ名を推測して複数回試行するのではなく、1回のcallで構造を把握してから操作する。
 
 ---
 
@@ -274,19 +304,19 @@ APIの構造を理解するための3つの方法がある。
 
 ### 方法A: discoverモード（構造化JSON）
 
-全モデル一覧:
+全モジュール一覧:
 ```javascript
 const r = await fetch('/direct/rcms_api/mng_api/?MODE=discover', {credentials:'include'});
 const data = await r.json();
-JSON.stringify(data.models.map(m => ({
-  model: m.model, category: m.category,
-  methods: m.methods.map(me => `${me.http_method} ${me.name}`)
+JSON.stringify(data.modules.map(m => ({
+  mt: m.mt,
+  controllers: m.controllers.map(c => c.ct)
 })), null, 2);
 ```
 
-特定モデルの詳細:
+特定モジュールの詳細:
 ```javascript
-const r = await fetch('/direct/rcms_api/mng_api/?MODE=discover&MODEL=Topics', {credentials:'include'});
+const r = await fetch('/direct/rcms_api/mng_api/?MODE=discover&mt=topics', {credentials:'include'});
 const data = await r.json();
 JSON.stringify(data, null, 2);
 ```
@@ -300,9 +330,9 @@ const text = await r.text();
 text.substring(0, 5000);
 ```
 
-特定モデルの詳細仕様:
+特定モジュールの詳細仕様:
 ```javascript
-const r = await fetch('/direct/rcms_api/llms/?model=Topics', {credentials:'include'});
+const r = await fetch('/direct/rcms_api/llms/?mt=topics', {credentials:'include'});
 const text = await r.text();
 text;
 ```
@@ -311,9 +341,9 @@ text;
 
 | 方法 | 用途 |
 |------|------|
-| **discover** | プログラム的にモデル/メソッドを列挙 |
-| **llms.txt概要** | サイト全体のAPI構造を把握 |
-| **llms.txt詳細** | 特定モデルのパラメータ仕様を確認 |
+| **llms.txt概要**（推奨） | サイト全体のAPI構造を把握（最初に使う） |
+| **llms.txt詳細** | 特定モジュールのパラメータ仕様を確認 |
+| **discover** | プログラム的にモジュール/コントローラを列挙（通常不要） |
 
 > 詳細は [references/api-discovery.md](references/api-discovery.md) を参照
 
@@ -354,7 +384,7 @@ API呼び出しだけでは不十分な場合（ファイルアップロード�
 |--------|------|------|
 | **401/403** | セッション切れ/権限不足 | ログインURL案内、再認証後リトライ |
 | **400** | 不正パラメータ | llms.txt詳細で仕様確認、パラメータ修正 |
-| **404** | モデル/メソッド不在 | discoverで存在確認 |
+| **404** | モジュール/コントローラ不在 | discoverで存在確認 |
 | **500** | サーバーエラー | リクエスト内容を確認、再試行 |
 | **Network Error** | タブが別ドメイン | Kurocoドメインのタブで実行しているか確認 |
 

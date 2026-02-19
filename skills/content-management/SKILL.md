@@ -17,6 +17,7 @@ Kuroco HeadlessCMSでのコンテンツ管理（作成・取得・更新・削�
 - [コンテンツCRUD操作](#コンテンツcrud操作)
 - [フィルタークエリ](#フィルタークエリ) → 詳細は [references/filter-query.md](references/filter-query.md)
 - [ファイル・CSV操作](#ファイルcsv操作) → 詳細は [references/file-operations.md](references/file-operations.md)
+- [管理API（mng_api）によるコンテンツ操作](#管理apimng_apiによるコンテンツ操作)
 
 ## コンテンツ構造
 
@@ -186,6 +187,64 @@ await fetch('/rcms-api/1/news/insert', {
 
 **詳細（一括更新、カテゴリ、タグ、閲覧制限）**: [references/file-operations.md](references/file-operations.md) を参照
 
+## 管理API（mng_api）によるコンテンツ操作
+
+`/kuroco-mng-api-browser` スキルを使うと、管理画面と同等のコンテンツ操作をブラウザ経由で実行できます。フロントエンドAPI（rcms-api）との違いに注意してください。
+
+### フロントエンドAPI vs 管理API
+
+| 項目 | フロントエンドAPI（rcms-api） | 管理API（mng_api） |
+|------|---------------------------|-------------------|
+| 対象 | エンドユーザー | 管理者・運用者 |
+| 認証 | StaticToken / DynamicToken / Cookie | 管理画面セッションCookie |
+| エンドポイント | `/rcms-api/{api_id}/{path}` | `/direct/rcms_api/mng_api/` |
+| 利用場面 | フロントエンド実装 | データ一括操作、構造確認、設定変更 |
+
+### コンテンツ定義一覧の取得
+
+```javascript
+// mng_api: コンテンツ定義（TopicsGroup）一覧
+const r = await fetch('/direct/rcms_api/mng_api/?mt=topics&ct=topics_group_list', {credentials:'include'});
+const data = await r.json();
+JSON.stringify(data.topics_group_list?.map(g => ({id: g.topics_group_id, name: g.group_nm})));
+```
+
+### コンテンツ一覧の取得
+
+```javascript
+// mng_api: 特定コンテンツ定義のコンテンツ一覧（columnsで必要カラムのみ取得）
+const r = await fetch('/direct/rcms_api/mng_api/?mt=topics&ct=topics_list&topics_group_id[]=1&cnt=10&columns=topics_id,subject,ymd', {credentials:'include'});
+const data = await r.json();
+JSON.stringify(data.topics_list?.map(t => ({id: t.topics_id, subject: t.subject, ymd: t.ymd})));
+```
+
+### コンテンツの作成
+
+```javascript
+// mng_api: コンテンツ作成（※実行前にユーザー確認必須）
+const r = await fetch('/direct/rcms_api/mng_api/?mt=topics&ct=topics_edit', {
+  method: 'POST',
+  credentials: 'include',
+  headers: {'Content-Type': 'application/json'},
+  body: JSON.stringify({
+    subject: 'タイトル',
+    contents: '本文',
+    topics_group_id: 1,
+    topics_flg: 1
+  })
+});
+const data = await r.json();
+JSON.stringify({id: data.topics_id});
+```
+
+### 活用シーン
+
+- **サイト構造の把握**: コンテンツ定義一覧・拡張項目の確認
+- **データの一括確認・修正**: 管理画面GUIを経由せず効率的にデータ操作
+- **スキーマ確認**: `MODE=schema&mt=topics&ct=topics_list` でフィールド定義を取得
+
+> **注意**: insert/update/deleteは必ずユーザーに確認してから実行すること。詳細は `/kuroco-mng-api-browser` スキル参照。
+
 ## ベストプラクティス
 
 - **キャッシュ活用**: エンドポイント設定で `キャッシュ: 86400`（1日）を設定。更新時は自動クリア
@@ -194,9 +253,9 @@ await fetch('/rcms-api/1/news/insert', {
 ## 関連スキル
 
 - `/kuroco-api-integration` - API設計・認証パターン
+- `/kuroco-mng-api-browser` - 管理APIによるコンテンツ操作（ブラウザ経由）
 - `/kuroco-smarty-plugins` - Smartyテンプレートでのコンテンツ操作（assign_topics_list 等）
 - `/kuroco-webhook-processing` - バッチ処理でのコンテンツ自動処理
-- `/kuroco-mng-api-browser` - 管理APIによるコンテンツ操作
 
 ## 関連ドキュメント
 

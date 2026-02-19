@@ -2,42 +2,32 @@
 
 ## discoverモードのレスポンス構造
 
-### 全モデル一覧 (`?MODE=discover`)
+### 全モジュール一覧 (`?MODE=discover`)
 
 ```json
 {
-  "models": [
+  "modules": [
     {
-      "module": "topics",
-      "model": "Topics",
-      "version": 1,
-      "category": "Content",
-      "methods": [
+      "mt": "topics",
+      "controllers": [
         {
-          "name": "list",
-          "http_method": "GET",
-          "method_params": [],
-          "query_params": [
-            {"name": "topics_group_id", "type": "array[int]", "required": true},
-            {"name": "cnt", "type": "int", "required": false},
-            {"name": "pageID", "type": "int", "required": false}
-          ]
+          "ct": "topics_list",
+          "url": "/direct/rcms_api/mng_api/?mt=topics&ct=topics_list"
         },
         {
-          "name": "insert",
-          "http_method": "POST",
-          "method_params": [],
-          "query_params": []
+          "ct": "topics_edit",
+          "url": "/direct/rcms_api/mng_api/?mt=topics&ct=topics_edit"
         }
       ]
     }
-  ]
+  ],
+  "services": [...]
 }
 ```
 
-### 特定モデル詳細 (`?MODE=discover&MODEL=Topics`)
+### 特定モジュール詳細 (`?MODE=discover&mt=topics`)
 
-レスポンスは同じ構造だが、指定したモデルのみ返る。メソッドのパラメータ詳細が含まれる。
+レスポンスは同じ構造だが、指定したモジュールのみ返る。コントローラのパラメータ詳細が含まれる。
 
 ## llms.txt概要ページの構造
 
@@ -45,17 +35,17 @@ URL: `/direct/rcms_api/llms/`
 
 内容:
 - サイト名・説明
-- カテゴリ別のモデル一覧
-- 各モデルの概要と利用可能メソッド
-- 詳細ページへのリンク（`?model=ModelName`）
+- カテゴリ別のモジュール一覧
+- 各モジュールの概要と利用可能コントローラ
+- 詳細ページへのリンク（`?mt=topics`）
 
 ## llms.txt詳細ページの構造
 
-URL: `/direct/rcms_api/llms/?model=Topics`
+URL: `/direct/rcms_api/llms/?mt=topics`
 
 内容:
-- モデルの説明
-- メソッド別のパラメータテーブル（名前、型、必須/任意、説明）
+- モジュールの説明
+- コントローラ別のパラメータテーブル（名前、型、必須/任意、説明）
 - OpenAPIスキーマ形式のリクエスト/レスポンス定義
 - リクエスト例
 
@@ -65,11 +55,11 @@ URL: `/direct/rcms_api/llms/?model=Topics`
 
 ```javascript
 // 1ページ目（デフォルト20件）
-const r1 = await fetch('/direct/rcms_api/mng_api/?model=Topics&method=list&topics_group_id[]=1&cnt=20&pageID=1', {credentials:'include'});
+const r1 = await fetch('/direct/rcms_api/mng_api/?mt=topics&ct=topics_list&topics_group_id[]=1&cnt=20&pageID=1', {credentials:'include'});
 const d1 = await r1.json();
 
 // 2ページ目
-const r2 = await fetch('/direct/rcms_api/mng_api/?model=Topics&method=list&topics_group_id[]=1&cnt=20&pageID=2', {credentials:'include'});
+const r2 = await fetch('/direct/rcms_api/mng_api/?mt=topics&ct=topics_list&topics_group_id[]=1&cnt=20&pageID=2', {credentials:'include'});
 const d2 = await r2.json();
 ```
 
@@ -85,7 +75,7 @@ const d2 = await r2.json();
 }
 ```
 
-## モデル関係マップ
+## モジュール関係マップ
 
 主要な親子関係。親のIDが子の操作に必須:
 
@@ -99,4 +89,4 @@ TagCategory → Tag            (tag_category_id 必須)
 **操作のコツ:**
 - Topics操作前にTopicsGroupのlistで利用可能なグループを確認
 - Member操作前にMemberGroupで所属グループを確認
-- 不明な場合はdiscoverで必須パラメータを確認
+- 不明な場合はllms.txtまたはdiscoverで必須パラメータを確認

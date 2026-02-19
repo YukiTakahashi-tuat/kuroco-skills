@@ -22,7 +22,7 @@
 1. レスポンスボディのエラーメッセージを確認
 2. llms.txt詳細でパラメータ仕様を確認:
    ```javascript
-   const r = await fetch('/direct/rcms_api/llms/?model=ModelName', {credentials:'include'});
+   const r = await fetch('/direct/rcms_api/llms/?mt=ModuleName', {credentials:'include'});
    const text = await r.text();
    text;
    ```
@@ -35,12 +35,12 @@
 
 ### 404 Not Found
 
-**原因:** モデルまたはメソッドが存在しない
+**原因:** モジュールまたはコントローラが存在しない
 
 **復旧手順:**
-1. discoverで利用可能なモデル一覧を確認
-2. モデル名・メソッド名のスペルを確認（大文字小文字含む）
-3. 正しいモデル/メソッドを使用して再実行
+1. discoverで利用可能なモジュール一覧を確認
+2. mt/ctのスペルを確認（すべて小文字）
+3. 正しいmt/ctを使用して再実行
 
 ### 500 Internal Server Error
 
@@ -57,8 +57,41 @@
 
 **復旧手順:**
 1. `tabs_context_mcp`で現在のタブのURLを確認
-2. Kurocoドメイン（`*.g.kuroco-mng.app`）のタブで実行しているか確認
+2. Kurocoドメイン（`*.*.kuroco-mng.app`）のタブで実行しているか確認
 3. 別ドメインの場合は正しいタブに切り替え、またはKurocoタブを新規作成
+
+## レスポンス構造の不一致
+
+APIレスポンスのプロパティ名が想定と異なる場合（`undefined`が返る等）、プロパティ名を推測して複数回試行するのではなく、まず構造を確認する。
+
+### 構造確認パターン
+
+```javascript
+(async () => {
+  const r = await fetch(url, {credentials:'include'});
+  const data = await r.json();
+  const keys = Object.keys(data);
+  const firstArrayKey = keys.find(k => Array.isArray(data[k]));
+  const firstItem = firstArrayKey ? data[firstArrayKey][0] : null;
+  return JSON.stringify({
+    topLevelKeys: keys,
+    firstArrayKey,
+    firstItemKeys: firstItem ? Object.keys(firstItem) : null
+  }, null, 2);
+})();
+```
+
+### レスポンスのリストキー
+
+レスポンス内のリスト配列のキーは、コントローラ名（`ct`）に対応する:
+
+| ct | レスポンスのリストキー |
+|----|---------------------|
+| `topics_list` | `data.topics_list` |
+| `topics_group_list` | `data.topics_group_list` |
+| `member_list` | `data.member_list` |
+
+> **原則**: `.map()` する前に `Object.keys()` で構造を確認する。1回のcallで構造を把握してから操作すること。
 
 ## セッション期限切れの検出
 
@@ -93,7 +126,7 @@ if (r.status === 401 || r.status === 403) {
 **方法1: 必要なフィールドのみ抽出**
 ```javascript
 const data = await r.json();
-JSON.stringify(data.list?.map(t => ({id: t.topics_id, subject: t.subject})), null, 2);
+JSON.stringify(data.topics_list?.map(t => ({id: t.topics_id, subject: t.subject})), null, 2);
 ```
 
 **方法2: 件数を制限**
