@@ -29,7 +29,9 @@ Kurocoの管理API（mng_api）をclaude-in-chrome MCPツール経由で操作�
 
 **前提条件:**
 - claude-in-chrome MCPが利用可能
-- ユーザーがKuroco管理画面（`*.g.kuroco-mng.app`）にログイン済み
+- ユーザーがKuroco管理画面（`https://{site_key}.g.kuroco-mng.app`）にログイン済み
+- 対象サイトが不明な場合は、サイトキーまたは管理画面URLをユーザーに確認して特定する
+- すべての操作はログイン中ユーザーの権限で実行される
 
 ---
 
@@ -37,12 +39,33 @@ Kurocoの管理API（mng_api）をclaude-in-chrome MCPツール経由で操作�
 
 **すべてのAPI操作の前に必ず実行すること。**
 
-### Step 1: Kurocoタブの検出
+### Step 1: 対象サイトの特定
 
 `mcp__claude-in-chrome__tabs_context_mcp`を呼び出し、URLパターン `*.g.kuroco-mng.app` に一致するタブを探す。
 
-- タブが見つかった場合 → そのタブのIDを以降の操作で使用
-- タブが見つからない場合 → ユーザーにKuroco管理画面を開くよう案内
+- **タブが1つ見つかった場合** → そのタブのURLからベースURL（`https://{site_key}.g.kuroco-mng.app`）を取得し、以降の操作で使用
+- **複数のKurocoタブが見つかった場合** → どのサイトを操作するかユーザーに確認
+- **タブが見つからない場合** → `AskUserQuestion` ツールでサイトキーまたは管理画面URLを確認：
+
+```json
+{
+  "questions": [{
+    "question": "操作対象のKuroco管理画面を特定できませんでした。サイトキーまたは管理画面URLを教えてください（例: demo / https://demo.g.kuroco-mng.app/management/）",
+    "header": "対象サイト",
+    "options": [
+      { "label": "URLを入力する", "description": "管理画面のURL（https://***.g.kuroco-mng.app/management/）を入力" },
+      { "label": "サイトキーを入力する", "description": "サイトキー（例: demo）を入力 → https://{site_key}.g.kuroco-mng.app が対象になります" }
+    ],
+    "multiSelect": false
+  }]
+}
+```
+
+ユーザーの回答からベースURLを特定し、`mcp__claude-in-chrome__tabs_create_mcp` で管理画面を開く：
+- URLが提供された場合 → URLからホスト部分を抽出（例: `https://demo.g.kuroco-mng.app`）
+- サイトキーが提供された場合 → `https://{site_key}.g.kuroco-mng.app` を構築
+
+> **注意**: すべての操作はブラウザでログイン中のユーザーの権限で実行されます。そのユーザーがアクセス権を持たないモデルやメソッドは操作できません。
 
 ### Step 2: 認証チェック（軽量リクエスト）
 
