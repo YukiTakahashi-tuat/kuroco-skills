@@ -35,7 +35,7 @@ AIがKurocoサイトの登録からフロントエンドのビルド・デプロ
 
 ### 必須環境
 
-- **claude-in-chrome MCP** が利用可能であること
+- **claude-in-chrome MCP** が利用可能であること（未設定の場合は下記 Step 0-0 で案内）
 - ユーザーが **Kuroco管理画面** （`https://{site_key}.g.kuroco-mng.app`）に **ログイン済み** であること
 - ログインユーザーがサイト登録・デプロイの **操作権限** を持っていること
 
@@ -46,6 +46,33 @@ AIがKurocoサイトの登録からフロントエンドのビルド・デプロ
 ## 認証確認フロー
 
 **すべてのデプロイ操作の前に必ず実行すること。**
+
+### Step 0-0: claude-in-chrome MCP の確認
+
+このスキルは `mcp__claude-in-chrome__*` ツール群に依存する。操作開始前に、`mcp__claude-in-chrome__tabs_context_mcp` を呼び出して利用可能か確認する。
+
+- **成功した場合** → Step 0-1 へ進む
+- **ツールが見つからない / 接続エラーの場合** → ユーザーにセットアップを案内:
+
+```
+ブラウザ操作に必要な claude-in-chrome MCP が利用できません。
+以下の手順でセットアップしてください。
+
+【必要なもの】
+1. Google Chrome または Microsoft Edge
+2. Claude in Chrome 拡張機能（v1.0.36以上）
+   → Chrome Web Store からインストール:
+   https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn
+3. Claude Code v2.0.73 以上
+
+【有効化の手順】
+- Claude Code セッション内で `/chrome` を実行
+- または `claude --chrome` で起動
+
+セットアップ完了後、もう一度お試しください。
+```
+
+> **注意**: Chrome連携は Anthropic の直接プラン（Pro, Max, Teams, Enterprise）が必要です。サードパーティプロバイダ経由では利用できません。
 
 ### Step 0-1: 対象サイトの特定
 
