@@ -73,7 +73,20 @@ https://example.g.kuroco.app/rcms-api/1/member/login
 
 ## セキュリティ設定
 
+> **詳細リファレンス**: セキュリティ設定の詳細は `references/security-settings.md` を参照してください。
+>
+> **ドキュメント同期**: `docs/` ディレクトリが未同期の場合、ユーザーに「Kurocoドキュメントが未同期です。`/kuroco-docs` スキルで同期してよいですか？」と確認し、同期後に `docs/management/api-security.md` 等を参照してください。
+
 ### 認証方式
+
+管理画面: [API] → [セキュリティ] で4種類から選択。
+
+| 認証方式 | 用途 | ヘッダー |
+|---------|------|---------|
+| なし | 開発・テスト用（本番非推奨） | 不要 |
+| 静的アクセストークン | サーバー間通信、公開API | `X-RCMS-API-ACCESS-TOKEN: {固定トークン}` |
+| 動的アクセストークン | ログイン必須サイト（JWT） | `X-RCMS-API-ACCESS-TOKEN: {動的トークン}` |
+| Cookie | ログイン必須Webサイト | `credentials: 'include'`（フロントエンド側） |
 
 #### 1. Cookie認証（Webアプリ推奨）
 
@@ -103,8 +116,9 @@ const response = await fetch('https://example.g.kuroco.app/rcms-api/1/login', {
 
 **注意点**:
 - サードパーティCookie問題（Safari等でブロックされる）
-- APIドメインとフロントエンドを**同一ドメイン（サブドメイン違い）**に設定が必要
+- APIドメインとフロントエンドを**同一ドメイン（サブドメイン違い）**に設定が必要（ファーストパーティCookie化）
   - 例: `api.example.com` と `www.example.com`
+- Cookie認証APIが複数ある場合、各API間で認証状態が**共有される**
 
 #### 2. トークン認証（モバイルアプリ推奨）
 
@@ -145,6 +159,8 @@ const response = await fetch('https://example.g.kuroco.app/rcms-api/1/news', {
 })
 ```
 
+**前提条件**: ユーザー1人以上、`login_challenge` + `token` エンドポイント必須。トークン認証APIが複数ある場合、各API間で認証状態は**共有されない**。
+
 #### 3. StaticToken認証（サーバー間通信）
 
 固定トークンによるAPIアクセス制限。
@@ -159,29 +175,84 @@ const response = await fetch('https://example.g.kuroco.app/rcms-api/1/internal-a
 
 **設定場所**: 管理画面 → API → セキュリティ → StaticToken
 
+**注意**: 静的トークンはフロントエンドに組み込まれるとユーザーに見える。流出時のトークン更新を想定した運用が必要。
+
+### IPアドレス制限
+
+管理画面: [API] → [セキュリティ] → [IPアドレス制限]
+
+指定されたIPアドレスからのアクセスのみ許可します。
+
+| 指定形式 | 例 | 説明 |
+|---------|-----|------|
+| 個別IP | `192.0.2.1` | 単一IPアドレス |
+| CIDR | `192.0.2.0/24` | サブネット単位 |
+| 範囲指定 | `192.0.2.1-192.0.2.2` | ハイフンによるIP範囲 |
+
+**IPアドレスグループ**: 定数機能で `IPSETS_*` を定義し、`[[IPSETS_*]]` で参照可能（`docs/faq/is-it-possible-to-set-multiple-ip-addresses-at-once.mdx` 参照）。
+
 ### CORS設定
 
-管理画面: [API] → [セキュリティ] → [CORS設定]
+管理画面: [API] → [セキュリティ] → [CORS]
 
-```
-CORS_ALLOW_ORIGINS:
-  - http://localhost:3000      # 開発環境
-  - https://your-frontend.com   # 本番環境
+| 項目 | 対応ヘッダー | 説明 |
+|------|------------|------|
+| CORS_ALLOW_ORIGINS | Access-Control-Allow-Origin | 許可オリジン（**ワイルドカード`*`は非推奨**） |
+| CORS_ALLOW_METHODS | Access-Control-Allow-Methods | 許可HTTPメソッド |
+| CORS_ALLOW_HEADERS | Access-Control-Allow-Headers | 許可リクエストヘッダー |
+| CORS_MAX_AGE | Access-Control-Max-Age | プリフライトキャッシュ秒数 |
+| CORS_ALLOW_CREDENTIALS | Access-Control-Allow-Credentials | Cookie送信の許可 |
 
-CORS_ALLOW_METHODS:
-  - GET
-  - POST
-  - PUT
-  - DELETE
-```
+**CSRF対策**: CORS + `Content-Type: application/json` でモダンブラウザでのCSRF攻撃を防御。ワイルドカードを使うと防御効果がなくなるため、必ず特定ドメインを指定すること。
+
+**変更反映の遅延**: CORS設定変更後は `CORS_MAX_AGE` 分だけブラウザにキャッシュされる。即時反映にはブラウザキャッシュクリアまたは `CORS_MAX_AGE` を `0` に設定。
 
 ### APIリクエスト制限
 
 | 制限タイプ | 説明 |
 |----------|------|
 | None | 制限なし |
-| GroupAuth | グループ権限による制限 |
-| MemberCustomSearchAuth | カスタム検索条件による制限 |
+| GroupAuth | ログインユーザーの**グループ権限**をチェックし、合致した場合のみ許可 |
+| MemberCustomSearchAuth | ログインユーザーが**カスタムメンバーフィルター**の条件に合致する場合のみ許可 |
+
+### 閲覧制限の優先順序
+
+コンテンツ返却時の制限は以下の順序で評価されます（上位優先）:
+
+1. **API → IPアドレス制限**（API全体）
+2. **エンドポイント → APIリクエスト制限**（エンドポイント単位）
+3. **コンテンツ定義 → APIリクエスト制限**
+4. **コンテンツカテゴリ → APIリクエスト制限**
+5. **個別コンテンツ → APIリクエスト制限**
+
+### 後処理によるレスポンス制限
+
+管理画面: [API] → エンドポイント → [後処理]
+
+APIレスポンスから不要なフィールドを除外し、公開情報を制御:
+
+| 処理タイプ | 説明 |
+|----------|------|
+| 出力許可リスト | 指定フィールドのみ返す（ホワイトリスト）。例: `list.subject`, `pageInfo` |
+| 出力変換リスト | フィールドの削除・名称変更・変換関数の適用 |
+| カスタム処理 | Smartyテンプレートでの独自ロジック |
+
+**パフォーマンスTip**: 出力許可リストは他の処理の前に配置するとSQLレベルで効果あり。
+
+### プラットフォームセキュリティ
+
+Kurocoプラットフォームが提供するインフラレベルのセキュリティ:
+
+- **通信**: HTTPS完全暗号化、TLS証明書自動管理
+- **防御**: WAF、CDN、DDoS対策（オプションでFastly DDoS Protection）
+- **認証連携**: SAML/OAuth外部ログイン、クライアント証明書（オプション）
+- **監査**: アクセスログ、アプリケーションログ
+- **認定**: ISMS (ISO 27001)、ISMSクラウド (ISO 27017)、プライバシーマーク
+- **診断**: 毎日のコンテナ脆弱性スキャン、VADDY連携自動診断
+
+### 管理API（mng_api）による設定変更
+
+APIのセキュリティ設定は管理画面だけでなく、**管理API経由**でも操作可能です。`/kuroco-mng-api-browser` スキルを使用してブラウザ経由で管理APIを実行できます。
 
 ## キャッシュ戦略
 
@@ -386,16 +457,26 @@ async function apiRequest(url, options = {}) {
 
 - `/kuroco-content-management` - コンテンツCRUD操作
 - `/kuroco-frontend-integration` - Nuxt.js/Next.jsでのAPI呼び出しパターン
-- `/kuroco-ai-deployment` - StaticToken認証を使った自動デプロイAPI
+- `/kuroco-ai-deployment` - AI自動デプロイ（mng_api経由・ブラウザ認証）
 - `/kuroco-mng-api-browser` - 管理API（mng_api）の操作
 
 ## 関連ドキュメント
 
-詳細は以下のファイルを参照：
+### スキル内リファレンス
+- `references/security-settings.md` - セキュリティ設定の詳細リファレンス
+
+### Kuroco公式ドキュメント（docs/）
+- `docs/management/api-security.md` - APIセキュリティ設定（認証方式、IP制限）
+- `docs/management/api-list.md` - API一覧・CORS設定
+- `docs/management/api-postprocessing.md` - API後処理の設定
+- `docs/reference/endpoint-settings.md` - エンドポイント設定項目一覧
+- `docs/reference/post-processing.md` - 後処理の詳細リファレンス
 - `docs/tutorials/configure-endpoint.md` - エンドポイント設定方法
 - `docs/tutorials/login.md` - ログイン実装
 - `docs/tutorials/restricting-api-access-with-statictoken.md` - StaticToken認証
-- `docs/reference/endpoint-settings.md` - エンドポイント設定項目一覧
 - `docs/reference/api-cache.md` - APIキャッシュ
 - `docs/reference/filter-query.md` - フィルタークエリ
-- `docs/management/api-security.md` - APIセキュリティ設定
+- `docs/about/security.md` - プラットフォームセキュリティ概要
+- `docs/faq/in-what-order-are-viewing-restrictions-applied.mdx` - 閲覧制限の優先順序
+- `docs/faq/cors-and-content-type-prevent-csrf-attacks.mdx` - CSRF対策
+- `docs/faq/the-api-returns-403-forbidden-even-though-no-restrictions-are-applied.mdx` - 403エラーの解決
