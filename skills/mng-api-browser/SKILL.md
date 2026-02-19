@@ -20,9 +20,10 @@ description: >
 
 Kurocoの管理API（mng_api）をclaude-in-chrome MCPツール経由で操作するスキル。
 
-**mng_apiの3つのモード:**
-- **ping**: 軽量認証チェック（GET） — `{"status":"ok"}` を返す
+**mng_apiの4つのモード:**
+- **whoami**: セッション情報の取得（GET） — member_id, name, group_ids, expiresAt を返す
 - **discover**: 利用可能なモデル・メソッドの探索（GET）
+- **schema**: コントローラ/サービスのリクエスト・レスポンススキーマ取得（GET）
 - **execute**: APIの実行（GET/POST） — `columns`パラメータでレスポンスカラム選択可能
 
 **認証方式:** ブラウザのセッションCookie（`__Host-rcms_api_access_token`、HttpOnly）を利用。`javascript_tool`でfetch()を実行すれば、Cookieが自動送信されるためトークンの抽出は不要。
@@ -72,11 +73,12 @@ Kurocoの管理API（mng_api）をclaude-in-chrome MCPツール経由で操作�
 `mcp__claude-in-chrome__javascript_tool`で以下を実行:
 
 ```javascript
-const r = await fetch('/direct/rcms_api/mng_api/?MODE=ping', {credentials:'include'});
-JSON.stringify({status: r.status, ok: r.ok})
+const r = await fetch('/direct/rcms_api/mng_api/?MODE=whoami', {credentials:'include'});
+const d = await r.json();
+JSON.stringify({status: r.status, ok: r.ok, member_id: d.member_id, name: (d.name2 || '') + ' ' + (d.name1 || ''), group_ids: d.group_ids})
 ```
 
-> `MODE=ping` は `{"status":"ok"}` のみを返す軽量エンドポイント。discoverの巨大JSONを取得せず認証確認が可能。
+> `MODE=whoami` はセッション情報（member_id, name1, name2, group_ids, expiresAt）を返す軽量エンドポイント。認証確認と同時にログインユーザーの権限情報が取得できる。
 
 ### Step 3: 認証失敗時の対応
 
@@ -122,14 +124,14 @@ navigate → /direct/rcms_api/llms/?mt=topics
 get_page_text → そのモジュールのパラメータ・フィールド仕様
 ```
 
-### Step 3: フィールド定義のプログラム的取得が必要な場合
+### Step 3: スキーマ定義のプログラム的取得が必要な場合
 
 ```javascript
 // javascript_tool
 (async () => {
-  const r = await fetch('/direct/rcms_api/mng_api/?MODE=fields&mt=topics&ct=topics_list', {credentials:'include'});
+  const r = await fetch('/direct/rcms_api/mng_api/?MODE=schema&mt=topics&ct=topics_list', {credentials:'include'});
   const data = await r.json();
-  return JSON.stringify(data.fields?.map(f => f.key + ':' + f.type), null, 2);
+  return JSON.stringify({request: data.request, response: data.response?.map(c => c.key)}, null, 2);
 })();
 ```
 
