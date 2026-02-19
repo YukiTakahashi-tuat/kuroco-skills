@@ -175,6 +175,7 @@ get_page_text → そのモジュールのパラメータ・フィールド仕�
 |---------|------|------|
 | 管理画面を複数ページ巡回して情報収集 | 遅い・不完全 | llms.txt を1回読む |
 | discoverで全モジュール構造を取得してから操作 | tool call浪費 | llms.txtで十分 |
+| `columns`を指定せずにGETリクエスト | レスポンスが巨大でブロックされる | 常に`columns=必要カラム`を指定 |
 | `fetch()` でHTMLを取得→DOMParserでパース | Vue.jsレンダリング部分が空になる | mng_api でJSON取得 |
 | `document.querySelector('main').textContent` で全文取得 | Cookieブロックのリスク | 必要なデータのみ抽出 |
 
@@ -196,13 +197,8 @@ mng_apiでは `mt`（モジュール）と `ct`（コントローラ）の形式
 ### GETリクエスト（一覧取得・検索）
 
 ```javascript
-// javascript_tool で実行
-const params = new URLSearchParams();
-params.append('mt', 'topics');
-params.append('ct', 'topics_list');
-params.append('topics_group_id[]', '1');
-params.append('cnt', '10');
-const r = await fetch(`/direct/rcms_api/mng_api/?${params}`, {credentials:'include'});
+// javascript_tool で実行（columnsで必要カラムのみ取得）
+const r = await fetch('/direct/rcms_api/mng_api/?mt=topics&ct=topics_list&topics_group_id[]=1&cnt=10&columns=topics_id,subject,ymd', {credentials:'include'});
 const data = await r.json();
 JSON.stringify(data, null, 2);
 ```
@@ -234,13 +230,15 @@ JSON.stringify(data, null, 2);
 | **GET配列パラメータ** | `[]` suffix必須（例: `topics_group_id[]=1`） |
 | **POST配列パラメータ** | ネイティブJSON配列（例: `{"topics_group_id": [1]}`） |
 | **件数制限** | レスポンスが大きい場合は `cnt` パラメータで制限 |
-| **columnsフィルタ** | `columns=col1,col2` でレスポンスのカラムをサーバー側で絞り込み。columns対応コントローラー（Topics list等）ではコントローラーレベルで効率的にフィルタリング |
+| **columns必須** | **常に `columns=col1,col2` を指定**してレスポンスカラムを最小限にする。javascript_toolの出力制限対策とレスポンス効率化のため、全コントローラーで必ず使用すること |
 | **変更操作の確認** | insert/update/deleteは**実行前にユーザーに確認**すること |
 | **レスポンス切り詰め** | `javascript_tool`の出力制限があるため、大きなレスポンスは必要部分のみ抽出 |
 
-### columnsパラメータ（サーバー側カラム選択）
+### columnsパラメータ（サーバー側カラム選択・必須）
 
-`columns`パラメータを使うと、サーバー側でレスポンスのカラムを絞り込める。columns対応コントローラー（Topics list、Member list等）ではコントローラーレベルで効率的にフィルタリングされ、非対応コントローラーではmng_apiがレスポンスレベルでフォールバックフィルタリングする。
+> **必須**: すべてのGETリクエストで `columns` パラメータを指定すること。`javascript_tool` の出力サイズ制限によるブロックを防ぎ、レスポンス効率を最大化する。
+
+`columns`パラメータを使うと、サーバー側でレスポンスのカラムを絞り込める。全コントローラーで利用可能（コントローラーレベルまたはmng_apiレベルでフィルタリング）。
 
 ```javascript
 // columnsでサーバー側フィルタリング（推奨）
@@ -436,9 +434,9 @@ const r = await fetch('/llms.txt'); const t = await r.text(); return t;
 // ✅ 安全 - 件数のみ返す
 document.querySelectorAll('main table tbody tr').length
 
-// ✅ 安全 - mng_apiから必要フィールドのみ抽出
+// ✅ 安全 - mng_apiからcolumns指定+必要フィールドのみ抽出
 (async () => {
-  const r = await fetch('/direct/rcms_api/mng_api/?mt=topics&ct=topics_group_list', {credentials:'include'});
+  const r = await fetch('/direct/rcms_api/mng_api/?mt=topics&ct=topics_group_list&columns=topics_group_id,group_nm', {credentials:'include'});
   const data = await r.json();
   return JSON.stringify(data.topics_group_list?.map(g => ({id: g.topics_group_id, name: g.group_nm})));
 })();
