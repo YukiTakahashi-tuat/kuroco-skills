@@ -203,8 +203,8 @@ await fetch('/rcms-api/1/news/insert', {
 ### コンテンツ定義一覧の取得
 
 ```javascript
-// mng_api: コンテンツ定義（TopicsGroup）一覧
-const r = await fetch('/direct/rcms_api/mng_api/?mt=topics&ct=topics_group_list', {credentials:'include'});
+// mng_api: コンテンツ定義（TopicsGroup）一覧（columnsで必要カラムのみ取得）
+const r = await fetch('/direct/rcms_api/mng_api/?mt=topics&ct=topics_group_list&columns=topics_group_id,group_nm', {credentials:'include'});
 const data = await r.json();
 JSON.stringify(data.topics_group_list?.map(g => ({id: g.topics_group_id, name: g.group_nm})));
 ```
