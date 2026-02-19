@@ -191,6 +191,13 @@ await fetch('/rcms-api/1/news/insert', {
 - **キャッシュ活用**: エンドポイント設定で `キャッシュ: 86400`（1日）を設定。更新時は自動クリア
 - **ページネーション**: `pageID` と `cnt` パラメータで分割取得
 
+## 関連スキル
+
+- `/kuroco-api-integration` - API設計・認証パターン
+- `/kuroco-smarty-plugins` - Smartyテンプレートでのコンテンツ操作（assign_topics_list 等）
+- `/kuroco-webhook-processing` - バッチ処理でのコンテンツ自動処理
+- `/kuroco-mng-api-browser` - 管理APIによるコンテンツ操作
+
 ## 関連ドキュメント
 
 - `docs/tutorials/adding-a-topics.md` - コンテンツ定義作成

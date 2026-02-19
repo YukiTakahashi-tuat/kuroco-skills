@@ -382,6 +382,13 @@ async function apiRequest(url, options = {}) {
 }
 ```
 
+## 関連スキル
+
+- `/kuroco-content-management` - コンテンツCRUD操作
+- `/kuroco-frontend-integration` - Nuxt.js/Next.jsでのAPI呼び出しパターン
+- `/kuroco-ai-deployment` - StaticToken認証を使った自動デプロイAPI
+- `/kuroco-mng-api-browser` - 管理API（mng_api）の操作
+
 ## 関連ドキュメント
 
 詳細は以下のファイルを参照：
