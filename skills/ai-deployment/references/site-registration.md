@@ -5,29 +5,34 @@
 ## エンドポイント
 
 ```
-POST /rcms-api/{api_id}/add_site
+POST /direct/rcms_api/mng_api/?model=Api&method=add_site
 ```
 
 ## 認証
 
-`X-RCMS-API-ACCESS-TOKEN` ヘッダーによるStaticToken認証が必要。
+ブラウザのセッションCookie（`credentials: 'include'`）。Kuroco管理画面にログイン済みであること。
 
-## スキーマ
+## パラメータ
 
 [schemas.md](schemas.md#site-registration) を参照。
 
-## リクエスト例
+## 実行例（javascript_tool）
 
-```json
-{
-  "site_key": "my-new-site",
-  "company_nm": "株式会社サンプル",
-  "email": "admin@example.com",
-  "name1": "山田",
-  "name2": "太郎",
-  "site_nm": "サンプルサイト",
-  "release_level": 100
-}
+```javascript
+// mcp__claude-in-chrome__javascript_tool で実行
+const r = await fetch('/direct/rcms_api/mng_api/?model=Api&method=add_site', {
+  method: 'POST',
+  credentials: 'include',
+  headers: {'Content-Type': 'application/json'},
+  body: JSON.stringify({
+    site_key: 'my-new-site',
+    company_nm: '株式会社サンプル',
+    email: 'admin@example.com',
+    release_level: 100
+  })
+});
+const data = await r.json();
+JSON.stringify({status: r.status, messages: data.messages, data: data.data});
 ```
 
 ## レスポンス例
@@ -71,13 +76,21 @@ POST /rcms-api/{api_id}/add_site
 
 既存サイトをテンプレートとして新規サイトを作成：
 
-```typescript
-const request = {
-  site_key: 'new-site',
-  company_nm: '株式会社サンプル',
-  email: 'admin@example.com',
-  copy_from_site_key: 'template-site'
-}
+```javascript
+// javascript_tool で実行
+const r = await fetch('/direct/rcms_api/mng_api/?model=Api&method=add_site', {
+  method: 'POST',
+  credentials: 'include',
+  headers: {'Content-Type': 'application/json'},
+  body: JSON.stringify({
+    site_key: 'new-site',
+    company_nm: '株式会社サンプル',
+    email: 'admin@example.com',
+    copy_from_site_key: 'template-site'
+  })
+});
+const data = await r.json();
+JSON.stringify({status: r.status, messages: data.messages, data: data.data});
 ```
 
 **複製される内容:**

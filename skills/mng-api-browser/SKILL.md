@@ -29,16 +29,45 @@ Kurocoの管理API（mng_api）をclaude-in-chrome MCPツール経由で操作�
 **認証方式:** ブラウザのセッションCookie（`__Host-rcms_api_access_token`、HttpOnly）を利用。`javascript_tool`でfetch()を実行すれば、Cookieが自動送信されるためトークンの抽出は不要。
 
 **前提条件:**
-- claude-in-chrome MCPが利用可能
+- claude-in-chrome MCPが利用可能（未設定の場合は下記「環境確認フロー」で案内）
 - ユーザーがKuroco管理画面（`https://{site_key}.g.kuroco-mng.app`）にログイン済み
 - 対象サイトが不明な場合は、サイトキーまたは管理画面URLをユーザーに確認して特定する
 - すべての操作はログイン中ユーザーの権限で実行される
 
 ---
 
-## 認証確認フロー
+## 環境確認・認証フロー
 
 **すべてのAPI操作の前に必ず実行すること。**
+
+### Step 0: claude-in-chrome MCP の確認
+
+このスキルは `mcp__claude-in-chrome__*` ツール群に依存する。操作開始前に、これらのツールが利用可能か確認する。
+
+**確認方法:** `mcp__claude-in-chrome__tabs_context_mcp` を呼び出す。
+
+- **成功した場合** → Step 1 へ進む
+- **ツールが見つからない / 接続エラーの場合** → ユーザーにセットアップを案内する:
+
+```
+ブラウザ操作に必要な claude-in-chrome MCP が利用できません。
+以下の手順でセットアップしてください。
+
+【必要なもの】
+1. Google Chrome または Microsoft Edge
+2. Claude in Chrome 拡張機能（v1.0.36以上）
+   → Chrome Web Store からインストール:
+   https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn
+3. Claude Code v2.0.73 以上
+
+【有効化の手順】
+- Claude Code セッション内で `/chrome` を実行
+- または `claude --chrome` で起動
+
+セットアップ完了後、もう一度お試しください。
+```
+
+> **注意**: Chrome連携は Anthropic の直接プラン（Pro, Max, Teams, Enterprise）が必要です。サードパーティプロバイダ（Amazon Bedrock, Google Cloud Vertex AI 等）経由では利用できません。
 
 ### Step 1: 対象サイトの特定
 
