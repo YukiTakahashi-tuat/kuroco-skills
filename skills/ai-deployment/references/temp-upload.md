@@ -5,29 +5,53 @@ S3への一時ファイルアップロード用の署名付きURLを生成する
 ## エンドポイント
 
 ```
-POST /rcms-api/{api_id}/temp-upload
+POST /direct/rcms_api/mng_api/?model=Files&method=temp_upload_url
 ```
 
 ## 認証
 
-`X-RCMS-API-ACCESS-TOKEN` ヘッダーによるStaticToken認証が必要。
+ブラウザのセッションCookie（`credentials: 'include'`）。Kuroco管理画面にログイン済みであること。
 
-**重要**: セキュリティ設定が「None」のAPIでは使用不可。
-
-## スキーマ
+## パラメータ
 
 [schemas.md](schemas.md#temp-upload) を参照。
 
-## リクエスト
+## アップロード手順（ハイブリッドパターン）
 
-リクエストボディは不要。認証ヘッダーのみ必要。
+ブラウザの `javascript_tool` からはローカルファイルを読み取れないため、署名付きURL取得とファイルアップロードを分離する。
 
-```typescript
-const response = await fetch(`${API_BASE}/rcms-api/${API_ID}/temp-upload`, {
+### Step 1: 署名付きURLを取得（javascript_tool）
+
+```javascript
+// mcp__claude-in-chrome__javascript_tool で実行
+const r = await fetch('/direct/rcms_api/mng_api/?model=Files&method=temp_upload_url', {
   method: 'POST',
-  headers: { 'X-RCMS-API-ACCESS-TOKEN': token }
-})
+  credentials: 'include'
+});
+const data = await r.json();
+JSON.stringify({
+  status: r.status,
+  presigned_url: data.presigned_url,
+  url: data.url,
+  expiration: data.expiration
+});
 ```
+
+### Step 2: ZIPファイルをS3にアップロード（curl / Bash）
+
+```bash
+# Bashツールで実行
+curl -X PUT \
+  -H "Content-Type: application/zip" \
+  --data-binary @artifact.zip \
+  "{presigned_url}"
+```
+
+> **重要**: `{presigned_url}` はStep 1で取得した `presigned_url` の値に置換する。URLにクエリパラメータが含まれるため、必ずダブルクォートで囲む。
+
+### Step 3: デプロイステップへ渡す
+
+Step 1で取得した `url`（GET用署名付きURL）を、デプロイAPIの `artifact_url` パラメータとして使用する。
 
 ## レスポンス例
 
@@ -39,33 +63,6 @@ const response = await fetch(`${API_BASE}/rcms-api/${API_ID}/temp-upload`, {
   "expiration": "2024-01-01 12:10:00",
   "expiration_unix": 1704085800
 }
-```
-
-## アップロード手順
-
-1. `temp-upload` APIで署名付きURLを取得
-2. `presigned_url` にPUTリクエストでファイルをアップロード
-3. `url` をデプロイAPIの `artifact_url` として使用
-
-### 実装例
-
-```typescript
-// 1. 署名付きURL取得
-const uploadInfo = await fetch(`${API_BASE}/rcms-api/${API_ID}/temp-upload`, {
-  method: 'POST',
-  headers: { 'X-RCMS-API-ACCESS-TOKEN': token }
-}).then(r => r.json())
-
-// 2. ファイルをS3にアップロード
-const zipBuffer = fs.readFileSync('artifact.zip')
-await fetch(uploadInfo.presigned_url, {
-  method: 'PUT',
-  body: zipBuffer,
-  headers: { 'Content-Type': 'application/zip' }
-})
-
-// 3. urlをデプロイAPIに渡す
-const artifactUrl = uploadInfo.url
 ```
 
 ## ZIPファイル作成
@@ -90,11 +87,10 @@ const artifactUrl = uploadInfo.url
 |--------------|------|------|
 | 400 | S3TEMPBUCKET未設定 | サーバー設定を確認 |
 | 400 | AWS認証情報未設定 | サーバー設定を確認 |
-| 401 | 認証エラー | トークンを確認 |
+| 401/403 | セッション切れ/権限不足 | 再ログイン後リトライ |
 
 ## セキュリティ
 
 - 署名付きURLは10分間のみ有効
 - 一時ファイルは一定期間で自動削除
-- APIセキュリティが「None」では使用不可
 - デプロイAPIに渡すURLはHTTPS必須

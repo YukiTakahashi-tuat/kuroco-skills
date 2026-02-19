@@ -13,38 +13,73 @@ AIがKurocoサイトの登録からフロントエンドのビルド・デプロ
 ┌─────────────────────────────────────────────────────────────────┐
 │                    AI Deployment Workflow                        │
 ├─────────────────────────────────────────────────────────────────┤
-│  1. サイト登録 ───→ POST /rcms-api/{id}/add_site                │
+│  0. 認証確認 ───→ whoami でセッション検証                        │
 │          ↓                                                       │
-│  2. フロントエンドビルド ───→ npm run build / nuxt generate     │
+│  1. ユーザー確認 ───→ AskUserQuestion                            │
 │          ↓                                                       │
-│  3. アーティファクトアップロード ───→ POST /temp-upload          │
+│  2. サイト登録 ───→ mng_api (model=Api, method=add_site)        │
 │          ↓                                                       │
-│  4. デプロイ実行 ───→ POST /kuroco_front/deploy                 │
+│  3. フロントエンドビルド ───→ npm run build / nuxt generate     │
 │          ↓                                                       │
-│  5. 完了 ───→ stage_url or production_url                       │
+│  4. アーティファクトアップロード                                  │
+│     4a. 署名付きURL取得 ───→ mng_api (javascript_tool)          │
+│     4b. S3アップロード ───→ curl (Bash)                         │
+│          ↓                                                       │
+│  5. デプロイ実行 ───→ mng_api (model=KurocoFront, method=deploy)│
+│          ↓                                                       │
+│  6. 完了 ───→ stage_url or production_url                       │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
 ## 前提条件
 
-### 必要なAPI設定
+### 必須環境
 
-Kuroco管理画面で以下のエンドポイントを作成：
+- **claude-in-chrome MCP** が利用可能であること
+- ユーザーが **Kuroco管理画面** （`https://{site_key}.g.kuroco-mng.app`）に **ログイン済み** であること
+- ログインユーザーがサイト登録・デプロイの **操作権限** を持っていること
 
-| エンドポイント | モデル | オペレーション | 認証 |
-|--------------|-------|--------------|------|
-| `/add_site` | Api | add_site | StaticToken |
-| `/temp-upload` | Files | temp_upload_url | StaticToken |
-| `/kuroco_front/deploy` | KurocoFront | deploy | StaticToken |
+> **注意**: すべての操作はログイン中ユーザーの権限で実行されます。権限が不足している場合、個別のAPI呼び出しで403エラーが返ります。
 
-### 認証
+---
 
-```typescript
-const headers = {
-  'Content-Type': 'application/json',
-  'X-RCMS-API-ACCESS-TOKEN': 'your-static-token'
-}
+## 認証確認フロー
+
+**すべてのデプロイ操作の前に必ず実行すること。**
+
+### Step 0-1: 対象サイトの特定
+
+`mcp__claude-in-chrome__tabs_context_mcp` を呼び出し、URLパターン `*.g.kuroco-mng.app` に一致するタブを探す。
+
+- **タブが1つ見つかった場合** → そのタブのURLからベースURL（`https://{site_key}.g.kuroco-mng.app`）を取得
+- **複数のKurocoタブが見つかった場合** → どのサイトを操作するかユーザーに確認
+- **タブが見つからない場合** → `AskUserQuestion` ツールでサイトキーまたは管理画面URLを確認
+
+### Step 0-2: 認証チェック（whoami）
+
+`mcp__claude-in-chrome__javascript_tool` で以下を実行:
+
+```javascript
+const r = await fetch('/direct/rcms_api/mng_api/?MODE=whoami', {credentials:'include'});
+const d = await r.json();
+JSON.stringify({status: r.status, ok: r.ok, member_id: d.member_id, name: (d.name2 || '') + ' ' + (d.name1 || ''), group_ids: d.group_ids});
 ```
+
+### Step 0-3: 認証失敗時の対応
+
+401または403が返った場合:
+1. ユーザーにログインが必要な旨を伝える
+2. ログインURL: `{base_url}/management/login/login/`
+3. ユーザーがログインするまで待機
+4. ログイン後に再度認証チェック
+
+### 操作中のセッション切れ
+
+複数ステップの操作中に401/403が発生した場合:
+1. **即座に操作を停止**
+2. どこまで成功したかをユーザーに報告
+3. 再認証を案内
+4. 再認証後、未完了の操作から再開
 
 ---
 
@@ -125,19 +160,24 @@ const headers = {
 
 詳細: [references/site-registration.md](references/site-registration.md)
 
-```typescript
-const siteKey = userSiteKey || generateSiteKey()
+> **確認**: サイト登録は新規サイトを作成する操作です。実行前にユーザーに確認してください。
 
-const response = await fetch(`${API_BASE}/rcms-api/${API_ID}/add_site`, {
+```javascript
+// mcp__claude-in-chrome__javascript_tool で実行
+const siteKey = '{site_key}'; // ユーザー指定または generateSiteKey() で自動生成
+const r = await fetch('/direct/rcms_api/mng_api/?model=Api&method=add_site', {
   method: 'POST',
-  headers,
+  credentials: 'include',
+  headers: {'Content-Type': 'application/json'},
   body: JSON.stringify({
     site_key: siteKey,
-    company_nm: companyName,
-    email: adminEmail,
+    company_nm: '{company_name}',
+    email: '{admin_email}',
     release_level: 100
   })
-})
+});
+const data = await r.json();
+JSON.stringify({status: r.status, messages: data.messages, data: data.data});
 ```
 
 ---
@@ -160,28 +200,42 @@ cd {出力ディレクトリ} && zip -r ../artifact.zip .
 
 ---
 
-### Step 4: アーティファクトアップロード
+### Step 4: アーティファクトアップロード（ハイブリッド）
 
 詳細: [references/temp-upload.md](references/temp-upload.md)
 
-```typescript
-// 1. 署名付きURLを取得
-const uploadResponse = await fetch(`${API_BASE}/rcms-api/${API_ID}/temp-upload`, {
+ブラウザの `javascript_tool` からはローカルファイルを読み取れないため、署名付きURL取得とファイルアップロードを分離する。
+
+#### Step 4a: 署名付きURL取得（javascript_tool）
+
+```javascript
+// mcp__claude-in-chrome__javascript_tool で実行
+const r = await fetch('/direct/rcms_api/mng_api/?model=Files&method=temp_upload_url', {
   method: 'POST',
-  headers
-})
-const { presigned_url, url } = await uploadResponse.json()
-
-// 2. ZIPファイルをS3にアップロード
-const zipBuffer = fs.readFileSync('artifact.zip')
-await fetch(presigned_url, {
-  method: 'PUT',
-  body: zipBuffer,
-  headers: { 'Content-Type': 'application/zip' }
-})
-
-// urlがデプロイAPIに渡すartifact_url
+  credentials: 'include'
+});
+const data = await r.json();
+JSON.stringify({
+  status: r.status,
+  presigned_url: data.presigned_url,
+  url: data.url,
+  expiration: data.expiration
+});
 ```
+
+#### Step 4b: S3にアップロード（curl / Bash）
+
+```bash
+# Bashツールで実行
+curl -X PUT \
+  -H "Content-Type: application/zip" \
+  --data-binary @artifact.zip \
+  "{presigned_url}"
+```
+
+> `{presigned_url}` はStep 4aで取得した値に置換。URLにクエリパラメータが含まれるため、必ずダブルクォートで囲む。
+
+Step 4aで取得した `url` を次のデプロイステップで `artifact_url` として使用する。
 
 ---
 
@@ -189,18 +243,21 @@ await fetch(presigned_url, {
 
 詳細: [references/deploy.md](references/deploy.md)
 
-```typescript
-const deployResponse = await fetch(`${API_BASE}/rcms-api/${API_ID}/kuroco_front/deploy`, {
-  method: 'POST',
-  headers,
-  body: JSON.stringify({
-    artifact_url: url,
-    is_preview: isPreviewMode
-  })
-})
+> **確認**: デプロイは本番環境に影響する操作です。**実行前に必ずユーザーに確認**してください。
 
-const result = await deployResponse.json()
-// result.stage_url（プレビュー時）または result.domain（本番時）
+```javascript
+// mcp__claude-in-chrome__javascript_tool で実行
+const r = await fetch('/direct/rcms_api/mng_api/?model=KurocoFront&method=deploy', {
+  method: 'POST',
+  credentials: 'include',
+  headers: {'Content-Type': 'application/json'},
+  body: JSON.stringify({
+    artifact_url: '{url}',
+    is_preview: true
+  })
+});
+const data = await r.json();
+JSON.stringify({status: data.status, domain: data.domain, hash: data.hash, stage_url: data.stage_url});
 ```
 
 ---
@@ -209,22 +266,38 @@ const result = await deployResponse.json()
 
 | エラー | 原因 | 対処 |
 |-------|------|------|
-| 401 Unauthorized | トークン無効 | StaticTokenを確認 |
+| 401/403 | セッション切れ/権限不足 | 再ログインを案内、権限を確認 |
 | 400 site_key already exists | site_key重複 | 別のsite_keyを使用 |
 | 400 artifact_url must use HTTPS | HTTP URL | HTTPS URLを使用 |
 | 400 param:hash must be at least 7 characters | hash短い | 7文字以上の英数字 |
 | 400 param:domain is invalid | ドメイン不正 | サイト設定のドメインを確認 |
+| Network Error | タブが別ドメイン | Kurocoドメインのタブで実行しているか確認 |
+
+---
+
+## セキュリティ注意事項
+
+- **Cookie値を表示・ログ出力しないこと** — セッション情報の漏洩防止
+- **`document.cookie`でのトークン抽出は禁止** — HttpOnlyで取得不可かつ不要
+- **変更操作は必ずユーザー確認後に実行** — サイト登録・デプロイは取り消しが困難
+- **認証情報をjavascript_toolの出力に含めない** — ヘッダーやCookieの内容を返さない
+
+## javascript_tool 使用上の注意
+
+- 返却値は必要最小限に絞る（ID・ステータス・URL等のみ抽出）
+- fetch()の生レスポンスをそのまま返さない（Cookie関連データ混入の可能性）
+- レスポンスが大きい場合は必要フィールドのみ `JSON.stringify` で抽出
 
 ---
 
 ## 関連スキル
 
-- `/kuroco-api-integration` - API認証（StaticToken）パターン
+- `/kuroco-mng-api-browser` - 管理API（mng_api）の操作
 - `/kuroco-frontend-integration` - フロントエンドビルド（Nuxt/Next.js）のパターン
 
 ## 関連ドキュメント
 
-- [references/schemas.md](references/schemas.md) - Zodスキーマ定義
+- [references/schemas.md](references/schemas.md) - パラメータリファレンス
 - [references/site-registration.md](references/site-registration.md) - サイト登録API詳細
 - [references/temp-upload.md](references/temp-upload.md) - 一時アップロードAPI詳細
 - [references/deploy.md](references/deploy.md) - デプロイAPI詳細

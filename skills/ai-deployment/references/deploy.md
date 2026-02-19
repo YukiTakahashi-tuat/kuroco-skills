@@ -5,34 +5,37 @@
 ## エンドポイント
 
 ```
-POST /rcms-api/{api_id}/kuroco_front/deploy
+POST /direct/rcms_api/mng_api/?model=KurocoFront&method=deploy
 ```
 
 ## 認証
 
-`X-RCMS-API-ACCESS-TOKEN` ヘッダーによるStaticToken認証が必要。
-
-## スキーマ
-
-[schemas.md](schemas.md#deploy) を参照。
-
-## リクエスト例
-
-```json
-{
-  "artifact_url": "https://s3.ap-northeast-1.amazonaws.com/bucket/files/temp/kuroco/xxx?...",
-  "is_preview": true
-}
-```
+ブラウザのセッションCookie（`credentials: 'include'`）。Kuroco管理画面にログイン済みであること。
 
 ## パラメータ
 
-| パラメータ | 必須 | 型 | 説明 |
-|-----------|------|-----|------|
-| `artifact_url` | Yes | string | デプロイするZIPファイルのURL（HTTPS必須） |
-| `domain` | - | string | ターゲットドメイン |
-| `hash` | - | string | デプロイメント識別子（7文字以上の英数字） |
-| `is_preview` | - | boolean | プレビューモード（デフォルト: false） |
+[schemas.md](schemas.md#deploy) を参照。
+
+## 実行例（javascript_tool）
+
+> **注意**: デプロイは本番環境に影響する操作です。**実行前に必ずユーザーに確認**してください。
+
+```javascript
+// mcp__claude-in-chrome__javascript_tool で実行
+const r = await fetch('/direct/rcms_api/mng_api/?model=KurocoFront&method=deploy', {
+  method: 'POST',
+  credentials: 'include',
+  headers: {'Content-Type': 'application/json'},
+  body: JSON.stringify({
+    artifact_url: '{url}',
+    is_preview: true
+  })
+});
+const data = await r.json();
+JSON.stringify({status: data.status, domain: data.domain, hash: data.hash, stage_url: data.stage_url});
+```
+
+> `{url}` はtemp-uploadで取得した `url` の値に置換する。
 
 ## レスポンス例
 
@@ -85,40 +88,6 @@ POST /rcms-api/{api_id}/kuroco_front/deploy
 - `stage_url` は返却されない
 - 既存のコンテンツは上書き
 
-## 実装例
-
-```typescript
-async function deployToKurocoFront(
-  apiBase: string,
-  apiId: number,
-  token: string,
-  artifactUrl: string,
-  isPreview: boolean = true
-) {
-  const response = await fetch(
-    `${apiBase}/rcms-api/${apiId}/kuroco_front/deploy`,
-    {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'X-RCMS-API-ACCESS-TOKEN': token
-      },
-      body: JSON.stringify({
-        artifact_url: artifactUrl,
-        is_preview: isPreview
-      })
-    }
-  )
-
-  if (!response.ok) {
-    const error = await response.json()
-    throw new Error(error.errors?.[0]?.message || 'デプロイ失敗')
-  }
-
-  return response.json()
-}
-```
-
 ## エラーコード
 
 | HTTPステータス | エラー | 対処 |
@@ -127,7 +96,7 @@ async function deployToKurocoFront(
 | 400 | `param:artifact_url must use HTTPS` | HTTPSを使用 |
 | 400 | `param:hash must be at least 7 alphanumeric characters` | 7文字以上の英数字 |
 | 400 | `param:domain is invalid` | サイト設定を確認 |
-| 401 | Unauthorized | トークンを確認 |
+| 401/403 | セッション切れ/権限不足 | 再ログイン後リトライ |
 
 ## デプロイ状態
 
@@ -139,4 +108,4 @@ async function deployToKurocoFront(
 
 - HTTPS必須（artifact_url）
 - サイト設定に登録されたドメインのみデプロイ可能
-- StaticToken認証により管理者のみがデプロイ可能
+- セッション認証により、ログインユーザーの権限で実行される
