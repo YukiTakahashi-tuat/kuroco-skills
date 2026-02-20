@@ -98,13 +98,14 @@ APIレスポンスのプロパティ名が想定と異なる場合（`undefined`
 複数ステップの操作中は各レスポンスのステータスを確認:
 
 ```javascript
-const r = await fetch(url, {credentials:'include'});
-if (r.status === 401 || r.status === 403) {
-  JSON.stringify({error: 'session_expired', status: r.status});
-} else {
+(async () => {
+  const r = await fetch(url, {credentials:'include'});
+  if (r.status === 401 || r.status === 403) {
+    return JSON.stringify({error: 'session_expired', status: r.status});
+  }
   const data = await r.json();
-  JSON.stringify(data, null, 2);
-}
+  return JSON.stringify(data, null, 2);
+})();
 ```
 
 ## APIバリデーションエラーのフォーマット
@@ -125,20 +126,30 @@ if (r.status === 401 || r.status === 403) {
 
 **方法1: 必要なフィールドのみ抽出**
 ```javascript
-const data = await r.json();
-JSON.stringify(data.topics_list?.map(t => ({id: t.topics_id, subject: t.subject})), null, 2);
+(async () => {
+  const r = await fetch(url, {credentials:'include'});
+  const data = await r.json();
+  return JSON.stringify(data.topics_list?.map(t => ({id: t.topics_id, subject: t.subject})), null, 2);
+})();
 ```
 
 **方法2: 件数を制限**
 ```javascript
-// cntパラメータで取得件数を制限
-const r = await fetch('...&cnt=5', {credentials:'include'});
+(async () => {
+  // cntパラメータで取得件数を制限
+  const r = await fetch('...&cnt=5', {credentials:'include'});
+  const data = await r.json();
+  return JSON.stringify(data, null, 2);
+})();
 ```
 
 **方法3: 部分取得**
 ```javascript
-const text = await r.text();
-text.substring(0, 5000); // 先頭5000文字のみ
+(async () => {
+  const r = await fetch(url, {credentials:'include'});
+  const text = await r.text();
+  return text.substring(0, 5000); // 先頭5000文字のみ
+})();
 ```
 
 ## リトライの方針

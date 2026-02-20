@@ -24,17 +24,19 @@ POST /direct/rcms_api/mng_api/?model=Files&method=temp_upload_url
 
 ```javascript
 // mcp__claude-in-chrome__javascript_tool で実行
-const r = await fetch('/direct/rcms_api/mng_api/?model=Files&method=temp_upload_url', {
-  method: 'POST',
-  credentials: 'include'
-});
-const data = await r.json();
-JSON.stringify({
-  status: r.status,
-  presigned_url: data.presigned_url,
-  url: data.url,
-  expiration: data.expiration
-});
+(async () => {
+  const r = await fetch('/direct/rcms_api/mng_api/?model=Files&method=temp_upload_url', {
+    method: 'POST',
+    credentials: 'include'
+  });
+  const data = await r.json();
+  return JSON.stringify({
+    status: r.status,
+    presigned_url: data.presigned_url,
+    url: data.url,
+    expiration: data.expiration
+  });
+})();
 ```
 
 ### Step 2: ZIPファイルをS3にアップロード（curl / Bash）
