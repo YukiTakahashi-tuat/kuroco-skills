@@ -17,12 +17,9 @@ A Claude Code skill package for Kuroco HeadlessCMS development
 | スキル | 説明 |
 |--------|------|
 | **kuroco-docs** | Kuroco公式ドキュメントの検索・参照 |
-| **kuroco-api-integration** | API設計、認証（Cookie/Token/StaticToken）、CORS、エラー処理 |
-| **kuroco-content-management** | コンテンツCRUD、フィルタークエリ、ファイル操作、CSV処理 |
-| **kuroco-frontend-integration** | Nuxt.js/Next.js統合、SSG/SSR、認証実装 |
-| **kuroco-webhook-processing** | バッチ処理、Webhook、トリガー、外部連携 |
-| **kuroco-smarty-plugins** | Smartyプラグイン・構文の完全リファレンス（206プラグイン） |
-| **kuroco-ai-deployment** | AI自動デプロイ（サイト登録→ビルド→アップロード→デプロイ） |
+| **kuroco-api-content** | API設計・認証（Cookie/Token/StaticToken）、CORS、コンテンツCRUD、フィルタークエリ |
+| **kuroco-frontend-integration** | Nuxt.js/Next.js統合、SSG/SSR、認証実装、AI自動デプロイ |
+| **kuroco-server-processing** | Smartyプラグイン・構文リファレンス（206プラグイン）、バッチ処理、Webhook、トリガー |
 | **kuroco-mng-api-browser** | 管理API（mng_api）のブラウザ経由操作・管理画面自動化 |
 
 ### インストール方法
@@ -64,11 +61,11 @@ git clone https://github.com/diverta/kuroco-skills.git .claude/skills/kuroco-ski
 Claude Code でKurocoに関する質問をすると、関連するスキルが自動的に呼び出されます。
 
 **例：**
-- 「KurocoのAPIでログインを実装したい」→ api-integration スキル
+- 「KurocoのAPIでログインを実装したい」→ api-content スキル
 - 「Nuxt3でKurocoのコンテンツを表示したい」→ frontend-integration スキル
-- 「バッチ処理でSlack通知を送りたい」→ webhook-processing スキル
-- 「Smartyのプラグインの使い方を知りたい」→ smarty-plugins スキル
-- 「サイトを自動デプロイしたい」→ ai-deployment スキル
+- 「バッチ処理でSlack通知を送りたい」→ server-processing スキル
+- 「Smartyのプラグインの使い方を知りたい」→ server-processing スキル
+- 「サイトを自動デプロイしたい」→ frontend-integration スキル
 - 「管理画面からコンテンツを作成したい」→ mng-api-browser スキル
 
 ### 更新方法
@@ -97,12 +94,9 @@ This repository provides Claude Code skills for [Kuroco HeadlessCMS](https://kur
 | Skill | Description |
 |-------|-------------|
 | **kuroco-docs** | Search and reference Kuroco official documentation |
-| **kuroco-api-integration** | API design, authentication (Cookie/Token/StaticToken), CORS, error handling |
-| **kuroco-content-management** | Content CRUD, filter queries, file operations, CSV processing |
-| **kuroco-frontend-integration** | Nuxt.js/Next.js integration, SSG/SSR, authentication implementation |
-| **kuroco-webhook-processing** | Batch processing, webhooks, triggers, external service integration |
-| **kuroco-smarty-plugins** | Complete Smarty plugin & syntax reference (206 plugins) |
-| **kuroco-ai-deployment** | AI automated deployment (site registration → build → upload → deploy) |
+| **kuroco-api-content** | API design, authentication (Cookie/Token/StaticToken), CORS, content CRUD, filter queries |
+| **kuroco-frontend-integration** | Nuxt.js/Next.js integration, SSG/SSR, authentication, AI automated deployment |
+| **kuroco-server-processing** | Smarty plugin & syntax reference (206 plugins), batch processing, webhooks, triggers |
 | **kuroco-mng-api-browser** | Management API (mng_api) browser operations & admin panel automation |
 
 ### Installation
@@ -144,11 +138,11 @@ Documentation is bundled with the plugin, so it's ready to use immediately after
 When you ask Claude Code questions about Kuroco, the relevant skills will be automatically invoked.
 
 **Examples:**
-- "I want to implement login with Kuroco API" → api-integration skill
+- "I want to implement login with Kuroco API" → api-content skill
 - "I want to display Kuroco content with Nuxt3" → frontend-integration skill
-- "I want to send Slack notifications from batch processing" → webhook-processing skill
-- "I want to know how to use Smarty plugins" → smarty-plugins skill
-- "I want to auto-deploy a site" → ai-deployment skill
+- "I want to send Slack notifications from batch processing" → server-processing skill
+- "I want to know how to use Smarty plugins" → server-processing skill
+- "I want to auto-deploy a site" → frontend-integration skill
 - "I want to create content from the admin panel" → mng-api-browser skill
 
 ### Update
@@ -174,12 +168,9 @@ kuroco-skills/
 │   └── plugin.json              # Plugin metadata
 ├── skills/
 │   ├── kuroco-docs/             # Documentation search + official docs (bundled)
-│   ├── api-integration/         # API patterns
-│   ├── content-management/      # Content CRUD
-│   ├── frontend-integration/    # Nuxt/Next.js integration
-│   ├── webhook-processing/      # Batch & webhook
-│   ├── smarty-plugins/          # Smarty plugin reference (206 plugins, bundled)
-│   ├── ai-deployment/           # AI automated deployment
+│   ├── api-content/             # API patterns + Content CRUD
+│   ├── frontend-integration/    # Nuxt/Next.js integration + AI deployment
+│   ├── server-processing/       # Smarty plugin reference + Batch & webhook
 │   └── mng-api-browser/         # Management API browser operations
 └── README.md
 ```

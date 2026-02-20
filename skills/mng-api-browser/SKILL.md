@@ -503,8 +503,8 @@ document.querySelectorAll('main table tbody tr').length
 
 | スキル | 用途 | 使い分け |
 |--------|------|----------|
-| `/kuroco-content-management` | フロントエンドAPI（rcms-api）のCRUDパターン | エンドユーザー向けAPI |
-| `/kuroco-api-integration` | フロントエンドAPI設計・認証パターン | API設計・認証方式 |
+| `/kuroco-api-content` | フロントエンドAPI設計・認証パターン、コンテンツCRUDパターン | エンドユーザー向けAPI |
+| `/kuroco-frontend-integration` | Nuxt.js/Next.js統合、AI自動デプロイ | フロントエンド実装 |
 | `/kuroco-docs` | Kurocoドキュメント参照 | 公式ドキュメント検索 |
 
 **本スキルはブラウザ経由のmng_api実行と管理画面操作に特化。** フロントエンドAPI（`*.g.kuroco.app`）の操作には上記の関連スキルを使用すること。

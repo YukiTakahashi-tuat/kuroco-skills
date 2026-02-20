@@ -1,8 +1,3 @@
----
-name: kuroco-ai-deployment
-description: KurocoサイトのAI自動デプロイメント。使用キーワード：「AI自動デプロイ」「Kuroco自動化」「サイト登録API」「自動ビルド」「自動デプロイ」「temp-upload」「presigned URL」「S3アップロード」「artifact_url」「KurocoFront」「プレビューデプロイ」「stage_url」「add_site」「site_key」「kuroco_front/deploy」「CI/CD」「フロントエンドビルド」「ZIP配備」「自動公開」「nuxt generate」「next build」「vite build」「デプロイAPI」「一時アップロード」「署名付きURL」。AIによるKurocoサイトの自動登録・ビルド・デプロイに関する質問で使用。
----
-
 # Kuroco AI 自動デプロイメント
 
 AIがKurocoサイトの登録からフロントエンドのビルド・デプロイまでを自動実行するためのガイド。
@@ -187,7 +182,7 @@ AIがKurocoサイトの登録からフロントエンドのビルド・デプロ
 
 ### Step 2: サイト登録（新規の場合のみ）
 
-詳細: [references/site-registration.md](references/site-registration.md)
+詳細: [site-registration.md](site-registration.md)
 
 > **確認**: サイト登録は新規サイトを作成する操作です。実行前にユーザーに確認してください。
 
@@ -233,7 +228,7 @@ cd {出力ディレクトリ} && zip -r ../artifact.zip .
 
 ### Step 4: アーティファクトアップロード（ハイブリッド）
 
-詳細: [references/temp-upload.md](references/temp-upload.md)
+詳細: [temp-upload.md](temp-upload.md)
 
 ブラウザの `javascript_tool` からはローカルファイルを読み取れないため、署名付きURL取得とファイルアップロードを分離する。
 
@@ -274,7 +269,7 @@ Step 4aで取得した `url` を次のデプロイステップで `artifact_url`
 
 ### Step 5: デプロイ実行
 
-詳細: [references/deploy.md](references/deploy.md)
+詳細: [deploy.md](deploy.md)
 
 > **確認**: デプロイは本番環境に影響する操作です。**実行前に必ずユーザーに確認**してください。
 
@@ -328,11 +323,10 @@ Step 4aで取得した `url` を次のデプロイステップで `artifact_url`
 ## 関連スキル
 
 - `/kuroco-mng-api-browser` - 管理API（mng_api）の操作
-- `/kuroco-frontend-integration` - フロントエンドビルド（Nuxt/Next.js）のパターン
 
 ## 関連ドキュメント
 
-- [references/schemas.md](references/schemas.md) - パラメータリファレンス
-- [references/site-registration.md](references/site-registration.md) - サイト登録API詳細
-- [references/temp-upload.md](references/temp-upload.md) - 一時アップロードAPI詳細
-- [references/deploy.md](references/deploy.md) - デプロイAPI詳細
+- [schemas.md](schemas.md) - パラメータリファレンス
+- [site-registration.md](site-registration.md) - サイト登録API詳細
+- [temp-upload.md](temp-upload.md) - 一時アップロードAPI詳細
+- [deploy.md](deploy.md) - デプロイAPI詳細
