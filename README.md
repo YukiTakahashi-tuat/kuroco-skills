@@ -173,17 +173,16 @@ kuroco-skills/
 ├── .claude-plugin/
 │   └── plugin.json              # Plugin metadata
 ├── skills/
-│   ├── kuroco-docs/             # Documentation search
+│   ├── kuroco-docs/             # Documentation search + official docs (bundled)
 │   ├── api-integration/         # API patterns
 │   ├── content-management/      # Content CRUD
 │   ├── frontend-integration/    # Nuxt/Next.js integration
 │   ├── webhook-processing/      # Batch & webhook
-│   ├── smarty-plugins/          # Smarty plugin reference (206 plugins)
+│   ├── smarty-plugins/          # Smarty plugin reference (206 plugins, bundled)
 │   ├── ai-deployment/           # AI automated deployment
 │   └── mng-api-browser/         # Management API browser operations
 ├── commands/
-│   └── sync-smarty-docs.md      # /sync-smarty-docs command
-├── docs/                        # Kuroco official documentation (bundled)
+│   └── sync-smarty-docs.md      # /sync-smarty-docs command (maintainer tool)
 └── README.md
 ```
 
@@ -192,17 +191,17 @@ kuroco-skills/
 ### Code / コード
 MIT License
 
-This applies to all files in this repository **except** the `docs/` directory.
+This applies to all files in this repository **except** the `skills/kuroco-docs/docs/` directory.
 
-このリポジトリ内のファイル（`docs/` ディレクトリを**除く**）に適用されます。
+このリポジトリ内のファイル（`skills/kuroco-docs/docs/` ディレクトリを**除く**）に適用されます。
 
 ### Documentation / ドキュメント
-The contents of the `docs/` directory are official Kuroco documentation, copyrighted by [Diverta Inc.](https://www.diverta.co.jp/) These documents are synced from the official source for convenience and are subject to Kuroco's terms of use.
+The contents of the `skills/kuroco-docs/docs/` directory are official Kuroco documentation, copyrighted by [Diverta Inc.](https://www.diverta.co.jp/) These documents are bundled from the official source for convenience and are subject to Kuroco's terms of use.
 
-`docs/` ディレクトリの内容は[株式会社ディバータ](https://www.diverta.co.jp/)が著作権を有するKuroco公式ドキュメントです。利便性のため公式ソースから同期されており、Kurocoの利用規約に従います。
+`skills/kuroco-docs/docs/` ディレクトリの内容は[株式会社ディバータ](https://www.diverta.co.jp/)が著作権を有するKuroco公式ドキュメントです。利便性のためプラグインに同梱されており、Kurocoの利用規約に従います。
 
-- Redistribution or modification of `docs/` content requires permission from Diverta Inc.
-- `docs/` 内のコンテンツの再配布・改変には株式会社ディバータの許可が必要です。
+- Redistribution or modification of `skills/kuroco-docs/docs/` content requires permission from Diverta Inc.
+- `skills/kuroco-docs/docs/` 内のコンテンツの再配布・改変には株式会社ディバータの許可が必要です。
 
 ## Links
 

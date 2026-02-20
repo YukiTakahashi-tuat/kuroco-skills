@@ -271,7 +271,7 @@ Kuroco HeadlessCMSでのWebhook、バッチ処理、外部連携に関するベ�
 
 ## 関連ドキュメント
 
-- `docs/tutorials/how-to-use-batch.md` - バッチ処理の使い方
-- `docs/tutorials/auto-run-github-with-contents-update.md` - GitHub Actions連携
-- `docs/tutorials/send-slack-notification-after-a-form-has-been-submitted.md` - Slack通知
-- `docs/reference/trigger-variables.md` - トリガー変数
+- `../kuroco-docs/docs/tutorials/how-to-use-batch.md` - バッチ処理の使い方
+- `../kuroco-docs/docs/tutorials/auto-run-github-with-contents-update.md` - GitHub Actions連携
+- `../kuroco-docs/docs/tutorials/send-slack-notification-after-a-form-has-been-submitted.md` - Slack通知
+- `../kuroco-docs/docs/reference/trigger-variables.md` - トリガー変数

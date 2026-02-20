@@ -251,8 +251,8 @@ const sanitizedHtml = DOMPurify.sanitize(htmlContent)
 
 ## 関連ドキュメント
 
-- `docs/tutorials/integrate-kuroco-with-nuxt.md` - Nuxt.js統合
-- `docs/tutorials/integrate-login.md` - ログイン実装
-- `docs/tutorials/signup.md` - 会員登録
-- `docs/tutorials/beginners-guide.md` - ビギナーズガイド
-- `docs/tutorials/corporate-sample-site-to-ssg.md` - SSG対応
+- `../kuroco-docs/docs/tutorials/integrate-kuroco-with-nuxt.md` - Nuxt.js統合
+- `../kuroco-docs/docs/tutorials/integrate-login.md` - ログイン実装
+- `../kuroco-docs/docs/tutorials/signup.md` - 会員登録
+- `../kuroco-docs/docs/tutorials/beginners-guide.md` - ビギナーズガイド
+- `../kuroco-docs/docs/tutorials/corporate-sample-site-to-ssg.md` - SSG対応
