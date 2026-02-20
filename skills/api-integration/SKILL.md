@@ -75,7 +75,7 @@ https://example.g.kuroco.app/rcms-api/1/member/login
 
 > **詳細リファレンス**: セキュリティ設定の詳細は `references/security-settings.md` を参照してください。
 >
-> **ドキュメント同期**: `docs/` ディレクトリが未同期の場合、ユーザーに「Kurocoドキュメントが未同期です。`/kuroco-docs` スキルで同期してよいですか？」と確認し、同期後に `docs/management/api-security.md` 等を参照してください。
+> **公式ドキュメント**: 詳細な公式情報は `../kuroco-docs/docs/management/api-security.md` 等を参照してください。
 
 ### 認証方式
 
@@ -189,7 +189,7 @@ const response = await fetch('https://example.g.kuroco.app/rcms-api/1/internal-a
 | CIDR | `192.0.2.0/24` | サブネット単位 |
 | 範囲指定 | `192.0.2.1-192.0.2.2` | ハイフンによるIP範囲 |
 
-**IPアドレスグループ**: 定数機能で `IPSETS_*` を定義し、`[[IPSETS_*]]` で参照可能（`docs/faq/is-it-possible-to-set-multiple-ip-addresses-at-once.mdx` 参照）。
+**IPアドレスグループ**: 定数機能で `IPSETS_*` を定義し、`[[IPSETS_*]]` で参照可能（`../kuroco-docs/docs/faq/is-it-possible-to-set-multiple-ip-addresses-at-once.mdx` 参照）。
 
 ### CORS設定
 
@@ -465,18 +465,18 @@ async function apiRequest(url, options = {}) {
 ### スキル内リファレンス
 - `references/security-settings.md` - セキュリティ設定の詳細リファレンス
 
-### Kuroco公式ドキュメント（docs/）
-- `docs/management/api-security.md` - APIセキュリティ設定（認証方式、IP制限）
-- `docs/management/api-list.md` - API一覧・CORS設定
-- `docs/management/api-postprocessing.md` - API後処理の設定
-- `docs/reference/endpoint-settings.md` - エンドポイント設定項目一覧
-- `docs/reference/post-processing.md` - 後処理の詳細リファレンス
-- `docs/tutorials/configure-endpoint.md` - エンドポイント設定方法
-- `docs/tutorials/login.md` - ログイン実装
-- `docs/tutorials/restricting-api-access-with-statictoken.md` - StaticToken認証
-- `docs/reference/api-cache.md` - APIキャッシュ
-- `docs/reference/filter-query.md` - フィルタークエリ
-- `docs/about/security.md` - プラットフォームセキュリティ概要
-- `docs/faq/in-what-order-are-viewing-restrictions-applied.mdx` - 閲覧制限の優先順序
-- `docs/faq/cors-and-content-type-prevent-csrf-attacks.mdx` - CSRF対策
-- `docs/faq/the-api-returns-403-forbidden-even-though-no-restrictions-are-applied.mdx` - 403エラーの解決
+### Kuroco公式ドキュメント
+- `../kuroco-docs/docs/management/api-security.md` - APIセキュリティ設定（認証方式、IP制限）
+- `../kuroco-docs/docs/management/api-list.md` - API一覧・CORS設定
+- `../kuroco-docs/docs/management/api-postprocessing.md` - API後処理の設定
+- `../kuroco-docs/docs/reference/endpoint-settings.md` - エンドポイント設定項目一覧
+- `../kuroco-docs/docs/reference/post-processing.md` - 後処理の詳細リファレンス
+- `../kuroco-docs/docs/tutorials/configure-endpoint.md` - エンドポイント設定方法
+- `../kuroco-docs/docs/tutorials/login.md` - ログイン実装
+- `../kuroco-docs/docs/tutorials/restricting-api-access-with-statictoken.md` - StaticToken認証
+- `../kuroco-docs/docs/reference/api-cache.md` - APIキャッシュ
+- `../kuroco-docs/docs/reference/filter-query.md` - フィルタークエリ
+- `../kuroco-docs/docs/about/security.md` - プラットフォームセキュリティ概要
+- `../kuroco-docs/docs/faq/in-what-order-are-viewing-restrictions-applied.mdx` - 閲覧制限の優先順序
+- `../kuroco-docs/docs/faq/cors-and-content-type-prevent-csrf-attacks.mdx` - CSRF対策
+- `../kuroco-docs/docs/faq/the-api-returns-403-forbidden-even-though-no-restrictions-are-applied.mdx` - 403エラーの解決

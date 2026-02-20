@@ -16,7 +16,7 @@ description: Kurocoドキュメントの検索・参照ガイド。使用キー�
 ```
 
 ```
-${CLAUDE_PLUGIN_ROOT}/docs/
+${CLAUDE_PLUGIN_ROOT}/skills/kuroco-docs/docs/
 ```
 
 ## ディレクトリ構造
@@ -37,7 +37,7 @@ ${CLAUDE_PLUGIN_ROOT}/docs/
 ### 方法1: INDEX.mdを最初に確認（推奨）
 
 ```bash
-cat ${CLAUDE_PLUGIN_ROOT}/docs/INDEX.md
+cat ${CLAUDE_PLUGIN_ROOT}/skills/kuroco-docs/docs/INDEX.md
 ```
 
 INDEX.mdには以下が含まれています：
@@ -51,26 +51,26 @@ Claude CodeのGrepツールを使用してください（Bashのgrepより高速
 
 ```
 # キーワードで検索（ファイルパスのみ）
-Grep: pattern="エンドポイント" path="${CLAUDE_PLUGIN_ROOT}/docs/"
+Grep: pattern="エンドポイント" path="${CLAUDE_PLUGIN_ROOT}/skills/kuroco-docs/docs/"
 
 # 内容も確認したい場合
-Grep: pattern="エンドポイント" path="${CLAUDE_PLUGIN_ROOT}/docs/" output_mode="content"
+Grep: pattern="エンドポイント" path="${CLAUDE_PLUGIN_ROOT}/skills/kuroco-docs/docs/" output_mode="content"
 
 # 特定ディレクトリ内を検索
-Grep: pattern="ログイン" path="${CLAUDE_PLUGIN_ROOT}/docs/tutorials/"
+Grep: pattern="ログイン" path="${CLAUDE_PLUGIN_ROOT}/skills/kuroco-docs/docs/tutorials/"
 
 # 正規表現で検索
-Grep: pattern="filter.*query" path="${CLAUDE_PLUGIN_ROOT}/docs/reference/"
+Grep: pattern="filter.*query" path="${CLAUDE_PLUGIN_ROOT}/skills/kuroco-docs/docs/reference/"
 ```
 
 ### 方法3: Globツールでファイル検索
 
 ```
 # 全マークダウンファイル一覧
-Glob: pattern="**/*.md" path="${CLAUDE_PLUGIN_ROOT}/docs/"
+Glob: pattern="**/*.md" path="${CLAUDE_PLUGIN_ROOT}/skills/kuroco-docs/docs/"
 
 # tutorialsのファイル一覧
-Glob: pattern="*.md" path="${CLAUDE_PLUGIN_ROOT}/docs/tutorials/"
+Glob: pattern="*.md" path="${CLAUDE_PLUGIN_ROOT}/skills/kuroco-docs/docs/tutorials/"
 ```
 
 ## 目的別クイックリファレンス

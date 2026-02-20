@@ -259,7 +259,7 @@ JSON.stringify({id: data.topics_id});
 
 ## 関連ドキュメント
 
-- `docs/tutorials/adding-a-topics.md` - コンテンツ定義作成
-- `docs/tutorials/bulk-upload-in-csv.md` - CSVアップロード
-- `docs/management/content-structure-topics.md` - コンテンツ構造
-- `docs/reference/filter-query.md` - フィルタークエリ詳細
+- `../kuroco-docs/docs/tutorials/adding-a-topics.md` - コンテンツ定義作成
+- `../kuroco-docs/docs/tutorials/bulk-upload-in-csv.md` - CSVアップロード
+- `../kuroco-docs/docs/management/content-structure-topics.md` - コンテンツ構造
+- `../kuroco-docs/docs/reference/filter-query.md` - フィルタークエリ詳細
