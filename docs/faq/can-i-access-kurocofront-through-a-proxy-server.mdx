@@ -1,0 +1,31 @@
+---
+title: KurocoFrontをProxy Serverを通して別のサーバーから使うにはどのようにすればよいですか？
+description: https://bar.example.com/foo/ で https://bar.g.kuroco-front.app/foo/ の表示をプロキシーを通して表示させる場合の設定は以下のようになります。
+category: howto
+---
+
+import StructuredDataFaqs from '@site/src/components/StructuredDataFaqs';
+
+<StructuredDataFaqs faqs={[
+    { question: "KurocoFrontをProxy Serverを通して別のサーバーから使うにはどのようにすればよいですか？", answer: "https://bar.example.com/foo/ で https://bar.g.kuroco-front.app/foo/ の表示をプロキシーを通して表示させる場合の設定は以下のようになります。" }
+]} />
+
+`https://bar.example.com/foo/`で`https://bar.g.kuroco-front.app/foo/`の表示をプロキシーを通して表示させる場合の設定は以下のようになります。
+
+### nginxの場合
+```
+location /foo {
+    proxy_pass https://bar.g.kuroco-front.app;
+    proxy_redirect     https://bar.g.kuroco-front.app/foo https://bar.example.com/foo;
+    proxy_set_header   Host bar.g.kuroco-front.app;
+}
+```
+
+### Apache2.4のmod_proxyを利用する場合
+```
+ProxyRequests Off
+
+ProxyPass /foo https://bar.g.kuroco-front.app/foo
+ProxyPassReverse /foo https://bar.g.kuroco-front.app/foo
+ProxyPreserveHost Off
+```

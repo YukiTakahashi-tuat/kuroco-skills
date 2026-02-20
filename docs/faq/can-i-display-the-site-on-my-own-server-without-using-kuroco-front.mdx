@@ -1,0 +1,25 @@
+---
+title: Kuroco Frontを使わずに自身のサーバーでサイトの表示をできますか？
+description: 利用できます。Kuroco は API のみを提供していますので、アプリケーションをホスティングするサーバーはお好きなものをご使用いただけます。
+category: system
+---
+
+import StructuredDataFaqs from '@site/src/components/StructuredDataFaqs';
+
+<StructuredDataFaqs faqs={[
+    { question: "Kuroco Front 以外のホスティングサービスは利用できますか？", answer: "利用できます。Kuroco は API のみを提供していますので、アプリケーションをホスティングするサーバーはお好きなものをご使用いただけます。" }
+]} />
+
+Kuroco は Headless CMS であるため、アプリケーションのホスティングサーバーはご自由にお選びいただけます。
+なお、表示方法はサーバーごとに異なるため、ご利用の環境に合わせて設定してください。
+
+ホスティングサービスの例:
+- [Vercel](https://vercel.com/docs/deployments/overview)
+- [Cloudflare Pages](https://www.cloudflare.com/ja-jp/developer-platform/products/pages/)
+- [Netlify](https://docs.netlify.com/site-deploys/overview/)
+- [Azure Static Web Apps](https://azure.microsoft.com/ja-jp/products/app-service/static/)
+- [AWS Amplify](https://aws.amazon.com/jp/amplify/)
+
+また、レンタルサーバーでのホスティングも可能です。
+レンタルサーバー上で動作するアプリケーションから Kuroco の API を呼び出し、ページを表示することができます。
+ただし、他のホスティングサービスと比較すると、CI/CD ツールとの連携において追加の工数が発生する場合があります。

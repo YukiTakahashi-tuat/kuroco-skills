@@ -1,0 +1,58 @@
+---
+title: コンテンツ定義編集で項目設定をグループ化したのですが、APIから返却される json はグループ化されません。どうすればいいですか？
+description: エンドポイントの設定 > 基本設定から、ext_group を有効化すると json がグループ化されて返却されます。
+category: howto
+---
+
+import StructuredDataFaqs from '@site/src/components/StructuredDataFaqs';
+
+<StructuredDataFaqs faqs={[
+    { question: "コンテンツ定義編集で項目設定をグループ化したのですが、APIから返却される json はグループ化されません。どうすればいいですか？", answer: "エンドポイントの設定 > 基本設定から、ext_group を有効化すると json がグループ化されて返却されます。" }
+]} />
+
+エンドポイントの設定 > 基本設定から、ext_group を有効化すると json がグループ化されて返却されます。
+
+## ext_group パラメータの設定方法
+
+1. 左側のサイドバーメニューから [API] をクリックします。
+
+2. 対象のエンドポイントを選択し、[編集] をクリックします。
+
+3. [基本設定] タブで、`ext_group` パラメータを有効にします。
+
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/68973500cad52715bcc41ee81b3fe9d7.png)
+
+
+これにより、コンテンツ定義でグループ化された項目が API レスポンスの JSON でも同様にグループ化されて返却されます。
+
+## レスポンス例
+
+### ext_group パラメータが無効の場合
+
+```json
+{
+  "errors": [],
+  "messages": [],
+  "details": {
+    ...
+    "ext_1": "値1",
+    "ext_2": "値2"
+  }
+}
+```
+
+### ext_group パラメータが有効の場合
+
+```json
+{
+  "errors": [],
+  "messages": [],
+  "details": {
+    ...
+    "ext_1": {
+      "ext_1": "値1",
+      "ext_2": "値2"
+    }
+  }
+}
+```

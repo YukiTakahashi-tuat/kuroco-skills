@@ -1,0 +1,29 @@
+---
+title: メンバー登録後メールが届きません。設定方法を教えてください。
+description: メンバー登録のエンドポイントにて、「send_email_flg」にチェックが入っていない場合メールが送信されません。管理画面の[API]より、該当のエンドポイントの設定をご確認ください。
+category: trouble
+---
+
+import StructuredDataFaqs from '@site/src/components/StructuredDataFaqs';
+
+<StructuredDataFaqs faqs={[
+    { question: "メンバー登録後メールが届きません。設定方法を教えてください。", answer: "メンバー登録のエンドポイントにて、「send_email_flg」にチェックが入っていない場合メールが送信されません。管理画面の[API]より、該当のエンドポイントの設定をご確認ください。" }
+]} />
+
+メンバー登録のエンドポイントにて、「send_email_flg」にチェックが入っていない場合メールが送信されません。
+管理画面の[API]より、該当のエンドポイントの設定をご確認ください。
+
+## 確認方法
+
+[API]より対象のAPIを選択し、API画面を表示します。  
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/0a88be65f9ffc2793384a4d86c32de01.png)
+
+
+[メンバー]より、[オペレーション]が[insert]のエンドポイントの「更新」をクリックします。  
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/591617e6d3953be580efeb502ae57487.png)
+
+[詳細設定]配下の「send_email_flg」にチェックが入っているか確認してください。  
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/05fdf323724d65f2e6380376908ed0da.png)
+
+チェックが入っていない場合メールが送信されません。  
+メールを送信する場合は、「send_email_flg」にチェックを入れて画面下部の[更新]をクリックしてください。

@@ -1,0 +1,32 @@
+---
+title: 複数のIPアドレスをまとめて設定できますか？
+description: 定数にIPSETS_*の名前で改行区切りのIPアドレスを設定すると、[[IPSETS_*]]で複数のIPアドレスのグループを設定できます。
+category: howto
+---
+
+import StructuredDataFaqs from '@site/src/components/StructuredDataFaqs';
+
+<StructuredDataFaqs faqs={[
+    { question: "複数のIPアドレスをまとめて設定できますか？", answer: "定数にIPSETS_*の名前で改行区切りのIPアドレスを設定すると、[[IPSETS_*]]で複数のIPアドレスのグループを設定できます。" }
+]} />
+
+定数に`IPSETS_*`の名前で改行区切りのIPアドレスをすると、
+`[[IPSETS_*]]`で複数のIPアドレスのグループを設定できます。
+
+## 設定例
+[定数](/ja/docs/management/constants/)のページで以下のように設定します。
+- 名前を`IPSETS_*`に設定する
+- IPアドレスのリストを改行区切りで入力する
+
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/61c122b67b3679ca9eb95e1e6acd1899.png)
+
+:::tip
+`#コメント`の書式でIPアドレスにメモを入力できます。
+:::
+
+## 利用可能な箇所
+現在は以下のIPアドレス制限に対応しています。  
+IPアドレス制限の項目に、設定した定数名を`[[IPSETS_*]]`で入力します。
+
+- API定義のIPアドレス制限
+  ![Image from Gyazo](https://t.gyazo.com/teams/diverta/d8b94d50dc0c7259eb8cf6ff2d4c08ee.png)

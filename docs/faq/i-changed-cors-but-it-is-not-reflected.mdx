@@ -1,0 +1,18 @@
+---
+title: CORS設定の変更が反映されません。
+description: プリフライトリクエストでチェックされたCORS（Cross-Origin Resource Sharing）は、レスポンスヘッダーのAccess-Control-Max-Ageで指定された秒数だけキャッシュされています。
+category: trouble
+---
+
+import StructuredDataFaqs from '@site/src/components/StructuredDataFaqs';
+
+<StructuredDataFaqs faqs={[
+    { question: "CORS設定の変更が反映されません。", answer: "プリフライトリクエストでチェックされたCORS（Cross-Origin Resource Sharing）は、レスポンスヘッダーのAccess-Control-Max-Ageで指定された秒数だけキャッシュされています。" }
+]} />
+
+プリフライトリクエストでチェックされたCORS（Cross-Origin Resource Sharing）は、レスポンスヘッダーのAccess-Control-Max-Ageで指定された秒数だけキャッシュされています。  
+Access-Control-Max-Ageの値を確認し、ブラウザのキャッシュをクリアするか、Access-Control-Max-Ageを0に手動設定してください。
+
+## 参考URL 
+- [CORS](https://developer.mozilla.org/ja/docs/Web/HTTP/CORS)  
+- [Access-Control-Max-Age](https://developer.mozilla.org/ja/docs/Web/HTTP/Headers/Access-Control-Max-Age)

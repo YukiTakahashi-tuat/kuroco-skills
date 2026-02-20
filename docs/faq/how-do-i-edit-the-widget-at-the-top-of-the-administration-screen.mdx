@@ -1,0 +1,44 @@
+---
+title: 管理画面トップページのウィジェットを編集できますか
+description: ウィジェットの編集にはいくつかの方法があります。以下を参考に編集ください。
+category: howto
+---
+
+import StructuredDataFaqs from '@site/src/components/StructuredDataFaqs';
+
+<StructuredDataFaqs faqs={[
+    { question: "管理画面トップページのウィジェットを編集できますか", answer: "ウィジェットの編集にはいくつかの方法があります。以下を参考に編集ください。" }
+]} />
+
+ウィジェットの編集にはいくつかの方法があります。以下を参考に編集ください。
+
+## 独自のウィジェットを作成する
+
+[環境設定] -> [ダッシュボードのウィジェット]から独自のウィジェットを作成可能です。  
+
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/c792bbdad2221e3073a150fe243e15bf.png)
+
+新規作成したウィジェットは、管理画面トップページの左上に表示されます。
+
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/b34a2df53e25616b20bdeca18bdc505a.png)
+
+設定方法の詳細は「[ダッシュボードのウィジェットを利用して管理画面の表示を編集する](/ja/docs/tutorials/edit-the-dashboard-view/#通常版の管理画面を編集する)」を参照してください。
+
+## デフォルトのウィジェットを非表示にする
+### 編集権限を設定する
+ダッシュボードの表示されるウィジェットはユーザーの所属するグループの権限と連動します。  
+そのため、[メンバー管理]->[グループ]のグループ編集で権限を調整すると、対象ユーザーのダッシュボードに表示さえるウィジェットが変わります。
+
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/6082f9c5a31423da7f6034d9beb1ac88.png)
+
+### 管理画面プラグインでCSSを適用する
+管理画面プラグインの機能で管理画面の任意のページにCSSを適用できます。  
+ウィジェット毎に固有のIDが振られているので、こちらを利用してウィジェットを非表示にしてください。
+
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/935478f936df6265e3d59fc51b96402d.png)
+
+設定方法の詳細は「[管理画面プラグインを使ってKuroco管理画面に任意のCSSを適用する](/ja/docs/tutorials/apply-css-to-a-kuroco-management-screen-with-the-plugin/)」を参照してください。
+
+## 関連ドキュメント
+- [ダッシュボードのウィジェットを利用して管理画面の表示を編集する](/ja/docs/tutorials/edit-the-dashboard-view/)
+- [管理画面プラグインを使ってKuroco管理画面に任意のCSSを適用する](/ja/docs/tutorials/apply-css-to-a-kuroco-management-screen-with-the-plugin/)

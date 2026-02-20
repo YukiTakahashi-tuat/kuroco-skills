@@ -57,22 +57,9 @@ mkdir -p .claude/skills
 git clone https://github.com/diverta/kuroco-skills.git .claude/skills/kuroco-skills
 ```
 
-### ドキュメント同期
-
-初回使用時、またはドキュメントが古い場合は同期を実行してください：
-
-```bash
-# Claude Code 内で実行
-/sync-docs
-```
-
-または手動で：
-
-```bash
-bash ~/.claude/skills/kuroco-skills/scripts/sync-docs.sh
-```
-
 ### 使い方
+
+ドキュメントはプラグインに同梱されているため、インストール後すぐに使用できます。最新のドキュメントを取得するには、適宜プラグインを更新してください。
 
 Claude Code でKurocoに関する質問をすると、関連するスキルが自動的に呼び出されます。
 
@@ -150,22 +137,9 @@ mkdir -p .claude/skills
 git clone https://github.com/diverta/kuroco-skills.git .claude/skills/kuroco-skills
 ```
 
-### Document Sync
-
-On first use or when documentation is outdated, run the sync:
-
-```bash
-# Run within Claude Code
-/sync-docs
-```
-
-Or manually:
-
-```bash
-bash ~/.claude/skills/kuroco-skills/scripts/sync-docs.sh
-```
-
 ### Usage
+
+Documentation is bundled with the plugin, so it's ready to use immediately after installation. To get the latest documentation, update the plugin periodically.
 
 When you ask Claude Code questions about Kuroco, the relevant skills will be automatically invoked.
 
@@ -208,11 +182,8 @@ kuroco-skills/
 │   ├── ai-deployment/           # AI automated deployment
 │   └── mng-api-browser/         # Management API browser operations
 ├── commands/
-│   ├── sync-docs.md             # /sync-docs command
 │   └── sync-smarty-docs.md      # /sync-smarty-docs command
-├── scripts/
-│   └── sync-docs.sh             # Documentation sync script
-├── docs/                        # Synced documentation (generated)
+├── docs/                        # Kuroco official documentation (bundled)
 └── README.md
 ```
 

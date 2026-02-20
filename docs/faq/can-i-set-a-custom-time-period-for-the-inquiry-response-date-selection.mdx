@@ -1,0 +1,41 @@
+---
+title: フォームの回答形態「日付」の期間を、任意の期間で設定できますか？
+description: 日付の西暦は、任意の期間を設定することができます。
+category: howto
+---
+
+import StructuredDataFaqs from '@site/src/components/StructuredDataFaqs';
+
+<StructuredDataFaqs faqs={[
+    { question: "フォームの回答形態「日付」の期間を、任意の期間で設定できますか？", answer: "日付の西暦は、任意の期間を設定することができます。" }
+]} />
+
+日付の西暦は、任意の期間を設定できます。
+ 
+## フォームで期間設定手順
+**1. [[フォーム] -> [項目設定]](/ja/docs/management/form-field-settings)の回答形態で[日付フォーマット]を選択する** 
+
+![Image (fetched from Gyazo)](https://t.gyazo.com/teams/diverta/710ee5ccba2698fd87a6d7b69936b387.png)
+**2. 「設定」をクリックして、「年(下限)」「年(上限)」を設定する** 
+
+![Image (fetched from Gyazo)](https://t.gyazo.com/teams/diverta/7da470ebdf93c92b682b3c15385b3b1e.png)  
+
+**3. 「設定」ボタンをクリックする**
+
+![Image (fetched from Gyazo)](https://t.gyazo.com/teams/diverta/ef2098f7de9228d3c25d20c4f8c771df.png)  
+
+2020年～2025年を指定した場合、画像のように自動で入力されます。
+
+![Image (fetched from Gyazo)](https://t.gyazo.com/teams/diverta/171df155aa45b0e35edef20f46334e79.png)
+**4. 更新する**  
+画面下部の「更新する」をクリックして完了です。
+
+![Image (fetched from Gyazo)](https://t.gyazo.com/teams/diverta/16ab3c5fda1ae36f96c3bceaef9f7769.png)
+## 補足
+### 現在の年を起点に期間を指定したい場合
+「現在の年を基点に-10年」「現在の年を基点に＋15年」のような指定をしたい場合は、回答形態/入力制限の入力欄に、下記のように記入してください。
+```
+minYear::-10
+maxYear::+15
+```
+![Image (fetched from Gyazo)](https://t.gyazo.com/teams/diverta/b443f06d4fb98f3fa0f4c86972727d6f.png)

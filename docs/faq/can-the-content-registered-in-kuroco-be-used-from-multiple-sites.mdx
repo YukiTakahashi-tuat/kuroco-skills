@@ -1,0 +1,24 @@
+---
+title: Kurocoに登録したコンテンツを複数のサイトから利用できますか
+description: KurocoのAPIはセキュリティ対策として、許可されたCORS（Cross-Origin Resource Sharing）元からのリクエストのみを受け付けます。そのため、CORS_ALLOW_ORIGINSにリクエスト元のドメインを登録し、APIリクエストを許可してください。
+category: system
+---
+
+import StructuredDataFaqs from '@site/src/components/StructuredDataFaqs';
+
+<StructuredDataFaqs faqs={[
+    { question: "Kurocoに登録したコンテンツを複数のサイトから利用できますか", answer: "はい、可能です。CORS_ALLOW_ORIGINSにリクエスト元のドメインを登録し、APIリクエストを許可してください。 " }
+]} />
+
+はい、可能です。  
+KurocoのAPIはセキュリティ対策として、許可されたCORS（Cross-Origin Resource Sharing）元からのリクエストのみを受け付けます。  
+そのため、[API](/ja/docs/management/api-list/)ページのCORS設定で`CORS_ALLOW_ORIGINS` にリクエスト元のドメインを登録し、APIリクエストを許可してください。
+
+関連サイトなど複数のサイトから共通のコンテンツを利用するシーンを想定しています。
+
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/5bdc549dc2390f6f8aef2e14c094b141.png)
+
+:::tip
+コンテンツの変更を通知したい場合は、更新後にWebhookやメールによる通知を設定することが可能です。
+- [カスタム処理を利用して、コンテンツ追加時にメールを送信する](/ja/docs/tutorials/how-to-implement-original-function-into-the-middle-of-processing-by-using-function/)
+:::

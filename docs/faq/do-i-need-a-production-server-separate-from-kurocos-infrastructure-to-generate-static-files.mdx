@@ -1,0 +1,22 @@
+---
+title: 静的ファイルをジェネレートしたい場合、Kurocoのインフラとは別のサーバーは必要になりますか？
+description: KurocoFrontという、CDNを利用した静的コンテンツホスティングサービスを用意しております。そのため、KurocoFrontを利用することで、静的ファイルもKurocoで配信可能です。
+category: system
+---
+
+import StructuredDataFaqs from '@site/src/components/StructuredDataFaqs';
+
+<StructuredDataFaqs faqs={[
+    { question: "静的ファイルをジェネレートしたい場合、Kurocoのインフラとは別のサーバーは必要になりますか？", answer: "KurocoFrontという、CDNを利用した静的コンテンツホスティングサービスを用意しております。そのため、KurocoFrontを利用することで、静的ファイルもKurocoで配信可能です。" }
+]} />
+
+Kurocoでは、**KurocoFront**というCDNを利用した静的コンテンツホスティングサービスを用意しております。KurocoFrontを利用することで、静的ファイルもKurocoで配信可能です。
+
+KurocoFrontについては下記ドキュメントをご参照ください。
+- [KurocoFrontについて](/ja/docs/about/kurocofront/)
+- チュートリアル -> [GitHubからKurocoFrontへソースをデプロイする方法](/ja/docs/tutorials/connect-to-github-with-kuroco-front/)
+
+KurocoFrontはGitHub Actionsを利用する前提になっており、ビルドもGitHub Actionsを利用いただくことになります。
+
+## その他、フロントエンド側のサーバーについて
+静的ファイルは別サーバーに配置したいという場合は、[Netlify](https://www.netlify.com/)、[Amplify](https://aws.amazon.com/jp/amplify/)、[Firebase Hosting](https://firebase.google.com/docs/hosting?hl=ja)などのサービスから、一般的なレンタルサーバーまで、ご利用いただくものに特に制限はございません。

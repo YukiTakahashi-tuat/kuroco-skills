@@ -1,0 +1,34 @@
+---
+title: KurocoFrontの利用に制限事項はありますか
+description: KurocoFrontにアップロードするファイルには制限事項があります。例えば、サーバーサイド側でのプログラムは動作しません。また、SSI、.htaccessは利用できません。
+category: system
+---
+
+import StructuredDataFaqs from '@site/src/components/StructuredDataFaqs';
+
+<StructuredDataFaqs faqs={[
+    { question: "KurocoFrontの利用に制限事項はありますか", answer: "KurocoFrontにアップロードするファイルには制限事項があります。例えば、サーバーサイド側でのプログラムは動作しません。また、SSI、.htaccessは利用できません。" }
+]} />
+
+KurocoFrontにアップロードするファイルには制限事項があります。
+
+## 制限事項
+### サーバーサイド側でのプログラム
+以下のような、サーバーサイド側でのプログラムは動作しません。
+- PHP
+- CGIcgi
+- Perl
+- Ruby
+
+:::tip
+KurocoのAPIはPHP等からリクエスト可能です。  
+PHPを利用したい場合は、PHPが使えるレンタルサーバなどからKurocoのAPIをご利用ください。
+:::
+
+### その他
+以下はご利用になれません。
+- SSI(Server Side Include)
+- .htaccess
+
+## 拡張子の制限について
+拡張子の制限事項はありません。

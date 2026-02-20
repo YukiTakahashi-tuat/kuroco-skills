@@ -1,0 +1,27 @@
+---
+title: 「公開設定」の選択肢をデフォルトで「非公開」にできますか？
+description: 定数の設定で対応可能です。「DEFAULT_OPEN_TYPE」をセットして値をcloseにしてください。
+category: howto
+---
+
+import StructuredDataFaqs from '@site/src/components/StructuredDataFaqs';
+
+<StructuredDataFaqs faqs={[
+    { question: "「公開設定」の選択肢をデフォルトで「非公開」にできますか？", answer: "定数の設定で対応可能です。「DEFAULT_OPEN_TYPE」をセットして値をcloseにしてください。" }
+]} />
+
+[定数](/ja/docs/management/constants/)の設定で対応可能です。  
+「DEFAULT_OPEN_TYPE」をセットして値をcloseにしてください。
+
+## 設定箇所
+[環境設定]->[定数]で[追加]をクリックする。  
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/7cb44cbf691ccc363c9527568bddf65b.png)
+## 設定値
+以下の値を設定します。  
+- 名前：DEFAULT_OPEN_TYPE
+- 値：close
+
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/e7686eb2713fd3d7fe14715c0cba71e8.png)
+設定が完了すると、コンテンツ追加時のデフォルトの公開設定が「非公開にする」になります。  
+
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/55a050ffa7a4acaad480771c8f5a304d.png)

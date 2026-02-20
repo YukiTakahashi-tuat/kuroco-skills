@@ -1,0 +1,35 @@
+---
+title: フォーム項目の選択肢によって管理者宛通知の宛先を変えることはできますか？
+description: フォームの項目設定下部にあるカテゴリを利用してください。各カテゴリに対して、選択された場合に送信される配信先メールアドレスを改行区切りで入力します。
+category: howto
+---
+
+import StructuredDataFaqs from '@site/src/components/StructuredDataFaqs';
+
+<StructuredDataFaqs faqs={[
+    { question: "フォーム項目の選択肢によって管理者宛通知の宛先を変えることはできますか？", answer: "フォームの項目設定下部にあるカテゴリを利用してください。各カテゴリに対して、選択された場合に送信される配信先メールアドレスを改行区切りで入力します。" }
+]} />
+
+[フォームの項目設定](/ja/docs/management/form-field-settings/#カテゴリ編集)下部にあるカテゴリを利用してください。  
+各カテゴリに対して、選択された場合に送信される配信先メールアドレスを改行区切りで入力します。
+
+:::info
+[基本設定](/ja/docs/management/inquiry-basic-settings/)に入力した配信先メールアドレス宛には、カテゴリの選択に関わらず通知メールが届きます。
+:::
+
+:::tip
+利用されるメッセージひな形は[フォーム基本設定]->[配信先メールアドレス]の設定によって以下になります。  
+通知する：`inquiry/inquiry_contact`  
+入力内容全て通知：`inquiry/inquiry_contact_simple`  
+:::
+
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/97645035dbf6e995ae2be53ff4e62098.png)
+
+## 関連ドキュメント
+- [問い合わせのお礼メールに、お客様が入力した内容を転載することはできますか？](/ja/docs/faq/how-do-i-include-inquiry-details-in-the-thankyou-email/)
+- [問い合わせのお礼メールに、ログインユーザーの情報を転載することはできますか？](/ja/docs/faq/how-do-i-include-user-details-in-the-thankyou-email/)
+- [問い合わせのお礼メールに、コンテンツの情報を紐づけできますか？](/ja/docs/faq/how-do-i-include-content-details-in-the-thankyou-email/)
+- [メッセージひな形に利用できる変数一覧](/ja/docs/reference/mail-variables/#inquiryinquiry_contact_simple/)
+- [お礼メールをカスタマイズできますか？](/ja/docs/faq/can-i-customize-my-thank-you-e-mail/)
+- [お礼メールや通知メールに問い合わせNoを表示させたいのですができますか？](/ja/docs/faq/how-do-i-display-inquiry-numbers-in-thankyou-emails-and-notifications/)
+- [フォーム毎に管理者宛通知メールの内容を変えることはできますか？](/ja/docs/faq/how-can-i-change-the-content-of-the-notification-e-mail-for-each-form/)

@@ -1,0 +1,25 @@
+---
+title: 社内ネットワークにアクセスするドメインの許可が必要です。どのドメインが利用されていますか？
+description: kuroco_front.jsonとは、KurocoFrontoを利用するために必要なJSONファイルです。Kuroco_front.jsonを利用することで、リダイレクト設定やBasic認証設定、エラーページの設定が可能となります。
+category: system
+---
+
+import StructuredDataFaqs from '@site/src/components/StructuredDataFaqs';
+
+<StructuredDataFaqs faqs={[
+    { question: "社内ネットワークにアクセスするドメインの許可が必要です。どのドメインが利用されていますか？", answer: "[環境設定] -> [アカウント設定]にある以下の許可をお願いいたします。" }
+]} />
+
+[環境設定] -> [[アカウント設定](/ja/docs/management/account/)]にある以下の許可をお願いいたします。
+
+### Kurocoのドメイン
+
+- 管理画面URL
+- フロントエンド ドメイン
+- APIドメイン
+- KurocoFilesドメイン
+
+### その他のドメイン
+- `https://fonts.gstatic.com/`
+- `https://fonts.googleapis.com/`
+

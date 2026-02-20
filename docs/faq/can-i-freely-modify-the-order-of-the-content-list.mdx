@@ -1,0 +1,60 @@
+---
+title: コンテンツ一覧の並び順を、任意の順序に変更できますか？
+descrption: コンテンツの並び順は[API]メニューの「エンドポイントの設定」で調整できます。エンドポイント一覧画面より並び順を変更したいエンドポイントの[更新]をクリックし、並び順を変更してください。
+category: howto
+---
+
+import StructuredDataFaqs from '@site/src/components/StructuredDataFaqs';
+
+<StructuredDataFaqs faqs={[
+    { question: "コンテンツ一覧の並び順を、任意の順序に変更できますか？", answer: "コンテンツの並び順は[API]メニューの「エンドポイントの設定」で調整できます。エンドポイント一覧画面より並び順を変更したいエンドポイントの[更新]をクリックし、並び順を変更してください。" }
+]} />
+
+コンテンツの並び順は[API]メニューの「エンドポイントの設定」で調整できます。  
+エンドポイント一覧画面より並び順を変更したいエンドポイントの[更新]をクリックし、並び順を変更してください。
+
+![fetched from Gyazo](https://t.gyazo.com/teams/diverta/523a4e6b195b4624220e4daa30cd437c.jpg)
+## 並び順の設定方法
+1.「Configure Endpoint」の編集画面の「モデル」を次のように選択する。
+- カテゴリー：コンテンツ  
+- モデル：Topics  
+- オペレーション：list  
+
+![fetched from Gyazo](https://t.gyazo.com/teams/diverta/f36369f708078534991f22825a82940b.png)
+2.「Parameters」の「order_query」を設定する （指定可能なフィールド等は後述します）  
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/aab729b9aaa98d710da996a38364101f.png)
+### 指定可能なフィールドと並び順  
+#### フィールド
+- topics_id（コンテンツID）
+- order_no（並び順）
+- ymd（日付）
+- post_time（投稿時間）
+- contents_type（カテゴリ）
+- subject（タイトル）
+- regular_flg（上位表示する）
+- inst_ymdhi（作成日時）
+- update_ymdhi（最終更新日時）
+- topics_group_id（記事グループID）
+- favorite_cnt(お気に入り数)
+- favoriteX_cnt(アクションタイプ毎のお気に入り数)
+- comment_cnt(コメント数)
+- ext_col_nn（拡張項目フィールド ※nnは拡張項目のID）
+
+**注意事項**
+- [コンテンツ定義](/ja/docs/management/content-structure-topics-group/#項目説明-1)の「日付を利用しない」の設定によって、ymd(無効時)とorder_no(有効時)のどちらが利用できるかが変わります。<br/>また、post_timeは「投稿時間も設定する」が有効な場合に利用可能です。
+- favorite_cntはAPIのパラメータ設定でget_favorite_cntが設定されている場合に利用可能です。
+- comment_cntはAPIのパラメータ設定でget_comment_cntが設定されている場合に利用可能です。
+
+#### 並び順
+- asc（昇順、小さい順） 
+- desc（降順、大きい順）
+ 
+#### 記述例
+topics_idの昇順で表示したい場合、以下のように記入してください。
+
+`topics_id:asc`
+
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/a14d221c25b54a3f34d4b7e0f466792b.png)
+:::caution
+項目が繰り返しを利用している場合は、うまく動作しない可能性があります。
+:::

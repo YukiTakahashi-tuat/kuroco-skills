@@ -1,0 +1,35 @@
+---
+title: SAML認証を使用したシングルサインオンを利用できますか
+description: はい、KurocoはSAML認証を使用したシングルサインオンを利用可能です。
+category: security
+---
+
+import StructuredDataFaqs from '@site/src/components/StructuredDataFaqs';
+
+<StructuredDataFaqs faqs={[
+    { question: "SAML認証を使用したシングルサインオンを利用できますか", answer: "はい、KurocoはSAML認証を使用したシングルサインオンを利用可能です。" }
+]} />
+
+はい、KurocoはSAML認証を使用したシングルサインオンを利用可能です。
+
+## 特徴
+
+SAML認証シングルサインオンの特徴は下記の通りです。
+
+- ワンクリックでユーザー登録とログインができます。
+- 設定ファイルを使って、簡単に設定・管理ができます。
+- カスタム属性マッピング、ログイン状態フローなどの高度な設定をサポートします。
+- Identity Providerとしてだけでなく、Service Providerとしても利用可能です。
+- GoogleやSlackなど、多様なサードパーティサービスに対応しています。
+
+
+## サポート対象外
+下記はサポート対象外となります。
+- ユーザーログアウトフロー
+- ユーザー識別子管理プロトコル
+- Identity Providerとして利用時のSAML 2.0 OASIS アサーション
+
+
+:::info
+SAMLはシングルサインオンの一種です。OAuthの場合は[こちら](/ja/docs/faq/can-I-use-single-sign-on-using-oauth/)を参照ください。
+:::

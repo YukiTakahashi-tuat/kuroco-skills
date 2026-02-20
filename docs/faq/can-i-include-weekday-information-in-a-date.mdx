@@ -1,0 +1,24 @@
+---
+title: 日付に曜日の情報を持たせられますか？
+description: 後処理の出力変換リストで対応できます。
+category: howto
+---
+
+import StructuredDataFaqs from '@site/src/components/StructuredDataFaqs';
+
+<StructuredDataFaqs faqs={[
+    { question: "日付に曜日の情報を持たせられますか？", answer: "APIのレスポンスの場合、後処理の出力変換リストで対応できます。" }
+]} />
+
+APIのレスポンスの場合、後処理の[出力変換リスト](/ja/docs/reference/post-processing/#%E5%87%BA%E5%8A%9B%E5%A4%89%E6%8F%9B%E3%83%AA%E3%82%B9%E3%83%88)で対応できます。  
+たとえば Date FormatにY-m-d lを指定すると2023-05-25 Thursday がレスポンスされます。  
+
+## 設定例
+
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/499dc478b38574ebf932e74073ff1dca.png)
+
+|処理|値|出力例|
+|:--|:--|:--|
+|Date Format|`Y-m-d l`|`2023-05-25 Thursday`|
+|Locale Date Format|`%Y-%m-%d(%%w%%)`|`2023-05-25(木)`|
+|Locale Date Format|`%Y-%m-%d %%w%%曜日`|`2023-05-25 木曜日`|

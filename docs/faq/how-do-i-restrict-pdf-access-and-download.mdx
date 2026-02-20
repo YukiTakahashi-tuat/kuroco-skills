@@ -1,0 +1,32 @@
+---
+title: PDFファイルの表示やダウンロードを制限する方法はありますか？
+description: PDFファイルのダウンロードや印刷制限のご要望はよくいただきますが、様々な方法があります。下記以外についても、確認があれば[サポート]までご連絡ください。
+category: howto
+---
+
+import StructuredDataFaqs from '@site/src/components/StructuredDataFaqs';
+
+<StructuredDataFaqs faqs={[
+    { question: "PDFファイルを表示させたり、ダウンロードなどを制限する方法はありますか？", answer: "PDFファイルのダウンロードや印刷制限のご要望はよくいただきますが、様々な方法があります。下記以外についても、確認があれば[サポート]までご連絡ください。" }
+]} />
+
+PDFファイルのダウンロードや印刷制限のご要望はよくいただきますが、様々な方法があります。  
+下記以外についても、確認があれば[サポート](/ja/docs/about/support/)までご連絡ください。  
+
+## ダウンロードをさせない方法
+- Office365やBoxなどのクラウドサービスを利用する
+- PDFを扱う商用サービスを利用する
+- [PDF.js](https://mozilla.github.io/pdf.js/)で擬似的にダウンロード出来ないようにする
+
+## 印刷をさせない方法
+- PDFのセキュリティ設定で印刷不可にする
+- Office365やBoxなどのクラウドサービスを利用する
+- PDFを扱う商用サービスを利用する
+- [PDF.js](https://mozilla.github.io/pdf.js/)で擬似的にダウンロード出来ないようにして印刷ボタンも無効にする
+
+## 会員のみにしかPDFを見せたくない
+- Kurocoのコンテンツで閲覧制限をかけてファイル(KurocoFilesにアップロード)の拡張項目を利用する
+- ファイルマネージャーのKurocoFiles(閲覧制限)のフォルダに保存する
+
+## 問い合わせ後のみにPDFダウンロードリンクをメールで送信したい
+- KurocoでGCSかS3で連携し、メールテンプレートで```{storage_url path=$path var='url' expire="+1 hour" }```のように有効期限付きURL生成機能を利用する
