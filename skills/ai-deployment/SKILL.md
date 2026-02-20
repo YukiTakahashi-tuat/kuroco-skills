@@ -87,9 +87,11 @@ AIがKurocoサイトの登録からフロントエンドのビルド・デプロ
 `mcp__claude-in-chrome__javascript_tool` で以下を実行:
 
 ```javascript
-const r = await fetch('/direct/rcms_api/mng_api/?MODE=whoami', {credentials:'include'});
-const d = await r.json();
-JSON.stringify({status: r.status, ok: r.ok, member_id: d.member_id, name: (d.name2 || '') + ' ' + (d.name1 || ''), group_ids: d.group_ids});
+(async () => {
+  const r = await fetch('/direct/rcms_api/mng_api/?MODE=whoami', {credentials:'include'});
+  const d = await r.json();
+  return JSON.stringify({status: r.status, ok: r.ok, member_id: d.member_id, name: (d.name2 || '') + ' ' + (d.name1 || ''), group_ids: d.group_ids});
+})();
 ```
 
 ### Step 0-3: 認証失敗時の対応
@@ -191,20 +193,22 @@ JSON.stringify({status: r.status, ok: r.ok, member_id: d.member_id, name: (d.nam
 
 ```javascript
 // mcp__claude-in-chrome__javascript_tool で実行
-const siteKey = '{site_key}'; // ユーザー指定または generateSiteKey() で自動生成
-const r = await fetch('/direct/rcms_api/mng_api/?model=Api&method=add_site', {
-  method: 'POST',
-  credentials: 'include',
-  headers: {'Content-Type': 'application/json'},
-  body: JSON.stringify({
-    site_key: siteKey,
-    company_nm: '{company_name}',
-    email: '{admin_email}',
-    release_level: 100
-  })
-});
-const data = await r.json();
-JSON.stringify({status: r.status, messages: data.messages, data: data.data});
+(async () => {
+  const siteKey = '{site_key}'; // ユーザー指定または generateSiteKey() で自動生成
+  const r = await fetch('/direct/rcms_api/mng_api/?model=Api&method=add_site', {
+    method: 'POST',
+    credentials: 'include',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({
+      site_key: siteKey,
+      company_nm: '{company_name}',
+      email: '{admin_email}',
+      release_level: 100
+    })
+  });
+  const data = await r.json();
+  return JSON.stringify({status: r.status, messages: data.messages, data: data.data});
+})();
 ```
 
 ---
@@ -237,17 +241,19 @@ cd {出力ディレクトリ} && zip -r ../artifact.zip .
 
 ```javascript
 // mcp__claude-in-chrome__javascript_tool で実行
-const r = await fetch('/direct/rcms_api/mng_api/?model=Files&method=temp_upload_url', {
-  method: 'POST',
-  credentials: 'include'
-});
-const data = await r.json();
-JSON.stringify({
-  status: r.status,
-  presigned_url: data.presigned_url,
-  url: data.url,
-  expiration: data.expiration
-});
+(async () => {
+  const r = await fetch('/direct/rcms_api/mng_api/?model=Files&method=temp_upload_url', {
+    method: 'POST',
+    credentials: 'include'
+  });
+  const data = await r.json();
+  return JSON.stringify({
+    status: r.status,
+    presigned_url: data.presigned_url,
+    url: data.url,
+    expiration: data.expiration
+  });
+})();
 ```
 
 #### Step 4b: S3にアップロード（curl / Bash）
@@ -274,17 +280,19 @@ Step 4aで取得した `url` を次のデプロイステップで `artifact_url`
 
 ```javascript
 // mcp__claude-in-chrome__javascript_tool で実行
-const r = await fetch('/direct/rcms_api/mng_api/?model=KurocoFront&method=deploy', {
-  method: 'POST',
-  credentials: 'include',
-  headers: {'Content-Type': 'application/json'},
-  body: JSON.stringify({
-    artifact_url: '{url}',
-    is_preview: true
-  })
-});
-const data = await r.json();
-JSON.stringify({status: data.status, domain: data.domain, hash: data.hash, stage_url: data.stage_url});
+(async () => {
+  const r = await fetch('/direct/rcms_api/mng_api/?model=KurocoFront&method=deploy', {
+    method: 'POST',
+    credentials: 'include',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({
+      artifact_url: '{url}',
+      is_preview: true
+    })
+  });
+  const data = await r.json();
+  return JSON.stringify({status: data.status, domain: data.domain, hash: data.hash, stage_url: data.stage_url});
+})();
 ```
 
 ---

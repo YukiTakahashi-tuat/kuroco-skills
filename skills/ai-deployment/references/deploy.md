@@ -22,17 +22,19 @@ POST /direct/rcms_api/mng_api/?model=KurocoFront&method=deploy
 
 ```javascript
 // mcp__claude-in-chrome__javascript_tool で実行
-const r = await fetch('/direct/rcms_api/mng_api/?model=KurocoFront&method=deploy', {
-  method: 'POST',
-  credentials: 'include',
-  headers: {'Content-Type': 'application/json'},
-  body: JSON.stringify({
-    artifact_url: '{url}',
-    is_preview: true
-  })
-});
-const data = await r.json();
-JSON.stringify({status: data.status, domain: data.domain, hash: data.hash, stage_url: data.stage_url});
+(async () => {
+  const r = await fetch('/direct/rcms_api/mng_api/?model=KurocoFront&method=deploy', {
+    method: 'POST',
+    credentials: 'include',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({
+      artifact_url: '{url}',
+      is_preview: true
+    })
+  });
+  const data = await r.json();
+  return JSON.stringify({status: data.status, domain: data.domain, hash: data.hash, stage_url: data.stage_url});
+})();
 ```
 
 > `{url}` はtemp-uploadで取得した `url` の値に置換する。

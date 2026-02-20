@@ -20,19 +20,21 @@ POST /direct/rcms_api/mng_api/?model=Api&method=add_site
 
 ```javascript
 // mcp__claude-in-chrome__javascript_tool で実行
-const r = await fetch('/direct/rcms_api/mng_api/?model=Api&method=add_site', {
-  method: 'POST',
-  credentials: 'include',
-  headers: {'Content-Type': 'application/json'},
-  body: JSON.stringify({
-    site_key: 'my-new-site',
-    company_nm: '株式会社サンプル',
-    email: 'admin@example.com',
-    release_level: 100
-  })
-});
-const data = await r.json();
-JSON.stringify({status: r.status, messages: data.messages, data: data.data});
+(async () => {
+  const r = await fetch('/direct/rcms_api/mng_api/?model=Api&method=add_site', {
+    method: 'POST',
+    credentials: 'include',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({
+      site_key: 'my-new-site',
+      company_nm: '株式会社サンプル',
+      email: 'admin@example.com',
+      release_level: 100
+    })
+  });
+  const data = await r.json();
+  return JSON.stringify({status: r.status, messages: data.messages, data: data.data});
+})();
 ```
 
 ## レスポンス例
@@ -78,19 +80,21 @@ JSON.stringify({status: r.status, messages: data.messages, data: data.data});
 
 ```javascript
 // javascript_tool で実行
-const r = await fetch('/direct/rcms_api/mng_api/?model=Api&method=add_site', {
-  method: 'POST',
-  credentials: 'include',
-  headers: {'Content-Type': 'application/json'},
-  body: JSON.stringify({
-    site_key: 'new-site',
-    company_nm: '株式会社サンプル',
-    email: 'admin@example.com',
-    copy_from_site_key: 'template-site'
-  })
-});
-const data = await r.json();
-JSON.stringify({status: r.status, messages: data.messages, data: data.data});
+(async () => {
+  const r = await fetch('/direct/rcms_api/mng_api/?model=Api&method=add_site', {
+    method: 'POST',
+    credentials: 'include',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({
+      site_key: 'new-site',
+      company_nm: '株式会社サンプル',
+      email: 'admin@example.com',
+      copy_from_site_key: 'template-site'
+    })
+  });
+  const data = await r.json();
+  return JSON.stringify({status: r.status, messages: data.messages, data: data.data});
+})();
 ```
 
 **複製される内容:**
