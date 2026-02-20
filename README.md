@@ -181,8 +181,6 @@ kuroco-skills/
 │   ├── smarty-plugins/          # Smarty plugin reference (206 plugins, bundled)
 │   ├── ai-deployment/           # AI automated deployment
 │   └── mng-api-browser/         # Management API browser operations
-├── commands/
-│   └── sync-smarty-docs.md      # /sync-smarty-docs command (maintainer tool)
 └── README.md
 ```
 
