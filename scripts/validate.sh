@@ -54,7 +54,7 @@ check_frontmatter() {
 
     # Extract frontmatter (between first two --- lines)
     local frontmatter
-    frontmatter="$(sed -n '/^---$/,/^---$/p' "$skill_md" | head -50)"
+    frontmatter="$(awk '/^---$/{if(++n==2) exit} n==1' "$skill_md")"
 
     if [ -z "$frontmatter" ]; then
       error "$skill_name: No YAML frontmatter found"
