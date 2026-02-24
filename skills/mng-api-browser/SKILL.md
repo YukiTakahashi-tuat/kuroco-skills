@@ -20,10 +20,11 @@ description: >
 
 Kurocoの管理API（mng_api）をclaude-in-chrome MCPツール経由で操作するスキル。
 
-**mng_apiの4つのモード:**
+**mng_apiの5つのモード:**
 - **whoami**: セッション情報の取得（GET） — member_id, name, group_ids, expiresAt を返す
 - **discover**: 利用可能なモジュール・コントローラの探索（GET）
 - **schema**: コントローラ/サービスのリクエスト・レスポンススキーマ取得（GET）
+- **advise**: 自然言語でやりたいことを伝えると、呼ぶべきAPIと手順をAIが回答（POST）
 - **execute**: APIの実行（GET/POST） — `columns`パラメータでレスポンスカラム選択可能
 
 **認証方式:** ブラウザのセッションCookie（`__Host-rcms_api_access_token`、HttpOnly）を利用。`javascript_tool`でfetch()を実行すれば、Cookieが自動送信されるためトークンの抽出は不要。
@@ -34,13 +35,15 @@ Kurocoの管理API（mng_api）をclaude-in-chrome MCPツール経由で操作�
 - 対象サイトが不明な場合は、サイトキーまたは管理画面URLをユーザーに確認して特定する
 - すべての操作はログイン中ユーザーの権限で実行される
 
-> **最小操作フロー（目安: 4-5回の tool call）:**
+> **最小操作フロー（読み取り: 4-5回、書き込み: 5-6回の tool call）:**
 > 1. `javascript_tool`: 認証チェック（MODE=whoami）
 > 2. `navigate` + `get_page_text`: `/llms.txt` でモジュール/コントローラ特定
 > 3. `navigate` + `get_page_text`: `/direct/rcms_api/llms/?mt={module}` でフィールド名・パラメータ仕様を取得
-> 4. `javascript_tool`: API実行（mt/ct形式）
+> 4. **（書き込み時）** `javascript_tool`: MODE=schema でフィールド型・必須項目・ブロックエディタ構造を取得
+> 5. `javascript_tool`: API実行（mt/ct形式）
 >
 > **Step 3 は必須。** `/llms.txt`（概要）にはモジュール一覧しかなく、ext_colのフィールド名は含まれない。フィールド名の把握にはモジュール詳細が必要。
+> **Step 4 は書き込み操作で必須。** スキーマは `data.request.properties` にJSON Schema形式でフィールド定義を返す。`topics_group_id` を指定することでext_col/ブロックエディタの必須フィールドが判明する。
 > discoverモードは通常不要。llms.txtの2段階（概要→詳細）で十分な情報が得られる。
 
 ---
@@ -137,11 +140,10 @@ navigate → /llms.txt
 get_page_text → サイト全体の構造を取得
 ```
 
-> **重要**: 管理画面の各ページを巡回して情報を集める前に、必ずllms.txtを確認すること。大半の構造情報はここで得られる。discoverモードは通常不要。
->
-> **重要**: llms.txt は静的ファイルではなく、Kurocoが**ログインユーザーの権限に基づいて動的に生成する**。そのため、表示されるモジュール・コントローラはユーザーごとに異なる。スーパーユーザーでログインすれば全てのAPIが表示される。同じサイトでも別のユーザーでログインすると利用可能なAPIが変わることがある。
->
-> **ただし `/llms.txt`（概要）にはモジュール一覧・コントローラ名しか含まれない。** ext_colのフィールド名・パラメータ仕様などの詳細情報は含まれないため、次のStep 3.5 で必ずモジュール詳細を取得すること。
+> **注意:**
+> - 管理画面ページ巡回の前に必ずllms.txtを確認。大半の構造情報はここで得られる（discoverモード通常不要）
+> - llms.txt はKurocoが**ログインユーザーの権限に基づいて動的に生成する**。ユーザーの権限外のAPIは表示されない
+> - `/llms.txt`（概要）にはモジュール一覧のみ。ext_colフィールド名は次の Step 3.5 で取得
 
 ### Step 3.5: モジュール詳細でフィールド名を把握（必須）
 
@@ -154,19 +156,33 @@ get_page_text → ext_colのフィールド名、Available Columns、パラメ�
 
 > **このステップを省略してはならない。** ext_col_01〜20のフィールド名（例: ext_col_03 = to, ext_col_04 = cc）はモジュール詳細にしか記載されていない。管理画面のDOMを巡回したり、APIレスポンスの中身を推測するのは非効率でエラーの原因になる。
 
-### Step 4: 必要に応じてスキーマ取得
+### Step 4: スキーマ取得（書き込み操作では必須）
 
-llms.txtのモジュール詳細でも十分な情報が得られない場合のみ実行。
+**書き込み操作（INSERT/UPDATE）を行う場合は、必ずスキーマを取得してフィールド構造を確認すること。** 特にブロックエディタや拡張項目（ext_col）を持つコンテンツ定義では、必須フィールド名や型がスキーマでしか把握できない。
 
-**スキーマ定義のプログラム的取得:**
+> **重要: スキーマレスポンスはJSON Schema形式。** `data.request` 直下にはフィールド情報はない。`data.request.properties` にフィールド定義が、`data.request.required` に必須フィールドが格納されている。
+
+**コンテンツ定義固有のフィールドを取得するには `topics_group_id` を指定する:**
 ```javascript
-// javascript_tool
+// javascript_tool — topics_group_id指定でext_col含むフィールド一覧を取得
 (async () => {
-  const r = await fetch('/direct/rcms_api/mng_api/?MODE=schema&mt=topics&ct=topics_list', {credentials:'include'});
+  const r = await fetch('/direct/rcms_api/mng_api/?MODE=schema&mt=topics&ct=topics_edit&topics_group_id=99', {credentials:'include'});
   const data = await r.json();
-  return JSON.stringify({request: data.request, response: data.response?.map(c => c.key)}, null, 2);
+  const props = data.request?.properties || {};
+  const required = Array.isArray(data.request?.required) ? data.request.required : Object.keys(data.request?.required || {});
+  const fields = {};
+  Object.entries(props).forEach(([k, v]) => {
+    fields[k] = {type: v.type, description: v.description, kurocoType: v['x-kuroco-type'], required: required.includes(k)};
+  });
+  return JSON.stringify(fields, null, 2);
 })();
 ```
+
+> **注意:**
+> - `topics_group_id` を省略すると汎用フィールドのみ返る（ext_col が含まれない）
+> - `topics_group_id` を指定するとブロックエディタ・拡張項目のフィールド名（`ext_1`, `ext_14` 等）、型、必須フラグが取得できる
+> - list系コントローラ（`topics_list`等）はスキーマが空を返すため、書き込み用コントローラ（`topics_edit`）を指定すること
+> - レスポンスの `x-kuroco-type` でフィールドの種類（`wysiwyg`, `json`, `checkbox`, `file` 等）がわかる
 
 ### Step 5: API実行
 
@@ -204,14 +220,13 @@ llms.txtのモジュール詳細でも十分な情報が得られない場合の
 | やりがち | 問題 | 推奨 |
 |---------|------|------|
 | 管理画面のUI要素をクリックしてデータを検索・閲覧する | 人間の操作を模倣しているだけ。遅く、結果がHTMLで構造化されていない。改善・自動化に繋がらない | mng_apiのfetch()でJSON取得。同じセッションCookieが使えるのでUIを経由する理由がない |
-| 管理画面を複数ページ巡回して情報収集 | 遅い・不完全 | llms.txt を1回読む |
-| discoverで全モジュール構造を取得してから操作 | tool call浪費 | llms.txtで十分 |
 | `columns`を指定せずにGETリクエスト | レスポンスが巨大でブロックされる | 常に`columns=必要カラム`を指定（効かない場合は`.map()`で抽出） |
 | `fetch()` でHTMLを取得→DOMParserでパース | Vue.jsレンダリング部分が空になる | mng_api でJSON取得 |
 | `document.querySelector('main').textContent` で全文取得 | Cookieブロックのリスク | 必要なデータのみ抽出 |
 | トップレベル `await` を使う | `SyntaxError` になる | 必ず `(async () => { ... })()` でラップ |
 | メールアドレスを含むフィールド値をそのまま返す | `[BLOCKED]` になる | `.includes()` で判定結果のみ返す |
-| 管理画面のDOMからフィールド名を推測する | 遅い・不正確 | `/direct/rcms_api/llms/?mt={module}` で1回で把握 |
+| `Object.keys(data.request)` でスキーマのフィールドを探す | JSON Schema形式なので `type`,`properties`,`required` しか返らない | `data.request.properties` でフィールド一覧を取得する |
+| スキーマ取得時に `topics_group_id` を省略する | 汎用フィールドのみでext_colが含まれない | `&topics_group_id={id}` を指定してコンテンツ定義固有のフィールドを取得 |
 
 ---
 
@@ -231,20 +246,25 @@ mng_apiでは `mt`（モジュール）と `ct`（コントローラ）の形式
 ### GETリクエスト（一覧取得・検索）
 
 ```javascript
-// javascript_tool で実行（columnsで必要カラムのみ取得）
+// javascript_tool — columns + cnt で必要最小限のレスポンスを取得
 (async () => {
   const r = await fetch('/direct/rcms_api/mng_api/?mt=topics&ct=topics_list&topics_group_id[]=1&cnt=10&columns=topics_id,subject,ymd', {credentials:'include'});
   const data = await r.json();
   return JSON.stringify(data, null, 2);
+  // → columns対応エンドポイントではサーバー側フィルタ（各アイテム {topics_id, subject, ymd} のみ）
+  // → 非対応の場合は .map() でクライアント側抽出:
+  //   data.topics_list?.map(t => ({id: t.topics_id, subject: t.subject}))
 })()
 ```
+
+> **columns原則**: GETリクエストでは常に `columns` を指定。対応エンドポイントではサーバー側フィルタリング、非対応でも無視されるだけなので常に指定して問題ない。効かなかった場合はクライアント側 `.map()` で抽出。`columns`はexecuteモード専用（discoverモードには適用されない）。
 
 ### POSTリクエスト（作成・更新・削除）
 
 ```javascript
-// javascript_tool で実行
+// javascript_tool — MODE=INSERTで新規作成
 (async () => {
-  const r = await fetch('/direct/rcms_api/mng_api/?mt=topics&ct=topics_edit', {
+  const r = await fetch('/direct/rcms_api/mng_api/?mt=topics&ct=topics_edit_api&MODE=INSERT', {
     method: 'POST',
     credentials: 'include',
     headers: {'Content-Type': 'application/json'},
@@ -272,52 +292,11 @@ mng_apiでは `mt`（モジュール）と `ct`（コントローラ）の形式
 | **変更操作の確認** | insert/update/deleteは**実行前にユーザーに確認**すること |
 | **レスポンス切り詰め** | `javascript_tool`の出力制限があるため、大きなレスポンスは必要部分のみ抽出 |
 
-### columnsパラメータ（サーバー側カラム選択）
-
-> **原則**: GETリクエストでは常に `columns` パラメータを指定すること。対応エンドポイントではサーバー側でフィルタリングされ、レスポンスサイズが大幅に削減される。効かないエンドポイントもあるが、その場合は無視されるだけなので常に指定して問題ない。効かなかった場合はクライアント側で `.map()` により必要フィールドを抽出する。
-
-```javascript
-// columnsでサーバー側フィルタリング（推奨）
-(async () => {
-  const r = await fetch('/direct/rcms_api/mng_api/?mt=topics&ct=topics_list&topics_group_id[]=1&cnt=10&columns=topics_id,subject,ymd', {credentials:'include'});
-  const data = await r.json();
-  return JSON.stringify(data, null, 2);
-  // → topics_list内の各アイテムが {topics_id, subject, ymd} のみになる
-  // → pageInfo等のメタ情報はそのまま保持される
-})()
-```
-
-> **注意**: `columns`はexecuteモード（通常のAPI実行）でのみ有効。discoverモードには適用されない。
-
-### レスポンスが大きい場合の対処
-
-`columns`と`cnt`を組み合わせることで、レスポンスサイズを最小限にできる:
-
-```javascript
-// 件数制限 + カラム選択（最も効率的）
-(async () => {
-  const r = await fetch('/direct/rcms_api/mng_api/?mt=topics&ct=topics_list&topics_group_id[]=1&cnt=5&columns=topics_id,subject', {credentials:'include'});
-  const data = await r.json();
-  return JSON.stringify(data, null, 2);
-})()
-```
-
-`columns`が使えない場合やより柔軟なフィルタリングが必要な場合は、クライアント側で抽出:
-
-```javascript
-// クライアント側フィルタリング（columnsで対応できない場合のフォールバック）
-(async () => {
-  const r = await fetch('/direct/rcms_api/mng_api/?mt=topics&ct=topics_list&topics_group_id[]=1&cnt=5', {credentials:'include'});
-  const data = await r.json();
-  return JSON.stringify(data.topics_list?.map(t => ({id: t.topics_id, subject: t.subject})), null, 2);
-})()
-```
-
 ---
 
 ## レスポンス構造が不明な場合
 
-APIレスポンスが想定と異なる場合（undefinedが返る等）:
+`.map()` する前に `Object.keys()` で構造を確認。プロパティ名を推測して複数回試行せず、1回で構造を把握する:
 
 ```javascript
 (async () => {
@@ -327,58 +306,48 @@ APIレスポンスが想定と異なる場合（undefinedが返る等）:
   const firstArrayKey = keys.find(k => Array.isArray(data[k]));
   const firstItem = firstArrayKey ? data[firstArrayKey][0] : null;
   return JSON.stringify({
-    topLevelKeys: keys,
-    firstArrayKey,
+    topLevelKeys: keys, firstArrayKey,
     firstItemKeys: firstItem ? Object.keys(firstItem) : null
   }, null, 2);
 })();
 ```
 
-> **原則**: `.map()` する前に `Object.keys()` で構造を確認する。プロパティ名を推測して複数回試行するのではなく、1回のcallで構造を把握してから操作する。
+> 詳細は [references/error-handling.md](references/error-handling.md) を参照
 
 ---
 
 ## API探索
 
-APIの構造を理解するための3つの方法がある。
+### adviseモード（AI支援、推奨）
 
-### 方法A: discoverモード（構造化JSON）
+やりたいことを自然言語で伝えると、どのAPIをどの順序で呼べばよいかAIが回答する。レスポンスの `endpoint`, `api_spec` はシステムが自動生成（ハルシネーションなし）。`summary`, `description`, `body_example`, `note` はAIが生成。
 
-全モジュール一覧:
 ```javascript
+// javascript_tool — やりたいことからAPI手順を取得
 (async () => {
-  const r = await fetch('/direct/rcms_api/mng_api/?MODE=discover', {credentials:'include'});
+  const r = await fetch('/direct/rcms_api/mng_api/?MODE=advise', {
+    method: 'POST',
+    credentials: 'include',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({request: '記事を新しく作成したい'})
+  });
   const data = await r.json();
-  return JSON.stringify(data.modules.map(m => ({
-    mt: m.mt,
-    controllers: m.controllers.map(c => c.ct)
+  return JSON.stringify(data.advice?.steps?.map(s => ({
+    step: s.step, description: s.description, mt: s.mt, ct: s.ct,
+    http_method: s.http_method, mode: s.mode, endpoint: s.endpoint
   })), null, 2);
 })()
 ```
 
-特定モジュールの詳細:
+### discoverモード（構造化JSON、通常不要）
+
 ```javascript
+// javascript_tool — モジュール一覧取得（特定モジュールは &mt=topics を追加）
 (async () => {
-  const r = await fetch('/direct/rcms_api/mng_api/?MODE=discover&mt=topics', {credentials:'include'});
+  const r = await fetch('/direct/rcms_api/mng_api/?MODE=discover', {credentials:'include'});
   const data = await r.json();
-  return JSON.stringify(data, null, 2);
+  return JSON.stringify(data.modules.map(m => ({mt: m.mt, controllers: m.controllers.map(c => c.ct)})), null, 2);
 })()
-```
-
-### 方法B: llms.txt（人間可読、推奨）
-
-`navigate` + `get_page_text` で取得する（javascript_toolではなくブラウザナビゲーションを使う）。
-
-サイト全体の概要:
-```
-navigate → /llms.txt
-get_page_text → 全モジュール一覧・サイトマップ・API仕様
-```
-
-特定モジュールの詳細仕様（フィールド名・Available Columns）:
-```
-navigate → /direct/rcms_api/llms/?mt=topics
-get_page_text → ext_colのフィールド名、パラメータ仕様
 ```
 
 ### 使い分け
@@ -387,6 +356,7 @@ get_page_text → ext_colのフィールド名、パラメータ仕様
 |------|------|
 | **llms.txt概要**（推奨） | サイト全体のAPI構造を把握（最初に使う） |
 | **llms.txt詳細** | 特定モジュールのパラメータ仕様を確認 |
+| **advise** | やりたいことからAPI手順をAIが提案（mt/ctが不明な場合に有用） |
 | **discover** | プログラム的にモジュール/コントローラを列挙（通常不要） |
 
 > 詳細は [references/api-discovery.md](references/api-discovery.md) を参照
@@ -408,17 +378,11 @@ API呼び出しだけでは不十分な場合（ファイルアップロード�
 
 | ページ | URL |
 |--------|-----|
-| ダッシュボード | `/management/` |
-| コンテンツ一覧 | `/management/topics/topics_list/?topics_group_id={id}` |
-| コンテンツ編集 | `/management/topics/topics_edit/?topics_id={id}` |
 | コンテンツ新規作成 | `/management/topics/topics_edit/?topics_group_id={id}` |
-| メンバー一覧 | `/management/member/member_list/` |
-| メンバー編集 | `/management/member/member_edit/?member_id={id}` |
-| API設定一覧 | `/management/rcms_api/rcms_api_list/` |
-| API設定編集 | `/management/rcms_api/rcms_api_edit/?api_id={id}` |
-| お問い合わせ一覧 | `/management/inquiry/inquiry_list/` |
+| コンテンツ編集 | `/management/topics/topics_edit/?topics_id={id}` |
+| コンテンツ一覧 | `/management/topics/topics_list/?topics_group_id={id}` |
 
-> 詳細は [references/admin-ui-patterns.md](references/admin-ui-patterns.md) を参照
+> URLパターンは `/management/{module}/{action}/`。全URL一覧は [references/admin-ui-patterns.md](references/admin-ui-patterns.md) を参照
 
 ---
 
@@ -450,58 +414,38 @@ API呼び出しだけでは不十分な場合（ファイルアップロード�
 
 ### ブロックの仕組み
 
-`javascript_tool` の返却値は chrome拡張のセキュリティフィルタを通過する。返却値にセンシティブなデータが検出されると `[BLOCKED: Cookie/query string data]` に置き換えられ、結果が取得できない。
-
-### ブロックされる条件
-
-返却値に以下のいずれかが含まれる場合:
-- セッションCookie値（`__Host-rcms_api_access_token` 等）
-- `email`, `login_id`, `payments_stripe_customer_id` 等のセンシティブなクエリパラメータ
-- **メールアドレスを含むフィールド値**（ext_colにメールアドレスが格納されている場合も対象）
+`javascript_tool` の返却値は chrome拡張のセキュリティフィルタを通過する。以下が検出されると `[BLOCKED]` に置き換えられる:
+- セッションCookie値、`email`/`login_id` 等のセンシティブなクエリパラメータ
+- メールアドレスを含むフィールド値（ext_colに格納されている場合も対象）
 - 個人情報を含む大量テキスト
 
-### 回避ルール
+### 回避ルールと推奨パターン
 
 | ルール | 理由 |
 |--------|------|
 | **返却値は必要最小限に絞る** | ID・件数・名前のみ等、必要なフィールドだけ抽出 |
 | **fetch() の生レスポンスをそのまま返さない** | Cookie関連データが混入する可能性 |
-| **DOM全体のtextContentを返さない** | ページ内のhidden inputやURL文字列にセンシティブ情報が含まれる |
-| **URLパラメータが多いページでは注意** | URL自体にセンシティブなパラメータ名が含まれるとブロック対象になる |
-
-### 推奨パターン
+| **DOM全体のtextContentを返さない** | hidden inputやURL文字列にセンシティブ情報が含まれる |
+| **URLパラメータが多いページでは注意** | URL自体にセンシティブなパラメータ名が含まれるとブロック対象 |
 
 ```javascript
-// ❌ ブロックされやすい - 全テキストを返す
-document.querySelector('main')?.textContent
-
-// ❌ ブロックされやすい - fetchの生レスポンスを返す
-const r = await fetch('/llms.txt'); const t = await r.text(); return t;
-
-// ✅ 安全 - 件数のみ返す
-document.querySelectorAll('main table tbody tr').length
-
-// ✅ 安全 - mng_apiからcolumns指定+必要フィールドのみ抽出
+// ✅ 安全 — mng_apiからcolumns指定+必要フィールドのみ抽出
 (async () => {
   const r = await fetch('/direct/rcms_api/mng_api/?mt=topics&ct=topics_group_list&columns=topics_group_id,group_nm', {credentials:'include'});
   const data = await r.json();
   return JSON.stringify(data.topics_group_list?.map(g => ({id: g.topics_group_id, name: g.group_nm})));
 })();
 
-// ✅ 安全 - メールアドレスを含むフィールドは値を返さず、判定結果だけ返す
+// ✅ 安全 — メールアドレスは値を返さず判定結果だけ返す
 (async () => {
   const target = 'user@example.com';
   const r = await fetch('/direct/rcms_api/mng_api/?mt=topics&ct=topics_list&topics_group_id[]=1&cnt=30&columns=topics_id,subject,ext_col_03&keyword=' + encodeURIComponent(target), {credentials:'include'});
   const data = await r.json();
   return JSON.stringify(data.topics_list?.filter(t => {
-    const arr = t.ext_col_03 || [];
-    return arr.some(v => v && v.includes(target));
+    return (t.ext_col_03 || []).some(v => v && v.includes(target));
   }).map(t => ({id: t.topics_id, subject: t.subject})));
 })();
-// → メールアドレスの生値を返さず、IDとsubjectだけ返すのでブロックされない
 ```
-
-> **メールアドレスを含むフィールドの扱い:** ext_colにメールアドレスが格納されている場合、そのフィールド値をそのまま返すとブロックされる。`.includes()` で判定した結果（boolean）や、IDのみを返すようにすること。
 
 ### ツール別の安全度
 
