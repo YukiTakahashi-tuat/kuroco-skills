@@ -20,10 +20,11 @@ description: >
 
 Kurocoの管理API（mng_api）をclaude-in-chrome MCPツール経由で操作するスキル。
 
-**mng_apiの4つのモード:**
+**mng_apiの5つのモード:**
 - **whoami**: セッション情報の取得（GET） — member_id, name, group_ids, expiresAt を返す
 - **discover**: 利用可能なモジュール・コントローラの探索（GET）
 - **schema**: コントローラ/サービスのリクエスト・レスポンススキーマ取得（GET）
+- **advise**: 自然言語でやりたいことを伝えると、呼ぶべきAPIと手順をAIが回答（POST）
 - **execute**: APIの実行（GET/POST） — `columns`パラメータでレスポンスカラム選択可能
 
 **認証方式:** ブラウザのセッションCookie（`__Host-rcms_api_access_token`、HttpOnly）を利用。`javascript_tool`でfetch()を実行すれば、Cookieが自動送信されるためトークンの抽出は不要。
@@ -317,6 +318,27 @@ mng_apiでは `mt`（モジュール）と `ct`（コントローラ）の形式
 
 ## API探索
 
+### adviseモード（AI支援、推奨）
+
+やりたいことを自然言語で伝えると、どのAPIをどの順序で呼べばよいかAIが回答する。レスポンスの `endpoint`, `api_spec` はシステムが自動生成（ハルシネーションなし）。`summary`, `description`, `body_example`, `note` はAIが生成。
+
+```javascript
+// javascript_tool — やりたいことからAPI手順を取得
+(async () => {
+  const r = await fetch('/direct/rcms_api/mng_api/?MODE=advise', {
+    method: 'POST',
+    credentials: 'include',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({request: '記事を新しく作成したい'})
+  });
+  const data = await r.json();
+  return JSON.stringify(data.advice?.steps?.map(s => ({
+    step: s.step, description: s.description, mt: s.mt, ct: s.ct,
+    http_method: s.http_method, mode: s.mode, endpoint: s.endpoint
+  })), null, 2);
+})()
+```
+
 ### discoverモード（構造化JSON、通常不要）
 
 ```javascript
@@ -334,6 +356,7 @@ mng_apiでは `mt`（モジュール）と `ct`（コントローラ）の形式
 |------|------|
 | **llms.txt概要**（推奨） | サイト全体のAPI構造を把握（最初に使う） |
 | **llms.txt詳細** | 特定モジュールのパラメータ仕様を確認 |
+| **advise** | やりたいことからAPI手順をAIが提案（mt/ctが不明な場合に有用） |
 | **discover** | プログラム的にモジュール/コントローラを列挙（通常不要） |
 
 > 詳細は [references/api-discovery.md](references/api-discovery.md) を参照
