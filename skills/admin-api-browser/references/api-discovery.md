@@ -12,11 +12,11 @@
       "controllers": [
         {
           "ct": "topics_list",
-          "url": "/direct/rcms_api/mng_api/?mt=topics&ct=topics_list"
+          "url": "/direct/rcms_api/admin_api/?mt=topics&ct=topics_list"
         },
         {
           "ct": "topics_edit",
-          "url": "/direct/rcms_api/mng_api/?mt=topics&ct=topics_edit"
+          "url": "/direct/rcms_api/admin_api/?mt=topics&ct=topics_edit"
         }
       ]
     }
@@ -58,11 +58,11 @@ URL: `/direct/rcms_api/llms/?mt=topics`
 ```javascript
 (async () => {
   // 1ページ目（デフォルト20件）
-  const r1 = await fetch('/direct/rcms_api/mng_api/?mt=topics&ct=topics_list&topics_group_id[]=1&cnt=20&pageID=1', {credentials:'include'});
+  const r1 = await fetch('/direct/rcms_api/admin_api/?mt=topics&ct=topics_list&topics_group_id[]=1&cnt=20&pageID=1', {credentials:'include'});
   const d1 = await r1.json();
 
   // 2ページ目
-  const r2 = await fetch('/direct/rcms_api/mng_api/?mt=topics&ct=topics_list&topics_group_id[]=1&cnt=20&pageID=2', {credentials:'include'});
+  const r2 = await fetch('/direct/rcms_api/admin_api/?mt=topics&ct=topics_list&topics_group_id[]=1&cnt=20&pageID=2', {credentials:'include'});
   const d2 = await r2.json();
 
   return JSON.stringify({page1: d1.pageInfo, page2: d2.pageInfo}, null, 2);

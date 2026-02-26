@@ -12,15 +12,15 @@ AIがKurocoサイトの登録からフロントエンドのビルド・デプロ
 │          ↓                                                       │
 │  1. ユーザー確認 ───→ AskUserQuestion                            │
 │          ↓                                                       │
-│  2. サイト登録 ───→ mng_api (model=Api, method=add_site)        │
+│  2. サイト登録 ───→ admin_api (model=Api, method=add_site)        │
 │          ↓                                                       │
 │  3. フロントエンドビルド ───→ npm run build / nuxt generate     │
 │          ↓                                                       │
 │  4. アーティファクトアップロード                                  │
-│     4a. 署名付きURL取得 ───→ mng_api (javascript_tool)          │
+│     4a. 署名付きURL取得 ───→ admin_api (javascript_tool)          │
 │     4b. S3アップロード ───→ curl (Bash)                         │
 │          ↓                                                       │
-│  5. デプロイ実行 ───→ mng_api (model=KurocoFront, method=deploy)│
+│  5. デプロイ実行 ───→ admin_api (model=KurocoFront, method=deploy)│
 │          ↓                                                       │
 │  6. 完了 ───→ stage_url or production_url                       │
 └─────────────────────────────────────────────────────────────────┘
@@ -83,7 +83,7 @@ AIがKurocoサイトの登録からフロントエンドのビルド・デプロ
 
 ```javascript
 (async () => {
-  const r = await fetch('/direct/rcms_api/mng_api/?MODE=whoami', {credentials:'include'});
+  const r = await fetch('/direct/rcms_api/admin_api/?MODE=whoami', {credentials:'include'});
   const d = await r.json();
   return JSON.stringify({status: r.status, ok: r.ok, member_id: d.member_id, name: (d.name2 || '') + ' ' + (d.name1 || ''), group_ids: d.group_ids});
 })();
@@ -190,7 +190,7 @@ AIがKurocoサイトの登録からフロントエンドのビルド・デプロ
 // mcp__claude-in-chrome__javascript_tool で実行
 (async () => {
   const siteKey = '{site_key}'; // ユーザー指定または generateSiteKey() で自動生成
-  const r = await fetch('/direct/rcms_api/mng_api/?model=Api&method=add_site', {
+  const r = await fetch('/direct/rcms_api/admin_api/?model=Api&method=add_site', {
     method: 'POST',
     credentials: 'include',
     headers: {'Content-Type': 'application/json'},
@@ -237,7 +237,7 @@ cd {出力ディレクトリ} && zip -r ../artifact.zip .
 ```javascript
 // mcp__claude-in-chrome__javascript_tool で実行
 (async () => {
-  const r = await fetch('/direct/rcms_api/mng_api/?model=Files&method=temp_upload_url', {
+  const r = await fetch('/direct/rcms_api/admin_api/?model=Files&method=temp_upload_url', {
     method: 'POST',
     credentials: 'include'
   });
@@ -276,7 +276,7 @@ Step 4aで取得した `url` を次のデプロイステップで `artifact_url`
 ```javascript
 // mcp__claude-in-chrome__javascript_tool で実行
 (async () => {
-  const r = await fetch('/direct/rcms_api/mng_api/?model=KurocoFront&method=deploy', {
+  const r = await fetch('/direct/rcms_api/admin_api/?model=KurocoFront&method=deploy', {
     method: 'POST',
     credentials: 'include',
     headers: {'Content-Type': 'application/json'},
@@ -322,7 +322,7 @@ Step 4aで取得した `url` を次のデプロイステップで `artifact_url`
 
 ## 関連スキル
 
-- `/kuroco-mng-api-browser` - 管理API（mng_api）の操作
+- `/kuroco-admin-api-browser` - 管理API（admin_api）の操作
 
 ## 関連ドキュメント
 

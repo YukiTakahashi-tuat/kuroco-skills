@@ -28,7 +28,7 @@ Kuroco HeadlessCMSのAPI設計・実装およびコンテンツ管理に関す�
 - [コンテンツCRUD操作](#コンテンツcrud操作)
 - [フィルタークエリ](#フィルタークエリ) → 詳細は [references/filter-query.md](references/filter-query.md)
 - [ファイル・CSV操作](#ファイルcsv操作) → 詳細は [references/file-operations.md](references/file-operations.md)
-- [管理API（mng_api）によるコンテンツ操作](#管理apimng_apiによるコンテンツ操作)
+- [管理API（admin_api）によるコンテンツ操作](#管理apiadmin_apiによるコンテンツ操作)
 
 ---
 
@@ -275,9 +275,9 @@ Kurocoプラットフォームが提供するインフラレベルのセキュ�
 - **認定**: ISMS (ISO 27001)、ISMSクラウド (ISO 27017)、プライバシーマーク
 - **診断**: 毎日のコンテナ脆弱性スキャン、VADDY連携自動診断
 
-### 管理API（mng_api）による設定変更
+### 管理API（admin_api）による設定変更
 
-APIのセキュリティ設定は管理画面だけでなく、**管理API経由**でも操作可能です。`/kuroco-mng-api-browser` スキルを使用してブラウザ経由で管理APIを実行できます。
+APIのセキュリティ設定は管理画面だけでなく、**管理API経由**でも操作可能です。`/kuroco-admin-api-browser` スキルを使用してブラウザ経由で管理APIを実行できます。
 
 ## キャッシュ戦略
 
@@ -644,24 +644,24 @@ await fetch('/rcms-api/1/news/insert', {
 
 **詳細（一括更新、カテゴリ、タグ、閲覧制限）**: [references/file-operations.md](references/file-operations.md) を参照
 
-## 管理API（mng_api）によるコンテンツ操作
+## 管理API（admin_api）によるコンテンツ操作
 
-`/kuroco-mng-api-browser` スキルを使うと、管理画面と同等のコンテンツ操作をブラウザ経由で実行できます。フロントエンドAPI（rcms-api）との違いに注意してください。
+`/kuroco-admin-api-browser` スキルを使うと、管理画面と同等のコンテンツ操作をブラウザ経由で実行できます。フロントエンドAPI（rcms-api）との違いに注意してください。
 
 ### フロントエンドAPI vs 管理API
 
-| 項目 | フロントエンドAPI（rcms-api） | 管理API（mng_api） |
+| 項目 | フロントエンドAPI（rcms-api） | 管理API（admin_api） |
 |------|---------------------------|-------------------|
 | 対象 | エンドユーザー | 管理者・運用者 |
 | 認証 | StaticToken / DynamicToken / Cookie | 管理画面セッションCookie |
-| エンドポイント | `/rcms-api/{api_id}/{path}` | `/direct/rcms_api/mng_api/` |
+| エンドポイント | `/rcms-api/{api_id}/{path}` | `/direct/rcms_api/admin_api/` |
 | 利用場面 | フロントエンド実装 | データ一括操作、構造確認、設定変更 |
 
 ### コンテンツ定義一覧の取得
 
 ```javascript
-// mng_api: コンテンツ定義（TopicsGroup）一覧（columnsで必要カラムのみ取得）
-const r = await fetch('/direct/rcms_api/mng_api/?mt=topics&ct=topics_group_list&columns=topics_group_id,group_nm', {credentials:'include'});
+// admin_api: コンテンツ定義（TopicsGroup）一覧（columnsで必要カラムのみ取得）
+const r = await fetch('/direct/rcms_api/admin_api/?mt=topics&ct=topics_group_list&columns=topics_group_id,group_nm', {credentials:'include'});
 const data = await r.json();
 JSON.stringify(data.topics_group_list?.map(g => ({id: g.topics_group_id, name: g.group_nm})));
 ```
@@ -669,8 +669,8 @@ JSON.stringify(data.topics_group_list?.map(g => ({id: g.topics_group_id, name: g
 ### コンテンツ一覧の取得
 
 ```javascript
-// mng_api: 特定コンテンツ定義のコンテンツ一覧（columnsで必要カラムのみ取得）
-const r = await fetch('/direct/rcms_api/mng_api/?mt=topics&ct=topics_list&topics_group_id[]=1&cnt=10&columns=topics_id,subject,ymd', {credentials:'include'});
+// admin_api: 特定コンテンツ定義のコンテンツ一覧（columnsで必要カラムのみ取得）
+const r = await fetch('/direct/rcms_api/admin_api/?mt=topics&ct=topics_list&topics_group_id[]=1&cnt=10&columns=topics_id,subject,ymd', {credentials:'include'});
 const data = await r.json();
 JSON.stringify(data.topics_list?.map(t => ({id: t.topics_id, subject: t.subject, ymd: t.ymd})));
 ```
@@ -678,8 +678,8 @@ JSON.stringify(data.topics_list?.map(t => ({id: t.topics_id, subject: t.subject,
 ### コンテンツの作成
 
 ```javascript
-// mng_api: コンテンツ作成（※実行前にユーザー確認必須）
-const r = await fetch('/direct/rcms_api/mng_api/?mt=topics&ct=topics_edit', {
+// admin_api: コンテンツ作成（※実行前にユーザー確認必須）
+const r = await fetch('/direct/rcms_api/admin_api/?mt=topics&ct=topics_edit', {
   method: 'POST',
   credentials: 'include',
   headers: {'Content-Type': 'application/json'},
@@ -700,7 +700,7 @@ JSON.stringify({id: data.topics_id});
 - **データの一括確認・修正**: 管理画面GUIを経由せず効率的にデータ操作
 - **スキーマ確認**: `MODE=schema&mt=topics&ct=topics_list` でフィールド定義を取得
 
-> **注意**: insert/update/deleteは必ずユーザーに確認してから実行すること。詳細は `/kuroco-mng-api-browser` スキル参照。
+> **注意**: insert/update/deleteは必ずユーザーに確認してから実行すること。詳細は `/kuroco-admin-api-browser` スキル参照。
 
 ## ベストプラクティス
 
@@ -713,7 +713,7 @@ JSON.stringify({id: data.topics_id});
 
 - `/kuroco-frontend-integration` - Nuxt.js/Next.jsでのAPI呼び出しパターン、AI自動デプロイ
 - `/kuroco-server-processing` - Smartyプラグイン・構文リファレンス、Webhook・バッチ処理
-- `/kuroco-mng-api-browser` - 管理API（mng_api）の操作
+- `/kuroco-admin-api-browser` - 管理API（admin_api）の操作
 
 ## 関連ドキュメント
 
