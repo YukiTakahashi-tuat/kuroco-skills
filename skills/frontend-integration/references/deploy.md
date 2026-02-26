@@ -5,7 +5,7 @@
 ## エンドポイント
 
 ```
-POST /direct/rcms_api/mng_api/?model=KurocoFront&method=deploy
+POST /direct/rcms_api/admin_api/?model=KurocoFront&method=deploy
 ```
 
 ## 認証
@@ -23,7 +23,7 @@ POST /direct/rcms_api/mng_api/?model=KurocoFront&method=deploy
 ```javascript
 // mcp__claude-in-chrome__javascript_tool で実行
 (async () => {
-  const r = await fetch('/direct/rcms_api/mng_api/?model=KurocoFront&method=deploy', {
+  const r = await fetch('/direct/rcms_api/admin_api/?model=KurocoFront&method=deploy', {
     method: 'POST',
     credentials: 'include',
     headers: {'Content-Type': 'application/json'},

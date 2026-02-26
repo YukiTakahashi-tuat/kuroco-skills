@@ -1,9 +1,9 @@
 ---
-name: kuroco-mng-api-browser
+name: kuroco-admin-api-browser
 description: >
-  Kurocoの管理API（mng_api）をブラウザ経由で操作するスキル。
+  Kurocoの管理API（admin_api）をブラウザ経由で操作するスキル。
   claude-in-chrome MCPツールを使い、ブラウザのセッションCookieで認証済みのfetch()でAPI実行する。
-  使用キーワード：「mng_api」「管理API」「管理APIゲートウェイ」
+  使用キーワード：「admin_api」「管理API」「管理APIゲートウェイ」
   「admin API」「management API」「ブラウザからAPI実行」
   「管理画面操作」「管理画面でデータ操作」「記事を作成して」
   「コンテンツをAPIで」「APIモデル一覧」「メソッド一覧」
@@ -11,16 +11,16 @@ description: >
   「Topics作成」「Member登録」「コンテンツ定義一覧」
   「admin panel」「管理画面ナビゲーション」
   「ブラウザ自動化」「Kuroco管理画面ブラウザ」。
-  mng_apiの実行、管理画面のブラウザ操作、API探索に関する質問で使用。
+  admin_apiの実行、管理画面のブラウザ操作、API探索に関する質問で使用。
 ---
 
-# Kuroco mng_api Browser Skill
+# Kuroco admin_api Browser Skill
 
 ## 概要
 
-Kurocoの管理API（mng_api）をclaude-in-chrome MCPツール経由で操作するスキル。
+Kurocoの管理API（admin_api）をclaude-in-chrome MCPツール経由で操作するスキル。
 
-**mng_apiの5つのモード:**
+**admin_apiの5つのモード:**
 - **whoami**: セッション情報の取得（GET） — member_id, name, group_ids, expiresAt を返す
 - **discover**: 利用可能なモジュール・コントローラの探索（GET）
 - **schema**: コントローラ/サービスのリクエスト・レスポンススキーマ取得（GET）
@@ -117,7 +117,7 @@ Kurocoの管理API（mng_api）をclaude-in-chrome MCPツール経由で操作�
 
 ```javascript
 (async () => {
-  const r = await fetch('/direct/rcms_api/mng_api/?MODE=whoami', {credentials:'include'});
+  const r = await fetch('/direct/rcms_api/admin_api/?MODE=whoami', {credentials:'include'});
   const d = await r.json();
   return JSON.stringify({status: r.status, ok: r.ok, member_id: d.member_id, name: (d.name2 || '') + ' ' + (d.name1 || ''), group_ids: d.group_ids});
 })()
@@ -132,7 +132,7 @@ Kurocoの管理API（mng_api）をclaude-in-chrome MCPツール経由で操作�
 `navigate` + `get_page_text` で llms.txt を読む。1回のリクエストで以下が得られる:
 - 全モジュール・コントローラ一覧
 - コンテンツ定義・API・フォーム等のサイトマップ
-- mng_api の使い方・パラメータ仕様
+- admin_api の使い方・パラメータ仕様
 - ワークフロー例
 
 ```
@@ -166,7 +166,7 @@ get_page_text → ext_colのフィールド名、Available Columns、パラメ�
 ```javascript
 // javascript_tool — topics_group_id指定でext_col含むフィールド一覧を取得
 (async () => {
-  const r = await fetch('/direct/rcms_api/mng_api/?MODE=schema&mt=topics&ct=topics_edit&topics_group_id=99', {credentials:'include'});
+  const r = await fetch('/direct/rcms_api/admin_api/?MODE=schema&mt=topics&ct=topics_edit&topics_group_id=99', {credentials:'include'});
   const data = await r.json();
   const props = data.request?.properties || {};
   const required = Array.isArray(data.request?.required) ? data.request.required : Object.keys(data.request?.required || {});
@@ -210,8 +210,8 @@ get_page_text → ext_colのフィールド名、Available Columns、パラメ�
 
 | 目的 | 手段 | 理由 |
 |------|------|------|
-| データ一覧の取得・検索・フィルタリング | **API（mng_api）** | 構造化JSON、プログラム的に処理可能 |
-| 特定コンテンツの詳細確認 | **API（mng_api）** | columns指定で必要項目だけ取得可能 |
+| データ一覧の取得・検索・フィルタリング | **API（admin_api）** | 構造化JSON、プログラム的に処理可能 |
+| 特定コンテンツの詳細確認 | **API（admin_api）** | columns指定で必要項目だけ取得可能 |
 | サイト構造・API仕様の把握 | **llms.txt** | 1回で全体把握可能 |
 | ファイルアップロード・プレビュー・GUI固有の設定変更 | **UIブラウザ操作** | APIでは不可能な操作のみ |
 
@@ -219,9 +219,9 @@ get_page_text → ext_colのフィールド名、Available Columns、パラメ�
 
 | やりがち | 問題 | 推奨 |
 |---------|------|------|
-| 管理画面のUI要素をクリックしてデータを検索・閲覧する | 人間の操作を模倣しているだけ。遅く、結果がHTMLで構造化されていない。改善・自動化に繋がらない | mng_apiのfetch()でJSON取得。同じセッションCookieが使えるのでUIを経由する理由がない |
+| 管理画面のUI要素をクリックしてデータを検索・閲覧する | 人間の操作を模倣しているだけ。遅く、結果がHTMLで構造化されていない。改善・自動化に繋がらない | admin_apiのfetch()でJSON取得。同じセッションCookieが使えるのでUIを経由する理由がない |
 | `columns`を指定せずにGETリクエスト | レスポンスが巨大でブロックされる | 常に`columns=必要カラム`を指定（効かない場合は`.map()`で抽出） |
-| `fetch()` でHTMLを取得→DOMParserでパース | Vue.jsレンダリング部分が空になる | mng_api でJSON取得 |
+| `fetch()` でHTMLを取得→DOMParserでパース | Vue.jsレンダリング部分が空になる | admin_api でJSON取得 |
 | `document.querySelector('main').textContent` で全文取得 | Cookieブロックのリスク | 必要なデータのみ抽出 |
 | トップレベル `await` を使う | `SyntaxError` になる | 必ず `(async () => { ... })()` でラップ |
 | メールアドレスを含むフィールド値をそのまま返す | `[BLOCKED]` になる | `.includes()` で判定結果のみ返す |
@@ -234,7 +234,7 @@ get_page_text → ext_colのフィールド名、Available Columns、パラメ�
 
 ### パラメータ形式
 
-mng_apiでは `mt`（モジュール）と `ct`（コントローラ）の形式を使用する。
+admin_apiでは `mt`（モジュール）と `ct`（コントローラ）の形式を使用する。
 
 | パラメータ | 説明 | 例 |
 |-----------|------|-----|
@@ -248,7 +248,7 @@ mng_apiでは `mt`（モジュール）と `ct`（コントローラ）の形式
 ```javascript
 // javascript_tool — columns + cnt で必要最小限のレスポンスを取得
 (async () => {
-  const r = await fetch('/direct/rcms_api/mng_api/?mt=topics&ct=topics_list&topics_group_id[]=1&cnt=10&columns=topics_id,subject,ymd', {credentials:'include'});
+  const r = await fetch('/direct/rcms_api/admin_api/?mt=topics&ct=topics_list&topics_group_id[]=1&cnt=10&columns=topics_id,subject,ymd', {credentials:'include'});
   const data = await r.json();
   return JSON.stringify(data, null, 2);
   // → columns対応エンドポイントではサーバー側フィルタ（各アイテム {topics_id, subject, ymd} のみ）
@@ -264,7 +264,7 @@ mng_apiでは `mt`（モジュール）と `ct`（コントローラ）の形式
 ```javascript
 // javascript_tool — MODE=INSERTで新規作成
 (async () => {
-  const r = await fetch('/direct/rcms_api/mng_api/?mt=topics&ct=topics_edit_api&MODE=INSERT', {
+  const r = await fetch('/direct/rcms_api/admin_api/?mt=topics&ct=topics_edit_api&MODE=INSERT', {
     method: 'POST',
     credentials: 'include',
     headers: {'Content-Type': 'application/json'},
@@ -325,7 +325,7 @@ mng_apiでは `mt`（モジュール）と `ct`（コントローラ）の形式
 ```javascript
 // javascript_tool — やりたいことからAPI手順を取得
 (async () => {
-  const r = await fetch('/direct/rcms_api/mng_api/?MODE=advise', {
+  const r = await fetch('/direct/rcms_api/admin_api/?MODE=advise', {
     method: 'POST',
     credentials: 'include',
     headers: {'Content-Type': 'application/json'},
@@ -344,7 +344,7 @@ mng_apiでは `mt`（モジュール）と `ct`（コントローラ）の形式
 ```javascript
 // javascript_tool — モジュール一覧取得（特定モジュールは &mt=topics を追加）
 (async () => {
-  const r = await fetch('/direct/rcms_api/mng_api/?MODE=discover', {credentials:'include'});
+  const r = await fetch('/direct/rcms_api/admin_api/?MODE=discover', {credentials:'include'});
   const data = await r.json();
   return JSON.stringify(data.modules.map(m => ({mt: m.mt, controllers: m.controllers.map(c => c.ct)})), null, 2);
 })()
@@ -429,9 +429,9 @@ API呼び出しだけでは不十分な場合（ファイルアップロード�
 | **URLパラメータが多いページでは注意** | URL自体にセンシティブなパラメータ名が含まれるとブロック対象 |
 
 ```javascript
-// ✅ 安全 — mng_apiからcolumns指定+必要フィールドのみ抽出
+// ✅ 安全 — admin_apiからcolumns指定+必要フィールドのみ抽出
 (async () => {
-  const r = await fetch('/direct/rcms_api/mng_api/?mt=topics&ct=topics_group_list&columns=topics_group_id,group_nm', {credentials:'include'});
+  const r = await fetch('/direct/rcms_api/admin_api/?mt=topics&ct=topics_group_list&columns=topics_group_id,group_nm', {credentials:'include'});
   const data = await r.json();
   return JSON.stringify(data.topics_group_list?.map(g => ({id: g.topics_group_id, name: g.group_nm})));
 })();
@@ -439,7 +439,7 @@ API呼び出しだけでは不十分な場合（ファイルアップロード�
 // ✅ 安全 — メールアドレスは値を返さず判定結果だけ返す
 (async () => {
   const target = 'user@example.com';
-  const r = await fetch('/direct/rcms_api/mng_api/?mt=topics&ct=topics_list&topics_group_id[]=1&cnt=30&columns=topics_id,subject,ext_col_03&keyword=' + encodeURIComponent(target), {credentials:'include'});
+  const r = await fetch('/direct/rcms_api/admin_api/?mt=topics&ct=topics_list&topics_group_id[]=1&cnt=30&columns=topics_id,subject,ext_col_03&keyword=' + encodeURIComponent(target), {credentials:'include'});
   const data = await r.json();
   return JSON.stringify(data.topics_list?.filter(t => {
     return (t.ext_col_03 || []).some(v => v && v.includes(target));
@@ -453,7 +453,7 @@ API呼び出しだけでは不十分な場合（ファイルアップロード�
 |--------|--------------|------|
 | `get_page_text` | **低** （拡張がフィルタ済みテキストを返す） | ページ全文の読み取り |
 | `read_page` | **低** （アクセシビリティツリー、Cookie含まない） | DOM構造の把握 |
-| `javascript_tool` + mng_api JSON | **低** （必要フィールドのみ抽出すれば安全） | データ操作・API実行 |
+| `javascript_tool` + admin_api JSON | **低** （必要フィールドのみ抽出すれば安全） | データ操作・API実行 |
 | `javascript_tool` + fetch() → 生テキスト | **高** | 避ける |
 | `javascript_tool` + DOM全文取得 | **中〜高** （ページ内容による） | 特定要素のみ抽出に限定 |
 
@@ -467,4 +467,4 @@ API呼び出しだけでは不十分な場合（ファイルアップロード�
 | `/kuroco-frontend-integration` | Nuxt.js/Next.js統合、AI自動デプロイ | フロントエンド実装 |
 | `/kuroco-docs` | Kurocoドキュメント参照 | 公式ドキュメント検索 |
 
-**本スキルはブラウザ経由のmng_api実行と管理画面操作に特化。** フロントエンドAPI（`*.g.kuroco.app`）の操作には上記の関連スキルを使用すること。
+**本スキルはブラウザ経由のadmin_api実行と管理画面操作に特化。** フロントエンドAPI（`*.g.kuroco.app`）の操作には上記の関連スキルを使用すること。
