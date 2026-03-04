@@ -277,7 +277,7 @@ Kurocoプラットフォームが提供するインフラレベルのセキュ�
 
 ### 管理API（admin_api）による設定変更
 
-APIのセキュリティ設定は管理画面だけでなく、**管理API経由**でも操作可能です。`/kuroco-admin-api-browser` スキルを使用してブラウザ経由で管理APIを実行できます。
+APIのセキュリティ設定は管理画面だけでなく、**管理API経由**でも操作可能です。`/kuroco-admin-api` スキルを使用してCLI経由で管理APIを実行できます。
 
 ## キャッシュ戦略
 
@@ -646,7 +646,7 @@ await fetch('/rcms-api/1/news/insert', {
 
 ## 管理API（admin_api）によるコンテンツ操作
 
-`/kuroco-admin-api-browser` スキルを使うと、管理画面と同等のコンテンツ操作をブラウザ経由で実行できます。フロントエンドAPI（rcms-api）との違いに注意してください。
+`/kuroco-admin-api` スキルを使うと、管理画面と同等のコンテンツ操作をCLI経由で実行できます。フロントエンドAPI（rcms-api）との違いに注意してください。
 
 ### フロントエンドAPI vs 管理API
 
@@ -659,48 +659,32 @@ await fetch('/rcms-api/1/news/insert', {
 
 ### コンテンツ定義一覧の取得
 
-```javascript
-// admin_api: コンテンツ定義（TopicsGroup）一覧（columnsで必要カラムのみ取得）
-const r = await fetch('/direct/rcms_api/admin_api/?mt=topics&ct=topics_group_list&columns=topics_group_id,group_nm', {credentials:'include'});
-const data = await r.json();
-JSON.stringify(data.topics_group_list?.map(g => ({id: g.topics_group_id, name: g.group_nm})));
+```bash
+# admin_api: コンテンツ定義（TopicsGroup）一覧（columnsで必要カラムのみ取得）
+kuroco-admin exec topics/topics_group_list --columns topics_group_id,group_nm --json
 ```
 
 ### コンテンツ一覧の取得
 
-```javascript
-// admin_api: 特定コンテンツ定義のコンテンツ一覧（columnsで必要カラムのみ取得）
-const r = await fetch('/direct/rcms_api/admin_api/?mt=topics&ct=topics_list&topics_group_id[]=1&cnt=10&columns=topics_id,subject,ymd', {credentials:'include'});
-const data = await r.json();
-JSON.stringify(data.topics_list?.map(t => ({id: t.topics_id, subject: t.subject, ymd: t.ymd})));
+```bash
+# admin_api: 特定コンテンツ定義のコンテンツ一覧（columnsで必要カラムのみ取得）
+kuroco-admin exec topics/topics_list --param "topics_group_id[]=1" --param cnt=10 --columns topics_id,subject,ymd --json
 ```
 
 ### コンテンツの作成
 
-```javascript
-// admin_api: コンテンツ作成（※実行前にユーザー確認必須）
-const r = await fetch('/direct/rcms_api/admin_api/?mt=topics&ct=topics_edit', {
-  method: 'POST',
-  credentials: 'include',
-  headers: {'Content-Type': 'application/json'},
-  body: JSON.stringify({
-    subject: 'タイトル',
-    contents: '本文',
-    topics_group_id: 1,
-    topics_flg: 1
-  })
-});
-const data = await r.json();
-JSON.stringify({id: data.topics_id});
+```bash
+# admin_api: コンテンツ作成（※実行前にユーザー確認必須）
+kuroco-admin exec topics/topics_edit --MODE INSERT --data '{"subject":"タイトル","contents":"本文","topics_group_id":1,"topics_flg":1}' --json
 ```
 
 ### 活用シーン
 
 - **サイト構造の把握**: コンテンツ定義一覧・拡張項目の確認
 - **データの一括確認・修正**: 管理画面GUIを経由せず効率的にデータ操作
-- **スキーマ確認**: `MODE=schema&mt=topics&ct=topics_list` でフィールド定義を取得
+- **スキーマ確認**: `kuroco-admin help topics/topics_edit --json` でフィールド定義を取得
 
-> **注意**: insert/update/deleteは必ずユーザーに確認してから実行すること。詳細は `/kuroco-admin-api-browser` スキル参照。
+> **注意**: insert/update/deleteは必ずユーザーに確認してから実行すること。詳細は `/kuroco-admin-api` スキル参照。
 
 ## ベストプラクティス
 
@@ -713,7 +697,7 @@ JSON.stringify({id: data.topics_id});
 
 - `/kuroco-frontend-integration` - Nuxt.js/Next.jsでのAPI呼び出しパターン、AI自動デプロイ
 - `/kuroco-server-processing` - Smartyプラグイン・構文リファレンス、Webhook・バッチ処理
-- `/kuroco-admin-api-browser` - 管理API（admin_api）の操作
+- `/kuroco-admin-api` - 管理API（admin_api）の操作
 
 ## 関連ドキュメント
 

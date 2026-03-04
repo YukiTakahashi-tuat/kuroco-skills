@@ -26,6 +26,6 @@
     "deployment",
     "admin-api",
     "management-api",
-    "browser-automation"
+    "admin-cli"
   ]
 }

@@ -476,7 +476,7 @@ Kuroco HeadlessCMSでのWebhook、バッチ処理、外部連携に関するベ�
 ## 関連スキル
 
 - `/kuroco-api-content` - API設計・認証パターン、コンテンツCRUD操作
-- `/kuroco-admin-api-browser` - 管理API（admin_api）の操作
+- `/kuroco-admin-api` - 管理API（admin_api）の操作
 
 ## 関連ドキュメント
 
