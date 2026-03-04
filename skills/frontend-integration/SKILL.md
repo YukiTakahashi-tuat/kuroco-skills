@@ -274,7 +274,7 @@ AIがKurocoサイトの登録からフロントエンドのビルド・デプロ
 ## 関連スキル
 
 - `/kuroco-api-content` - API設計・認証パターン、コンテンツCRUD操作
-- `/kuroco-admin-api-browser` - 管理API（admin_api）の操作
+- `/kuroco-admin-api` - 管理API（admin_api）の操作
 
 ## 関連ドキュメント
 

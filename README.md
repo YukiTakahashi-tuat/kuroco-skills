@@ -20,7 +20,7 @@ A Claude Code skill package for Kuroco HeadlessCMS development
 | **kuroco-api-content** | API設計・認証（Cookie/Token/StaticToken）、CORS、コンテンツCRUD、フィルタークエリ |
 | **kuroco-frontend-integration** | Nuxt.js/Next.js統合、SSG/SSR、認証実装、AI自動デプロイ |
 | **kuroco-server-processing** | Smartyプラグイン・構文リファレンス（206プラグイン）、バッチ処理、Webhook、トリガー |
-| **kuroco-admin-api-browser** | 管理API（admin_api）のブラウザ経由操作・管理画面自動化 |
+| **kuroco-admin-api** | 管理API（admin_api）のCLI経由操作（kuroco-admin CLI） |
 
 ### インストール方法
 
@@ -66,7 +66,7 @@ Claude Code でKurocoに関する質問をすると、関連するスキルが�
 - 「バッチ処理でSlack通知を送りたい」→ server-processing スキル
 - 「Smartyのプラグインの使い方を知りたい」→ server-processing スキル
 - 「サイトを自動デプロイしたい」→ frontend-integration スキル
-- 「管理画面からコンテンツを作成したい」→ admin-api-browser スキル
+- 「管理画面からコンテンツを作成したい」→ admin-api スキル
 
 ### 更新方法
 
@@ -97,7 +97,7 @@ This repository provides Claude Code skills for [Kuroco HeadlessCMS](https://kur
 | **kuroco-api-content** | API design, authentication (Cookie/Token/StaticToken), CORS, content CRUD, filter queries |
 | **kuroco-frontend-integration** | Nuxt.js/Next.js integration, SSG/SSR, authentication, AI automated deployment |
 | **kuroco-server-processing** | Smarty plugin & syntax reference (206 plugins), batch processing, webhooks, triggers |
-| **kuroco-admin-api-browser** | Management API (admin_api) browser operations & admin panel automation |
+| **kuroco-admin-api** | Management API (admin_api) CLI operations (kuroco-admin CLI) |
 
 ### Installation
 
@@ -143,7 +143,7 @@ When you ask Claude Code questions about Kuroco, the relevant skills will be aut
 - "I want to send Slack notifications from batch processing" → server-processing skill
 - "I want to know how to use Smarty plugins" → server-processing skill
 - "I want to auto-deploy a site" → frontend-integration skill
-- "I want to create content from the admin panel" → admin-api-browser skill
+- "I want to create content from the admin panel" → admin-api skill
 
 ### Update
 
@@ -171,7 +171,7 @@ kuroco-skills/
 │   ├── api-content/             # API patterns + Content CRUD
 │   ├── frontend-integration/    # Nuxt/Next.js integration + AI deployment
 │   ├── server-processing/       # Smarty plugin reference + Batch & webhook
-│   └── admin-api-browser/         # Management API browser operations
+│   └── admin-api/                 # Management API CLI operations
 └── README.md
 ```
 

@@ -322,7 +322,7 @@ Step 4aで取得した `url` を次のデプロイステップで `artifact_url`
 
 ## 関連スキル
 
-- `/kuroco-admin-api-browser` - 管理API（admin_api）の操作
+- `/kuroco-admin-api` - 管理API（admin_api）の操作
 
 ## 関連ドキュメント
 
