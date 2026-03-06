@@ -1,0 +1,32 @@
+---
+title: プレビュートークンの有効期限を変更できますか
+description: 定数の設定で対応可能です。「RCMS_API_PREVIEW_TOKEN_LIFESPAN」をセットして値に希望の秒数を設定してください。
+category: howto
+---
+
+import StructuredDataFaqs from '@site/src/components/StructuredDataFaqs';
+
+<StructuredDataFaqs faqs={[
+    { question: "プレビュートークンの有効期限を変更できますか", answer: "定数の設定で対応可能です。「RCMS_API_PREVIEW_TOKEN_LIFESPAN」をセットして値に希望の秒数を設定してください。" }
+]} />
+
+通常、プレビュートークンの有効期限は24時間になっています。  
+変更したい場合は[定数](/ja/docs/management/constants/)の設定で対応可能です。  
+「RCMS_API_PREVIEW_TOKEN_LIFESPAN」をセットして値に希望の秒数を設定してください。
+
+## 設定箇所
+[環境設定]->[定数]で[追加]をクリックする。  
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/7cb44cbf691ccc363c9527568bddf65b.png)
+
+## 設定値
+以下の値を設定します。  
+- 名前：RCMS_API_PREVIEW_TOKEN_LIFESPAN
+- 値：プレビュートークンの有効期限(秒)
+
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/c4693f50a9c3adb0ea9996a92b64616f.png)
+
+設定が完了すると、プレビュートークン発行時の`validUntil=********`のパラメータの値が更新されます。  
+
+:::tip
+値はUnixtimeになっているので、日時に変換して確認してください。
+:::

@@ -17,10 +17,10 @@ A Claude Code skill package for Kuroco HeadlessCMS development
 | スキル | 説明 |
 |--------|------|
 | **kuroco-docs** | Kuroco公式ドキュメントの検索・参照 |
-| **kuroco-api-integration** | API設計、認証（Cookie/Token/StaticToken）、CORS、エラー処理 |
-| **kuroco-content-management** | コンテンツCRUD、フィルタークエリ、ファイル操作、CSV処理 |
-| **kuroco-frontend-integration** | Nuxt.js/Next.js統合、SSG/SSR、認証実装 |
-| **kuroco-webhook-processing** | バッチ処理、Webhook、Smarty構文、外部連携 |
+| **kuroco-api-content** | API設計・認証（Cookie/Token/StaticToken）、CORS、コンテンツCRUD、フィルタークエリ |
+| **kuroco-frontend-integration** | Nuxt.js/Next.js統合、SSG/SSR、認証実装、AI自動デプロイ |
+| **kuroco-server-processing** | Smartyプラグイン・構文リファレンス（206プラグイン）、バッチ処理、Webhook、トリガー |
+| **kuroco-admin-api** | 管理API（admin_api）のCLI経由操作（kuroco-admin CLI） |
 
 ### インストール方法
 
@@ -54,29 +54,19 @@ mkdir -p .claude/skills
 git clone https://github.com/diverta/kuroco-skills.git .claude/skills/kuroco-skills
 ```
 
-### ドキュメント同期
-
-初回使用時、またはドキュメントが古い場合は同期を実行してください：
-
-```bash
-# Claude Code 内で実行
-/sync-docs
-```
-
-または手動で：
-
-```bash
-bash ~/.claude/skills/kuroco-skills/scripts/sync-docs.sh
-```
-
 ### 使い方
+
+ドキュメントはプラグインに同梱されているため、インストール後すぐに使用できます。最新のドキュメントを取得するには、適宜プラグインを更新してください。
 
 Claude Code でKurocoに関する質問をすると、関連するスキルが自動的に呼び出されます。
 
 **例：**
-- 「KurocoのAPIでログインを実装したい」→ api-integration スキル
+- 「KurocoのAPIでログインを実装したい」→ api-content スキル
 - 「Nuxt3でKurocoのコンテンツを表示したい」→ frontend-integration スキル
-- 「バッチ処理でSlack通知を送りたい」→ webhook-processing スキル
+- 「バッチ処理でSlack通知を送りたい」→ server-processing スキル
+- 「Smartyのプラグインの使い方を知りたい」→ server-processing スキル
+- 「サイトを自動デプロイしたい」→ frontend-integration スキル
+- 「管理画面からコンテンツを作成したい」→ admin-api スキル
 
 ### 更新方法
 
@@ -104,10 +94,10 @@ This repository provides Claude Code skills for [Kuroco HeadlessCMS](https://kur
 | Skill | Description |
 |-------|-------------|
 | **kuroco-docs** | Search and reference Kuroco official documentation |
-| **kuroco-api-integration** | API design, authentication (Cookie/Token/StaticToken), CORS, error handling |
-| **kuroco-content-management** | Content CRUD, filter queries, file operations, CSV processing |
-| **kuroco-frontend-integration** | Nuxt.js/Next.js integration, SSG/SSR, authentication implementation |
-| **kuroco-webhook-processing** | Batch processing, webhooks, Smarty syntax, external service integration |
+| **kuroco-api-content** | API design, authentication (Cookie/Token/StaticToken), CORS, content CRUD, filter queries |
+| **kuroco-frontend-integration** | Nuxt.js/Next.js integration, SSG/SSR, authentication, AI automated deployment |
+| **kuroco-server-processing** | Smarty plugin & syntax reference (206 plugins), batch processing, webhooks, triggers |
+| **kuroco-admin-api** | Management API (admin_api) CLI operations (kuroco-admin CLI) |
 
 ### Installation
 
@@ -141,29 +131,19 @@ mkdir -p .claude/skills
 git clone https://github.com/diverta/kuroco-skills.git .claude/skills/kuroco-skills
 ```
 
-### Document Sync
-
-On first use or when documentation is outdated, run the sync:
-
-```bash
-# Run within Claude Code
-/sync-docs
-```
-
-Or manually:
-
-```bash
-bash ~/.claude/skills/kuroco-skills/scripts/sync-docs.sh
-```
-
 ### Usage
+
+Documentation is bundled with the plugin, so it's ready to use immediately after installation. To get the latest documentation, update the plugin periodically.
 
 When you ask Claude Code questions about Kuroco, the relevant skills will be automatically invoked.
 
 **Examples:**
-- "I want to implement login with Kuroco API" → api-integration skill
+- "I want to implement login with Kuroco API" → api-content skill
 - "I want to display Kuroco content with Nuxt3" → frontend-integration skill
-- "I want to send Slack notifications from batch processing" → webhook-processing skill
+- "I want to send Slack notifications from batch processing" → server-processing skill
+- "I want to know how to use Smarty plugins" → server-processing skill
+- "I want to auto-deploy a site" → frontend-integration skill
+- "I want to create content from the admin panel" → admin-api skill
 
 ### Update
 
@@ -185,18 +165,13 @@ git pull origin main
 ```
 kuroco-skills/
 ├── .claude-plugin/
-│   └── plugin.json          # Plugin metadata
+│   └── plugin.json              # Plugin metadata
 ├── skills/
-│   ├── kuroco-docs/         # Documentation search
-│   ├── api-integration/     # API patterns
-│   ├── content-management/  # Content CRUD
-│   ├── frontend-integration/# Nuxt/Next.js integration
-│   └── webhook-processing/  # Batch & webhook
-├── commands/
-│   └── sync-docs.md         # /sync-docs command
-├── scripts/
-│   └── sync-docs.sh         # Documentation sync script
-├── docs/                    # Synced documentation (generated)
+│   ├── kuroco-docs/             # Documentation search + official docs (bundled)
+│   ├── api-content/             # API patterns + Content CRUD
+│   ├── frontend-integration/    # Nuxt/Next.js integration + AI deployment
+│   ├── server-processing/       # Smarty plugin reference + Batch & webhook
+│   └── admin-api/                 # Management API CLI operations
 └── README.md
 ```
 
@@ -205,17 +180,17 @@ kuroco-skills/
 ### Code / コード
 MIT License
 
-This applies to all files in this repository **except** the `docs/` directory.
+This applies to all files in this repository **except** the `skills/kuroco-docs/docs/` directory.
 
-このリポジトリ内のファイル（`docs/` ディレクトリを**除く**）に適用されます。
+このリポジトリ内のファイル（`skills/kuroco-docs/docs/` ディレクトリを**除く**）に適用されます。
 
 ### Documentation / ドキュメント
-The contents of the `docs/` directory are official Kuroco documentation, copyrighted by [Diverta Inc.](https://www.diverta.co.jp/) These documents are synced from the official source for convenience and are subject to Kuroco's terms of use.
+The contents of the `skills/kuroco-docs/docs/` directory are official Kuroco documentation, copyrighted by [Diverta Inc.](https://www.diverta.co.jp/) These documents are bundled from the official source for convenience and are subject to Kuroco's terms of use.
 
-`docs/` ディレクトリの内容は[株式会社ディバータ](https://www.diverta.co.jp/)が著作権を有するKuroco公式ドキュメントです。利便性のため公式ソースから同期されており、Kurocoの利用規約に従います。
+`skills/kuroco-docs/docs/` ディレクトリの内容は[株式会社ディバータ](https://www.diverta.co.jp/)が著作権を有するKuroco公式ドキュメントです。利便性のためプラグインに同梱されており、Kurocoの利用規約に従います。
 
-- Redistribution or modification of `docs/` content requires permission from Diverta Inc.
-- `docs/` 内のコンテンツの再配布・改変には株式会社ディバータの許可が必要です。
+- Redistribution or modification of `skills/kuroco-docs/docs/` content requires permission from Diverta Inc.
+- `skills/kuroco-docs/docs/` 内のコンテンツの再配布・改変には株式会社ディバータの許可が必要です。
 
 ## Links
 

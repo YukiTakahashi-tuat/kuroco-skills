@@ -1,0 +1,28 @@
+---
+title: デプロイしたサイトの表示を404に戻すことはできますか？
+description: index.html やその他の実際のHTMLファイルを配置せず、kuroco_front.json のみが存在する構成でファイルをデプロイすると404の表示にできます。
+category: howto
+---
+
+import StructuredDataFaqs from '@site/src/components/StructuredDataFaqs';
+
+<StructuredDataFaqs faqs={[
+    { question: "デプロイしたサイトの表示を404に戻すことはできますか？", answer: "index.html やその他の実際のHTMLファイルを配置せず、kuroco_front.json のみが存在する構成でファイルをデプロイすると404の表示にできます。" }
+]} />
+
+index.html やその他の実際のHTMLファイルを配置せず、kuroco_front.json のみが存在する構成でファイルをデプロイすると404の表示にできます。
+
+## 対応例
+
+例えば、以下のような状態のZIPファイルを作成します。
+
+```
+my_project.zip
+└── kuroco_front.json
+```
+
+このZIPファイルをKurodoFiles等に設置して、「[GitHubを使用せずにKurocoFrontにデプロイできますか？](/ja/docs/faq/can-i-deploy-kurocofront-without-using-github/)」を参考にCurlでデプロイリクエストを送信します。
+
+
+## 関連ドキュメント
+- [GitHubを使用せずにKurocoFrontにデプロイできますか？](/ja/docs/faq/can-i-deploy-kurocofront-without-using-github/)

@@ -18,8 +18,14 @@
     "batch",
     "webhook",
     "smarty",
+    "smarty-plugins",
+    "template",
     "cms",
     "rcms",
-    "diverta"
+    "diverta",
+    "deployment",
+    "admin-api",
+    "management-api",
+    "admin-cli"
   ]
 }

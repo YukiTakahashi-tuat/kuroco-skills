@@ -1,0 +1,50 @@
+---
+title: 選択肢毎に紐付くコンテンツの件数を取得する方法はありますか？
+descrption: 可能です。TopicsGroup::details のエンドポイントにext_config_flg trueを設定し、ext_no_for_countにカウントしたい選択形式の拡張番号を入力してください。
+category: howto
+---
+
+import StructuredDataFaqs from '@site/src/components/StructuredDataFaqs';
+
+<StructuredDataFaqs faqs={[
+    { question: "択肢毎に紐付くコンテンツの件数を取得する方法はありますか？", answer: "可能です。TopicsGroup::details のエンドポイントにext_config_flg trueを設定し、ext_no_for_countにカウントしたい選択形式の拡張番号を入力してください。" }
+]} />
+
+はい、`TopicsGroup::details` のエンドポイントに`ext_config_flg true` を設定し、`ext_no_for_count`にカウントしたい単一選択などの選択形式の拡張項目番号を入力してください。
+
+## 設定箇所
+エンドポイント設定画面の基本設定の箇所で設定します。
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/a53ea3834e09e94213b69d005b298d52.png)
+
+## JSONレスポンスの例
+指定した拡張番号にcountの項目で追加されます。
+
+
+```json
+{
+  "errors": [],
+  "messages": [],
+  "details": {
+    ・
+    ・
+    ・
+  },
+  "ext_config": [
+    {
+      "no": "1",
+      "ext_col_nm": "ext_1",
+      "ext_index": 1,
+     ・
+     ・
+     ・
+      "default_value": "",
+      "count": {
+        "1": 2,
+        "2": 5,
+        "3": 1,
+        "4": 4
+      }
+    }
+  ]
+}
+```

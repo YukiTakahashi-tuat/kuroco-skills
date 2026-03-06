@@ -1,0 +1,27 @@
+---
+title: お礼メールや通知メールに問い合わせNoを表示させたいのですができますか？
+description: フォーム編集画面より、フィールドに変数`{$inquiry_bn_id}`を記入すると、メールに問い合わせNoを表示することができます。
+category: howto
+---
+
+import StructuredDataFaqs from '@site/src/components/StructuredDataFaqs';
+
+<StructuredDataFaqs faqs={[
+    { question: "お礼メールや通知メールに問い合わせNoを表示させたいのですができますか？", answer: "フォーム編集画面より、フィールドに変数`{$inquiry_bn_id}`を記入すると、メールに問い合わせNoを表示することができます。" }
+]} />
+
+フォーム編集画面より、下記フィールドに変数`{$inquiry_bn_id}`を記入すると、メールに問い合わせNoを表示できます。
+
+- 「お礼メール送信」の「タイトル」フィールド
+- 「お礼メール送信」の「内容」フィールド
+- 「配信先メールアドレス」の「タイトル」フィールド
+
+![fetched from Gyazo](https://t.gyazo.com/teams/diverta/db34a50d040439c06f971f8468f79ddc.png)
+## 関連ドキュメント
+- [問い合わせのお礼メールに、お客様が入力した内容を転載することはできますか？](/ja/docs/faq/how-do-i-include-inquiry-details-in-the-thankyou-email/)
+- [問い合わせのお礼メールに、ログインユーザーの情報を転載することはできますか？](/ja/docs/faq/how-do-i-include-user-details-in-the-thankyou-email/)
+- [問い合わせのお礼メールに、コンテンツの情報を紐づけできますか？](/ja/docs/faq/how-do-i-include-content-details-in-the-thankyou-email/)
+- [メッセージひな形に利用できる変数一覧](/ja/docs/reference/mail-variables/#inquiryinquiry_contact_simple/)
+- [お礼メールをカスタマイズできますか？](/ja/docs/faq/can-i-customize-my-thank-you-e-mail/)
+- [フォーム毎に管理者宛通知メールの内容を変えることはできますか？](/ja/docs/faq/how-can-i-change-the-content-of-the-notification-e-mail-for-each-form/)
+- [フォーム項目の選択肢によって管理者宛通知の宛先を変えることはできますか？](/ja/docs/faq/how-can-i-change-the-destination-of-the-email-recipients-depending-on-the-item-choices/)

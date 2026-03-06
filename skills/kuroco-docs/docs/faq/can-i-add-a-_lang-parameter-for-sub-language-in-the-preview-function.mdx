@@ -1,0 +1,24 @@
+---
+title: プレビュー機能で副言語の場合に_langのパラメータを付与できますか?
+description: コンテンツ定義編集の「プレビューの対象とするページのURL」の項目で、?_lang={$smarty.request._doc_lang}のようにパラメータを追加してURLを設定してください。 
+category: howto
+---
+
+import StructuredDataFaqs from '@site/src/components/StructuredDataFaqs';
+
+<StructuredDataFaqs faqs={[
+    { question: "プレビュー機能で副言語の場合に_langのパラメータを付与できますか?", answer: "コンテンツ定義編集の「プレビューの対象とするページのURL」の項目で、?_lang={$smarty.request._doc_lang}のようにパラメータを追加してURLを設定してください。 " }
+]} />
+
+[コンテンツ定義編集](/ja/docs/management/content-structure-topics-group/#項目説明-1)の「プレビューの対象とするページのURL」の項目で、
+`/?_lang={$smarty.request._doc_lang}`
+のようにパラメータを追加したURLを設定してください。  
+
+副言語の編集ページからプレビューURLを呼び出した場合に`_lang`のパラメータが付与されます。  
+
+## 設定箇所
+[コンテンツ定義編集](/ja/docs/management/content-structure-topics-group/#項目説明-1)の「プレビューの対象とするページのURL」  
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/b9c8a2d743ec03a6f669a701ddc238c2.png)
+
+## URLの表示
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/b0db27fc00366a96741183993fcedf38.png)

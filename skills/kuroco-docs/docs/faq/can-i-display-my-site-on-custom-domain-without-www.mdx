@@ -1,0 +1,46 @@
+---
+title: 独自ドメインでwwwなしでもサイト表示できますか？
+description: Kuroco管理画面でリダイレクトドメインの設定をすると、設定したドメインからフロントエンドドメインへのリダイレクトが可能です。
+category: system
+---
+
+import StructuredDataFaqs from '@site/src/components/StructuredDataFaqs';
+
+<StructuredDataFaqs faqs={[
+    { question: "独自ドメインでwwwなしでもサイト表示できますか？", answer: "Kuroco管理画面でリダイレクトドメインの設定をすると、設定したドメインからフロントエンドドメインへのリダイレクトが可能です。" }
+]} />
+
+Kuroco管理画面でリダイレクトドメインの設定をすると、設定したドメインからフロントエンドドメインへのリダイレクトが可能です。
+
+## 設定方法
+[環境設定]->[[独自ドメイン/TLS証明書](/ja/docs/management/custom-domain-tls-certificate/)] にアクセスします。  
+
+リダイレクトドメインにリダイレクト元のドメインを入力して[追加する]をクリックします。  
+
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/f474d05ba73da2a52337a26004afc449.jpg)
+
+ドメイン所有権の確認と、ドメインを利用する為のDNSレコードが表示されるので、DNSの設定します。 
+
+:::tip
+DNSレコードの反映及び、TLS証明書のCDNへの反映は時間がかかります。反映されない場合は少し時間をおいてから[リロードする]をクリックしてください。
+:::
+
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/efa23f5eb631483d601e56fd2636ac59.png)
+
+表示がOKになったら設定は完了です。  
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/5900ff6edc566f938ed969df142dffa4.png)
+
+## リダイレクトの仕様
+- リダイレクトは301リダイレクトになります。
+- 同じディレクトリ構成へのリダイレクトになります。  
+  例：`https://example.com/news/` → `https://www.example.com/news/`
+- `http://`でアクセスした場合でも自動で`https://`にリダイレクトします。  
+  例：`http://example.com/` → `https://example.com/` → `https://www.example.com/`
+
+:::tip
+リダイレクトドメインに設定できるのは1ドメインのみで、wwwなしからwwwへリダイレクトするといった用途を想定しています。  
+複数のリダイレクトを実施したい場合は[サポート](/ja/docs/about/support/)にご相談ください。
+:::
+
+## 関連ドキュメント
+- [KurocoFrontで独自ドメインを利用する手順](/ja/docs/tutorials/using-a-custom-domain-name-on-kurocofront/)

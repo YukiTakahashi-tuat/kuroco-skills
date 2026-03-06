@@ -1,0 +1,25 @@
+---
+title: 管理画面の操作ログは確認できますか？
+description: オペレーション -> ログ管理 -> 管理画面ログで、ログの確認が可能です。
+category: security
+---
+
+import StructuredDataFaqs from '@site/src/components/StructuredDataFaqs';
+
+<StructuredDataFaqs faqs={[
+    { question: "管理画面の操作ログは確認できますか？", answer: "オペレーション -> ログ管理 -> 管理画面ログで、ログの確認が可能です。" }
+]} />
+
+[オペレーション] -> [ログ管理] -> [管理画面ログ]で、ログの確認が可能です。
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/45dcf0aafb45f115ae41d952a290a940.png)
+## 画面の見方について
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/ddc79c7ba3d4273e38d8b0c847e79b10.png)
+- 日付毎に確認できます。
+- テーブルを横にスクロールするとログインユーザーの情報なども確認できます。
+- 更新時に表示されるメッセージも記録されます。
+- セキュリティの観点もあり、ログには、更新内容の詳細は記録しておりません。
+- message3(HTTPメソッド)がPOSTとなっているところで、操作としては更新がされていることが多いです。
+- 「詳細検索」で絞り込み条件を作成して検索できます。
+
+![Image (fetched from Gyazo)](https://t.gyazo.com/teams/diverta/bd5f00c6347968fab0a3b3229ab1d765.png)
+詳細な画面の見方は[管理画面マニュアル 管理画面ログ](/ja/docs/management/admin-log-list/)をご確認ください。

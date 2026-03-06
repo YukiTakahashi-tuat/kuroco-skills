@@ -1,0 +1,28 @@
+---
+title: APIによるコンテンツの追加/更新時に関連情報をslugで指定できますか
+description: profile APIは会員制サイトでログインしているかどうかのチェックをするのに利用できるAPIとなっております
+category: howto
+---
+
+import StructuredDataFaqs from '@site/src/components/StructuredDataFaqs';
+
+<StructuredDataFaqs faqs={[
+    { question: "APIによるコンテンツの追加/更新時に関連情報をslugで指定できますか", answer: "profile 可能です。コンテンツの関連情報選択はmodule_idをslugで指定したリクエストに対応しています。" }
+]} />
+
+可能です。コンテンツの関連情報選択は`module_id`をslugで指定したリクエストに対応しています。  
+以下の形式でリクエストを送ってください。
+
+- GETのレスポンスと同じ形式
+```json
+"ext_1": {
+  "module_id": "slug",
+  "module_type": "topics"
+}
+```
+
+- 短縮記法
+```
+"ext_1": "slug"
+```
+

@@ -1,0 +1,35 @@
+---
+title: 閲覧権限のないファイルへアクセスした場合に任意のページにリダイレクトさせることはできますか？
+description: 定数の設定で対応可能です。「LOGIN_URL_FOR_ LTD」をセットして、値にリダイレクト先のURLを入力してください。
+category: howto
+---
+
+import StructuredDataFaqs from '@site/src/components/StructuredDataFaqs';
+
+<StructuredDataFaqs faqs={[
+    { question: "閲覧権限のないファイルへアクセスした場合に任意のページにリダイレクトさせることはできますか？", answer: "定数の設定で対応可能です。「LOGIN_URL_FOR_ LTD」をセットして、値にリダイレクト先のURLを入力してください。" }
+]} />
+
+[定数](/ja/docs/management/constants/)の設定で対応可能です。
+「LOGIN_URL_FOR_LTD」をセットして、値にリダイレクト先のURLを入力してください。    
+
+## 設定箇所
+[環境設定]->[定数]で[追加]をクリックします。  
+
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/7cb44cbf691ccc363c9527568bddf65b.png)
+## 設定値
+以下の値を設定します。  
+- 名前：LOGIN_URL_FOR_LTD
+- 値：リダイレクト先のURL
+
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/22c391492987fa7ecca5ab6ba5be4bd3.png)
+
+設定が完了すると、閲覧権限が無いファイルへアクセスした際、NotFoundの代わりに指定したURLへリダイレクトします。  
+また、その際クエリパラメータとして、リダイレクト元のURLが付与されます。  
+
+## 例
+リダイレクト元URL：  
+`https://example.g.kuroco-img.app/files/ltd/test/test_file.pdf`
+
+リダイレクト先URL：  
+`https://www.diverta.co.jp/?return_url=https%3A%2F%2Fexample.g.kuroco-img.app%2Ffiles%2Fltd%2Ftest%2Ftest_file.pdf`

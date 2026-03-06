@@ -1,0 +1,256 @@
+# Kuroco APIセキュリティ設定 詳細リファレンス
+
+このドキュメントは `api-integration` スキルのセキュリティセクションの補足資料です。
+Kuroco公式ドキュメントから抽出・整理した情報に基づいています。
+
+---
+
+## 1. 認証方式の詳細
+
+管理画面: [API] → [セキュリティ] で設定します。
+
+### 選択肢一覧
+
+| 認証方式 | 用途 | 特徴 |
+|---------|------|------|
+| なし | 開発・テスト用 | トークンなしでアクセス可能。本番環境では非推奨 |
+| 静的アクセストークン（StaticToken） | サーバー間通信、公開API | 固定トークン。流出リスクがあるため更新運用を想定すること |
+| 動的アクセストークン（DynamicToken） | ログイン必須サイト | JWT。ログイン毎にワンタイムトークンを動的生成 |
+| Cookie | ログイン必須Webサイト | セッションベース。サードパーティCookie規制への対応が必要 |
+
+### 動的アクセストークンの前提条件
+
+- ユーザーが1人以上登録されていること
+- 必須エンドポイントの作成:
+  - `Login(v1)::login_challenge` (ログイン)
+  - `Login(v1)::token` (トークン取得)
+- フロントエンドでのトークンマネジメント実装
+- **注意**: トークン認証APIが複数ある場合、各API間で認証状態は**共有されない**
+
+### Cookie認証の前提条件
+
+- ユーザーが1人以上登録されていること
+- 必須エンドポイント: `Login(v1)::login_challenge`
+- フロントとKurocoのドメインを合わせる必要がある（ファーストパーティCookie化）
+- **注意**: Cookie認証APIが複数ある場合、各API間で認証状態が**共有される**
+
+### リクエストヘッダーの指定
+
+```
+# 静的トークン / 動的トークン共通
+X-RCMS-API-ACCESS-TOKEN: {トークン値}
+```
+
+---
+
+## 2. IPアドレス制限
+
+管理画面: [API] → [セキュリティ] → [IPアドレス制限]
+
+指定されたIPアドレスからのアクセスのみ許可する機能です。
+
+### 指定形式
+
+| 形式 | 例 | 説明 |
+|------|-----|------|
+| 個別IP | `192.0.2.1` | 単一IPアドレス |
+| CIDR | `192.0.2.0/24` | サブネット単位（この例では192.0.2.0〜192.0.2.255） |
+| 範囲指定 | `192.0.2.1-192.0.2.2` | ハイフンによるIP範囲指定 |
+
+### IPアドレスグループ（IPSETS）
+
+複数のIPアドレスをまとめて管理するには、定数機能を利用します。
+
+1. 管理画面: [環境設定] → [定数] で `IPSETS_*` の名前で定数を作成
+2. 改行区切りでIPアドレスを入力（`#コメント` 形式でメモ可）
+3. IPアドレス制限欄に `[[IPSETS_*]]` と入力して参照
+
+```
+# 定数設定例（名前: IPSETS_OFFICE）
+192.0.2.1       #東京オフィス
+192.0.2.10      #大阪オフィス
+10.0.0.0/8      #VPN
+```
+
+### 参考ドキュメント
+- `../../kuroco-docs/docs/management/api-security.md` - IPアドレス制限の設定画面
+- `../../kuroco-docs/docs/faq/is-it-possible-to-set-multiple-ip-addresses-at-once.mdx` - IPSETS機能
+
+---
+
+## 3. APIリクエスト制限（エンドポイント単位）
+
+管理画面: [API] → エンドポイント設定 → [APIリクエスト制限]
+
+| 制限タイプ | 説明 |
+|----------|------|
+| None | 制限なし。認証不要のエンドポイント向け |
+| GroupAuth | ログインユーザーの**グループ権限**をチェックし、合致した場合のみリクエストを許可 |
+| MemberCustomSearchAuth | ログインユーザーが**カスタムメンバーフィルター**の検索条件に合致する場合のみリクエストを許可 |
+
+### GroupAuth
+- メンバーが所属するグループに基づいてアクセス制御
+- グループ設定: 管理画面 → [メンバー管理] → [グループ]
+
+### MemberCustomSearchAuth
+- カスタムメンバーフィルターで定義した複合条件でアクセス制御
+- 条件例: 登録日、グループ、都道府県、カスタム項目など
+- フィルター設定: 管理画面 → [メンバー管理] → [カスタムメンバーフィルター]
+- フィルターの「権限設定への利用」を有効にする必要がある
+
+### 参考ドキュメント
+- `../../kuroco-docs/docs/reference/endpoint-settings.md` - APIリクエスト制限の項目説明
+- `../../kuroco-docs/docs/tutorials/using-custom-member-filters.md` - カスタムメンバーフィルターの使い方
+
+---
+
+## 4. 閲覧制限の優先順序
+
+コンテンツを返すAPIでは、以下の順序で閲覧制限が評価されます（上位が優先）:
+
+1. **API → セキュリティ → IPアドレス制限** (API全体)
+2. **API → エンドポイント設定 → APIリクエスト制限** (エンドポイント単位)
+3. **コンテンツ定義 → APIリクエスト制限** (コンテンツ定義単位)
+4. **コンテンツカテゴリ → APIリクエスト制限** (カテゴリ単位)
+5. **個別コンテンツ → APIリクエスト制限** (コンテンツ単位)
+
+上位レベルで拒否されると、下位レベルの設定に関わらずアクセスは拒否されます。
+
+### 参考ドキュメント
+- `../../kuroco-docs/docs/faq/in-what-order-are-viewing-restrictions-applied.mdx`
+
+---
+
+## 5. CORS設定
+
+管理画面: [API] → [セキュリティ] → [CORS]
+
+| 項目 | 対応ヘッダー | 説明 | 設定例 |
+|------|------------|------|--------|
+| CORS_ALLOW_ORIGINS | Access-Control-Allow-Origin | 許可するオリジン（複数設定可） | `http://localhost:3000`, `https://your-site.com` |
+| CORS_ALLOW_METHODS | Access-Control-Allow-Methods | 許可するHTTPメソッド | `GET`, `POST`, `OPTIONS` |
+| CORS_ALLOW_HEADERS | Access-Control-Allow-Headers | 許可するリクエストヘッダー | `*` |
+| CORS_MAX_AGE | Access-Control-Max-Age | プリフライトのキャッシュ秒数 | `600` |
+| CORS_ALLOW_CREDENTIALS | Access-Control-Allow-Credentials | Cookie送信の許可 | `true` |
+
+### 重要な注意点
+
+- **ワイルドカード(`*`)をORIGINSに使用しないこと**: CSRF攻撃への防御効果がなくなる
+- CORS設定はContent-Security-Policyの`frame-ancestors`にも反映される
+- CORS変更後の反映遅延: `CORS_MAX_AGE`で指定された秒数だけブラウザにキャッシュされる。即時反映するにはブラウザキャッシュクリアまたは`CORS_MAX_AGE`を`0`に設定
+- Cookie認証では`CORS_ALLOW_CREDENTIALS`を有効にし、フロントエンドで`credentials: 'include'`を指定
+
+### CSRF対策との関係
+
+KurocoではCORS + `Content-Type: application/json` の組み合わせにより、モダンブラウザにおけるCSRF攻撃を防御:
+1. `Content-Type: application/json` はブラウザのプリフライトリクエストを発生させる
+2. プリフライトでCORS設定がチェックされ、未許可オリジンはブロック
+3. HTMLフォームでは `application/json` を送信できないため、攻撃者はバイパス不可
+
+### 参考ドキュメント
+- `../../kuroco-docs/docs/management/api-list.md` - CORS設定テーブル
+- `../../kuroco-docs/docs/faq/cors-and-content-type-prevent-csrf-attacks.mdx` - CSRF対策の詳細
+- `../../kuroco-docs/docs/faq/i-changed-cors-but-it-is-not-reflected.mdx` - CORS変更の反映遅延
+
+---
+
+## 6. 後処理によるレスポンス制限
+
+管理画面: [API] → エンドポイント一覧 → [後処理]
+
+APIのレスポンスから不要なフィールドを除外し、公開情報を制限する機能です。
+
+### 出力許可リスト（ホワイトリスト）
+
+指定したフィールドのみレスポンスに含めるフィルター:
+
+```
+# 設定例: list内のsubjectとcontents、pageInfoのみ返す
+list.subject
+list.contents
+pageInfo
+```
+
+- ネストはドット(`.`)区切りで指定
+- 配列のインデックス指定は不要（自動処理）
+- パフォーマンス向上のため、カスタム処理の前に配置することを推奨
+
+### 出力変換リスト
+
+フィールドの削除・名称変更・変換関数の適用:
+- 利用可能関数: Truncate, Trim, Strtotime, Date Format, Uppercase, Lowercase, Sprintf, Nl2br, FileSize, ImageSize
+
+### カスタム処理
+
+Smartyテンプレートでのカスタムロジック適用（`$json` → `$processed_json`）
+
+### 参考ドキュメント
+- `../../kuroco-docs/docs/management/api-postprocessing.md` - 後処理の設定画面
+- `../../kuroco-docs/docs/reference/post-processing.md` - 後処理の詳細リファレンス
+
+---
+
+## 7. プラットフォームセキュリティ
+
+Kurocoプラットフォーム自体が提供するセキュリティ機能:
+
+### API
+| 機能 | 説明 |
+|------|------|
+| HTTPS | 全通信を暗号化 |
+| TLS証明書 | SSL/TLS証明書の自動管理 |
+| WAF | Webアプリケーションファイアウォール |
+| CDN | コンテンツ配信ネットワーク |
+| DDoS対策 | 分散型サービス拒否攻撃への対策 |
+| Fastly DDoS Protection | オプションで高度なDDoS保護 |
+| アクセスログ/監査ログ | リクエストの記録・追跡 |
+| SAML/OAuth連携 | 外部IdP経由のログイン |
+| クライアント証明書 | オプションでのmTLS認証 |
+
+### データセンター
+- Google Cloud Platform（東京/EU/USリージョン選択可）
+- プライベートクラウド版も対応
+
+### セキュリティ認証
+- ISMS (ISO/IEC 27001:2022)
+- ISMSクラウド (ISO/IEC 27017:2015)
+- プライバシーマーク
+- Assuredセキュリティ評価: **96.6/100**（全体上位5%）
+
+### 脆弱性診断
+- コンテナ更新毎の脆弱性スキャン（ほぼ毎日）
+- VADDY連携による自動脆弱性診断（管理画面から申込可）
+
+### 参考ドキュメント
+- `../../kuroco-docs/docs/about/security.md` - セキュリティ概要
+
+---
+
+## 8. 403 Forbiddenエラーのトラブルシューティング
+
+APIから403エラーが返される場合のチェックリスト:
+
+1. **IP制限の確認**: API → セキュリティ → IPアドレス制限にアクセス元IPが含まれているか
+2. **エンドポイントの認証要件**: Topics::insertなど、一部エンドポイントはログイン状態が前提
+3. **APIリクエスト制限**: GroupAuthまたはMemberCustomSearchAuthで拒否されていないか
+4. **コンテンツ定義の制限**: コンテンツ定義レベルでの閲覧制限を確認
+5. **CORS設定**: フロントエンドのオリジンが`CORS_ALLOW_ORIGINS`に登録されているか
+
+### ログイン必須エンドポイントの回避策
+
+セキュリティ上ログイン必須のエンドポイントをパブリックに使用したい場合:
+- **api_internal プラグイン**: カスタム処理で `member_id` を指定してリクエスト
+- **前処理でのログイン注入**: `{login member_id=1 overwrite=false}` をエンドポイントの前処理に設定
+
+### 参考ドキュメント
+- `../../kuroco-docs/docs/faq/the-api-returns-403-forbidden-even-though-no-restrictions-are-applied.mdx`
+
+---
+
+## 9. 管理APIによる設定変更
+
+APIのセキュリティ設定（CORS、IP制限、認証方式など）は管理画面だけでなく、**管理API（admin_api）**経由でも操作可能です。
+
+- `/kuroco-admin-api` スキルで管理APIをCLI経由で実行できます
+- `discover` モードでAPIセキュリティ関連のモデル・メソッドを探索可能
+- CI/CDパイプラインでの環境構築自動化などに活用できます
