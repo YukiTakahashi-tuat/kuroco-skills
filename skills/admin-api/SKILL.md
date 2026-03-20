@@ -1,5 +1,9 @@
 ---
 name: kuroco-admin-api
+metadata:
+  author: Diverta inc.
+  version: "2.0.0"
+  lastUpdated: "2026-03-04"
 description: >
   Kuroco管理API（admin_api）をCLI（kuroco-admin）で操作するスキル。
   Bashツールからコマンド一発でAPI実行・探索・スキーマ取得が可能。

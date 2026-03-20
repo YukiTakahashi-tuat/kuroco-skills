@@ -6,7 +6,7 @@
 #   1. SKILL.md frontmatter contains name: and description:
 #   2. references/ links in SKILL.md point to existing files
 #   3. javascript_tool code examples use async IIFE (no bare top-level await)
-#   4. metadata.json exists with required fields
+#   4. SKILL.md frontmatter metadata contains required fields (author, version, lastUpdated)
 #
 # Usage: bash scripts/validate.sh
 # Exit code: 0 = all pass, 1 = errors found
@@ -185,41 +185,53 @@ check_javascript_tool_await() {
 }
 
 # ---------------------------------------------------------------------------
-# Check 4: metadata.json validation
+# Check 4: metadata fields in SKILL.md frontmatter
 # ---------------------------------------------------------------------------
 check_metadata() {
-  header "Check 4: metadata.json"
+  header "Check 4: frontmatter metadata fields"
 
   for skill_dir in "$SKILLS_DIR"/*/; do
     local skill_name
     skill_name="$(basename "$skill_dir")"
-    local metadata="$skill_dir/metadata.json"
+    local skill_md="$skill_dir/SKILL.md"
 
-    if [ ! -f "$metadata" ]; then
-      error "$skill_name: metadata.json not found"
-      continue
+    if [ ! -f "$skill_md" ]; then
+      continue  # already reported in check_frontmatter
     fi
 
-    # Validate required fields exist using grep on the JSON
+    # Extract frontmatter (between first two --- lines)
+    local frontmatter
+    frontmatter="$(awk '/^---$/{if(++n==2) exit} n==1' "$skill_md")"
+
+    if [ -z "$frontmatter" ]; then
+      continue  # already reported in check_frontmatter
+    fi
+
+    # Check for metadata block with required sub-fields
     local has_error=false
 
-    if ! grep -q '"version"' "$metadata"; then
-      error "$skill_name: metadata.json missing 'version' field"
+    if ! echo "$frontmatter" | grep -q '^metadata:'; then
+      error "$skill_name: frontmatter missing 'metadata:' block"
       has_error=true
-    fi
+    else
+      if ! echo "$frontmatter" | grep -q '^\s*version:'; then
+        error "$skill_name: frontmatter metadata missing 'version' field"
+        has_error=true
+      fi
 
-    if ! grep -q '"author"' "$metadata"; then
-      error "$skill_name: metadata.json missing 'author' field"
-      has_error=true
-    fi
+      if ! echo "$frontmatter" | grep -q '^\s*author:'; then
+        error "$skill_name: frontmatter metadata missing 'author' field"
+        has_error=true
+      fi
 
-    if ! grep -q '"lastUpdated"' "$metadata"; then
-      error "$skill_name: metadata.json missing 'lastUpdated' field"
-      has_error=true
+      if ! echo "$frontmatter" | grep -q '^\s*lastUpdated:'; then
+        error "$skill_name: frontmatter metadata missing 'lastUpdated' field"
+        has_error=true
+      fi
     fi
 
     if [ "$has_error" = false ]; then
-      green "  PASS: $skill_name metadata.json OK"
+      green "  PASS: $skill_name frontmatter metadata OK"
     fi
   done
 }
