@@ -1,0 +1,27 @@
+---
+title: フォームのデフォルトのステータスを変更できますか？
+description: デフォルトでは0のステータスが設定されます。変更したい場合はInquiryMessage::sendのassign_statusのパラメータを設定してください。
+category: howto
+---
+
+import StructuredDataFaqs from '@site/src/components/StructuredDataFaqs';
+
+<StructuredDataFaqs faqs={[
+    { question: "フォームのデフォルトのステータスを変更できますか？", answer: "デフォルトでは0のステータスが設定されます。変更したい場合はInquiryMessage::sendのassign_statusのパラメータを設定してください。" }
+]} />
+
+デフォルトでは0のステータスが設定されます。  
+変更したい場合は`InquiryMessage::send`のエンドポイントで`assign_status`のパラメータを設定してください。
+
+## 設定方法
+
+`InquiryMessage::send`のエンドポイント設定で、`assign_status`のパラメータに任意のステータス値を設定します。  
+設定したステータスで回答が登録されるようになります。
+
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/ea117ff497fac91dce7230d0c6f2a974.png)
+
+なお、`assign_status`はクエリパラメータでの指定はできません。  
+条件によってデフォルトのステータスを分けたい場合は、`assign_status`の値が異なる複数の`InquiryMessage::send`のエンドポイントを準備しておき、カスタム処理でフォームの登録に利用するエンドポイントを使い分けるような実装方法になります。
+
+## 関連ドキュメント
+- [エンドポイントパラメータ一覧](/ja/docs/reference/endpoint-parameters/)

@@ -18,10 +18,9 @@ SendGridと契約・接続していてもKurocoのメール送信の料金は引
 
 ## SendGridの設定
 ### 1. アカウントを作成する 
-[SendGrid](https://sendgrid.kke.co.jp/plan/)のプランを確認し、「無料でアカウントを作成」をクリックしアカウントの作成をお願いいたします。
+[SendGrid](https://sendgrid.kke.co.jp/plan/)のプランを確認し、アカウントの作成をお願いいたします。
 ![Image (fetched from Gyazo)](https://t.gyazo.com/teams/diverta/b1a48b08225521ce6100181e24b9683f.png)
 :::caution
-海外から上記ページにアクセスし、「無料でアカウントを作成」をクリックすると403エラー画面が表示されます。<br/>
 海外からSendGridを利用する場合、 `https://signup.sendgrid.com/` にアクセスしてアカウント作成をお願いします。
 :::
 

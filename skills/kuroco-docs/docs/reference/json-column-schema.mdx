@@ -187,7 +187,7 @@ Kurocoで使用するJSONスキーマの構文は、https://json-schema.org/unde
       "title": "サイドバーコンテンツ",
       "description": "サイドバーに表示する内容",
       "format": "html",
-      "format_options": { "height": 300 }
+      "format_options": { "height": "300px" }
     }
   }
 }
@@ -477,7 +477,7 @@ Kurocoで使用するJSONスキーマの構文は、https://json-schema.org/unde
             "title": "商品説明",
             "description": "このバリエーションの詳細説明",
             "format": "html",
-            "format_options": { "height": 300 }
+            "format_options": { "height": "300px" }
           },
           "stock": {
             "type": "integer",
@@ -538,6 +538,58 @@ Kurocoで使用するJSONスキーマの構文は、https://json-schema.org/unde
 - `array` + `items.enum` - 複数選択セレクトボックス
 - `array` + `items.type: "object"` - 繰り返しカードUI
 - `object` - JSON形式テキストエリア
+
+### WYSIWYGエディタオプション (format_options)
+
+`format: "html"`を使用する場合、`format_options`でCKEditorの動作をカスタマイズできます。以下のオプションが利用可能です：
+
+| オプション | 説明 | 例 |
+|-----------|------|-----|
+| `height` | エディタの高さ | `"height": "300px"` |
+| `width` | エディタの幅 | `"width": "800px"` |
+| `toolbar` | ツールバーのプリセット。`"basic"`を指定すると簡易ツールバー（太字、斜体、リスト、リンクのみ）になります | `"toolbar": "basic"` |
+| `use_markdown` | `"1"`を指定するとMarkdownモードになります | `"use_markdown": "1"` |
+| `subscript` | 下付き・上付き文字ボタンを追加 | `"subscript": true` |
+| `strikethrough`<VersionLabel version="BETA" /> | 取り消し線ボタンをツールバーに追加 | `"strikethrough": true` |
+| `removePlugins` | 削除するプラグイン（カンマ区切り） | `"removePlugins": "insertImage,mediaEmbed"` |
+| `use_font_size_px` | フォントサイズをピクセル単位で選択可能にする | `"use_font_size_px": true` |
+| `largeColorPalette` | `"true"`を指定すると拡張カラーパレットを使用 | `"largeColorPalette": "true"` |
+| `customColors` | カスタムカラー（カンマ区切りの16進数値） | `"customColors": "#ff0000,#00ff00,#0000ff"` |
+| `use_magicline` | MagicLine機能を有効化（要素間に挿入ポイントを表示） | `"use_magicline": true` |
+| `custom_css` | カスタムCSSファイルのパス | `"custom_css": "/path/to/custom.css"` |
+| `resource` | ファイルアップロード先のリソースパス | `"resource": "/files/user/"` |
+
+#### 例: カスタムオプション付きWYSIWYG
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "content": {
+      "type": "string",
+      "title": "記事本文",
+      "format": "html",
+      "format_options": {
+        "height": 400,
+        "customColors": "#2c7be5,#00d97e,#e63757",
+        "use_magicline": true
+      }
+    },
+    "sidebar": {
+      "type": "string",
+      "title": "サイドバーコンテンツ",
+      "description": "サイドバー用の簡易エディタ",
+      "format": "html",
+      "format_options": {
+        "height": 200,
+        "toolbar": "basic"
+      }
+    }
+  }
+}
+```
+
+---
 
 ### デフォルト値の決定
 1. `default`が設定されている → その値を使用

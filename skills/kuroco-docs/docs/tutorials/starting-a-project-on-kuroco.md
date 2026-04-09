@@ -189,7 +189,7 @@ Kurocoは外部サービスとの連携も可能です。外部サービスと�
 
 ### SendGridの設定(メールの送信元として利用するメールアドレス)
 問い合わせなど、Webサイトの送信（From）で利用するメールアドレスを独自ドメインにする場合には、SendGridの設定が必要です。  
-SendGridの無料アカウントで設定可能ですので、SendGridのアカウントを取得し設定をお願いします。  
+SendGridのアカウントを取得し設定をお願いします。  
 ※ メールアドレスドメインが  `@kuroco-mail.app ` で良い場合は、SendGridの設定は不要です。
 
 参考: [SendGrid連携方法](/ja/docs/tutorials/how-to-link-sendgrid/)

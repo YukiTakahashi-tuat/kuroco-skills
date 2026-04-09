@@ -108,7 +108,7 @@ HTTP Post URLはKuroco管理画面に表示されています。
 - [メールログ](/ja/docs/management/mail-log-list/)
 - [メールが送信できない場合の確認方法を教えてください。](/ja/docs/faq/how-do-i-fix-email-delivery-failure/)
 
-また、SendGridのフリープランで独自ドメインのメールを使用している場合、メール送信数がプランの上限通数を上回っていないかご確認ください。
+また、SendGridで独自ドメインのメールを使用している場合、メール送信数がプランの上限通数を上回っていないかご確認ください。
 
 ## それでも解決しない場合は
 それでも解決しない場合は[サポート](/ja/docs/about/support/)にお気兼ねなくお問い合わせ下さい。  

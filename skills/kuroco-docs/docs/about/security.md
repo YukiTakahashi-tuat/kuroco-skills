@@ -59,17 +59,18 @@ Kurocoではクラウドネイティブに構築されておりセキュリテ�
 ※KurocoFilesの他にGoogle Cloud StorageやAmazon S3を利用したユーザー認証ベースのファイルのアクセス制限などが可能です。
 
 ## データセンタ
-パブリッククラウド版の利用開始時にどのデータセンタを利用するか選択できます。
+パブリックSaaS版の利用開始時にどのデータセンタを利用するか選択できます。
 - Google Cloud Platform 東京リージョン
 - Google Cloud Platform EUリージョン
 - Google Cloud Platform USリージョン
 
-プライベートクラウド版の場合は、お客様の要件に合わせて構築可能です。
+プライベートSaaS版の場合は、お客様の要件に合わせて構築可能です。
 
 ## 運営会社(株式会社ディバータ)
 - ISMS (ISO/IEC 27001:2022 / JIS Q 27001:2023)　登録番号IA21261　[登録証](https://www.diverta.co.jp/files/user/eqa_isms_27001_20250530.pdf)
 - ISMSクラウド (ISO/IEC27017:2015/JISQ27017:2016)　登録番号S0912　[登録証](https://www.diverta.co.jp/files/user/eqa_isms_27017_20250530.pdf)
 - プライバシーマーク　登録番号第21000371号　[登録証](https://www.diverta.co.jp/files/user/pmark_21000371_2025.pdf)
+- [生成AI活用ポリシー](https://www.diverta.co.jp/ai-policy/)
 
 ## 脆弱性診断
 - 毎回のコンテナ更新時にコンテナに対する脆弱性スキャンの実施（ほぼ毎日実施）

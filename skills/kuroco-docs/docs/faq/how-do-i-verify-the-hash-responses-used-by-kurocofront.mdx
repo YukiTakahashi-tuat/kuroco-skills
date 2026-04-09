@@ -11,10 +11,22 @@ import StructuredDataFaqs from '@site/src/components/StructuredDataFaqs';
 ]} />
 
 HARファイルやDeveloper toolsでHTTPレスポンスを確認します。  
+KurocoFrontでは、レスポンスヘッダーにデプロイ情報が含まれています。
+
+### レスポンスヘッダー一覧
+
+| ヘッダー名 | 説明 |
+| --- | --- |
+| x-rcms-hash | GitHubのコミットハッシュ |
+| x-rcms-deploy | Kurocoのデプロイごとに付与されるハッシュ |
+| x-rcms-domain | KurocoFrontのドメイン名 |
+
 以下のように「x-rcms-hash」に表示されている文字列が、利用されているハッシュの最初の7文字です。
 ![Image (fetched from Gyazo)](https://t.gyazo.com/teams/diverta/5f87738a9fd9b0bfa2999ec8b88ef4d4.png)
 ### 例
-x-rcms-hash が 51632bf の場合は、GitHubで51632bfのハッシュ値を探してみてください。表示されているページはそのコミットを利用したものになっています。
+`x-rcms-hash` が 51632bf の場合は、GitHubで51632bfのハッシュ値を探してみてください。表示されているページはそのコミットを利用したものになっています。
+
+`x-rcms-deploy` の値はKurocoのデプロイごとに付与されるハッシュです。この値が変わっている場合、新しいデプロイが反映されていることを確認できます。
 
 :::info
 HARファイルの生成方法は下記リンクをご参照ください。  

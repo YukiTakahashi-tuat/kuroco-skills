@@ -8,7 +8,7 @@ Firebaseと連携することで、Kurocoからアップロードした画像や
 
 ## Firebaseのプロジェクト作成
 [Firebase公式サイト](https://firebase.google.com/)より、Firebaseのプロジェクトを作成します。  
-テスト開発は無料のSparkプランで対応が可能となりますので、本チュートリアルではSparkプランを利用します。必要に応じて有料プランに変更してください。
+Cloud Storage for Firebaseを利用するには、請求先アカウントの設定およびBlazeプラン（従量課金制）への変更が必要です。本チュートリアルではBlazeプランを利用します。
 
 :::info
 [Firebase料金プラン](https://firebase.google.com/pricing)
@@ -43,16 +43,29 @@ Googleアナリティクスの有効/無効を設定します。
 
 以上でFirebaseプロジェクトが完成します。
 
+### 6. Blazeプランにアップグレードする
+Cloud Storage for Firebaseを利用するには、Blazeプラン（従量課金制）へのアップグレードが必要です。  
+Firebaseコンソール左下の[アップグレード]をクリックし、画面の指示に従って請求先アカウントの設定とBlazeプランへの変更を行います。
+
+:::caution
+2026年2月3日以降、SparkプランではCloud Storageが利用できなくなりました。Blazeプランでも無料枠の範囲内であれば料金は発生しません。  
+詳細: [Cloud Storage for Firebaseの変更に関するFAQ](https://firebase.google.com/docs/storage/faqs-storage-changes-announced-sept-2024)
+:::
+
+:::tip
+Blazeプランへのアップグレード時に予算アラートを設定することを推奨します。
+:::
+
 ## Firebaseの設定・Credentialsの取得
 
 ここからはFirebaseの管理画面にて作業します。
 
-### 6. [プロジェクトの設定]にアクセスする
+### 7. [プロジェクトの設定]にアクセスする
 Firebaseのダッシュボードの歯車マークから、「プロジェクトを設定」をクリックします。
 
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/c1c11f5b83a3cb83de90a6ddeaece0f8.jpg)
 
-### 7. 秘密鍵のダウンロードをする
+### 8. 秘密鍵のダウンロードをする
 [サービスアカウント]のタブを開き、[新しい秘密鍵の生成]をクリックします。  
 
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/1345caeac70910faf0b1f5c6fee0a772.png)
@@ -66,7 +79,7 @@ Firebaseのダッシュボードの歯車マークから、「プロジェクト
 
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/003bc04a79c820aa19063a9e208608b7.png)
 
-### 8. Firebaseのストレージの利用開始設定をする
+### 9. Firebaseのストレージの利用開始設定をする
 
 サイドメニューの[構築] -> [storage]をクリックし、Storageの画面で[始める]をクリックします。
 
@@ -79,7 +92,7 @@ Firebaseのダッシュボードの歯車マークから、「プロジェクト
 Cloud Storage のロケーションは「asia-northeast1」または「asia-northeast2」を選択し、[完了]をクリックします。  
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/05782cded7ebb2e84b79dee77f67c3ac.png)
 
-### 9. Firebaseのアプリ追加設定をする
+### 10. Firebaseのアプリ追加設定をする
 サイドメニューの[プロジェクトの概要]からプロジェクトホーム画面に戻り、WEBタイプアプリ[< / >]をクリックします。  
 
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/73a2dc2fd699aa5dfd04852c2c491328.png)
@@ -93,7 +106,7 @@ Cloud Storage のロケーションは「asia-northeast1」または「asia-nort
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/ec764ca41ea38964b4e2897baa27ec9b.png)  
 
 
-### 10. FirebaseConfigを取得する
+### 11. FirebaseConfigを取得する
 「プロジェクト概要」の横の歯車マークをクリックし、[プロジェクト設定]の画面にアクセスします。  
 
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/c1c11f5b83a3cb83de90a6ddeaece0f8.jpg)
@@ -107,16 +120,16 @@ Cloud Storage のロケーションは「asia-northeast1」または「asia-nort
 
 ここからはKurocoの管理画面にて作業します。
 
-### 11. Firebase設定画面に上記の7と10で取得したCredentialsをセットする  
+### 12. Firebase設定画面に上記の8と11で取得したCredentialsをセットする  
 Kuroco管理画面のサイドメニューの[外部システム連携] -> [firebase]をクリックします。
 
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/86d14b73e133a8a6b2ceb141ec505be1.png)
 
-Credentialsの欄に「7. 秘密鍵のダウンロードをする。」で取得したファイルをセットします。 
+Credentialsの欄に「8. 秘密鍵のダウンロードをする。」で取得したファイルをセットします。 
 
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/6e6766204136632e7b31945966e5b536.png)
 
-また、App Configの欄に「10. FirebaseConfigを取得する」で取得したFirebaseConfigを貼り付けます。  
+また、App Configの欄に「11. FirebaseConfigを取得する」で取得したFirebaseConfigを貼り付けます。  
 
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/fdf4816301c6c7493f94d44843828b9e.png)
 
@@ -124,7 +137,7 @@ Credentialsの欄に「7. 秘密鍵のダウンロードをする。」で取得
 
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/1a3c3cdc1210b264aed0f1cc0f27cb4c.png)
 
-### 12. StorageをEnableにする  
+### 13. StorageをEnableにする  
 「Storage」の[Enable]にチェックを入れ、[更新する]をクリックします。  
 
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/8c496d85c162da862d4698dab1c3cf70.png)

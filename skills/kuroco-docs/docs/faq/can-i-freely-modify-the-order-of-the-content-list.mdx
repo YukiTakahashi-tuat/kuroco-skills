@@ -35,15 +35,25 @@ import StructuredDataFaqs from '@site/src/components/StructuredDataFaqs';
 - inst_ymdhi（作成日時）
 - update_ymdhi（最終更新日時）
 - topics_group_id（記事グループID）
-- favorite_cnt(お気に入り数)
-- favoriteX_cnt(アクションタイプ毎のお気に入り数)
-- comment_cnt(コメント数)
+- open_flg（公開フラグ）
+- slug（スラッグ）
+- contents_type_nm（カテゴリ名）
+- contents_type_nm_2（カテゴリ名2）
+- contents_type_nm_3（カテゴリ名3）
+- open_sta_date（公開開始日）
+- open_end_date（公開終了日）
+- favorite_cnt（お気に入り数）
+- favoriteX_cnt（アクションタイプ毎のお気に入り数）
+- comment_cnt（コメント数）
+- vector_distance（ベクトル距離）
 - ext_col_nn（拡張項目フィールド ※nnは拡張項目のID）
 
 **注意事項**
 - [コンテンツ定義](/ja/docs/management/content-structure-topics-group/#項目説明-1)の「日付を利用しない」の設定によって、ymd(無効時)とorder_no(有効時)のどちらが利用できるかが変わります。<br/>また、post_timeは「投稿時間も設定する」が有効な場合に利用可能です。
 - favorite_cntはAPIのパラメータ設定でget_favorite_cntが設定されている場合に利用可能です。
 - comment_cntはAPIのパラメータ設定でget_comment_cntが設定されている場合に利用可能です。
+- open_sta_date / open_end_dateはAPIのパラメータ設定でadd_open_ymdhiが有効な場合に利用可能です。
+- vector_distanceはvector_searchまたはsimilar_search_idのクエリパラメータを使用したベクトル検索時に利用可能です。
 
 #### 並び順
 - asc（昇順、小さい順） 

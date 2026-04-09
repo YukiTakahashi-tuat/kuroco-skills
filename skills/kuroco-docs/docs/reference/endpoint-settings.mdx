@@ -34,7 +34,10 @@ category: api
 |モデル   |オペレーション   |説明  |
 | :--- | :--- | :--- |
 |Login|login_challenge|ログイン|
+||login_challenge_mfa|2要素認証（MFA）のワンタイムパスワードでのログイン|
 ||token|アクセストークンの取得|
+||file_access_token|ファイルアクセス用のアクセストークンを取得|
+||alias_login|エイリアスIDを使ったログイン|
 ||logout|ログアウト|
 ||reminder|パスワード再設定メールの送信・パスワードの再設定<br/>(現在のパスワードを忘れた場合に利用)|
 ||reset_password|パスワードの変更<br/>(現在のパスワードを覚えている場合に利用)|
@@ -42,6 +45,12 @@ category: api
 ||gcs_info|サイトと連携したGCS(Cloud Storage for Firebase)の情報を取得|
 ||firebaseToken|サイトと連携したFirebaseの認証トークンを取得|
 |LoginHistory|list|ログイン履歴を取得|
+|LoginFailed<VersionLabel version="RC" />|list|ログイン失敗履歴の一覧を取得|
+|TwofactorMethod|reserve|2要素認証用のシークレットキーを生成（仮登録）|
+||regist|2要素認証の登録を確定|
+||reminder|2要素認証のリセット用コードを送信|
+||reset|2要素認証の設定をリセット|
+||delete|2要素認証の設定を削除|
 
 ### コンテンツ
 |モデル   |オペレーション   |説明  |
@@ -59,6 +68,7 @@ category: api
 ||draft_update|途中保存の更新|
 ||waiting_for_approval_list|承認ワークフロー申請中データの一覧を取得|
 ||waiting_for_approval_details|承認ワークフロー申請中データの詳細を取得|
+||history_list|コンテンツの変更履歴一覧を取得|
 ||accept|コンテンツのワークフローの承認|
 ||reject|コンテンツのワークフローの差し戻し|
 ||bulk_upsert|コンテンツをバッチで更新|
@@ -67,14 +77,11 @@ category: api
 |TopicsCategory|list|カテゴリ一覧の取得|
 |TopicsGroup|list|コンテンツ定義の一覧を取得|
 ||details|コンテンツ定義の詳細を取得|
+||insert<VersionLabel version="RC" />|コンテンツ定義の新規追加|
 
 ### メンバー
 |モデル   |オペレーション   |説明  |
 | :--- | :--- | :--- |
-|MemberProvisional|list|仮メンバー一覧の取得|
-||insert|仮メンバー一覧の新規追加|
-||update|仮メンバー一覧の更新|
-||delete|仮メンバー一覧の削除|
 |Member|list|メンバー一覧の取得|
 ||details|メンバー詳細の取得|
 ||invite|メンバーの招待|
@@ -82,6 +89,10 @@ category: api
 ||update|メンバーの更新|
 ||delete|メンバーの削除|
 ||bulk_upsert|メンバーの一括追加・更新|
+|MemberProvisional|list|仮メンバー一覧の取得|
+||insert|仮メンバー一覧の新規追加|
+||update|仮メンバー一覧の更新|
+||delete|仮メンバー一覧の削除|
 |MemberCustomSearch|list|メンバーカスタム検索条件の一覧を取得|
 ||details|メンバーカスタム検索条件の詳細を取得|
 ||insert|メンバーカスタム検索条件の新規追加|
@@ -138,37 +149,41 @@ category: api
 ### EC
 |モデル   |オペレーション   |説明  |
 | :--- | :--- | :--- |
-|ECCart|details|カート詳細を取得|
-||add|カートに商品を追加|
-||update|カート内の商品を更新|
-|ECPayment|list|支払い方法の一覧を取得|
-||details|支払い方法の詳細を取得|
-|ECOderSubscription|list|継続注文情報の一覧を取得|
+|ECOrderSubscription|list|継続注文情報の一覧を取得|
 ||details|継続注文情報の詳細を取得|
 ||insert|継続注文情報を追加|
-|ECDelivery|list|配送情報の一覧を取得|
-||details|配送情報の詳細を取得|
-|ECShop|list|ショップ一覧を取得|
-||details|ショップ詳細を取得|
-|ECProduct|list|商品一覧を取得|
-||details|商品詳細を取得|
+||auth_sp_career|キャリア決済のユーザー認証|
 |ECOrder|list|注文情報の一覧を取得|
 ||details|注文情報の詳細を取得|
 ||total|注文の総計を取得|
 ||purchase|商品の購入|
 ||cancel|注文のキャンセル|
 ||insert|注文情報の新規追加|
+||auth_sp_career|キャリア決済のユーザー認証|
+|ECDelivery|list|配送情報の一覧を取得|
+||details|配送情報の詳細を取得|
+|ECCart|details|カート詳細を取得|
+||add|カートに商品を追加|
+||update|カート内の商品を更新|
+|ECShop|list|ショップ一覧を取得|
+||details|ショップ詳細を取得|
+|ECProduct|list|商品一覧を取得|
+||details|商品詳細を取得|
+|ECPayment|list|支払い方法の一覧を取得|
+||details|支払い方法の詳細を取得|
 
 ### ファイル
 |モデル   |オペレーション   |説明  |
 | :--- | :--- | :--- |
 |Files|upload|ファイルのアップロード|
+||temp_upload_url<VersionLabel version="RC" />|HTTP PUTでファイルを直接S3にアップロードするための一時URLを取得|
 
 ### タグ
 |モデル   |オペレーション   |説明  |
 | :--- | :--- | :--- |
 |Tag|list|タグ一覧の取得|
 ||insert|タグの新規追加|
+||update|タグの更新|
 ||delete|タグの削除|
 |TagCategory|list|タグカテゴリ一覧の取得|
 
@@ -202,6 +217,12 @@ category: api
 ||site_list|Kurocoサイト一覧|
 ||sso_credentials|Kuroco site間でのSSOに必要な認証情報を提供します|
 
+### API管理<VersionLabel version="RC" />
+|モデル   |オペレーション   |説明  |
+| :--- | :--- | :--- |
+|ApiManagement|insert|APIの新規追加|
+||update|APIの更新|
+
 ### 承認ワークフロー
 |モデル   |オペレーション   |説明  |
 | :--- | :--- | :--- |
@@ -221,18 +242,66 @@ category: api
 |Stripe|checkout|サブスクリプションの支払いURL作成|
 ||cancel_order|サブスクリプションの解除|
 
+### Site
+|モデル   |オペレーション   |説明  |
+| :--- | :--- | :--- |
+|Site|update_site|サイト設定の更新|
+||list|サイト一覧の取得|
+||create_backup|バックアップの作成|
+||get_backup_list|バックアップ一覧の取得|
+||generate_backup_download_url|バックアップのダウンロードURLを生成|
+||delete_backup|バックアップの削除|
+||get_env_edit_data|サイト設定の詳細を取得|
+||add_site|Kurocoサイトの新規追加|
+||update_env_info|サイト設定情報の更新|
+||close_sites|複数サイトを一括クローズ|
+||sync_sites|複数サイトを一括同期|
+||backup_sites|複数サイトを一括バックアップ|
+||sync_topics|サイト間でコンテンツを同期|
+||get_mng_data|管理設定情報の取得|
+||update_mng|管理設定情報の更新|
+
+### Kuroco Front<VersionLabel version="RC" />
+|モデル   |オペレーション   |説明  |
+| :--- | :--- | :--- |
+|KurocoFront|deploy|アーティファクトURLからKuroco Frontへデプロイ|
+
 ### AI
 |モデル   |オペレーション   |説明  |
 | :--- | :--- | :--- |
-|OprnAI|chat|OpenAIによる回答の生成|
-||chat_contents_search|登録されたコンテンツを参照して、OpenAIによる回答を生成|
+|OpenAI|chat|OpenAIによる回答の生成。サイト設定でAI機能を有効にする必要があります。|
+||rag_search|RAGを使ってコンテンツを検索し、OpenAIによる回答を生成。サイト設定でAI機能を有効にする必要があります。また、対象のコンテンツ構造でRAG（埋め込みモデル）が有効になっている必要があります。|
+||chat_contents_search|登録されたコンテンツを参照して、OpenAIによる回答を生成。サイト設定でAI機能を有効にする必要があります。また、対象のコンテンツ構造でRAG（埋め込みモデル）が有効になっている必要があります。|
+||routing_rules|AIルーターのルーティングルール設定を取得。サイト設定でAI機能を有効にする必要があります。|
 
 ### Spider
 |モデル   |オペレーション   |説明  |
 | :--- | :--- | :--- |
-|SpiderHistory|list|WEBクローラー実行履歴一覧の取得|
+|SpiderHistory|list|WEBクローラー実行履歴一覧の取得。Spider機能はサイト設定でAI機能を有効にすると利用可能になります。|
 ||details|WEBクローラー実行詳細の取得|
 ||logs|WEBクローラー実行ログの取得|
 |Spider|insert|WEBクローラー設定の新規作成|
 ||update|WEBクローラー設定の更新|
 ||webhook|WEBクローラー処理の実行|
+
+### カスタム処理<VersionLabel version="RC" />
+|モデル   |オペレーション   |説明  |
+| :--- | :--- | :--- |
+|CustomProcessing|list|カスタム処理一覧の取得|
+||details|カスタム処理の詳細を取得|
+||insert|カスタム処理の新規追加|
+||update|カスタム処理の更新|
+||delete|カスタム処理の削除|
+||validate|カスタム処理のバリデーションとテスト実行|
+
+### Integrations
+|モデル   |オペレーション   |説明  |
+| :--- | :--- | :--- |
+|Email<VersionLabel version="RC" />|send|メールの送信|
+|Line<VersionLabel version="RC" />|send|LINEメッセージの送信。サイト設定でLINE連携を有効にする必要があります。|
+|Teams<VersionLabel version="RC" />|send|Microsoft Teamsへのメッセージ送信。サイト設定でMicrosoft Teams連携を有効にする必要があります。|
+|Slack<VersionLabel version="RC" />|send|Slackへのメッセージ送信。サイト設定でSlack連携を有効にする必要があります。|
+||get|Slackのメッセージを取得。サイト設定でSlack連携を有効にする必要があります。|
+|EdgeIntegration|process|エッジインテグレーションのデータ処理|
+||list|エッジインテグレーション一覧の取得|
+||details|エッジインテグレーションの詳細を取得|

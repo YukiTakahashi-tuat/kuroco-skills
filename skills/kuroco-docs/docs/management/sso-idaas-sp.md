@@ -38,12 +38,12 @@ IDaaS SP一覧ページから編集をしたいIDaaS SP設定の[ログインIDa
 | :--- | :--- |
 |ログインIDaaS SP Name|IDaaS SPの名前を入力します。<br/>有効にチェックを入れると、現在の設定が有効になり、チェックを外すと、無効になります。 テスト機能は、IDaaS SPの設定が有効になっていない場合でも機能します。|
 |ターゲットドメイン|ターゲットとなるドメインを選択します。<br/>管理画面：管理画面のURLがターゲットになります。<br/>API：APIドメインがターゲットになります。|
-|タイプ|IDaaS機能で利用するサービス名。<br/>※現在はAzure AD B2Cのみ対応しています。|
+|タイプ|IDaaS機能で利用するサービス名。<br/>※現在はMicrosoft Entra External ID（旧 Azure AD B2C）のみ対応しています。|
 |ログインURL|Azure側のProviderのRedirect/Reply URIとして設定するURL|
 |クライアントID (Client ID)|マイクロソフトから取得したクライアントIDを入力します。|
 |クライアントの秘密鍵 (Client Secret) |マイクロソフトから取得した秘密鍵を入力します。|
 |承認URL|マイクロソフトから取得した承認URLを入力します。|
-|トークンURL|ログインしているユーザーのToken情報を取得するためのURL<br/>詳しくは[Azure Active Directory B2C のトークンの概要](https://learn.microsoft.com/ja-jp/azure/active-directory-b2c/tokens-overview)を参照ください。|
+|トークンURL|ログインしているユーザーのToken情報を取得するためのURL<br/>詳しくは[Microsoft Entra External ID のトークンの概要](https://learn.microsoft.com/ja-jp/azure/active-directory-b2c/tokens-overview)を参照ください。|
 |リソースURL|ユーザーのResourceのURLです。クロコとマイクロソフトの間でユーザーオブジェクトの情報を交換するために使用されます。|
 |JWKS URI|キーセットを処理するためのURL。これは、設定時にマイクロソフトから取得します。|
 | (API用) Grantトークン生成|セキュリティが動的アクセストークンに設定されたAPIの一覧が表示されます。SSOでGrantトークンを生成する場合、利用するAPIにチェックをいれてください。表示されたURLでSSOを実施するとリターンURLへの遷移時にgrant_tokenのパラメータがURLに追加されますので、これを利用してアクセストークンを発行してください。|

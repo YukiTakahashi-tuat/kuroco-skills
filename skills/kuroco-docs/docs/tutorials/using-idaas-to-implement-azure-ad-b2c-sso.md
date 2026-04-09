@@ -1,10 +1,10 @@
 ---
-title: IDaaSを使用してAzure Active Directory（AD）B2C SSOを実装する
-description: このチュートリアルでは、Microsoft Azure Active Directory B2C（AzureADB2C）を使用したIDaaS SSOの実装方法について説明します。これは、Microsoft Azure ADをIdP、KurocoをSPとするOAuth認証を使用したSSOです。
+title: IDaaSを使用してMicrosoft Entra External ID（旧 Azure AD B2C）SSOを実装する
+description: このチュートリアルでは、Microsoft Entra External ID（旧 Azure AD B2C）を使用したIDaaS SSOの実装方法について説明します。これは、Microsoft Entra IDをIdP、KurocoをSPとするOAuth認証を使用したSSOです。
 ---
 
-このチュートリアルでは、Microsoft Azure Active Directory B2C（Azure AD B2C）を使用したIDaaS SSOの実装方法について説明します。
-これは、Microsoft Azure ADをIdP、KurocoをSPとするOAuth認証を使用したSSOです。
+このチュートリアルでは、Microsoft Entra External ID（旧 Azure AD B2C）を使用したIDaaS SSOの実装方法について説明します。
+これは、Microsoft Entra IDをIdP、KurocoをSPとするOAuth認証を使用したSSOです。
 
 :::info
 このドキュメントは、IDaaS機能を使用するActive DirectoryユーザーのSSO実装について説明しています。
@@ -12,7 +12,7 @@ MicrosoftのOAuth機能を使用したOAuth SPログインについては、[Mic
 :::
 
 ## 前提条件
-このチュートリアルはAzure ADテナントアカウントを所持していることが前提となります。
+このチュートリアルはMicrosoft Entra IDテナントアカウントを所持していることが前提となります。
 
 ## Kuruco管理画面でIDaaS設定を追加する
 まずは、Kurocoの管理ページにIDaaS設定を追加します。
@@ -39,9 +39,9 @@ IDaaS SP編集ページに以下を入力し、「追加」ボタンをクリッ
 後ほど、Microsoft Azure Portalで使用します。  
 (URLの形式は `https://<管理画面URL>/direct/login/idaas_login/spid=<SP ID>` になります。)
 
-## Microsoft Azure Active Directoryの構成
+## Microsoft Entra External IDの構成
 
-次に、[Microsoft Azure Portal](https://portal.azure.com/)でAzure AD B2Cアプリを登録します。
+次に、[Microsoft Azure Portal](https://portal.azure.com/)でMicrosoft Entra External IDアプリを登録します。
 
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/4bd1a64e0d0bffa4c5e3fd21a1294468.png)
 
@@ -49,13 +49,13 @@ IDaaS SP編集ページに以下を入力し、「追加」ボタンをクリッ
 画面はMicrosoftの仕様によって変更される可能性があります。
 :::
 
-**1. Azure AD B2Cダッシュボードにアクセス**  
-Azure PortalのダッシュボードからAzure AD B2C構成にアクセスします。
+**1. Microsoft Entra External IDダッシュボードにアクセス**
+Azure Portalのダッシュボードから Microsoft Entra External ID構成にアクセスします。
 クイックアクセスに表示される場合は選択してください。
 
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/bbaf68059cb6562b91a6ad188de39441.png)
 
-ない場合は、検索を使用して[Azure AD B2C]を検索し、開きます。
+ない場合は、検索を使用して[Azure AD B2C]（ポータル上では旧名称で表示される場合があります）を検索し、開きます。
 
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/95975fba6824d3d443c3cceb25fa324a.png)
 
@@ -112,14 +112,14 @@ Azure PortalのダッシュボードからAzure AD B2C構成にアクセスし�
 
 **6. ユーザー フローを作成する**  
 Ad B2C構成ダッシュボードから、[ユーザー フロー]をクリックし、[ユーザー フローの作成]をクリックします。  
-（ユーザー フローは、Azure AD B2Cがログインと登録をどのように処理するかを定義します。フローがすでに設定されている場合は、ユーザー フロー作成の手順をスキップして構いません。）  
+（ユーザー フローは、Microsoft Entra External IDがログインと登録をどのように処理するかを定義します。フローがすでに設定されている場合は、ユーザー フロー作成の手順をスキップして構いません。）  
 
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/2a741acfb9282361a4281c3463ee5fb6.png)
 
 :::tip
-サイドメニューにユーザーフローが存在しない場合は、Microsoft Entra ディレクトリではなく Azure AD B2C ディレクトリにいることを確認してください。Azure AD B2C 機能を使用するには、既存の従業員ベースの Microsoft Entra テナントとは別の Azure AD B2C テナントを作成します。
-- [Azure AD B2C:よく寄せられる質問 (FAQ)](https://learn.microsoft.com/ja-jp/azure/active-directory-b2c/faq?tabs=app-reg-ga#azure-portal---azure-ad-b2c-----------------------)
-- [チュートリアル:Azure Active Directory B2C テナントの作成](https://learn.microsoft.com/ja-jp/azure/active-directory-b2c/tutorial-create-tenant)
+サイドメニューにユーザーフローが存在しない場合は、Microsoft Entra ID ディレクトリではなく Microsoft Entra External ID ディレクトリにいることを確認してください。External ID 機能を使用するには、既存の従業員ベースの Microsoft Entra ID テナントとは別の Microsoft Entra External ID テナントを作成します。
+- [Microsoft Entra External ID:よく寄せられる質問 (FAQ)](https://learn.microsoft.com/ja-jp/azure/active-directory-b2c/faq?tabs=app-reg-ga#azure-portal---azure-ad-b2c-----------------------)
+- [チュートリアル:Microsoft Entra External ID テナントの作成](https://learn.microsoft.com/ja-jp/azure/active-directory-b2c/tutorial-create-tenant)
 :::
 
 ユーザーフローの入り口を選択します。ここで新しいユーザー登録を許可するかどうかを構成できます。このサインアップ構成は、KurocoのIDaaS SP編集画面で見られるKuroco新規ユーザー登録とは異なります。  
@@ -145,7 +145,7 @@ Ad B2C構成ダッシュボードから、[ユーザー フロー]をクリッ�
 | :--- | :--- |
 | 名前 | ユーザーフローの識別子。これは一意であり、将来変更できません。 |
 | IDプロバイダー | ユーザーがMicrosoft IDaaSにログインする方法を選択します。この例では、電子メール/パスワードに基づくログインを選択します。 |
-| 多要素認証 | ユーザーがAzure ADでMFAをどのように構成するかを選択します。この例では、メールを選択します。これは、ユーザー登録のためのメールを検証するためのメールOTPベースのMFAです。 |
+| 多要素認証 | ユーザーがMicrosoft Entra IDでMFAをどのように構成するかを選択します。この例では、メールを選択します。これは、ユーザー登録のためのメールを検証するためのメールOTPベースのMFAです。 |
 | ユーザー属性とトークン要求 | ユーザーから収集され、Kurocoに渡すデータ。追加のデータが構成されている場合、それはKurocoのIDaaS SP編集画面で設定する必要があります。このチュートリアルでは、名と姓をKurocoに渡すために使用されます。 |
 
 [作成]をクリックし、ユーザーフローを作成します。
@@ -222,8 +222,8 @@ KurocoのIDaaS SPページに遷移します。
 
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/d78d7fa6e6ce7aa83d4378cadd0d7229.png)
 
-URLをクリックすると、Azure AD B2Cログインページにリンクされます。
+URLをクリックすると、Microsoft Entra External IDログインページにリンクされます。
 
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/b33e99da2ea192fdad0744eada5ba5a3.png)
 
-ここでAzure ADユーザーのEメールとパスワードを入力し、Kuroco SPにログインできます。
+ここでMicrosoft Entra IDユーザーのEメールとパスワードを入力し、Kuroco SPにログインできます。

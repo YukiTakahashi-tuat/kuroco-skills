@@ -22,8 +22,8 @@ weight: 1
 設定できる内容は項目により異なりますので下記参照ください。
 
 ## 項目一覧
-<!-- textlint-disable -->
-<!-- 理由: リストの前後を含めて助動詞にを数えられてしまうため -->
+{/* textlint-disable */}
+{/* 理由: リストの前後を含めて助動詞にを数えられてしまうため */}
 [コンテンツID/Slug](#コンテンツidslug)  
 [日付/並び順](#日付並び順)  
 [カテゴリ](#カテゴリ)  
@@ -55,7 +55,7 @@ weight: 1
 [表組み(テーブル)](#表組みテーブル)  
 [地図](#地図)  
 [ブロックエディタ](#ブロックエディタ) 
-<!-- textlint-enable -->
+{/* textlint-enable */}
 
 :::tip
 Kurocoをお申込みいただいたタイミングによっては、各項目のレスポンスが`ext_X`ではなく、`ext_col_XX`となる場合があります。  
@@ -381,11 +381,12 @@ details: {
 |注釈|注釈を入力します。|
 
 #### 項目設定 - 入力制限
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/f97071568c7818be1c0cc68df1e7e126.png)
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/7cbfcf73a2a2136dfa072e0e9346fd30.png)
 
 |項目 |説明 |
 | :--- | :--- |
 |必須設定|有効にすると必須入力になります。|
+|全てのタグを許可する<VersionLabel version="BETA" />|有効にすると`<script>`タグや`<iframe>`タグを含む全てのタグが利用可能になります。サーバーサイドのサニタイズ処理がスキップされます。<br/>無効にした状態では、サーバーサイドのサニタイズ処理により危険なタグが除去されます。デフォルトで利用できるタグの一覧は[HTML](#html)項目を参照してください。<br/>|
 
 #### 項目設定 - 検索設定
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/cdced07ac5f22feb4eddb78dd4e5ce1e.png)
@@ -412,7 +413,7 @@ details: {
 |カスタマイズCSS|CSSのURLをセットすると、指定したCSSをエディタ内で読み込みます。|
 |マークダウン使用|有効にするとソースモードの入力形式がマークダウンになります。|
 |出力フォーマット|マークダウン使用を有効にしている場合に、APIからのレスポンス時の出力フォーマットを選択します。|
-|WYSIWYG オプション|WYSIWYGの追加オプションを利用する場合に使用します。<br/>現在有効なオプションは以下になります。<ul><li>`subscript::1`：上付き・下付きアイコンを追加します。</li></ul>|
+|WYSIWYG オプション|WYSIWYGの追加オプションを利用する場合に使用します。<br/>現在有効なオプションは以下になります。<ul><li>`subscript::1`：上付き・下付きアイコンを追加します。</li><li>`strikethrough::1`：取り消し線（打ち消し線）ボタンをツールバーに追加します。underlineの後に挿入されます。<VersionLabel version="BETA" /></li></ul>|
 |テンプレート編集|コンテンツ編集画面の表示を変更したい場合に使用します。|
 
 #### JSONレスポンス
@@ -447,7 +448,7 @@ HTMLを厳密に管理したい場合は[HTML](#html)の項目を利用してく
 |項目 |説明 |
 | :--- | :--- |
 |必須設定|有効にすると必須入力になります。|
-|全てのタグを許可する|有効にすると全てのタグが利用可能になります。<br/>無効にした状態で利用できるタグは以下を参照してください。|
+|全てのタグを許可する|有効にすると全てのタグが利用可能になります。<br/>無効にした状態で利用できるタグは以下を参照してください。<br/>|
 
 ##### デフォルトで利用できるタグ一覧
 
@@ -771,7 +772,7 @@ details: {
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/dd43ac53d5768675264c7e6e75fc56a6.png)
 
 #### 項目設定 - 全般
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/0608f54f300fb8f8526af46855212936.png)
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/5c05ef091c2431aa5ad5bbe5ebb1573b.png)
 
 |項目 |説明 |
 | :--- | :--- |
@@ -781,21 +782,18 @@ details: {
 |注釈|注釈を入力します。|
 
 #### 項目設定 - 入力制限
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/f97071568c7818be1c0cc68df1e7e126.png)
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/be51da03e92a7af8116abb3a3f79443c.png)
 
 |項目 |説明 |
 | :--- | :--- |
 |必須設定|有効にすると必須入力になります。|
 
 #### 項目設定 - 検索設定
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/cdced07ac5f22feb4eddb78dd4e5ce1e.png)
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/090702f5ad4a8dca67ded8397a855928.png)
 
 |項目 |説明 |
 | :--- | :--- |
 |インデックス付与|有効にするとデータベースにインデックスが貼られ、検索結果が速くレスポンスされるようになります。|
-
-#### 項目設定 - カスタムテンプレート
-なし
 
 #### JSONレスポンス
 ```json
@@ -1121,7 +1119,7 @@ PV数を設定する用途等で利用します。
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/d72f55b46985ea3bb0cea583b92d8f40.png)
 
 #### 項目設定 - 全般
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/94c0f08f44696da4ddea9da03cdc1674.png)
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/4b81f9ca4bb051b12ffb87fe45647076.png)
 
 |項目 |説明 |
 | :--- | :--- |
@@ -1129,18 +1127,12 @@ PV数を設定する用途等で利用します。
 |Slug|Slugを入力します。|
 |注釈|注釈を入力します。|
 
-#### 項目設定 - 入力制限
-なし
-
 #### 項目設定 - 検索設定
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/cdced07ac5f22feb4eddb78dd4e5ce1e.png)
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/b25d139c02a3ff243a6e492dded58ef7.png)
 
 |項目 |説明 |
 | :--- | :--- |
 |インデックス付与|有効にするとデータベースにインデックスが貼られ、検索結果が速くレスポンスされるようになります。|
-
-#### 項目設定 - カスタムテンプレート
-なし
 
 #### JSONレスポンス
 ```json
@@ -1207,7 +1199,7 @@ details: {
 |項目 |説明 |
 | :--- | :--- |
 |必須設定|有効にすると必須入力になります。|
-|JSONデータ定義|JSONスキーマを設定します。<br/>例：<br/>`{"number": 123, "street_name": "MyStreet"}`形式のJSONに制限する<pre><code>{ "type": "object",<br/> "properties": {<br/> "number": { "type": "number" },<br/> "street_name": { "type": "string" } <br/> },<br/> "additionalProperties": false,<br/> "required": ["number", "street_name"] <br/>}</code></pre><br/>JSONスキーマの構文については[JSON Schemaパターンサンプル](/ja/docs/reference/json-column-schema/)を参照してください。|
+|JSONデータ定義|JSONスキーマを設定します。<br/>例：<br/>`{"number": 123, "street_name": "MyStreet"}`形式のJSONに制限する<pre><code>&#123; "type": "object",<br/> "properties": &#123;<br/> "number": &#123; "type": "number" &#125;,<br/> "street_name": &#123; "type": "string" &#125; <br/> &#125;,<br/> "additionalProperties": false,<br/> "required": ["number", "street_name"] <br/>&#125;</code></pre><br/>JSONスキーマの構文については[JSON Schemaパターンサンプル](/ja/docs/reference/json-column-schema/)を参照してください。|
 
 #### 項目設定 - カスタムテンプレート
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/dbd551ba957d4f460da0a9fa15442978.png)
@@ -1228,7 +1220,7 @@ details: {
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/1fcf4af69d29e5cedec909c924e9bd09.png)
 
 #### 項目設定 - 全般
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/ca01328fa93df0d36153448e24cd7840.png)
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/b1d5e9c0ee17438f67b272495bc36b3e.png)
 
 |項目 |説明 |
 | :--- | :--- |
@@ -1237,23 +1229,21 @@ details: {
 |注釈|注釈を入力します。|
 
 #### 項目設定 - 入力制限
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/bc01c31f7e029c253b31f42d3fdf867f.png)
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/1fe40cdbadf45f8a2a5444692940f55f.png)
 
 |項目 |説明 |
 | :--- | :--- |
 |必須設定|有効にすると必須入力になります。|
 |数値の範囲|最小・最大の値を設定します。|
 |入力制限|入力できる数値を制限することができます。|
+|指数形式の利用を許可する|有効にすると、指数表記（例: `1.23e+20`）での数値の登録が可能になります。デフォルトでは無効で、受け付けられる数値の範囲は `-100000000000000 < x ≤ -0.0001`、`0`、`0.0001 ≤ x < 100000000000000` です。この範囲を超える値を扱う場合はこのオプションを有効にしてください。|
 
 #### 項目設定 - 検索設定
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/cdced07ac5f22feb4eddb78dd4e5ce1e.png)
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/090702f5ad4a8dca67ded8397a855928.png)
 
 |項目 |説明 |
 | :--- | :--- |
 |インデックス付与|有効にするとデータベースにインデックスが貼られ、検索結果が速くレスポンスされるようになります。|
-
-#### 項目設定 - カスタムテンプレート
-なし
 
 #### JSONレスポンス
 ```json
@@ -1364,10 +1354,10 @@ details: {
 
 ## レイアウト
 ### ブロックエディタ
-<!--
+{/*
 #### コンテンツ編集画面の表示
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/0c64abe52e4f109ebc97b874862d5e35.png)
--->
+*/}
 #### 項目設定 - グループ設定
 ブロックエディタはグループ化した項目のトップに設置して利用します。  
 ブロックとして利用したい項目種別をグループに含めるように設定してください。  
@@ -1376,7 +1366,7 @@ details: {
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/a5b355421e17419380ca03df6957ed40.png)
 
 #### 項目設定 - 全般
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/d85921b528d6f83b84f9ee5f9296687f.png)
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/4a4dd329c5e710120cd84f6f6afb6f6f.png)
 
 |項目 |説明 |
 | :--- | :--- |
@@ -1384,10 +1374,11 @@ details: {
 |Slug|Slugを入力します。|
 
 #### 項目設定 - 入力制限
-設定なし
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/ebe56d4c1bbfc09c476d76d2eb876db9.png)
 
-#### 項目設定 - カスタムテンプレート
-設定なし
+|項目 |説明 |
+| :--- | :--- |
+|必須設定|有効にすると必須入力になります。|
 
 #### JSONレスポンス
 ```json
@@ -1409,5 +1400,27 @@ details: {
       },
       ・
       ・
+},
+```
+
+#### USE_BLOCK_EDITOR_EASY_API 有効時のJSONレスポンス
+
+定数 [`USE_BLOCK_EDITOR_EASY_API`](/ja/docs/reference/constant-variables/#ユーザー側で設定できる定数) を `1` に設定すると、レスポンス形式が簡略化されます。
+各ブロックがブロックの種別を表す `type` と、その値を表す `value` のキーを持つオブジェクトとして返されます。
+
+```json
+details: {
+    "block_editor": [
+      {
+        "type": "h1",
+        "value": "H1 text"
+      },
+      {
+        "type": "p",
+        "value": "content"
+      },
+      ・
+      ・
+    ],
 },
 ```

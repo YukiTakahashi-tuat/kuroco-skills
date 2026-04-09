@@ -852,6 +852,78 @@ format | String | フォーマット
 {date var='today' format='Y-m-d H:i:s'}
 ```
 
+## detect_document_text
+
+PDF/TIFFファイルからGoogle Cloud Vision APIを使用してテキストを検出（OCR）します。
+
+:::info
+このプラグインはバッチ処理、または管理画面のテストモードでのみ実行可能です。
+:::
+
+**属性**  
+
+Param | Type | Description
+--- | --- | ---
+var | String | 結果を代入する変数名 (必須)
+dir | String | ファイルディレクトリ（例: `/files/topics`）(必須)
+file_nm | String | ファイル名（`module_id`未使用時に必須）
+module_id | Integer | モジュールID（`file_nm`未使用時に必須）
+ext_id | Integer | 拡張項目ID
+no | Integer | ファイル番号（デフォルト: `/files/topics` の場合は `0`、それ以外は `null`）
+lang | String | 言語コード
+slug | String | スラッグ
+type | String | 出力形式: `"text"`（デフォルト）または `"array"`
+no_cache | Boolean | キャッシュを無効にする（デフォルト: `false`）
+
+対象ファイルの指定方法は2つあります。
+
+1. **ファイル名で指定**: `dir` と `file_nm` を指定します。
+2. **モジュールパラメータで指定**: `dir` と `module_id` を指定し、必要に応じて `ext_id`、`no`、`lang`、`slug` などのオプションパラメータを指定します。
+
+**出力形式**
+
+- `type="text"`（デフォルト）の場合: 全ページの検出テキストが改行2つ（`\n\n`）で結合された文字列として返されます。
+- `type="array"`の場合: `page`（ページ番号）と`value`（検出テキスト）を含むオブジェクトの配列として返されます。
+
+エラーが発生した場合（対応していないファイル形式、ファイルが見つからない等）は、空配列`[]`が変数に代入されます。
+
+**対応ファイル形式**
+
+- PDF (`.pdf`)
+- TIFF (`.tiff`)
+
+:::caution
+S3にホスティングされているファイルは対応していません。
+:::
+
+**利用可能なファイルディレクトリ**
+
+このプラグインを利用可能なファイルは以下になります。
+
+- `/files/topics` (GCS/KurocoFiles)
+- `/files/inquiry` (GCS/KurocoFiles)
+- `/files/member/ext` (GCS/KurocoFiles)
+- `/files/d` (KurocoFiles)
+
+**キャッシュ**
+
+抽出されたテキストはデータベースにキャッシュされます。同一ファイルに対する次回以降の呼び出しでは、ファイルが更新されていなければキャッシュされた結果が返されます。`no_cache=true`を指定するとキャッシュを無効化できます。
+
+**記載例**    
+```smarty
+{* ファイル名で指定 *}
+{detect_document_text var="text" dir="/files/d" file_nm="document.pdf"}
+
+{* モジュールIDで指定 *}
+{detect_document_text var="text" dir="/files/topics" module_id=123 ext_id=1}
+
+{* 配列形式で取得 *}
+{detect_document_text var="pages" dir="/files/d" file_nm="document.pdf" type="array"}
+
+{* キャッシュ無効化 *}
+{detect_document_text var="text" dir="/files/topics" module_id=123 ext_id=1 no_cache=true}
+```
+
 ## function
 
 カスタム関数をコールします。
@@ -954,6 +1026,51 @@ save_path | String | 取得したファイルを保存するファイル名
 {else}
     ファイルが見つかりません
 {/if}
+```
+
+## gzip
+
+ファイルをgzip圧縮してクラウドストレージにアップロードします。
+
+**前提条件**  
+gzipを利用するためには、Firebaseと連携が必要になります。
+[Firebaseと連携して、Storageにファイルを保存する](/ja/docs/tutorials/firebase/)を参考に連携してください。
+
+:::info
+保存先（`dest`）はGCSパス（`/files/g/`）である必要があります。KurocoFilesのパス（`/files/user/`、`/files/temp/`、`/files/ltd/`）は保存先としてサポートされていません。
+:::
+
+**属性**  
+
+| Param | Type | Description |
+| :--- | :--- | :--- |
+| file_url | String | 圧縮するファイルのパス。GCSパス（`/files/g/`）、または`https://`から始まるURLを指定できます。KurocoFilesのパス（`/files/user/`、`/files/temp/`、`/files/ltd/`）は直接サポートされていませんが、KurocoFiles（公開）のファイルについては公開URL（例: `https://[site].g.kuroco-img.app/files/user/...`）を使用することで指定可能です。(必須) |
+| dest | String | gzipファイルを保存するパス。GCSパス（`/files/g/`）である必要があります。<!--省略した場合は一時ファイルパスが自動生成されます。--> |
+| bucket | String | バケット名。省略した場合は [外部システム連携] - [Firebase] で設定したStorageが利用されます。 |
+| callback_batch | String | gzip圧縮処理完了後にコールバックするバッチ処理の識別子 |
+| data | Mixed | 任意のデータ。コールバックバッチに引き渡されます。 |
+
+**出力変数**
+
+| 変数名 | 説明 |
+| :--- | :--- |
+| gzip_dest | gzipファイルが保存されるパス。実行後に自動的にassignされます。 |
+
+**記載例**    
+```smarty
+{gzip
+    file_url='https://[site].g.kuroco-img.app/files/user/data.csv'
+    dest='/files/g/public/data.csv.gz'
+}
+```
+
+```smarty
+{gzip
+    file_url='/files/g/private/test/image.png'
+    dest='/files/g/public/test/image.gz'
+    callback_batch='gzip_complete_handler'
+    data=$callback_data
+}
 ```
 
 ## generate_pdf
@@ -1785,12 +1902,21 @@ value | Int | 数値
 
 Zipファイルを展開します。
 
-**属性**  
+**前提条件**  
+unzipを利用するためには、Firebaseと連携が必要になります。
+[Firebaseと連携して、Storageにファイルを保存する](/ja/docs/tutorials/firebase/)を参考に連携してください。
+
+:::info
+保存先（`dest`）はGCSパス（`/files/g/`）である必要があります。KurocoFilesのパス（`/files/user/`、`/files/temp/`、`/files/ltd/`）は保存先としてサポートされていません。
+入力元（`src`）は`https://`から始まるURLか、GCSパス（`/files/g/`）である必要があります。KurocoFilesのパスは直接サポートされていませんが、KurocoFiles（公開）のファイルについては公開URLを使用することで指定可能です。
+:::
+
+**属性**
 
 Position | Type | Description
 --- | --- | --
-src | String | 展開するzipファイルパス。`https://` から始まるURLか、クラウドストレージ上でのパスである必要があります。
-dest | String | 展開したファイルを格納するフォルダのパス。KurocoFilesのパス（`/files/user/`, `/files/temp/`, `/files/ltd/` のいずれかから始まるパス）か、GCS/S3 のパス（ `/files/g/`, `/files/a/` のいずれかから始まるパス）である必要があります。
+src | String | 展開するzipファイルパス。`https://` から始まるURLか、GCSパス（`/files/g/`）である必要があります。KurocoFilesのパス（`/files/user/`、`/files/temp/`、`/files/ltd/`）は直接サポートされていませんが、KurocoFiles（公開）のファイルについては公開URL（例: `https://[site].g.kuroco-img.app/files/user/...`）を使用することで指定可能です。
+dest | String | 展開したファイルを格納するフォルダのパス。GCSパス（`/files/g/`）である必要があります。KurocoFilesのパス（`/files/user/`、`/files/temp/`、`/files/ltd/`）は保存先としてサポートされていません。
 bucket | String | バケット名。省略した場合は [外部システム連携] - [Firebase] で設定したStorageが利用されます。
 callback_batch | String | Zip展開処理完了後にコールバックするバッチ処理名
 data | Mixed | 任意のデータ。コールバックバッチに引き渡されます。
@@ -2153,12 +2279,21 @@ convert_namespace | Integer | 1を指定すると名前空間(namespace)を含�
 
 クラウドファイルをZip圧縮します。
 
-**属性**  
+**前提条件**  
+zipを利用するためには、Firebaseと連携が必要になります。
+[Firebaseと連携して、Storageにファイルを保存する](/ja/docs/tutorials/firebase/)を参考に連携してください。
+
+:::info
+保存先（`dest`）はGCSパス（`/files/g/`）である必要があります。KurocoFilesのパス（`/files/user/`、`/files/temp/`、`/files/ltd/`）は保存先としてサポートされていません。
+各エントリの`url`はGCSパス（`/files/g/`）か`https://`から始まるURLである必要があります。KurocoFilesのパスは直接サポートされていませんが、KurocoFiles（公開）のファイルについては公開URLを使用することで指定可能です。
+:::
+
+**属性**
 
 Position | Type | Description
 --- | --- | --
-entries | Array | 圧縮するファイルリスト
-dest | String | zipファイルパス。KurocoFilesのパス（`/files/user/`, `/files/temp/`, `/files/ltd/` のいずれかから始まるパス）か、GCS/S3 のパス（ `/files/g/`, `/files/a` のいずれかから始まるパス）である必要があります。
+entries | Array | 圧縮するファイルリスト。各エントリは`url`（ファイルのURLまたはGCSパス）と`name`（zip内のファイル名）を含む配列です。`url`はGCSパス（`/files/g/`）か`https://`から始まるURLである必要があります。KurocoFilesのパス（`/files/user/`、`/files/temp/`、`/files/ltd/`）は直接サポートされていませんが、KurocoFiles（公開）のファイルについては公開URL（例: `https://[site].g.kuroco-img.app/files/user/...`）を使用することで指定可能です。
+dest | String | zipファイルパス。GCSパス（`/files/g/`）である必要があります。KurocoFilesのパス（`/files/user/`、`/files/temp/`、`/files/ltd/`）は保存先としてサポートされていません。
 bucket | String | バケット名。省略した場合は [外部システム連携] - [Firebase] で設定したStorageが利用されます。
 callback_batch | String | Zip圧縮処理完了後にコールバックするバッチ処理名
 data | Mixed | 任意のデータ。コールバックバッチに引き渡されます。
@@ -2177,5 +2312,5 @@ data | Mixed | 任意のデータ。コールバックバッチに引き渡さ�
 {append var='entry2' index='url' value='https://xxxx/yyyy.jpg'}
 {append var='entries' value=$entry2}
 
-{zip entries=$entries dest='/files/user/a.zip' bucket=$bucket}
+{zip entries=$entries dest='/files/g/public/a.zip' bucket=$bucket}
 ```

@@ -10,7 +10,15 @@ KurocoをOAuthサービスプロバイダーとして使用し、Microsoftを利
 
 :::info
 本チュートリアルは、任意のMicrosoftユーザーがKurocoにログイン/登録できるようにする、OAuth認証を利用した実装を説明するものです。  
-Active Directory B2Cを使用したユーザーフロー制御SSOについては、[IDaaSを使用してAzure Active Directory (AD) B2C SSOを実装する](/docs/tutorials/using-idaas-to-implement-azure-ad-b2c-sso/)を参照してください。
+Active Directory B2Cを使用したユーザーフロー制御SSOについては、[IDaaSを使用してMicrosoft Entra External ID（旧 Azure AD B2C）SSOを実装する](/docs/tutorials/using-idaas-to-implement-azure-ad-b2c-sso/)を参照してください。
+:::
+
+:::caution
+OAuth認証では、IdP（アイデンティティプロバイダー）側の任意の組織のアカウントでログインが可能になります。そのため、**管理画面へのログインにSSOを利用する場合は、組織単位でのアクセス制御が可能な[SAML認証](/ja/docs/management/sso-saml-sp/)の利用を推奨します。**
+
+本チュートリアルでは動作確認を容易にするため、ターゲットドメインを管理画面に設定していますが、実運用で管理画面へのSSOログインを実装する場合はSAML認証をご検討ください。
+
+OAuth SSOはフロントエンドでの利用に適しています。フロントエンドで利用する場合は、本チュートリアルでのOAuth SP設定に加えて、[フロントエンドでSSOログインを利用する](/ja/docs/tutorials/implementing-oauth-sp-based-sso-front/)を参照し、アクセストークンの発行方法を実装してください。
 :::
 
 ## 前提条件
@@ -56,7 +64,7 @@ SSO OAuth SP編集ページで以下を入力し、[追加]ボタンをクリッ
 <Tabs>
 <TabItem value="Azure" label="Azureポータル" default>
 
-Azureポータルでは、クイックアクセスもしくは検索から[Azure AD B2C]をクリックします。
+Azureポータルでは、クイックアクセスもしくは検索からMicrosoft Entra External ID（ポータル上では[Azure AD B2C]と表示される場合があります）をクリックします。
 ![Image (fetched from Gyazo)](https://t.gyazo.com/teams/diverta/bbaf68059cb6562b91a6ad188de39441.png)
 ![Image (fetched from Gyazo)](https://t.gyazo.com/teams/diverta/95975fba6824d3d443c3cceb25fa324a.png)
 

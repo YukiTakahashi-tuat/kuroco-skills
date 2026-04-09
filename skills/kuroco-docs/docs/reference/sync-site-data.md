@@ -81,15 +81,25 @@ Kurocoでは、親サイトと子サイト間でサイトデータを同期で�
 |外部システム連携|SAML IDP|×|×|◯|
 | |SSO SAML SP|×|×|◯|
 | |SSO OAuth SP|◯|◯|◯|
+| |IDaaS SP|×|×|◯|
+| |SCIM SP|×|×|◯|
 | |SendGrid|×|×|×|
+| |Google Search Console|×|×|×|
 | |テキスト メッセージ(SMS)|×|×|×|
 | |Firebase|×|×|×|
+| |Amazon S3|×|×|×|
+| |Amazon SES|×|×|×|
+| |SMTP|×|×|×|
 | |Vimeo|×|×|×|
 | |Slack|×|×|×|
+| |Microsoft Teams|×|×|×|
 | |reCAPTCHA|◯|◯|◯|
 | |Google Analytics|◯|◯|◯|
 | |Vaddy|◯|◯|◯|
 | |Stripe|×|×|×|
+| |HubSpot|×|×|×|
+| |Twitter|×|×|×|
+| |LINE|×|×|×|
 
 注1：ログ管理の集計のみ。  
 注2：

@@ -7,7 +7,7 @@ description: Kuroco RAGは、外部ソースから取得した情報を使用し
 Kuroco RAGは、外部ソースから取得した情報を使用して生成AIモデルの精度と信頼性を向上させるサービスです。
 
 このドキュメントではKuroco RAGで何ができるかを理解することを目的に、Kurocoに保存したコンテンツ情報を参照して回答を生成するGPTの作成をします。  
-説明はKurocoのアカウントを使用して進めますので、Kurocoアカウントを持っていない場合は[無料トライアル](/ja/free_trial/)からアカウント登録してください。
+説明はKurocoのアカウントを使用して進めますので、Kurocoアカウントを持っていない場合は[無料トライアル](https://kuroco.app/ja/free_trial/)からアカウント登録してください。
 
 :::info
 Kuroco RAGのご利用を希望する場合は以下からお問い合わせください。
@@ -28,7 +28,7 @@ Kuroco RAGのご利用を希望する場合は以下からお問い合わせく�
 ### 前提条件
 以下のアカウントが必要になりますので、持っていない場合はアカウントを作成してください。
 
-- **Kurocoアカウント**：有効なKurocoアカウントを取得している必要があります。まだアカウントをお持ちでない場合は、[無料トライアル](/ja/free_trial/)からアカウント登録してください。
+- **Kurocoアカウント**：有効なKurocoアカウントを取得している必要があります。まだアカウントをお持ちでない場合は、[無料トライアル](https://kuroco.app/ja/free_trial/)からアカウント登録してください。
 
 - **ChatGPT Plus、Team、またはEnterpriseプラン**：GPTs(独自にカスタマイズしたChatGPTの機能)を利用するには、[ChatGPT Plus](https://openai.com/blog/chatgpt-plus)、[ChatGPT Team](https://openai.com/chatgpt/team)、または[ChatGPT Enterprise](https://openai.com/chatgpt/enterprise)プランのいずれかを取得している必要があります。  
 持っていない場合はアップグレードをご検討ください。

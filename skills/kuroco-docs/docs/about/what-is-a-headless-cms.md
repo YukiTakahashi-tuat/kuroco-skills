@@ -120,7 +120,7 @@ Kurocoは従来型のCMSでしたが、従来型のCMSのまま単純にAPIの�
 
 | 代表的な製品  | 提供方法 | API形式 | 持っている機能 | 出自 |
 | ----------- | --------------- | ------------ | ------------ | ------------ |
-| <a href="https://kuroco.app/ja/">Kuroco</a> | パブリック・プライベートクラウド | RESTful |  コンテンツ管理<br/>+APIマネージメント <br/>+パーソナライズなど様々な機能 | 従来のCMSをヘッドレスCMSに転換 |
+| <a href="https://kuroco.app/ja/">Kuroco</a> | パブリックSaaS・プライベートSaaS | RESTful |  コンテンツ管理<br/>+APIマネージメント <br/>+パーソナライズなど様々な機能 | 従来のCMSをヘッドレスCMSに転換 |
 | <a href="https://strapi.io/" target="_blank">Strapi</a> | オープンソース・クラウドのハイブリッド | RESTful or GraphQL |  コンテンツ管理がメイン | 最初からヘッドレスCMS |
 | <a href="https://www.contentful.com/" target="_blank">Contentful</a> <a href="https://microcms.io/" target="_blank">microCMS</a>  | クラウド | RESTful(GraphQL) |  コンテンツ管理がメイン | 最初からヘッドレスCMS |
 | <a href="https://wordpress.com/ja/" target="_blank">Wordpress</a> <a href="https://www.drupal.org/" target="_blank">Drupal</a>  | オープンソース・クラウドのハイブリッド | RESTful |  コンテンツ管理<br/>+パーソナライズなど様々な機能 | 従来のCMSにAPI機能を付与 |
