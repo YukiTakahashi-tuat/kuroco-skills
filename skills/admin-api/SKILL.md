@@ -399,8 +399,9 @@ kuroco-admin exec member/member_group_list --columns group_id,group_nm --json
 
 | スキル | 用途 | 使い分け |
 |--------|------|----------|
+| `/kuroco-admin-mcp` | Admin MCP（管理MCPサーバー）への接続・ツール利用 | **AIエージェントからの管理操作の推奨手段**。MCPクライアント（Claude Desktop / claude.ai / Claude Code 等）から接続 |
 | `/kuroco-api-content` | フロントエンドAPI設計・認証パターン、コンテンツCRUDパターン | エンドユーザー向けAPI |
 | `/kuroco-frontend-integration` | Nuxt.js/Next.js統合、AI自動デプロイ | フロントエンド実装 |
 | `/kuroco-docs` | Kurocoドキュメント参照 | 公式ドキュメント検索 |
 
-**本スキルはCLI経由のadmin_api実行に特化。** フロントエンドAPI（`*.g.kuroco.app`）の操作には上記の関連スキルを使用。
+**本スキルはCLI経由のadmin_api実行に特化。** AIエージェントからの管理操作にはAdmin MCP（`/kuroco-admin-mcp`）が推奨。本スキルはMCP接続を構成できない環境やBashスクリプトへの組み込み向けの代替手段。フロントエンドAPI（`*.g.kuroco.app`）の操作には上記の関連スキルを使用。

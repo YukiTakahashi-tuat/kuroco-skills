@@ -26,6 +26,10 @@
     "deployment",
     "admin-api",
     "management-api",
-    "admin-cli"
+    "admin-cli",
+    "admin-mcp",
+    "mcp",
+    "model-context-protocol",
+    "oauth"
   ]
 }
