@@ -22,6 +22,7 @@ A Claude Code skill package for Kuroco HeadlessCMS development
 | **kuroco-server-processing** | Smartyプラグイン・構文リファレンス（206プラグイン）、バッチ処理、Webhook、トリガー |
 | **kuroco-admin-api** | 管理API（admin_api）のCLI経由操作（kuroco-admin CLI） |
 | **kuroco-admin-mcp** | Admin MCP（管理MCPサーバー、AIエージェントからの管理操作の推奨手段）の接続設定、OAuth/CIMD認証、スコープ、ツール利用 |
+| **kuroco-content-structure-creation** | MCPツールによるコンテンツ定義（TopicsGroup）の作成、フィールドタイプリファレンス |
 
 ### インストール方法
 
@@ -101,6 +102,7 @@ This repository provides Claude Code skills for [Kuroco HeadlessCMS](https://kur
 | **kuroco-server-processing** | Smarty plugin & syntax reference (206 plugins), batch processing, webhooks, triggers |
 | **kuroco-admin-api** | Management API (admin_api) CLI operations (kuroco-admin CLI) |
 | **kuroco-admin-mcp** | Admin MCP server (recommended way for AI agents to perform admin operations): connection setup, OAuth/CIMD authentication, scopes, tool usage |
+| **kuroco-content-structure-creation** | Content Structure (TopicsGroup) creation via MCP tool, field type reference |
 
 ### Installation
 
@@ -176,7 +178,8 @@ kuroco-skills/
 │   ├── frontend-integration/    # Nuxt/Next.js integration + AI deployment
 │   ├── server-processing/       # Smarty plugin reference + Batch & webhook
 │   ├── admin-api/               # Management API CLI operations
-│   └── admin-mcp/               # Admin MCP connection, OAuth/CIMD, scopes
+│   ├── admin-mcp/               # Admin MCP connection, OAuth/CIMD, scopes
+│   └── content-structure-creation/  # Content Structure creation via MCP
 └── README.md
 ```
 

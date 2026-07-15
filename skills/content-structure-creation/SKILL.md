@@ -1,5 +1,9 @@
 ---
 name: kuroco-content-structure-creation
+metadata:
+  author: Diverta inc.
+  version: "1.0.0"
+  lastUpdated: "2026-03-06"
 description: Guide for creating Kuroco Content Structures (TopicsGroup) via MCP tool. Keywords: "content structure", "create content definition", "TopicsGroup", "add_content_structure", "field definition", "custom fields", "ext_type", "ext_title", "text field", "WYSIWYG field", "select box", "checkbox", "image field", "file field", "relation", "field group", "repeatable fields", "topics_group", "MCP tool", "content definition", "field type", "select options", "checkbox options", "number field", "date field", "bool field", "location field", "json field", "block editor", "wysiwyg editor", "counter field", "table field", "csv table".
 ---
 

@@ -2,8 +2,8 @@
 name: kuroco-server-processing
 metadata:
   author: Diverta inc.
-  version: "1.1.0"
-  lastUpdated: "2026-02-20"
+  version: "1.2.0"
+  lastUpdated: "2026-07-14"
 description: KurocoのSmartyプラグイン・構文リファレンスおよびWebhook・バッチ処理・自動化のベストプラクティス。使用キーワード：「Smartyプラグイン」「Smarty関数」「Smarty修飾子」「Smarty構文」「テンプレート関数」「assign」「foreach」「if」「escape」「date_format」「truncate」「api_internal」「sendmail」「slack_post_message」「fileupload」「rcms_vue_component」「translate」「pager」「rcms_auth」「login」「logout」「ai_completion」「write_file」「put_file」「json_encode」「変数代入」「ループ処理」「条件分岐」「文字列操作」「日付フォーマット」「ファイル操作」「API呼び出し」「メール送信」「Slack通知」「Vue連携」「認証」「ページネーション」「$smarty変数」「セキュリティ設定」「IF_FUNCS」「MODIFIER_FUNCS」「capture」「literal」「section」「Webhook」「バッチ処理」「定期実行」「スケジュール実行」「cron」「15分毎」「1時間毎」「外部連携」「GitHub Actions」「repository_dispatch」「workflow_dispatch」「Slack通知」「slack_send」「Chatwork」「chatwork_send」「メール通知」「send_mail」「SendGrid」「sendgrid_send」「自動処理」「api_request」「外部API」「トリガー」「前処理」「後処理」「Function」「カスタム処理」「CSV出力」「topics変数」「inquiry変数」。Smartyテンプレートの構文・プラグイン、定期実行、外部通知、トリガー処理に関する質問で使用。
 ---
 
@@ -244,6 +244,8 @@ Kuroco HeadlessCMSでのWebhook、バッチ処理、外部連携に関するベ�
 | 30分毎 | 準リアルタイム処理 |
 | 1時間毎 | 定期的な集計・更新 |
 | 毎日（指定時刻） | 日次レポート、バックアップ |
+
+> **無料利用ユーザーの実行制限（2026年4月〜）**: 決済情報未登録のユーザーは、バッチ処理の実行が**1時間あたり約100件**に制限されます。クレジットカード登録済み、または請求書払いのユーザーは制限なく利用できます。
 
 ### ユースケース
 

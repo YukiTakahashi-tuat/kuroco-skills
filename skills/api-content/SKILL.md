@@ -2,9 +2,9 @@
 name: kuroco-api-content
 metadata:
   author: Diverta inc.
-  version: "1.1.0"
-  lastUpdated: "2026-02-20"
-description: Kuroco API設計・実装およびコンテンツ管理（CRUD操作）のベストプラクティス。使用キーワード：「Kuroco API」「エンドポイント設定」「API設計」「認証」「CORS」「APIセキュリティ」「ログインAPI」「トークン認証」「Cookie認証」「JWT」「StaticToken」「X-RCMS-API-ACCESS-TOKEN」「rcms-api」「g.kuroco.app」「流量制限」「レート制限」「キャッシュ」「credentials include」「fetch」「axios」「HTTPリクエスト」「401エラー」「403エラー」「429エラー」「認証エラー」「権限エラー」「APIレスポンス」「pageInfo」「ページネーション」「アクセストークン」「リフレッシュトークン」「grant_token」「コンテンツ定義」「記事管理」「Topics」「TopicsGroup」「カテゴリ」「WYSIWYG」「ファイルアップロード」「CSVインポート」「コンテンツAPI」「拡張項目」「ext_col」「topics_id」「subject」「contents」「ymd」「topics_flg」「フィルター」「filter」「order_by」「一覧取得」「詳細取得」「list」「details」「insert」「update」「delete」「bulk_upsert」「一括更新」「タグ」「tag」「予約投稿」「open_ymd」「close_ymd」「公開設定」「閲覧制限」「関連コンテンツ」「pageID」「cnt」。APIの設計、呼び出し、認証、エラー処理、コンテンツの作成・取得・更新・削除・フィルタリングに関する質問で使用。
+  version: "1.2.0"
+  lastUpdated: "2026-07-14"
+description: Kuroco API設計・実装およびコンテンツ管理（CRUD操作）のベストプラクティス。使用キーワード：「Kuroco API」「エンドポイント設定」「API設計」「認証」「CORS」「APIセキュリティ」「ログインAPI」「トークン認証」「Cookie認証」「JWT」「StaticToken」「X-RCMS-API-ACCESS-TOKEN」「rcms-api」「g.kuroco.app」「流量制限」「レート制限」「キャッシュ」「credentials include」「fetch」「axios」「HTTPリクエスト」「401エラー」「403エラー」「429エラー」「認証エラー」「権限エラー」「APIレスポンス」「pageInfo」「ページネーション」「アクセストークン」「リフレッシュトークン」「grant_token」「コンテンツ定義」「記事管理」「Topics」「TopicsGroup」「カテゴリ」「WYSIWYG」「ファイルアップロード」「CSVインポート」「コンテンツAPI」「拡張項目」「ext_col」「topics_id」「subject」「contents」「ymd」「topics_flg」「フィルター」「filter」「order_by」「一覧取得」「詳細取得」「list」「details」「insert」「update」「delete」「bulk_upsert」「一括更新」「タグ」「tag」「予約投稿」「open_ymd」「close_ymd」「公開設定」「閲覧制限」「関連コンテンツ」「pageID」「cnt」「langs_open_flg」「多言語」「言語切替」。APIの設計、呼び出し、認証、エラー処理、コンテンツの作成・取得・更新・削除・フィルタリングに関する質問で使用。
 ---
 
 # Kuroco API連携 & コンテンツ管理
@@ -305,6 +305,15 @@ Cache-Control: max-age=86400
 
 ## 流量制限
 
+### 無料利用ユーザーの制限（2026年4月〜）
+
+決済情報未登録のユーザーには以下の制限があります。クレジットカード登録済み、または請求書払いのユーザーは対象外です。
+
+| 対象 | 制限 |
+|------|------|
+| API送信 | 1時間あたり約1,000件 |
+| バッチ処理 | 1時間あたり約100件 |
+
 ### レスポンスヘッダー
 
 ```
@@ -395,6 +404,21 @@ async function fetchNewsDetail(topicsId) {
 
   return data.details
 }
+```
+
+### 多言語サイトでの公開状態の一括取得（2026年4月〜）
+
+Topics::list / Topics::details のエンドポイントで `langs_open_flg` パラメータを有効にすると、各コンテンツに全設定言語の公開状態を示す `langs_open_flg` オブジェクトが含まれます。言語ごとに個別のAPIリクエストを行わずに言語切替UIの表示制御が可能です。
+
+```javascript
+// レスポンス例
+// {
+//   "details": {
+//     "topics_id": 1,
+//     "langs_open_flg": { "en": 1, "ja": 0 },
+//     ...
+//   }
+// }
 ```
 
 ### コンテンツ作成
