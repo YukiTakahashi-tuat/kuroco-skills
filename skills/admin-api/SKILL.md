@@ -4,7 +4,7 @@ metadata:
   author: Diverta inc.
   version: "2.0.1"
   lastUpdated: "2026-07-21"
-description: Kuroco管理API（admin_api）をCLIツール「kuroco-admin」で操作する方法。APIモデル・メソッドの探索（discover）、スキーマ取得、コンテンツ作成やメンバー登録などの管理操作をBashからコマンド一発で実行できる。MCP接続を構成できない環境やシェルスクリプトへの組み込みでadmin_apiを実行したいときに使用。AIエージェントからの管理操作にはAdmin MCP（kuroco-admin-mcpスキル）が推奨。
+description: Kuroco管理API（admin_api）をCLIツール「kuroco-admin」で操作する方法。APIモデル・メソッドの探索（discover、llms.txt取得）、スキーマ取得、コンテンツ作成やメンバー登録などの管理操作をBashからコマンド一発で実行できる。MCP接続を構成できない環境やシェルスクリプトへの組み込みでadmin_apiを実行したいときに使用。AIエージェントからの管理操作にはAdmin MCP（kuroco-admin-mcpスキル）が推奨。
 ---
 
 # Kuroco Admin API Skill
