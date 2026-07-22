@@ -4,7 +4,7 @@ metadata:
   author: Diverta inc.
   version: "1.1.1"
   lastUpdated: "2026-07-21"
-description: KurocoとNuxt.js / Next.jsなどフロントエンドフレームワークの統合パターン。SSG / SSRでのコンテンツ表示、ログイン・会員登録などの認証実装、XSS対策、KurocoFrontとサイト登録APIによるAI自動デプロイ（temp-upload、presigned URL、kuroco_front/deploy）をカバー。フロントエンドからのKuroco連携、認証状態の管理、静的生成・動的ルート、ビルドとデプロイの自動化に関する質問で使用。
+description: KurocoとNuxt.js / Next.jsなどフロントエンドフレームワークの統合パターン。SSG / SSRでのコンテンツ表示、Nuxt / Next.jsアプリでのログイン画面・会員登録・認証状態管理の実装、XSS対策、KurocoFrontとサイト登録APIによるAI自動デプロイ（temp-upload、presigned URL、kuroco_front/deploy）をカバー。フロントエンドからのKuroco連携、認証状態の管理、静的生成・動的ルート、ビルドとデプロイの自動化に関する質問で使用。
 ---
 
 # Kuroco フロントエンド統合パターン
