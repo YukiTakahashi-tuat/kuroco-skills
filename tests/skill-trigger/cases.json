@@ -1,0 +1,684 @@
+[
+ {
+  "id": "a01",
+  "prompt": "KurocoのAPIエンドポイントを新しく設計したい",
+  "expect": [
+   "api-content"
+  ]
+ },
+ {
+  "id": "a02",
+  "prompt": "トークン認証でKurocoのAPIを呼び出す方法を教えて",
+  "expect": [
+   "api-content"
+  ]
+ },
+ {
+  "id": "a03",
+  "prompt": "KurocoでCookie認証とトークン認証のどちらを使うべき？",
+  "expect": [
+   "api-content"
+  ]
+ },
+ {
+  "id": "a04",
+  "prompt": "Kurocoの静的アクセストークンの使い方を教えて",
+  "expect": [
+   "api-content"
+  ]
+ },
+ {
+  "id": "a05",
+  "prompt": "KurocoのAPIでCORSエラーが出る",
+  "expect": [
+   "api-content"
+  ]
+ },
+ {
+  "id": "a06",
+  "prompt": "Kurocoで429エラーが返ってくる原因は？",
+  "expect": [
+   "api-content"
+  ]
+ },
+ {
+  "id": "a07",
+  "prompt": "KurocoのAPIレスポンスをキャッシュしたい",
+  "expect": [
+   "api-content"
+  ]
+ },
+ {
+  "id": "a08",
+  "prompt": "KurocoでTopicsの一覧をフィルターで絞り込みたい",
+  "expect": [
+   "api-content"
+  ]
+ },
+ {
+  "id": "a09",
+  "prompt": "Kurocoのfilterクエリでカテゴリ絞り込みする書き方は？",
+  "expect": [
+   "api-content"
+  ]
+ },
+ {
+  "id": "a10",
+  "prompt": "KurocoのAPIでコンテンツを作成するリクエスト例を見せて",
+  "expect": [
+   "api-content"
+  ]
+ },
+ {
+  "id": "a11",
+  "prompt": "Kurocoのbulk_upsertで記事を一括更新したい",
+  "expect": [
+   "api-content"
+  ]
+ },
+ {
+  "id": "a12",
+  "prompt": "Kuroco APIのページネーションの実装方法は？",
+  "expect": [
+   "api-content"
+  ]
+ },
+ {
+  "id": "a13",
+  "prompt": "Kurocoの拡張項目ext_colの値をAPIで取得したい",
+  "expect": [
+   "api-content"
+  ]
+ },
+ {
+  "id": "a14",
+  "prompt": "Kurocoで予約投稿をAPIで設定するには？",
+  "expect": [
+   "api-content"
+  ]
+ },
+ {
+  "id": "a15",
+  "prompt": "Kurocoで多言語コンテンツの公開状態を一括で取得したい",
+  "expect": [
+   "api-content"
+  ]
+ },
+ {
+  "id": "a16",
+  "prompt": "KurocoのAPIでファイルをアップロードしたい",
+  "expect": [
+   "api-content"
+  ]
+ },
+ {
+  "id": "a17",
+  "prompt": "KurocoにCSVで記事を一括インポートしたい",
+  "expect": [
+   "api-content"
+  ]
+ },
+ {
+  "id": "a18",
+  "prompt": "Kurocoで401エラーが出てログインできない",
+  "expect": [
+   "api-content"
+  ]
+ },
+ {
+  "id": "a19",
+  "prompt": "KurocoのECポイントをAPIから付与したい",
+  "expect": [
+   "api-content"
+  ]
+ },
+ {
+  "id": "a20",
+  "prompt": "Kurocoでお気に入りされた順に記事を並べたい",
+  "expect": [
+   "api-content"
+  ]
+ },
+ {
+  "id": "s01",
+  "prompt": "KurocoのSmartyでforeachループを書く方法",
+  "expect": [
+   "server-processing"
+  ]
+ },
+ {
+  "id": "s02",
+  "prompt": "Smartyのdate_formatの使い方",
+  "expect": [
+   "server-processing"
+  ]
+ },
+ {
+  "id": "s03",
+  "prompt": "Kurocoのapi_internalプラグインの使い方を教えて",
+  "expect": [
+   "server-processing"
+  ]
+ },
+ {
+  "id": "s04",
+  "prompt": "KurocoのSmartyで変数に値を代入するには？",
+  "expect": [
+   "server-processing"
+  ]
+ },
+ {
+  "id": "s05",
+  "prompt": "Kurocoでバッチ処理を15分毎に実行したい",
+  "expect": [
+   "server-processing"
+  ]
+ },
+ {
+  "id": "s06",
+  "prompt": "Kurocoの定期実行でCSVを自動生成したい",
+  "expect": [
+   "server-processing"
+  ]
+ },
+ {
+  "id": "s07",
+  "prompt": "Kurocoでコンテンツ更新時にWebhookを飛ばしたい",
+  "expect": [
+   "server-processing"
+  ]
+ },
+ {
+  "id": "s08",
+  "prompt": "Kurocoでフォーム送信後にSlack通知を送りたい",
+  "expect": [
+   "server-processing"
+  ]
+ },
+ {
+  "id": "s09",
+  "prompt": "Kurocoでコンテンツ公開時にトリガーで処理を実行したい",
+  "expect": [
+   "server-processing"
+  ]
+ },
+ {
+  "id": "s10",
+  "prompt": "KurocoからSendGridでメールを送るSmartyプラグインは？",
+  "expect": [
+   "server-processing"
+  ]
+ },
+ {
+  "id": "s11",
+  "prompt": "KurocoからChatworkに通知を送りたい",
+  "expect": [
+   "server-processing"
+  ]
+ },
+ {
+  "id": "s12",
+  "prompt": "Kurocoのコンテンツ更新でGitHub Actionsを起動したい",
+  "expect": [
+   "server-processing"
+  ]
+ },
+ {
+  "id": "s13",
+  "prompt": "sendmailプラグインでメールテンプレートを使いたい",
+  "expect": [
+   "server-processing"
+  ]
+ },
+ {
+  "id": "s14",
+  "prompt": "Kurocoのai_completionでAIに文章を生成させたい",
+  "expect": [
+   "server-processing"
+  ]
+ },
+ {
+  "id": "s15",
+  "prompt": "KurocoのSmartyでファイルを書き出すには？",
+  "expect": [
+   "server-processing"
+  ]
+ },
+ {
+  "id": "s16",
+  "prompt": "Kurocoのトリガーで使える変数の一覧は？",
+  "expect": [
+   "server-processing"
+  ]
+ },
+ {
+  "id": "s17",
+  "prompt": "Kurocoでメール送信をトリガーにバッチを起動できる？",
+  "expect": [
+   "server-processing"
+  ]
+ },
+ {
+  "id": "s18",
+  "prompt": "Smartyのescape修飾子はいつ使う？",
+  "expect": [
+   "server-processing"
+  ]
+ },
+ {
+  "id": "f01",
+  "prompt": "Nuxt3でKurocoの記事一覧を表示したい",
+  "expect": [
+   "frontend-integration"
+  ]
+ },
+ {
+  "id": "f02",
+  "prompt": "Next.jsのApp RouterでKurocoと連携したい",
+  "expect": [
+   "frontend-integration"
+  ]
+ },
+ {
+  "id": "f03",
+  "prompt": "KurocoをヘッドレスCMSとしてSSGサイトを作りたい",
+  "expect": [
+   "frontend-integration"
+  ]
+ },
+ {
+  "id": "f04",
+  "prompt": "useAsyncDataでKurocoのAPIを呼ぶには？",
+  "expect": [
+   "frontend-integration"
+  ]
+ },
+ {
+  "id": "f05",
+  "prompt": "NuxtでKurocoのログイン状態を管理したい",
+  "expect": [
+   "frontend-integration"
+  ]
+ },
+ {
+  "id": "f06",
+  "prompt": "Kurocoの会員登録フォームをNuxtで実装したい",
+  "expect": [
+   "frontend-integration"
+  ]
+ },
+ {
+  "id": "f07",
+  "prompt": "KurocoFrontにデプロイする方法",
+  "expect": [
+   "frontend-integration"
+  ]
+ },
+ {
+  "id": "f08",
+  "prompt": "Kurocoのサイトを自動でビルド・デプロイしたい",
+  "expect": [
+   "frontend-integration"
+  ]
+ },
+ {
+  "id": "f09",
+  "prompt": "KurocoのAI自動デプロイのやり方を教えて",
+  "expect": [
+   "frontend-integration"
+  ]
+ },
+ {
+  "id": "f10",
+  "prompt": "v-htmlでKurocoのコンテンツを表示するときのXSS対策は？",
+  "expect": [
+   "frontend-integration"
+  ]
+ },
+ {
+  "id": "f11",
+  "prompt": "Kurocoでサードパーティクッキーがブロックされてログインできない",
+  "expect": [
+   "frontend-integration",
+   "api-content"
+  ]
+ },
+ {
+  "id": "f12",
+  "prompt": "generateStaticParamsでKurocoの動的ルートを生成したい",
+  "expect": [
+   "frontend-integration"
+  ]
+ },
+ {
+  "id": "f13",
+  "prompt": "Kurocoのプレビューサイトにデプロイしたい",
+  "expect": [
+   "frontend-integration"
+  ]
+ },
+ {
+  "id": "f14",
+  "prompt": "VueでKurocoのプロフィール情報を表示したい",
+  "expect": [
+   "frontend-integration"
+  ]
+ },
+ {
+  "id": "f15",
+  "prompt": "KurocoとReactでSPAを作りたい",
+  "expect": [
+   "frontend-integration"
+  ]
+ },
+ {
+  "id": "d01",
+  "prompt": "Kurocoの公式ドキュメントで会員限定サイトの作り方を調べて",
+  "expect": [
+   "kuroco-docs"
+  ]
+ },
+ {
+  "id": "d02",
+  "prompt": "Kurocoの料金プランについて教えて",
+  "expect": [
+   "kuroco-docs"
+  ]
+ },
+ {
+  "id": "d03",
+  "prompt": "Kurocoの用語集はある？",
+  "expect": [
+   "kuroco-docs"
+  ]
+ },
+ {
+  "id": "d04",
+  "prompt": "最新のKurocoリリースノートを確認したい",
+  "expect": [
+   "kuroco-docs"
+  ]
+ },
+ {
+  "id": "d05",
+  "prompt": "Kurocoのロードマップを知りたい",
+  "expect": [
+   "kuroco-docs"
+  ]
+ },
+ {
+  "id": "d06",
+  "prompt": "Kurocoで二段階認証を設定する方法をドキュメントで探して",
+  "expect": [
+   "kuroco-docs",
+   "api-content"
+  ]
+ },
+ {
+  "id": "d07",
+  "prompt": "KurocoとStripe決済の連携方法をドキュメントで調べて",
+  "expect": [
+   "kuroco-docs"
+  ]
+ },
+ {
+  "id": "d08",
+  "prompt": "KurocoはFirebaseと連携できる？",
+  "expect": [
+   "kuroco-docs"
+  ]
+ },
+ {
+  "id": "d09",
+  "prompt": "Kurocoのメンテナンス情報はどこで見られる？",
+  "expect": [
+   "kuroco-docs"
+  ]
+ },
+ {
+  "id": "d10",
+  "prompt": "Kurocoの制限事項を教えて",
+  "expect": [
+   "kuroco-docs"
+  ]
+ },
+ {
+  "id": "c01",
+  "prompt": "kuroco-adminコマンドの使い方",
+  "expect": [
+   "admin-api"
+  ]
+ },
+ {
+  "id": "c02",
+  "prompt": "CLIからKurocoの管理APIを実行したい",
+  "expect": [
+   "admin-api"
+  ]
+ },
+ {
+  "id": "c03",
+  "prompt": "Kurocoのadmin_apiのスキーマを取得するには？",
+  "expect": [
+   "admin-api"
+  ]
+ },
+ {
+  "id": "c04",
+  "prompt": "KurocoのCLIでメンバーを一括登録したい",
+  "expect": [
+   "admin-api"
+  ]
+ },
+ {
+  "id": "c05",
+  "prompt": "kuroco-adminのdiscoverでAPIモデルを探索したい",
+  "expect": [
+   "admin-api"
+  ]
+ },
+ {
+  "id": "c06",
+  "prompt": "シェルスクリプトからKurocoの管理操作をしたい",
+  "expect": [
+   "admin-api"
+  ]
+ },
+ {
+  "id": "c07",
+  "prompt": "Kurocoのllms.txtを取得するには？",
+  "expect": [
+   "admin-api"
+  ]
+ },
+ {
+  "id": "c08",
+  "prompt": "KurocoのCLIでコンテンツ定義の一覧を見たい",
+  "expect": [
+   "admin-api"
+  ]
+ },
+ {
+  "id": "m01",
+  "prompt": "Claude DesktopからKurocoを操作したい",
+  "expect": [
+   "admin-mcp"
+  ]
+ },
+ {
+  "id": "m02",
+  "prompt": "KurocoのAdmin MCPのOAuth認証を設定したい",
+  "expect": [
+   "admin-mcp"
+  ]
+ },
+ {
+  "id": "m03",
+  "prompt": "KurocoのCIMDって何？設定方法は？",
+  "expect": [
+   "admin-mcp"
+  ]
+ },
+ {
+  "id": "m04",
+  "prompt": "Kurocoのmcp:adminスコープの意味は？",
+  "expect": [
+   "admin-mcp"
+  ]
+ },
+ {
+  "id": "m05",
+  "prompt": "claude mcp addでKurocoを追加するには？",
+  "expect": [
+   "admin-mcp"
+  ]
+ },
+ {
+  "id": "m06",
+  "prompt": "KurocoのMCPツールが見えないんだけど",
+  "expect": [
+   "admin-mcp"
+  ]
+ },
+ {
+  "id": "m07",
+  "prompt": "KurocoのAdmin MCPの権限を読み取り専用にしたい",
+  "expect": [
+   "admin-mcp"
+  ]
+ },
+ {
+  "id": "m08",
+  "prompt": "KurocoにMCPでファイルをアップロードしたい",
+  "expect": [
+   "admin-mcp"
+  ]
+ },
+ {
+  "id": "m09",
+  "prompt": "KurocoのIssuer URLはどこで確認できる？",
+  "expect": [
+   "admin-mcp"
+  ]
+ },
+ {
+  "id": "m10",
+  "prompt": "AIエージェントからKurocoの管理画面を操作する方法",
+  "expect": [
+   "admin-mcp"
+  ]
+ },
+ {
+  "id": "t01",
+  "prompt": "Kurocoの新しいコンテンツ定義をMCPで作成したい",
+  "expect": [
+   "content-structure-creation"
+  ]
+ },
+ {
+  "id": "t02",
+  "prompt": "KurocoのTopicsGroupをMCPツールで追加して",
+  "expect": [
+   "content-structure-creation"
+  ]
+ },
+ {
+  "id": "t03",
+  "prompt": "Kurocoのコンテンツ構造にWYSIWYGフィールドを追加したい",
+  "expect": [
+   "content-structure-creation"
+  ]
+ },
+ {
+  "id": "t04",
+  "prompt": "Kurocoで繰り返し可能なフィールドグループを定義するには？",
+  "expect": [
+   "content-structure-creation"
+  ]
+ },
+ {
+  "id": "t05",
+  "prompt": "Kurocoのコンテンツ定義でセレクトボックスの選択肢を定義する方法",
+  "expect": [
+   "content-structure-creation"
+  ]
+ },
+ {
+  "id": "t06",
+  "prompt": "Kurocoでリレーション項目を持つコンテンツ定義を作って",
+  "expect": [
+   "content-structure-creation"
+  ]
+ },
+ {
+  "id": "t07",
+  "prompt": "Kurocoのext_typeにはどんな種類がある？",
+  "expect": [
+   "content-structure-creation"
+  ]
+ },
+ {
+  "id": "t08",
+  "prompt": "Kurocoでブロックエディタのフィールドを追加したい",
+  "expect": [
+   "content-structure-creation"
+  ]
+ },
+ {
+  "id": "t09",
+  "prompt": "add_content_structureのスキーマを確認したい",
+  "expect": [
+   "content-structure-creation"
+  ]
+ },
+ {
+  "id": "n01",
+  "prompt": "ReactのuseEffectの依存配列について教えて",
+  "expect": []
+ },
+ {
+  "id": "n02",
+  "prompt": "PostgreSQLでインデックスを張るべきカラムは？",
+  "expect": []
+ },
+ {
+  "id": "n03",
+  "prompt": "gitのrebaseとmergeの違いは？",
+  "expect": []
+ },
+ {
+  "id": "n04",
+  "prompt": "TypeScriptのジェネリクスの書き方",
+  "expect": []
+ },
+ {
+  "id": "n05",
+  "prompt": "Dockerfileのマルチステージビルドとは？",
+  "expect": []
+ },
+ {
+  "id": "n06",
+  "prompt": "明日の東京の天気は？",
+  "expect": []
+ },
+ {
+  "id": "n07",
+  "prompt": "おすすめのメカニカルキーボードは？",
+  "expect": []
+ },
+ {
+  "id": "n08",
+  "prompt": "CSSでflexboxの中央揃えをするには？",
+  "expect": []
+ },
+ {
+  "id": "n09",
+  "prompt": "Pythonでリストを逆順にする方法",
+  "expect": []
+ },
+ {
+  "id": "n10",
+  "prompt": "AWS S3バケットを公開設定にするリスクは？",
+  "expect": []
+ }
+]
