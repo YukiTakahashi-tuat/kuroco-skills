@@ -2,9 +2,9 @@
 name: kuroco-server-processing
 metadata:
   author: Diverta inc.
-  version: "1.2.0"
-  lastUpdated: "2026-07-14"
-description: KurocoのSmartyプラグイン・構文リファレンスおよびWebhook・バッチ処理・自動化のベストプラクティス。使用キーワード：「Smartyプラグイン」「Smarty関数」「Smarty修飾子」「Smarty構文」「テンプレート関数」「assign」「foreach」「if」「escape」「date_format」「truncate」「api_internal」「sendmail」「slack_post_message」「fileupload」「rcms_vue_component」「translate」「pager」「rcms_auth」「login」「logout」「ai_completion」「write_file」「put_file」「json_encode」「変数代入」「ループ処理」「条件分岐」「文字列操作」「日付フォーマット」「ファイル操作」「API呼び出し」「メール送信」「Slack通知」「Vue連携」「認証」「ページネーション」「$smarty変数」「セキュリティ設定」「IF_FUNCS」「MODIFIER_FUNCS」「capture」「literal」「section」「Webhook」「バッチ処理」「定期実行」「スケジュール実行」「cron」「15分毎」「1時間毎」「外部連携」「GitHub Actions」「repository_dispatch」「workflow_dispatch」「Slack通知」「slack_send」「Chatwork」「chatwork_send」「メール通知」「send_mail」「SendGrid」「sendgrid_send」「自動処理」「api_request」「外部API」「トリガー」「前処理」「後処理」「Function」「カスタム処理」「CSV出力」「topics変数」「inquiry変数」。Smartyテンプレートの構文・プラグイン、定期実行、外部通知、トリガー処理に関する質問で使用。
+  version: "1.3.0"
+  lastUpdated: "2026-07-21"
+description: Kurocoのサーバーサイド処理リファレンス。Smartyテンプレートの構文と206プラグイン（api_internal、sendmail、slack_send、ai_completionなど）、バッチ処理による定期実行、Webhook、コンテンツ・フォーム更新時のトリガー処理、トリガーメールアドレス、Slack・Chatwork・SendGrid・GitHub Actionsなどの外部連携をカバー。Smartyの構文やプラグインの使い方、定期実行・自動化・外部通知・カスタム処理の実装に関する質問で使用。
 ---
 
 # Kuroco サーバーサイド処理
@@ -245,7 +245,7 @@ Kuroco HeadlessCMSでのWebhook、バッチ処理、外部連携に関するベ�
 | 1時間毎 | 定期的な集計・更新 |
 | 毎日（指定時刻） | 日次レポート、バックアップ |
 
-> **無料利用ユーザーの実行制限（2026年4月〜）**: 決済情報未登録のユーザーは、バッチ処理の実行が**1時間あたり約100件**に制限されます。クレジットカード登録済み、または請求書払いのユーザーは制限なく利用できます。
+> **無料利用ユーザーの実行制限**: 決済情報未登録のユーザーは、バッチ処理の実行が**1時間あたり約100件**に制限されます。クレジットカード登録済み、または請求書払いのユーザーは制限なく利用できます。
 
 ### ユースケース
 
@@ -363,6 +363,7 @@ Kuroco HeadlessCMSでのWebhook、バッチ処理、外部連携に関するベ�
 | 更新時 | コンテンツ更新後 |
 | 削除時 | コンテンツ削除後 |
 | 公開時 | 公開ステータス変更時 |
+| プレビューサイト送信後 | プレビューサイト（ステージサイト）への送信処理完了後 |
 
 **利用可能な変数:**
 ```smarty
@@ -387,6 +388,19 @@ Kuroco HeadlessCMSでのWebhook、バッチ処理、外部連携に関するベ�
 ## 外部サービス連携
 
 **詳細な連携パターン**: [references/integrations.md](references/integrations.md) を参照
+
+### トリガーメールアドレス（メール送信を契機とした連携）
+
+メールの送信先に専用アドレスを指定すると、メール送信を契機に外部サービスへの送信やバッチ処理・AIエージェントの起動ができます。
+
+| 宛先アドレス | 動作 |
+|-------------|------|
+| `{channel}@slack.r-cms.jp` | Slack送信 |
+| `{twitter_id}@tweets.twitter.r-cms.jp` | X（Twitter）投稿 |
+| `{batch_id}@batch.r-cms.jp` | バッチ処理の起動 |
+| `{ai_agent_id}@agent.r-cms.jp` | AIエージェントの起動 |
+| LINE宛アドレス | LINE送信 |
+| SMS宛アドレス | テキストメッセージ（SMS）送信 |
 
 ### Slack通知
 

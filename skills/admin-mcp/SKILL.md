@@ -2,19 +2,9 @@
 name: kuroco-admin-mcp
 metadata:
   author: Diverta inc.
-  version: "1.0.0"
-  lastUpdated: "2026-07-15"
-description: >
-  Kuroco Admin MCP（管理MCPサーバー）の接続設定・認証・ツール利用を支援するスキル。
-  管理画面のコントローラー・サービスをMCPツールとして操作できる。
-  使用キーワード：「Admin MCP」「管理MCP」「admin_mcp」「MCPで管理画面操作」
-  「MCPサーバーに接続」「Issuer URL」「OAuth Authorization Server」
-  「CIMD」「クライアントIDメタデータ」「mcp:admin」「mcp:tools.read」
-  「protected resource metadata」「claude mcp add kuroco」
-  「MCPでコンテンツ作成」「MCPでファイルアップロード」「kuroco-file」
-  「readonly MCP」「MCPツールが見えない」「admin_mcp_info」。
-  Admin MCPの接続設定、OAuth/トークン認証、スコープ設計、
-  ツールの使い方・トラブルシュートに関する質問で使用。
+  version: "1.0.1"
+  lastUpdated: "2026-07-21"
+description: Kuroco Admin MCP（管理MCPサーバー）の接続設定・認証・ツール利用を支援する。AIエージェントからKurocoの管理操作を行う際の推奨手段で、OAuth 2.0 / CIMDによる認証、スコープ設計（mcp:admin、mcp:tools.read等）、Claude Desktop・claude.ai・Claude Codeからの接続設定、ツールの使い方をカバー。MCP経由での管理画面操作、Issuer URLやprotected resource metadataの設定、MCPツールが見えない等のトラブルシュートに使用。
 ---
 
 # Kuroco Admin MCP Skill

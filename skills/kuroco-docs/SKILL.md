@@ -2,9 +2,9 @@
 name: kuroco-docs
 metadata:
   author: Diverta inc.
-  version: "1.0.0"
-  lastUpdated: "2026-02-20"
-description: Kurocoドキュメントの検索・参照ガイド。使用キーワード：「Kurocoドキュメント」「Kuroco公式」「ドキュメント検索」「マニュアル」「チュートリアル」「リファレンス」「使い方」「やり方」「設定方法」「実装方法」「Kurocoヘルプ」「Kuroco仕様」「公式ガイド」「ドキュメント同期」「Kurocoの○○はどうやる」「Kurocoで○○したい」。ドキュメントから情報を探す場合に使用。
+  version: "1.0.1"
+  lastUpdated: "2026-07-21"
+description: Kuroco公式ドキュメント（チュートリアル・リファレンス・管理画面ガイド・FAQ・リリースノート）をスキル同梱のファイルから検索・参照する。Kurocoの機能の使い方、設定方法、仕様、トラブルシューティングなど、公式ドキュメントに基づく正確な情報が必要なときに使用。
 ---
 
 # Kurocoドキュメント検索ガイド
