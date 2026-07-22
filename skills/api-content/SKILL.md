@@ -2,9 +2,9 @@
 name: kuroco-api-content
 metadata:
   author: Diverta inc.
-  version: "1.2.0"
-  lastUpdated: "2026-07-14"
-description: Kuroco API設計・実装およびコンテンツ管理（CRUD操作）のベストプラクティス。使用キーワード：「Kuroco API」「エンドポイント設定」「API設計」「認証」「CORS」「APIセキュリティ」「ログインAPI」「トークン認証」「Cookie認証」「JWT」「StaticToken」「X-RCMS-API-ACCESS-TOKEN」「rcms-api」「g.kuroco.app」「流量制限」「レート制限」「キャッシュ」「credentials include」「fetch」「axios」「HTTPリクエスト」「401エラー」「403エラー」「429エラー」「認証エラー」「権限エラー」「APIレスポンス」「pageInfo」「ページネーション」「アクセストークン」「リフレッシュトークン」「grant_token」「コンテンツ定義」「記事管理」「Topics」「TopicsGroup」「カテゴリ」「WYSIWYG」「ファイルアップロード」「CSVインポート」「コンテンツAPI」「拡張項目」「ext_col」「topics_id」「subject」「contents」「ymd」「topics_flg」「フィルター」「filter」「order_by」「一覧取得」「詳細取得」「list」「details」「insert」「update」「delete」「bulk_upsert」「一括更新」「タグ」「tag」「予約投稿」「open_ymd」「close_ymd」「公開設定」「閲覧制限」「関連コンテンツ」「pageID」「cnt」「langs_open_flg」「多言語」「言語切替」。APIの設計、呼び出し、認証、エラー処理、コンテンツの作成・取得・更新・削除・フィルタリングに関する質問で使用。
+  version: "1.3.0"
+  lastUpdated: "2026-07-21"
+description: Kuroco API設計・実装およびコンテンツ管理（CRUD操作）のベストプラクティス。使用キーワード：「Kuroco API」「エンドポイント設定」「API設計」「認証」「CORS」「APIセキュリティ」「ログインAPI」「トークン認証」「Cookie認証」「JWT」「StaticToken」「X-RCMS-API-ACCESS-TOKEN」「rcms-api」「g.kuroco.app」「流量制限」「レート制限」「キャッシュ」「credentials include」「fetch」「axios」「HTTPリクエスト」「401エラー」「403エラー」「429エラー」「認証エラー」「権限エラー」「APIレスポンス」「pageInfo」「ページネーション」「アクセストークン」「リフレッシュトークン」「grant_token」「コンテンツ定義」「記事管理」「Topics」「TopicsGroup」「カテゴリ」「WYSIWYG」「ファイルアップロード」「CSVインポート」「コンテンツAPI」「拡張項目」「ext_col」「topics_id」「subject」「contents」「ymd」「topics_flg」「フィルター」「filter」「order_by」「一覧取得」「詳細取得」「list」「details」「insert」「update」「delete」「bulk_upsert」「一括更新」「タグ」「tag」「予約投稿」「open_ymd」「close_ymd」「公開設定」「閲覧制限」「関連コンテンツ」「pageID」「cnt」「langs_open_flg」「多言語」「言語切替」「get_last_favorite_ymdhi」「お気に入り」「ECPoint」「ポイント」「ポイント履歴」「トークン有効期限」「有効期限通知」。APIの設計、呼び出し、認証、エラー処理、コンテンツの作成・取得・更新・削除・フィルタリングに関する質問で使用。
 ---
 
 # Kuroco API連携 & コンテンツ管理
@@ -100,6 +100,17 @@ https://example.g.kuroco.app/rcms-api/1/member/login
 | `list` | 回答一覧 | GET |
 | `details` | 回答詳細 | GET |
 
+**ECポイント（ECPoint）**（2026年7月〜）
+| オペレーション | 説明 | メソッド |
+|--------------|------|---------|
+| `update` | ポイントの付与・消費 | POST |
+| `history` | ポイント履歴・現在残高の取得 | GET |
+
+**追加パラメータ（2026年7月〜）**
+- Master::insert / Master::update: `required_columns`, `allowed_columns`
+- MemberGroups::list: `exclude_group_ids`
+- Member::insert / Member::update: スキーマに `bikou` / `order_no` を追加
+
 ## セキュリティ設定
 
 > **詳細リファレンス**: セキュリティ設定の詳細は [references/security-settings.md](references/security-settings.md) を参照してください。
@@ -116,6 +127,10 @@ https://example.g.kuroco.app/rcms-api/1/member/login
 | 静的アクセストークン | サーバー間通信、公開API | `X-RCMS-API-ACCESS-TOKEN: {固定トークン}` |
 | 動的アクセストークン | ログイン必須サイト（JWT） | `X-RCMS-API-ACCESS-TOKEN: {動的トークン}` |
 | Cookie | ログイン必須Webサイト | `credentials: 'include'`（フロントエンド側） |
+
+**トークン有効期限の事前通知（2026年7月〜）**: 静的アクセストークン・特権付き静的トークン・KurocoFrontのトークンは、有効期限の30日前・7日前・1日前にアカウント設定のメールアドレスへ通知メールが送信される。
+
+**仕様変更（2026年7月〜）**: APIのセキュリティ設定を変更すると、既存の発行済みトークンが無効化される（変更時に確認アラートが表示される）。稼働中のクライアントがある場合はトークンの再発行・差し替えを事前に計画すること。
 
 #### 1. Cookie認証（Webアプリ推奨）
 
@@ -421,6 +436,10 @@ Topics::list / Topics::details のエンドポイントで `langs_open_flg` パ�
 // }
 ```
 
+### お気に入り日時の取得・並べ替え（2026年7月〜）
+
+Topics::list のエンドポイントで `get_last_favorite_ymdhi` パラメータを有効にすると、各コンテンツが最後にお気に入りされた日時（`last_favorite_ymdhi`）を取得できます。`last_favorite_ymdhi` での並べ替えにも対応しており、「人気順（最近お気に入りされた順）」の一覧表示が可能です。
+
 ### コンテンツ作成
 
 ```javascript
@@ -675,6 +694,8 @@ await fetch('/rcms-api/1/news/insert', {
 ## 管理API（admin_api）によるコンテンツ操作
 
 `/kuroco-admin-api` スキルを使うと、管理画面と同等のコンテンツ操作をCLI経由で実行できます。フロントエンドAPI（rcms-api）との違いに注意してください。
+
+> **推奨**: AIエージェント（Claude Desktop / claude.ai / Claude Code 等のMCPクライアント）からの管理操作には **Admin MCP（`/kuroco-admin-mcp` スキル）が推奨**です。CLI（admin_api）はMCP接続を構成できない環境やBashスクリプトへの組み込み向けの代替手段です。
 
 ### フロントエンドAPI vs 管理API
 
