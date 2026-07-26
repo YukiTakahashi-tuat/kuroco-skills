@@ -2,8 +2,8 @@
 name: kuroco-admin-mcp
 metadata:
   author: Diverta inc.
-  version: "1.0.1"
-  lastUpdated: "2026-07-21"
+  version: "1.1.0"
+  lastUpdated: "2026-07-27"
 description: Kuroco Admin MCP（管理MCPサーバー）の接続設定・認証・ツール利用を支援する。AIエージェントからKurocoの管理操作を行う際の推奨手段で、OAuth 2.0 / CIMDによる認証、スコープ設計（mcp:admin、mcp:tools.read等）、Claude Desktop・claude.ai・Claude Codeからの接続設定、ツールの使い方をカバー。MCP経由での管理画面操作、Issuer URLやprotected resource metadataの設定、MCPツールが見えない等のトラブルシュートに使用。
 ---
 
@@ -54,10 +54,17 @@ POST https://<site_key>.g.kuroco-mng.app/direct/rcms_api/admin_mcp/x/<module>[,<
 
 - **`/x/<スコープ>` は必須。** bare の `/direct/rcms_api/admin_mcp/` は **400** を返す
   （旧仕様の「スコープ省略＝全ツール」は廃止済み。全ツールは必ず `/x/all`）。
-- **末尾スラッシュ必須。** `/direct/rcms_api/admin_mcp` （スラッシュなし）は解決されない。
-  OAuth の audience も末尾スラッシュ込みの URL と厳密一致する。
+- **ベースパスは末尾スラッシュ必須。** ディスパッチャURL（デフォルト audience）は
+  `/direct/rcms_api/admin_mcp/`（スラッシュ込み）で、`/direct/rcms_api/admin_mcp`
+  （スラッシュなし）は解決されない。**スコープ付き URL（`/x/all` 等）は例示どおり
+  末尾スラッシュなしで書く。** OAuth の audience はトークン発行時の URL 表記と
+  厳密一致するため、登録後に URL 表記を変えない。
 - モジュール識別子は小文字英数字とアンダースコアのみ（`^[a-z][a-z0-9_]*$`）。
+  カンマ区切りの順序に機能上の意味はないが、URL 表記は audience として扱われるため
+  一度登録した表記を固定すること。
 - `topics` 単独指定は**発見専用**で、コンテンツの実操作には `topics_group_<N>` の指定が必要。
+  発見専用スコープではグループ定義系ツール（`topics-group-list` 等）のみが公開され、
+  レコード操作ツール・`topics-describe`・`files-create-upload` は現れない。
 
 ---
 
@@ -114,9 +121,22 @@ Admin MCP 用認可サーバーの権限は個別スコープ選択ではなく*
 **特権メタツール:** トークン発行系ツール（`generate_token` / `generate_deploy_token`）は
 `mcp:admin` スコープ必須。読み書きレベルのトークンからは呼べない。
 
+**設定箇所:** 権限レベル・リソーススコープは **OAuth Authorization Server 編集画面**
+（`/management/external/memberregist_sso_oauth_idp_edit/`）で設定する。設定値と Issuer URL は
+[Admin MCP 情報ページ](#管理画面-admin-mcp-情報ページ)でも確認できる。
+
 ---
 
 ## クライアント設定例
+
+**共通の前提:**
+
+- OAuth 認可フローは Kuroco 管理画面のログイン・同意を経由するため、**接続者には
+  対象サイトの管理メンバーアカウントが必要**
+- **URL（スコープ）を変更した場合は再認可が必須**（audience が URL 表記と厳密一致するため）。
+  クライアント UI で URL を編集できない場合は、コネクタを削除して新規追加する
+- チーム利用や権限分離が必要な場合は、既定の `Admin MCP (default)` を変更せず
+  用途ごとに専用の認可サーバーを作成する運用を推奨
 
 ### Claude Code
 
@@ -125,6 +145,13 @@ CIMD 有効時（推奨・設定最小）:
 ```bash
 claude mcp add --transport http kuroco https://<site_key>.g.kuroco-mng.app/direct/rcms_api/admin_mcp/x/all
 claude mcp login kuroco
+```
+
+最小権限で特定モジュールのみ接続する場合（サーバー名は接続ごとに区別できる名前を付ける）:
+
+```bash
+claude mcp add --transport http kuroco-blog https://<site_key>.g.kuroco-mng.app/direct/rcms_api/admin_mcp/x/topics_group_5
+claude mcp login kuroco-blog
 ```
 
 手動クライアント登録時:
@@ -157,20 +184,57 @@ MCP エンドポイントを入力。CIMD 有効時はそのまま接続、手�
 
 ## ツールの命名規則と使い方
 
-`tools/list` が返すツール名は動的に生成される:
+`tools/list` が返すツール名は動的に生成される。コントローラー名の語尾と MODE が
+**動詞に畳み込まれた** `{module}-{action}` 形式（1 コントローラーアクション = 1 ツール）:
 
 | パターン | 例 | 意味 |
 |---------|-----|------|
-| `{mt}-{ct}` | `member-member_list` | 読み取り系コントローラー |
-| `{mt}-{ct}-{MODE}` | `topics-topics_edit_api-INSERT` | 書き込み系（MODE ごとに別ツール） |
-| `{model}-{method}` | `Email-send` | サービスモデル |
+| `{mt}-{verb}` | `topics-list`, `topics-create`, `topics-update`, `topics-delete` | コントローラー操作（INSERT→create 等、MODE ごとに別ツール） |
+| `{mt}-{sub}-{verb}` | `topics-group-list`, `topics-group-create` | サブエンティティ（グループ定義等） |
+| `{mt}-bulk-{verb}` 等 | `topics-bulk-publish` | 一括処理ツール |
+| `{Service}-{method}` | `Email-send` | サービスモデル |
+| メタツール | `topics-describe`, `files-create-upload` | topics のフィールド定義確認／ファイルアップロード |
+
+**正確なツール名と入力スキーマは必ず `tools/list` で確認する（名前を推測して呼ばない）。**
+
+- `topics_group_<N>` スコープで接続した場合も、ツール名は汎用の `topics-{verb}` のまま変わらない。
+  許可グループは各ツールの `topics_group_id` 引数の enum として制約され、許可外グループの指定は拒否される
+
+**代表的な引数**（正確な仕様は各ツールの inputSchema が正）:
+
+- **list 系**（`{mt}-list`）: `filter`（Kuroco DSL）・`order_query`（ソート）・`cnt` / `pageID`（ページング）・
+  `columns`（カラム絞り込み）。topics はさらに `topics_keyword` / `vector_query`（検索）が使える。
+  **単一レコードを ID で取るときは `{mt}-get` を優先する**
+- **update / delete（単一レコード系）**: ID（`topics_id` 等）が必須。topics 系ツールは動詞によらず
+  `topics_group_id` を渡す
 
 **利用フロー:**
 
 1. `tools/list` で利用可能ツールを確認（または REST の `?MODE=tools` でモジュール一覧）
-2. 読み取りツールで現状確認（親子関係: Topics には `topics_group_id`、Member には `group_id` が必要）
+2. 読み取りツールで現状確認（親子関係: Topics には `topics_group_id`、Member には `group_id` が必要。
+   親の ID は `topics-group-list` 等で先に解決する）
+   - list 系ツールはデフォルトで全カラムを返す。**`columns` 引数で必要なカラムだけに絞る**
 3. 書き込みツールの inputSchema を確認してから実行
+   - **topics の拡張項目（ext_col）は inputSchema に列挙されない。** `topics-describe` で
+     対象グループのフィールド定義を確認する:
+
+     ```json
+     // tool: topics-describe（topics_group_id は必須）
+     { "topics_group_id": 5 }
+     ```
+   - **update 系ツールは部分更新**: 送信しなかったフィールドは変更されず既存値が保持される。
+     一部のフィールドだけ変えたい場合は、ID と変更するフィールドのみを送る（既存値の再送は不要）
 4. **INSERT / UPDATE / DELETE は実行前にユーザーに確認すること**
+5. **複数レコードの書き込みは並列せず 1 件ずつ実行する。** 各書き込みはサーバー側で
+   検索インデックス再構築・キャッシュ削除・トリガー処理を伴い、並列書き込みは
+   レート制限（HTTP 429）の対象になる。一括処理ツール（例: `topics-bulk-publish`）が
+   あればそちらを優先する
+6. **成功レスポンスにも `errors` 配列が含まれることがある。** 常に確認する
+
+> **lightweight_mode の注意**: topics の create/update で `lightweight_mode: true` を渡すと
+> 書き込みが大幅に軽くなるが、後追いバッチで反映されるのは検索インデックスと
+> ベクトル埋め込みのみ。**トリガー・外部通知（FCM/メール）・タグ集計はスキップされ
+> 恒久的に実行されない**。既定動作を変えるため、使用はユーザー確認のうえで。
 
 **ツールが見えない場合のチェックリスト:**
 
@@ -186,11 +250,21 @@ MCP エンドポイントを入力。CIMD 有効時はそのまま接続、手�
 
 バイナリを直接 MCP に送らず、**ステージング → 参照渡し**の 2 段階方式:
 
-1. `files-create-upload` ツールを呼ぶと、`kuroco-file:<token>` 参照と
-   アップロード先 URL（S3 プリサインド PUT またはローカル
-   `PUT /direct/rcms_api/mcp_upload/<token>`）が発行される
-2. 発行された URL にファイル本体を PUT する
-3. `topics-*` などの書き込みツールのファイル項目に `kuroco-file:<token>` を渡して消費する
+1. `files-create-upload` ツールを呼ぶと、`file_ref`（`kuroco-file:<token>` 参照）と
+   アップロード先 `upload`（S3 プリサインド PUT またはローカル
+   `PUT /direct/rcms_api/mcp_upload/<token>`）が発行される:
+
+   ```json
+   // tool: files-create-upload（filename のみ必須）
+   { "filename": "product_sheet.pdf", "mime_type": "application/pdf" }
+   ```
+2. 発行された URL にファイル本体（生バイト）を PUT する
+3. `topics-create` / `topics-update` のファイル/画像型フィールドの値として `file_ref` を渡して消費する。
+   値の形は文字列 `"kuroco-file:<token>"`、またはキャプション付きの
+   `{"file_id": "kuroco-file:<token>", "desc": "キャプション"}`
+
+> **承認ゲートとの順序**: 書き込み前のユーザー承認を得てから `file_ref` を発行し、
+> 「発行 → PUT → 消費」を一続きで行うこと（承認待ちの間に発行すると TTL 切れのリスク）。
 
 **制約:**
 
