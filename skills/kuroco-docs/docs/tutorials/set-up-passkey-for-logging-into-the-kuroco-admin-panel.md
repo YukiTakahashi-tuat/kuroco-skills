@@ -106,3 +106,9 @@ Passkeyとして使用していたデバイスを紛失した場合やPasskeyを
 すべてのPasskeyが削除されると、ユーザーはユーザー名/メールアドレスとパスワードだけでログインし、新しいPasskeyを登録できるようになります。
 
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/45bbec44ef0d5a968a39b71c60a74192.png)
+
+## 関連ドキュメント
+- [サイト管理](/ja/docs/management/site-settings/)
+- [メンバー](/ja/docs/management/member/)
+- [Kuroco管理画面にワンタイムパスワードを利用した2要素認証を設定する](/ja/docs/tutorials/set-up-a-one-time-password-for-logging-into-the-kuroco-admin-panel/)
+- [ログイン画面に2段階認証を実装する](/ja/docs/tutorials/implementing-two-step-verification-on-login-form/)

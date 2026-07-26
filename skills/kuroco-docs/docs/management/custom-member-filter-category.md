@@ -79,7 +79,7 @@ description: カスタムメンバーフィルターカテゴリ設定では、�
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/077f7ac7fd8075ae8ac1bb598a4c2153.png)
 
 #### フォーム
-[キャンペーン] -> [フォーム]より、[対象フォームの基本設定](/ja/docs/management/inquiry-basic-settings)「APIリクエスト制限」で利用可能になります。
+[チャネル] -> [WEB] -> [フォーム]より、[対象フォームの基本設定](/ja/docs/management/inquiry-basic-settings)「APIリクエスト制限」で利用可能になります。
 
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/3f0e6cd5bda057769234bc54a283b165.png)
 
@@ -89,6 +89,11 @@ description: カスタムメンバーフィルターカテゴリ設定では、�
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/e419187571dc84c634da109dfb42f26a.png)
 
 #### 配信
-[キャンペーン] -> [配信]より、[対象配信の基本設定](/ja/docs/management/notification-basic-settings/#existing-notification)「あて先を設定する」で利用可能になります。
+[チャネル] -> [一括配信]より、[対象配信の基本設定](/ja/docs/management/notification-basic-settings/#existing-notification)「あて先を設定する」で利用可能になります。
 
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/afecc7ea061f40e5a4706f6bdbc3aa6c.png)
+
+## 関連ドキュメント
+- [カスタムメンバーフィルター](/ja/docs/management/custom-member-filter/)
+- [カスタムメンバーフィルターを利用する](/ja/docs/tutorials/using-custom-member-filters/)
+- [カスタムメンバーフィルターで利用できるカスタム処理の変数](/ja/docs/reference/variables-for-custom-function-available-in-custom-member-filters/)

@@ -192,3 +192,10 @@ A. いいえ。ヘッドレスCMSには多くのメリットがありますが�
 従来型のCMSとヘッドレスCMSの両者を知っている開発者としてフェアな観点で一緒に比較検討させていただきますので、是非サポートまでご連絡ください。  
 <a href="https://kuroco.zendesk.com/hc/ja/requests/new?ticket_form_id=900002698263">お問い合わせ</a>
 :::
+
+## 関連ドキュメント
+- [Kurocoについて](/ja/docs/about/about-kuroco/)
+- [Jamstackについて](/ja/docs/about/jamstack/)
+- [Jamstackと一般的なWebサイトの違い](/ja/docs/about/jamstack-website/)
+- [Jamstackの利点と欠点](/ja/docs/about/why-jamstack/)
+- [Kurocoビギナーズガイド](/ja/docs/tutorials/beginners-guide/)

@@ -37,3 +37,9 @@ ECメインメニューから[クーポンコード設定]をクリックしま�
 | :--- | :--- |
 |更新する|クリックするとクーポンコードの編集内容を反映します。|
 |削除する|クリックすると表示しているクーポンコードを削除します。|
+
+## 関連ドキュメント
+- [クーポンコード設定](/ja/docs/management/ec-serial-code-group-list/)
+- [クーポンコード一覧](/ja/docs/management/ec-serial-code-list/)
+- [クーポンコード ダウンロード](/ja/docs/management/ec-serial-code-download/)
+- [クーポンコード アップロード](/ja/docs/management/ec-serial-code-upload/)

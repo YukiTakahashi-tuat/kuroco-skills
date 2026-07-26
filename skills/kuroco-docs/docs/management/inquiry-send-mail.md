@@ -8,8 +8,8 @@ weight: 88
 送信したメールは、回答Noが割り当てられ、回答一覧から確認できます。
 
 ## 確認方法
-[キャンペーン] -> [フォーム]をクリックします。  
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/0ce8a9cf475516e61389f0a13e211ba1.png)
+[チャネル] -> [WEB] -> [フォーム]をクリックします。  
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/75a19c3ed4da661b3cf6cc5d46cee513.png)
 
 フォーム一覧ページからメール送信をしたいフォームの[タイトル]をクリックします。
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/f68fa638bc405db1a3425d539026cbd3.png)
@@ -28,3 +28,9 @@ weight: 88
 |ボディ|メール本文を入力します。|
 |送信後のステータス|送信後のステータスを設定します。|
 |メール送信|クリックするとメールの送信を実行します。|
+
+## 関連ドキュメント
+- [回答](/ja/docs/management/inquiry-answer/)
+- [フォーム一覧](/ja/docs/management/inquiry-forms/)
+- [メッセージひな形](/ja/docs/management/email-template/)
+- [メールログ](/ja/docs/management/mail-log-list/)

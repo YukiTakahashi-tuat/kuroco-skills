@@ -8,8 +8,8 @@ weight: 88
 
 ## 回答一覧
 ### 確認方法
-[キャンペーン] -> [フォーム]をクリックします。  
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/0ce8a9cf475516e61389f0a13e211ba1.png)
+[チャネル] -> [WEB] -> [フォーム]をクリックします。  
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/75a19c3ed4da661b3cf6cc5d46cee513.png)
 
 フォーム一覧ページから回答を確認したいフォームの[タイトル]をクリックします。  
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/f68fa638bc405db1a3425d539026cbd3.png)
@@ -83,8 +83,8 @@ weight: 88
 
 ## 回答内容の確認と返信
 ### 確認方法
-[キャンペーン] -> [フォーム]をクリックします。  
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/0ce8a9cf475516e61389f0a13e211ba1.png)
+[チャネル] -> [WEB] -> [フォーム]をクリックします。  
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/75a19c3ed4da661b3cf6cc5d46cee513.png)
 
 フォーム一覧ページから回答を確認したいフォームの[タイトル]をクリックします。  
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/f68fa638bc405db1a3425d539026cbd3.png)
@@ -165,8 +165,8 @@ weight: 88
 
 ## 回答csvアップロード
 ### 確認方法
-[キャンペーン] -> [フォーム]をクリックします。  
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/0ce8a9cf475516e61389f0a13e211ba1.png)
+[チャネル] -> [WEB] -> [フォーム]をクリックします。  
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/75a19c3ed4da661b3cf6cc5d46cee513.png)
 
 フォーム一覧ページから回答を確認したいフォームの[タイトル]をクリックします。  
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/f68fa638bc405db1a3425d539026cbd3.png)

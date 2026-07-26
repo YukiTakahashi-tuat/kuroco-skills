@@ -126,3 +126,9 @@ weight: 71
 | 文字コード | CSVファイルの文字コードを設定します。 |
 | キャンセル | ダウンロードをキャンセルします。 |
 | ダウンロードする | ダウンロードします。 |
+
+## 関連ドキュメント
+- [ログ管理](/ja/docs/management/log-management/)
+- [管理画面ログ](/ja/docs/management/admin-log-list/)
+- [APIログ](/ja/docs/management/api-log-list/)
+- [エラー発生時の確認方法を教えてください](/ja/docs/faq/what-should-i-do-in-case-of-errors/)

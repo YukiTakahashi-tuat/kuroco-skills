@@ -125,3 +125,10 @@ weight: 72
 | 文字コード | CSVファイルの文字コードを設定します。 |
 | キャンセル | ダウンロードをキャンセルします。 |
 | ダウンロードする | ダウンロードします。 |
+
+## 関連ドキュメント
+- [バッチ処理](/ja/docs/management/batch/)
+- [ログ管理](/ja/docs/management/log-management/)
+- [Kurocoのバッチ処理を利用する](/ja/docs/tutorials/how-to-use-batch/)
+- [デフォルトのバッチ処理 一覧](/ja/docs/reference/batch-list/)
+- [バッチ処理が起動しているか確認することはできますか？](/ja/docs/faq/is-it-possible-to-check-if-a-batch-process-is-running/)

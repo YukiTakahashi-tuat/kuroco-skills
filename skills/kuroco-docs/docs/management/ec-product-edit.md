@@ -59,3 +59,10 @@ ECメインメニューから[EC]をクリックし、表示されたプルダ�
 |削除する|表示している商品設定を削除します。|
 |前回の更新コメント|前回の商品設定更新時のコメントを表示します。|
 |更新コメント|商品設定を更新する際にコメントを残すことができます。|
+
+## 関連ドキュメント
+- [商品一覧](/ja/docs/management/ec-product-list/)
+- [SKU設定](/ja/docs/management/ec-sku-setting/)
+- [商品規格SKU編集](/ja/docs/management/ec-combination-edit/)
+- [販売方法設定](/ja/docs/management/ec-delivery-list/)
+- [管理画面よりECの設定を行う](/ja/docs/tutorials/ec-management/)

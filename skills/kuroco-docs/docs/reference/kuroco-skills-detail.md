@@ -1,7 +1,6 @@
 ---
 title: Kuroco Skills リファレンス
 description: Kuroco Skills に含まれる 5 つのスキルそれぞれの機能、対応するキーワード、提供される情報について詳しく説明します。
-beta_version: BETA
 ---
 
 このページでは、[Kuroco Skills](/ja/docs/tutorials/kuroco-skills-overview/) に含まれる 5 つのスキルについて詳しく説明します。
@@ -217,9 +216,9 @@ Bash ツールからコマンド一発で API 実行・探索・スキーマ取�
 
 ### 機能
 
-- admin_api の 5 つのモード（whoami / discover / schema / advise / execute）
-- `kuroco-admin login` によるセッション Cookie 認証（`~/.kuroco-admin/cookies.txt`）
-- API 探索（discover モード / advise モード）
+- admin_api の 5 つのメタアクション（`whoami` / `discover` / `schema` / `advise` / execute）
+- `kuroco-admin login` によるセッション Cookie 認証（`~/.kuroco-admin/cookies.txt`、mode `0o600`）
+- API 探索（`discover` アクション / `advise` アクション）
 - CLI 経由の API 実行（`--columns` でレスポンスカラム選択可能）
 
 ### 使用例
@@ -239,29 +238,39 @@ Bash ツールからコマンド一発で API 実行・探索・スキーマ取�
 
 - [Bun](https://bun.sh/) ランタイムがインストール済みであること
 - `kuroco-admin` CLI がビルド済みまたは PATH に追加済みであること
-- `kuroco-admin login --url <管理画面URL>` でログイン済みであること
+- `kuroco-admin login --url <管理画面URL>` でログイン済み、または `KUROCO_ADMIN_URL` / `KUROCO_ADMIN_COOKIE` 環境変数が設定済みであること
 
-### admin_api のモード
+### admin_api のリクエスト構造
 
-| モード | 説明 | 用途 |
-|--------|------|------|
-| `whoami` | セッション情報の取得 | 認証確認、member_id・名前・group_ids の取得 |
-| `discover` | 利用可能なモジュール・コントローラの探索 | API 構造の把握 |
-| `schema` | リクエスト・レスポンススキーマ取得 | パラメータ仕様の確認 |
-| `advise` | AI 支援による API ガイダンス | やりたいことを伝えると API 手順とパラメータを回答 |
-| `execute` | API の実行（GET/POST） | データの取得・作成・更新・削除 |
+ゲートウェイはトップレベルの `action` パラメータでメタエンドポイントを選択します。`action` を省略すると、リクエストは module/controller（またはサービス）の実行に振り分けられます。コントローラ側の `MODE=INSERT/UPDATE/DELETE` は `action` とは無関係に併存します。
+
+| `action` | メソッド | 説明 | 用途 |
+|----------|---------|------|------|
+| `whoami` | GET | セッション情報の取得（`member_id`、`name1`、`name2`、`group_ids`、`expiresAt`） | 認証確認 |
+| `discover` | GET | 利用可能な管理コントローラ・サービスの一覧 | API 構造の把握 |
+| `schema` | GET | 特定コントローラ／サービスのリクエスト・レスポンススキーマ取得 | パラメータ仕様の確認（`MODE=<title>` で `oneOf` を絞り込み可能） |
+| `zod_schema` | GET | 生の Zod スキーマ JavaScript を取得 | 外部のフロントエンド・管理ツールでスキーマを再利用 |
+| `advise` | POST | 自然言語のリクエストから AI が API 呼び出しを推奨 | やりたいことを伝えると API 手順とパラメータを回答 |
+| _(指定なし)_ | GET / POST | `module` + `controller`（書き込み時は `MODE` も）へディスパッチ | 実際の管理 API を実行 |
 
 ### セキュリティ上の注意事項
 
-- Cookie 値を表示・ログ出力しない（`~/.kuroco-admin/cookies.txt` は mode 0o600 で保護）
+- Cookie 値を表示・ログ出力しない（`~/.kuroco-admin/cookies.txt` は mode `0o600` で保護）
 - `--verbose` の出力をユーザーに見せない（HTTP ヘッダーに Cookie 値が含まれる）
 - 変更操作（INSERT / UPDATE / DELETE）は実行前にユーザーに確認
 - `--dry-run` を活用して書き込み前にリクエスト内容をプレビュー
 - API レスポンスのファイル保存はユーザー同意が必要（個人情報を含む可能性）
 
-:::note Client CLI
-Client API に CLI ベースでアクセスする場合は、別途 Client CLI（`kuroco-client`）も利用可能です。
-詳細は [Kuroco AI アーキテクチャ](/ja/docs/tutorials/kuroco-skills-overview/#kuroco-ai-アーキテクチャ) を参照してください。
+---
+
+## Admin MCP サーバ
+
+CLI と同等の管理操作は、JSON-RPC 2.0 ベースの **MCP サーバ** として `/direct/rcms_api/admin_mcp/` からも提供されています。MCP 対応クライアントは、モジュールスコープ付き URL（例: `/direct/rcms_api/admin_mcp/x/all`）を登録するだけで利用でき、CLI のビルドは不要です。
+
+認証方式、モジュールスコープ付き URL、ツール名の規則、Admin CLI との使い分けの詳細は [MCP サーバ リファレンス](/ja/docs/reference/mcp-server/#admin-mcp-サーバ) を参照してください。
+
+:::caution どちらの経路も課金対象
+Admin API（`/direct/rcms_api/admin_api/`）と Admin MCP（`/direct/rcms_api/admin_mcp/`）へのリクエストは、通常の API リクエストと同様に**リクエストごとの課金対象**です。
 :::
 
 ---

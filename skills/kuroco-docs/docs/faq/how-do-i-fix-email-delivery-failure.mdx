@@ -2,6 +2,7 @@
 title: メールが送信できない場合の確認方法を教えてください。
 description: メールが送信できない場合に確認いただきたい点をまとめました。ご確認お願いいたします。
 category: trouble
+subcategory: email
 ---
 
 import StructuredDataFaqs from '@site/src/components/StructuredDataFaqs';
@@ -55,7 +56,7 @@ Kuroco共通のSendGridを利用されている場合は、サポートまでご
 
 ### SendGridの「管理者メール」フィールドが入力されていない
 SendGridの「管理者メール」フィールドが入力されていないとエラーとなります。  
-Kuroco管理画面より[外部システム連携] -> [SendGrid]ページ内の「管理者メール」フィールドにメールアドレスが入力されているかをご確認ください。
+Kuroco管理画面より[チャネル] -> [メール] -> [SendGrid]ページ内の「管理者メール」フィールドにメールアドレスが入力されているかをご確認ください。
 
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/7118fcc12b57c044fef6638531e61663.png)
 「管理者メール」フィールドには、下記いずれかのメールアドレスを入力ください。
@@ -122,3 +123,11 @@ Kuroco管理画面より[オペレーション] -> [メッセージひな形]に
 
 原則として、SendGridから送信が成功していて、Bouncesにメールがない場合にはこれ以上は調査ができません。  
 しかしながら、何か他に調査できるようなシステム的なログなどの提供があれば再調査は可能ですので、受信側のサーバー管理者様とも連携して調査いただければ幸いです。
+
+## 関連ドキュメント
+- [メールログ](/ja/docs/management/mail-log-list/)
+- [SendGridログ](/ja/docs/management/sendgrid-log-list/)
+- [メッセージひな形](/ja/docs/management/email-template/)
+- [SendGrid連携方法](/ja/docs/tutorials/how-to-link-sendgrid/)
+- [フォームのお礼メールが届かないときの確認箇所を教えてください](/ja/docs/faq/i-did-not-receive-a-thankyou-email-what-do-i-do/)
+- [Kurocoから送信されるメールが迷惑メールになってしまいます。解決方法を教えてください。](/ja/docs/faq/emails-sent-from-kuroco-are-going-to-spam-what-should-i-do/)

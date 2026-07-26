@@ -25,7 +25,8 @@ HTMLを厳密に管理したい場合は[HTML](/ja/docs/reference/list-of-extra-
 |![Image (fetched from Gyazo)](https://t.gyazo.com/teams/diverta/471fb7cc8057b2721462fa10b3253fc2.png)<br/>ボールド|太文字(B.png)を設定します。|
 |![Image (fetched from Gyazo)](https://t.gyazo.com/teams/diverta/4a358b5b7e2e96715cefbde8aa32bb9e.png)<br/>イタリック|イタリック文字(I.png)を設定します。|
 |![Image (fetched from Gyazo)](https://t.gyazo.com/teams/diverta/78b9908b7dde184f768e593955c8d6a1.png)<br/>アンダーライン|下線(U.png)を設定します。|
-|![Image from Gyazo](https://t.gyazo.com/teams/diverta/cd3f8860338292975d38130136179858.png)取り消し線<VersionLabel version="BETA" />|取り消し線を設定します。`wysiwyg_options`に`strikethrough::1`を設定すると表示されます。|
+|![Image from Gyazo](https://t.gyazo.com/teams/diverta/cd3f8860338292975d38130136179858.png)<br/>取り消し線|取り消し線を設定します。`wysiwyg_options`に`strikethrough::1`を設定すると表示されます。|
+|![Image from Gyazo](https://t.gyazo.com/teams/diverta/a0f4bcc1183d4729f0ddf3909b089575.png)<br/>上付き/下付き|上付き文字（superscript）と下付き文字（subscript）を設定します。`wysiwyg_options`に`subscript::1`を設定すると表示されます。|
 |![Image (fetched from Gyazo)](https://t.gyazo.com/teams/diverta/d7136bac6f4a83d7fedc0adb4426a897.png)<br/>画像やファイルの挿入|KurocoFilesに保存した画像を選択して挿入することができます。|
 |![Image (fetched from Gyazo)](https://t.gyazo.com/teams/diverta/56dc20f03a40c3f2f961ba79b982679f.png)<br/>画像挿入|直接自分のローカル（デスクトップ等）から画像を挿入します。挿入した画像は自動的にKurocoFilesの/fiese/user/topoics_img/配下もしくは「リソースを指定」で設定したディレクトリに保存されます。|
 |![Image (fetched from Gyazo)](https://t.gyazo.com/teams/diverta/b4f77a48df55e4a613f17a20ec8e1561.png)<br/>メディアの挿入|動画を挿入します。アイコンをクリックすると下記のウィンドウが表示されますので、URLを入力してください。<br/>![Image from Gyazo](https://t.gyazo.com/teams/diverta/957b93bf67060b08e7352e87efa7b254.jpg)<br/>利用可能なMedia URLについては[CKEditorのドキュメント](https://ckeditor.com/docs/ckeditor5/latest/features/media-embed.html#media-providers.png)をご参照ください。|
@@ -56,6 +57,7 @@ WYSIWYGエディタを拡張項目で設定する場合、表示するアイコ�
 - 大きなカラーパレット
 - シンプルなツールバー
 - フォントサイズをpx指定
+- 段落挿入ボタン
 
 ### 設定例
 コンテンツ定義画面の拡張項目の項目設定で以下のように設定してください。
@@ -63,7 +65,7 @@ WYSIWYGエディタを拡張項目で設定する場合、表示するアイコ�
 ```
 横幅:800
 縦幅:500
-削除するプラグイン:italic, underline
+削除するプラグイン:italic、underlineにチェック
 大きなカラーパレット:有効にする
 ```
 
@@ -75,39 +77,43 @@ WYSIWYGエディタを拡張項目で設定する場合、表示するアイコ�
 
 ### 削除するプラグインで指定できる文字列の一覧
 
-項目設定の「削除するプラグイン」フィールドに文字列を指定することで、ツールバーより不要なアイコンを削除できます。
+項目設定の「削除するプラグイン」で、削除したいツールバー項目のチェックボックスを選択することで、ツールバーより不要なアイコンを削除できます。
 
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/928d2d2c5677c2a1a714f261156c64d6.jpg)
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/5b7c9a245c9430807bfb9b4440c7deb0.png)
 
-フィールドに利用可能な文字列は以下の通りです。
+選択できるツールバー項目（チェックボックスに表示される値）は以下の通りです。
 
-|項目   |文字列  |
+|項目   |値  |
 | :--- | :--- |
-|   ソース  |`SourceEditing`|
-|   FullScreen  |`fullScreen`|
-|   見出し |`heading`   |
-|   文字揃え  |`alignment`|
-|   ボールド    |`bold`|
-|   イタリック  |`italic`|
-|   アンダーライン   |`underline`|
-|   取り消し線   |`strikethrough`|
-|   画像やファイルの挿入  |`ckfinder`|
-|   画像挿入    |`insertImage`   |
-|   メディアの挿入    |`mediaEmbed`|
-|   リンク    |`link`|
-|   表の挿入    |`insertTable`   |
-|   フォントサイズ   |`fontSize`|
-|   文字色  |`fontColor`|
-|   背景色   |`fontBackgroundColor`   |
-|   フォントファミリー |`fontFamily`|
-|   箇条書きリスト   |`bulletedList`|
-|   番号付きリスト   |`numberedList`|
-|   ブロッククオート（引用） |`blockQuote`|
-|   コードブロックの挿入   |`codeBlock`|
-|   元に戻す    |`undo`|
-|   やり直し    |`redo`|
-|   検索して置換    |`findAndReplace`|
-|   Templates | `templates`|
+|   ソース  |`sourceEditing`|
+|   FullScreen  |`fullScreen`|
+|   見出し |`heading`|
+|   文字揃え  |`alignment`|
+|   ボールド    |`bold`|
+|   イタリック  |`italic`|
+|   アンダーライン   |`underline`|
+|   取り消し線    |`strikethrough`|
+|   下付き文字    |`subscript`|
+|   上付き文字    |`superscript`|
+|   書式のクリア    |`removeFormat`|
+|   フォントサイズ   |`fontSize`|
+|   文字色  |`fontColor`|
+|   背景色   |`fontBackgroundColor`|
+|   フォントファミリー |`fontFamily`|
+|   リンク    |`link`|
+|   画像挿入    |`insertImage`|
+|   画像やファイルの挿入  |`ckfinder`|
+|   メディアの挿入    |`mediaEmbed`|
+|   表の挿入    |`insertTable`|
+|   箇条書きリスト   |`bulletedList`|
+|   番号付きリスト   |`numberedList`|
+|   ブロッククオート（引用） |`blockQuote`|
+|   コードブロックの挿入   |`codeBlock`|
+|   検索して置換    |`findAndReplace`|
+|   元に戻す    |`undo`|
+|   やり直し    |`redo`|
+|   Templates | `templates`|
+|   プレースホルダー | `placeholder`|
 
 :::tip
 プラグイン全体ではなく、プラグイン内の一部のボタンだけを非表示にしたい場合は、CSSを使って特定のボタンを隠すことができます。  
@@ -126,6 +132,22 @@ button[data-cke-tooltip-text="小文字ローマ数字"] {
 
 `data-cke-tooltip-text`の値はブラウザの開発者ツールで対象のボタンを調べることで確認できます。英語と日本語の両方のツールチップに対応するため、両方の言語で指定することをお勧めします。
 :::
+
+### WYSIWYG オプションで追加できる項目
+
+項目設定の「WYSIWYG オプション」フィールドに`キー::値`の形式で設定を記述することで、デフォルトでは表示されないツールバーボタンを追加できます。複数の設定を行う場合は改行で区切ります。
+
+|設定値   |説明  |
+| :--- | :--- |
+|`strikethrough::1`|取り消し線ボタンを表示します。|
+|`subscript::1`|上付き文字・下付き文字ボタンを表示します。|
+
+#### 設定例
+
+```
+strikethrough::1
+subscript::1
+```
 
 ## 相対パスの補完
 

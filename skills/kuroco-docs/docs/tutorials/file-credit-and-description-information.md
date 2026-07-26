@@ -101,3 +101,8 @@ Topics::listのエンドポイントのTry it Outをクリックします。
 
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/37d2e0973b0a98debdcec3364d95118b.png)
 
+## 関連ドキュメント
+- [ファイルマネージャー](/ja/docs/management/file-manager/)
+- [KurocoFilesディレクトリとドメインの使い分けについて](/ja/docs/tutorials/kurocofiles-directories-and-domains-usage/)
+- [Swagger UIを利用して、コンテンツのデータ構造を確認する](/ja/docs/tutorials/using-swagger-to-check-the-structure-of-data/)
+- [ファイルマネージャーにアップロードした画像をコンテンツの拡張項目で使用できますか？](/ja/docs/faq/can-i-use-kurocofiles-images-in-additional-fields/)

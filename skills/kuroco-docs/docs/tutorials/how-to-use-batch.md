@@ -174,5 +174,10 @@ debug_print_var修飾子を使うとバッチ編集画面上に変数の内容�
 $csv_header にヘッダ行が保存されていることが確認出来ました。
 確認が終わったらdebug_print_varの行は削除しておいてください。
 
-
-
+## 関連ドキュメント
+- [バッチ処理](/ja/docs/management/batch/)
+- [バッチテンプレート](/ja/docs/management/batch-template/)
+- [バッチログ](/ja/docs/management/batch-log-list/)
+- [バッチ処理を使用して、CSVで日次データを保存する](/ja/docs/tutorials/how-to-implement-batch-function-exports-csv/)
+- [デフォルトのバッチ処理 一覧](/ja/docs/reference/batch-list/)
+- [バッチ処理の実行を指定の日時や週次に設定できますか？](/ja/docs/faq/can-i-schedule-batch-processing-at-specific-dates-or-weekly/)

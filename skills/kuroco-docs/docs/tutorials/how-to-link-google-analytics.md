@@ -216,3 +216,9 @@ Kuroco管理画面にアクセスし、[外部システム連携] -> [Google Ana
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/6a215c41cb4a51373ac4a1449700e5b6.png)
 
 以上でKurocoとGoogle Analytics連携方法の説明を終わります。
+
+## 関連ドキュメント
+- [Google Analytics](/ja/docs/management/google-analytics/)
+- [GoogleAnalyticsのPV数を元にアクセスランキングを実装する方法](/ja/docs/tutorials/how-to-implement-ranking-with-google-analytics/)
+- [Nuxt.jsでGoogleAnalytics4(GA4)をどのように設定すればいいですか？](/ja/docs/faq/how-do-i-set-up-google-analytics-4-in-nuxtjs/)
+- [カスタムディメンションで設定されている数値の集計結果を確認する方法はありますか？](/ja/docs/faq/how-to-generate-reports-using-custom-dimensions/)

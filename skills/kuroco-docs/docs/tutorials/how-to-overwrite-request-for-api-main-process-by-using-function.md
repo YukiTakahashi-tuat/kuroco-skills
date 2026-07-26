@@ -196,9 +196,9 @@ API一覧画面の[Swagger UI]をクリックし、Swagger UI画面を表示し�
 ```
 
 ### 保存された値を確認する
-サイドメニューより[キャンペーン] -> [フォーム] の順にクリックし、フォーム一覧画面にアクセスします。
+サイドメニューより[チャネル] -> [WEB] -> [フォーム] の順にクリックし、フォーム一覧画面にアクセスします。
 
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/a30895f3564f6b6d32a2db57266c3381.png)
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/75a19c3ed4da661b3cf6cc5d46cee513.png)
 
 先ほど送信したフォームのタイトルをクリックし、フォーム詳細画面にアクセスします。  
 
@@ -225,3 +225,10 @@ API一覧画面の[Swagger UI]をクリックし、Swagger UI画面を表示し�
 - 変数名(request)が正しいか
 - チェック対象の項目名が正しいか
 - リクエスト変換処理のロジックが正しいか
+
+## 関連ドキュメント
+- [カスタム処理](/ja/docs/management/function/)
+- [カスタム処理を利用して、APIに独自のバリデーションを実装する](/ja/docs/tutorials/how-to-implement-original-validation-in-api-by-using-function/)
+- [エンドポイントの設定方法](/ja/docs/tutorials/configure-endpoint/)
+- [前処理](/ja/docs/reference/pre-processing/)
+- [カスタム処理に利用できるトリガと変数の一覧](/ja/docs/reference/trigger-variables/)

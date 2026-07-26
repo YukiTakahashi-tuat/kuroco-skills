@@ -201,11 +201,6 @@ Kurocoで使用するJSONスキーマの構文は、https://json-schema.org/unde
 - `format_options` でエディタのオプションを指定
 - CKFinderとの完全統合(画像アップロード・管理)
 
-<!--
-- プレースホルダー機能対応
-- 多言語対応(wysiwygConfig.langで言語設定)
--->
-
 ---
 
 ### 日付・日時の入力
@@ -227,6 +222,7 @@ Kurocoで使用するJSONスキーマの構文は、https://json-schema.org/unde
       "title": "公開日時",
       "description": "記事を公開する日時を選択してください",
       "format": "date-time",
+      "minuteInterval": 15,
       "nullable": false
     },
     "eventStartDate": {
@@ -252,6 +248,7 @@ Kurocoで使用するJSONスキーマの構文は、https://json-schema.org/unde
 - `format: "date"`: 日付のみ(年月日)を入力
 - `format: "date-time"`: 日付と時刻(年月日 時分秒)を入力
 - `nullable: false`: 必須項目の表示を設定可能
+- `minuteInterval`: 分の選択肢の間隔を設定（設定可能な値: 1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30）
 - DatePickerコンポーネントで直感的に選択
 
 ---
@@ -550,7 +547,7 @@ Kurocoで使用するJSONスキーマの構文は、https://json-schema.org/unde
 | `toolbar` | ツールバーのプリセット。`"basic"`を指定すると簡易ツールバー（太字、斜体、リスト、リンクのみ）になります | `"toolbar": "basic"` |
 | `use_markdown` | `"1"`を指定するとMarkdownモードになります | `"use_markdown": "1"` |
 | `subscript` | 下付き・上付き文字ボタンを追加 | `"subscript": true` |
-| `strikethrough`<VersionLabel version="BETA" /> | 取り消し線ボタンをツールバーに追加 | `"strikethrough": true` |
+| `strikethrough` | 取り消し線ボタンをツールバーに追加 | `"strikethrough": true` |
 | `removePlugins` | 削除するプラグイン（カンマ区切り） | `"removePlugins": "insertImage,mediaEmbed"` |
 | `use_font_size_px` | フォントサイズをピクセル単位で選択可能にする | `"use_font_size_px": true` |
 | `largeColorPalette` | `"true"`を指定すると拡張カラーパレットを使用 | `"largeColorPalette": "true"` |
@@ -745,47 +742,25 @@ Kurocoで使用するJSONスキーマの構文は、https://json-schema.org/unde
 }
 ```
 
-**解説**: これらのパターンは完全にサポートされており、UIで直接編集可能です。
-
----
-
-#### 制限事項: Array → Object → Array → Object
-
-**4階層以上のネスト構造(Array → Object → Array → Object)は、現在UIでの直接編集に対応していません。**
-
-##### 対応していない例
-
+##### Array → Object → Array → Object (オブジェクトの配列の中にオブジェクトの配列)
 ```json
 {
-  "type": "object",
-  "properties": {
-    "departments": {
-      "type": "array",
-      "title": "部署一覧",
-      "items": {
-        "type": "object",
-        "properties": {
-          "departmentName": {"type": "string", "title": "部署名"},
-          "employees": {
-            "type": "array",
-            "title": "社員一覧",
-            "items": {
-              "type": "object",
-              "properties": {
-                "employeeName": {"type": "string", "title": "社員名"},
-                "skills": {
-                  "type": "array",
-                  "title": "スキル一覧",
-                  "items": {
-                    "type": "object",
-                    "properties": {
-                      "skillName": {"type": "string"}
-                    }
-                  }
-                }
-              }
-            }
-          }
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "label": {"type": "string", "title": "ラベル"},
+      "title": {"type": "string", "title": "タイトル"},
+      "text": {"type": "string", "title": "テキスト"},
+      "images": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "image": {"type": "string", "format": "file-manager"},
+            "alt": {"type": "string", "title": "代替テキスト"}
+          },
+          "required": ["image"]
         }
       }
     }
@@ -793,11 +768,15 @@ Kurocoで使用するJSONスキーマの構文は、https://json-schema.org/unde
 }
 ```
 
-**問題点**: `departments` (Array) → `employees` (Object → Array) → `skills` (Object → Array) のような4階層構造は、繰り返しUIの中に繰り返しUIがネストされるため、現在対応していません。
+**解説**: これらのパターンは完全にサポートされており、UIで直接編集可能です。
 
 ---
 
-#### 推奨される回避策: 構造を分割する
+#### 制限事項: 5階層以上のネスト
+
+**5階層以上のネスト構造は、現在UIでの直接編集に対応していません。**
+
+##### 推奨される回避策: 構造を分割する
 
 深いネスト構造が必要な場合は、**複数の拡張項目に分割**することで対応できます。
 
@@ -888,7 +867,7 @@ Kurocoで使用するJSONスキーマの構文は、https://json-schema.org/unde
 ```
 
 **メリット**:
-- ✅ 各拡張項目が3階層以内(Object → Array → Object)に収まる
+- ✅ 各拡張項目が4階層以内(Array → Object → Array → Object)に収まる
 - ✅ UIで完全に編集可能
 - ✅ `employeeId`をキーとしてデータを関連付け
 - ✅ それぞれのデータを独立して管理できる
@@ -907,6 +886,10 @@ Kurocoで使用するJSONスキーマの構文は、https://json-schema.org/unde
 | Object | 1階層 | ✅ | `{type: "object"}` |
 | Array → Object | 2階層 | ✅ | ニュース一覧、商品バリエーション |
 | Object → Array → Object | 3階層 | ✅ | ユーザー情報 → 注文履歴 |
-| Array → Object → Array → Object | 4階層 | ❌ | 部署 → 社員 → スキル |
+| Array → Object → Array → Object | 4階層 | ✅ | セクション → 画像一覧 |
 | それ以上の深いネスト | 5階層以上 | ❌ | - |
 
+## 関連ドキュメント
+- [サブ項目(JSON)を使用して複雑な構造を持つコンテンツ項目を設定する](/ja/docs/tutorials/setting-up-json-field/)
+- [コンテンツ定義](/ja/docs/management/content-structure-topics-group/)
+- [コンテンツ定義で利用できる項目設定一覧](/ja/docs/reference/list-of-extra-column-available-on-content/)

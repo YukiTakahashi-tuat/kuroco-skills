@@ -25,3 +25,9 @@ ECメインメニューから[販売方法設定]をクリックします。
 |サービス利用料／配送料|サービス利用料／配送料を表示します。|
 |編集|クリックすると販売方法編集のページに遷移します。|
 |削除|クリックすると販売方法を削除します。|
+
+## 関連ドキュメント
+- [販売方法設定編集](/ja/docs/management/ec-delivery-edit/)
+- [支払方法設定](/ja/docs/management/ec-paymenttype-list/)
+- [ECメインメニュー](/ja/docs/management/ec/)
+- [管理画面よりECの設定を行う](/ja/docs/tutorials/ec-management/)

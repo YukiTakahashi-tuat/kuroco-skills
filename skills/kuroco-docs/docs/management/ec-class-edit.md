@@ -40,3 +40,10 @@ SKU一覧のページから、編集をしたい規格の規格名をクリッ�
 |更新する|コンテンツ定義の変更を反映します。|
 |削除する|表示しているコンテンツ定義を削除します。|
 |全てのSKUパターンを作成|クリックすると登録している分類それぞれでSKUを作成します。|
+
+## 関連ドキュメント
+- [SKU一覧](/ja/docs/management/ec-combination-list/)
+- [SKU設定](/ja/docs/management/ec-sku-setting/)
+- [商品規格SKU編集](/ja/docs/management/ec-combination-edit/)
+- [商品設定](/ja/docs/management/ec-product-edit/)
+- [管理画面よりECの設定を行う](/ja/docs/tutorials/ec-management/)

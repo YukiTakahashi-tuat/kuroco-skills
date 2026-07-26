@@ -8,9 +8,9 @@ description: 配信の機能で、簡単にメールマガジンを作成・配�
 
 ## メールマガジンを送付する
 ### 1. 配信一覧のページにへアクセスする
-[キャンペーン] -> [配信] をクリックします。
+[チャネル] -> [一括配信] をクリックします。
 
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/68f9854f5a31d6d0d497e18156a48a36.png)
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/b7e3e73f672e541124a780460b560ccc.png)
 
 ### 2. 配信を追加する
 [追加]をクリックします。
@@ -79,3 +79,12 @@ description: 配信の機能で、簡単にメールマガジンを作成・配�
 各項目の詳細は[配信メッセージ](/ja/docs/management/notification-messages/)をご確認ください。
 
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/5968241b99bf6b9694137c03ae3d44ec.png)
+
+## 関連ドキュメント
+- [配信 基本設定](/ja/docs/management/notification-basic-settings/)
+- [配信 メッセージ作成](/ja/docs/management/notification-message-editor/)
+- [配信メッセージ](/ja/docs/management/notification-messages/)
+- [配信の購読者を登録する](/ja/docs/tutorials/how-to-register-subscribers-on-magazine/)
+- [カスタムメンバーフィルターを利用する](/ja/docs/tutorials/using-custom-member-filters/)
+- [配信購読者の登録・停止フォームを作成する](/ja/docs/tutorials/implement-a-magazine-subscription-unsubscription-form/)
+- [メール配信時の件数制限はありますか。](/ja/docs/faq/is-there-a-limit-to-the-number-of-e-mails-i-can-send/)

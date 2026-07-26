@@ -87,3 +87,9 @@ Responsesの項目のDetailsを確認します。
 
 
 同じ要領で他の拡張項目や、list形式のAPIエンドポイントのレスポンスなど、様々なデータを確認できますので、フロントエンドの構築にご活用ください。
+
+## 関連ドキュメント
+- [Swagger UIを利用して、APIのセキュリティを確認する](/ja/docs/tutorials/how-to-use-swagger-ui/)
+- [エンドポイントの設定方法](/ja/docs/tutorials/configure-endpoint/)
+- [コンテンツ定義](/ja/docs/management/content-structure-topics-group/)
+- [コンテンツ定義で利用できる項目設定一覧](/ja/docs/reference/list-of-extra-column-available-on-content/)

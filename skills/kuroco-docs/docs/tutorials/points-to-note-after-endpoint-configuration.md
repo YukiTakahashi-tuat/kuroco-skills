@@ -72,3 +72,11 @@ GroupAuthもしくはMemberCustomSearchAuthを選択すると、APIの使用時�
 サマリーはエンドポイント一覧画面に表示されます。
 
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/7824ad110b7ab3c37f583a0cb79c63e9.png)
+
+## 関連ドキュメント
+- [API セキュリティ](/ja/docs/management/api-security/)
+- [API 後処理](/ja/docs/management/api-postprocessing/)
+- [API](/ja/docs/management/api-list/)
+- [エンドポイントの設定方法](/ja/docs/tutorials/configure-endpoint/)
+- [Swagger UIを利用して、APIのセキュリティを確認する](/ja/docs/tutorials/how-to-use-swagger-ui/)
+- [エンドポイント 設定項目一覧](/ja/docs/reference/endpoint-settings/)

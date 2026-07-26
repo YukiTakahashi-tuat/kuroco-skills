@@ -61,6 +61,19 @@ APIの中でも得に重要なものは利用にログインが必須になっ�
 予期せぬ動作をした際のエラーです。  
 お手数ですが、500エラーが発生する条件を弊社[サポート](/ja/docs/about/support/)までご連絡ください。
 
+#### 502 bad gateway
+Topics::list 等のエンドポイントでレスポンス件数が多すぎる場合、サーバー側で処理がタイムアウトし、502エラーが返されることがあります。  
+以下の方法でレスポンスのデータ量を削減してください。
+
+- エンドポイントの`cnt`パラメータで1ページあたりの取得件数を減らす
+- [後処理の出力許可リスト](/ja/docs/management/api-postprocessing/)を設定し、必要なフィールドのみを出力する
+
+:::tip
+エンドポイントのパラメータや後処理の設定については、以下をご確認ください。
+- [エンドポイント設定後の注意点](/ja/docs/tutorials/points-to-note-after-endpoint-configuration/)
+- [API 後処理](/ja/docs/management/api-postprocessing/)
+:::
+
 #### 503 service unavailable
 メンテナンスの設定がされています。  
 [アカウント設定](/ja/docs/management/account/)をご確認ください。
@@ -118,3 +131,10 @@ HTTP Post URLはKuroco管理画面に表示されています。
 - お問い合わせの書き方についてご留意いただきたいポイントをまとめています。  
   [お問い合わせのしおり](/ja/docs/troubleshooting/contact-guidelines/)
 
+## 関連ドキュメント
+- [お問い合わせのしおり](/ja/docs/troubleshooting/contact-guidelines/)
+- [サポート](/ja/docs/about/support/)
+- [ログ管理](/ja/docs/management/log-management/)
+- [Swagger UIを利用して、コンテンツのデータ構造を確認する](/ja/docs/tutorials/using-swagger-to-check-the-structure-of-data/)
+- [エラー発生時の確認方法を教えてください](/ja/docs/faq/what-should-i-do-in-case-of-errors/)
+- [HARファイルの作り方を教えてください](/ja/docs/faq/how-do-i-create-a-har-file/)

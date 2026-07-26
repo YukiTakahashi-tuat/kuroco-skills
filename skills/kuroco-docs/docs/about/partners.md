@@ -47,3 +47,10 @@ Kurocoパートナープログラムにご参加いただいたパートナー�
 ご連絡いただいた後、３営業日以内に申込書類をお送りさせていただきます。
 
 <a href="https://share.hsforms.com/1GimLb_VaQ1i2qIQ-PlUA4wcx94m" className="button button--primary px-5 py-3 text-base">パートナープログラムに申し込む</a>
+
+## 関連ドキュメント
+- [有償サポート](/ja/docs/about/paid-support/)
+- [資料](/ja/docs/about/sales/)
+- [関連サービスに関するご契約](/ja/docs/about/service_request/)
+- [Kurocoを利用したプロジェクトの進行イメージ](/ja/docs/tutorials/starting-a-project-on-kuroco/)
+- [サポート](/ja/docs/about/support/)

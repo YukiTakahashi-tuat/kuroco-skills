@@ -28,3 +28,10 @@ weight: 28
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/43c89a790b06d62b2d3355f7e0cf8305.png)
 
 [更新する]のボタンをクリックすると、初期グループ設定の変更内容が反映されます。
+
+## 関連ドキュメント
+- [メンバー詳細設定](/ja/docs/management/new-member-settings/)
+- [グループ](/ja/docs/management/group/)
+- [新規メンバー登録条件](/ja/docs/management/registration-conditions/)
+- [メンバー登録時にドメインによって所属グループを変更する](/ja/docs/tutorials/change-the-default-group-for-member-registration-depending-on-the-domain/)
+- [新規会員登録画面を構築する](/ja/docs/tutorials/setting-up-registration-form/)

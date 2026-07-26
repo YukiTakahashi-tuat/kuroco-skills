@@ -110,7 +110,7 @@ APIのCORS設定に独自ドメインを追加します。
 **GitHub Actions用YAMLファイル**  
 GitHub Actions連携のYAMLファイル内にはドメインが記載されますので、独自ドメイン設定後はファイルを修正してください。
 
-[KurocoFront] -> [GitHub]をクリックし、「リポジトリ」よりYAMLファイルをコピーしてご利用ください。
+[外部システム連携] -> [GitHub]をクリックし、「リポジトリ」よりYAMLファイルをコピーしてご利用ください。
 
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/78420b89898335775930b8793dd28789.png)
 

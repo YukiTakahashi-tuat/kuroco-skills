@@ -7,8 +7,8 @@ weight: 1
 SendGridでは管理者メールの設定と、SendGridとの接続ができます。
 
 ## SendGridの確認方法
-[外部システム連携] -> [SendGrid]をクリックします。  
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/73407b96ea9419e0c3850392145fe8f6.png)
+[チャネル] -> [メール] -> [SendGrid]をクリックします。  
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/3a9b92facaa18e63dfc55d7a529dcc8e.png)
 
 ## SendGridの項目説明
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/8cbad23000e74ff72b664ea125f1681b.png)

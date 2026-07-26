@@ -80,3 +80,11 @@ ECメインメニューから[店舗情報設定]をクリックします。
 |接続ID|Paygentの接続IDを入力します。|
 |接続IDパスワード|Paygentの接続IDパスワードを入力します。|
 |クライアント証明書|Paygentの「本番環境接続キット」もしくは「試験環境接続キット」内のサーバー用クライアント証明書に入っているpemファイルをアップロードします。|
+
+## 関連ドキュメント
+- [支払方法設定](/ja/docs/management/ec-paymenttype-list/)
+- [販売方法設定](/ja/docs/management/ec-delivery-list/)
+- [ECメインメニュー](/ja/docs/management/ec/)
+- [管理画面よりECの設定を行う](/ja/docs/tutorials/ec-management/)
+- [Paygentと連携するには](/ja/docs/tutorials/ec-paygent/)
+- [EC決済方法別設定](/ja/docs/reference/ec-paymet-setting/)

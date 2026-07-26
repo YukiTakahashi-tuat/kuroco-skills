@@ -2,6 +2,7 @@
 title: 郵便番号のバリデーションで文字が通るのはなぜですか？
 description: 郵便番号のバリデーションは、海外の郵便番号に対応するため文字列も許可されています。日本の郵便番号のフォーマットに制限する場合は正規表現で[0-9]{3}-[0-9]{4}と制限してください。
 category: trouble
+subcategory: content
 ---
 
 import StructuredDataFaqs from '@site/src/components/StructuredDataFaqs';
@@ -21,3 +22,9 @@ import StructuredDataFaqs from '@site/src/components/StructuredDataFaqs';
 日本の郵便番号のフォーマット（例: 123-4567）に制限する場合は正規表現で  
 `[0-9]{3}-[0-9]{4}`  
 と制限してください。
+
+## 関連ドキュメント
+- [フォーム項目設定](/ja/docs/management/form-field-settings/)
+- [カスタム処理を利用して、APIに独自のバリデーションを実装する](/ja/docs/tutorials/how-to-implement-original-validation-in-api-by-using-function/)
+- [フォーム定義で利用できるフォーム項目一覧](/ja/docs/reference/form-field-list/)
+- [コンテンツ定義で利用できる項目設定一覧](/ja/docs/reference/list-of-extra-column-available-on-content/)

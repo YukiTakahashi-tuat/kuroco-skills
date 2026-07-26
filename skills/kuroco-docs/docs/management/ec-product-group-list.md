@@ -27,3 +27,9 @@ ECメインメニューから[EC]をクリックし、表示されたプルダ�
 
 ### 一括処理
 一覧の左端のチェックボックスにチェックを入れて、[削除する]をクリックすると、選択したSKU設定に対して一括で処理を行います。
+
+## 関連ドキュメント
+- [SKU設定](/ja/docs/management/ec-sku-setting/)
+- [商品一覧](/ja/docs/management/ec-product-list/)
+- [SKU一覧](/ja/docs/management/ec-combination-list/)
+- [ECメインメニュー](/ja/docs/management/ec/)

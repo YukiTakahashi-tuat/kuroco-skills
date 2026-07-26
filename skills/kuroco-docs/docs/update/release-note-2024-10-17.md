@@ -117,3 +117,13 @@ description: 2024年10月17日のアップデートで、Kuroco正式版に反�
 
 その他、細かな改修や内部処理の修正などは、掲載しない場合もございますのでご了承ください。  
 また、バグの修正は正式版反映日を待たずに、先行して反映されている場合がございます。
+
+## 関連ドキュメント
+- [管理画面プラグイン](/ja/docs/management/management-plugin/)
+- [グループ](/ja/docs/management/group/)
+- [サイト管理](/ja/docs/management/site-settings/)
+- [コンテンツ定義で利用できる項目設定一覧](/ja/docs/reference/list-of-extra-column-available-on-content/)
+- [関連しているデータを条件にしたfilter機能](/ja/docs/reference/r-filter/)
+- [Filter検索のパラメータ](/ja/docs/reference/filter-query/)
+- [2024.07.16 リリースノート](/ja/docs/update/release-note-2024-07-16/)
+- [Kuroco リリースロードマップ](/ja/docs/update/kuroco-roadmap/)

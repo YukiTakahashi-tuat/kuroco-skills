@@ -86,3 +86,8 @@ weight: 80
 |アクション|実行した処理の種類を表示します。<br/>アクションは以下の6種類です。<br/><ul><li>新規追加</li><li>更新</li><li>削除</li><li>申請</li><li>承認</li><li>承認差し戻し</li></ul>|
 |コメント|更新時に残したコメントを表示します。|
 |内容|更新した内容を表示します。|
+
+## 関連ドキュメント
+- [コンテンツ定義](/ja/docs/management/content-structure-topics-group/)
+- [承認ワークフロー](/ja/docs/management/workflow/)
+- [マスタ形式を使って動的に変化する選択項目を設定する](/ja/docs/tutorials/setting-up-dynamic-options-using-master/)

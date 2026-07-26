@@ -21,3 +21,9 @@ EC機能を利用した際に外部の決済サービスであるPaygentと連�
 
 お申込みが完了したら[Paygent管理画面](https://portal.paygent.co.jp/n/manage-m/login.html)の情報をKurocoの店舗情報設定画面に入力することでPaygentとの連携が行えます。  
 詳細は[店舗情報設定のPaygent設定例](/ja/docs/management/ec-shopmaster-edit/#paygent設定例)をご参照ください。
+
+## 関連ドキュメント
+- [店舗情報設定](/ja/docs/management/ec-shopmaster-edit/)
+- [Paygentで3Dセキュアを使用する](/ja/docs/tutorials/ec-using-3d-secure-with-paygent/)
+- [管理画面よりECの設定を行う](/ja/docs/tutorials/ec-management/)
+- [EC決済方法別設定](/ja/docs/reference/ec-paymet-setting/)

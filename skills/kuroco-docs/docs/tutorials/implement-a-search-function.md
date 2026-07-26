@@ -802,3 +802,11 @@ localhostにアクセスしてフォームを操作し、期待通りに結果�
 - [Programmable Search Engine(Google)](https://programmablesearchengine.google.com/about/)
 - [Syncsearch](https://www.syncsearch.jp/)
 - [Marsflag](https://www.marsflag.com/ja/)
+
+## 関連ドキュメント
+- [Filter検索のパラメータ](/ja/docs/reference/filter-query/)
+- [Kurocoのキーワード検索の種類](/ja/docs/reference/keyword-search-types/)
+- [キーワード検索用文字列を用意する](/ja/docs/tutorials/how-to-implement-cutom-body-search/)
+- [あいまい検索用のベクトルテンプレートを用意する](/ja/docs/tutorials/how-to-implement-vector-search/)
+- [関連しているデータを条件にしたfilter機能](/ja/docs/reference/r-filter/)
+- [サイト内全文検索機能は実装できますか？](/ja/docs/faq/can-i-create-a-search-function/)

@@ -7,7 +7,7 @@ description: 後処理は、APIエンドポイントのメイン処理が実行�
 設定したエンドポイントに対し、アプリケーションに固有の後処理を適用できます。  
 
 :::tip
-Post-processingに実装した処理は、API情報(Swagger UI)の画面や[OpenAPI](/ja/docs/reference/external-api-integration-guide/#openapiを利用する)のopenapi.jsonファイルに反映されないため、表示されている情報と実際の仕様に差異が生じる可能性もあります。そのため、カスタマイズ箇所の仕様については、[エンドポイントの説明の項目](/ja/docs/reference/endpoint-settings/)に記載することを推奨します。
+Post-processingに実装した処理は、API情報(Swagger UI)の画面やOpenAPIのopenapi.jsonファイルに反映されないため、表示されている情報と実際の仕様に差異が生じる可能性もあります。そのため、カスタマイズ箇所の仕様については、[エンドポイントの説明の項目](/ja/docs/reference/endpoint-settings/)に記載することを推奨します。
 :::
 
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/712dc9c39f274398ea09960a320c2b16.png)
@@ -287,3 +287,10 @@ JSON 出力のフィールドへのフルパスを、ルートから順に指定
 - 変数名が正しいか
 - 変数に格納したデータの形式が正しいか
 - カスタム処理の構文が正しいか
+
+## 関連ドキュメント
+- [API 後処理](/ja/docs/management/api-postprocessing/)
+- [カスタム処理](/ja/docs/management/function/)
+- [カスタム処理を利用して、CSV出力されるデータ構造を変更する](/ja/docs/tutorials/how-to-implement-original-function-into-the-postprocess/)
+- [前処理](/ja/docs/reference/pre-processing/)
+- [カスタム処理に利用できるトリガと変数の一覧](/ja/docs/reference/trigger-variables/)

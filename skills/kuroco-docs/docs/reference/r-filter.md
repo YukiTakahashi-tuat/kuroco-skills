@@ -136,3 +136,9 @@ Topics, Tag, Inquiryは、allow_listの設定内容に応じてデフォルト�
 `ext_col_08`  
 `ext_col_09`  
 `ext_col_10`  
+
+## 関連ドキュメント
+- [Filter検索のパラメータ](/ja/docs/reference/filter-query/)
+- [APIのレスポンスをタグカテゴリで絞り込みたい](/ja/docs/faq/filtering-api-responses-by-tag-category/)
+- [APIのレスポンスをコンテンツカテゴリで絞り込みたい](/ja/docs/faq/filtering-api-responses-by-content-category/)
+- [関連情報選択で選択したコンテンツの全情報をレスポンスに追加するにはどうしたら良いですか？](/ja/docs/faq/add-all-information-on-the-content-selected-in-the-relational-data-selection-to-the-response/)

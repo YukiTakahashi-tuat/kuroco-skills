@@ -383,3 +383,11 @@ bg-colorと組み合わせることで、枠の色を指定できます。
 | {数値} | 1〜8192の範囲でピクセル数を指定します。 | ?width=200 |
 | {数値} | 0〜0.99で縮小するパーセントを指定します。 | ?width=0.5 |
 | {パーセント} | 150pで150%といった指定をします。 | ?width=250p |
+
+## 関連ドキュメント
+- [ファイルマネージャー](/ja/docs/management/file-manager/)
+- [画像・ファイル管理におけるKurocoFilesとKurocoFrontの使い分けについて](/ja/docs/tutorials/difference-between-kurocofiles-and-kurocofront/)
+- [KurocoFilesディレクトリとドメインの使い分けについて](/ja/docs/tutorials/kurocofiles-directories-and-domains-usage/)
+- [画像のURL末尾にパラメータを付与してもキャッシュがクリアされません。画像のキャッシュクリアの方法を教えて下さい。](/ja/docs/faq/how-do-i-clear-cached-images/)
+- [KurocoFilesのキャッシュはいつクリアされますか？](/ja/docs/faq/when-are-cached-kurocofiles-cleared/)
+- [KurocoFilesでは、Nuxt Imageはサポートしていますか？](/ja/docs/faq/does-kuroco-files-support-nuxt-image/)

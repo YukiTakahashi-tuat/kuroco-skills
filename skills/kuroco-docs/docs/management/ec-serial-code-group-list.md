@@ -29,3 +29,10 @@ ECメインメニューから[クーポンコード設定]をクリックしま�
 
 ## 一括処理
 一覧の左端のチェックボックスにチェックを入れて、[削除する]をクリックすると、選択したクーポンコード設定に対して一括で処理を行います。
+
+## 関連ドキュメント
+- [クーポンコード設定編集](/ja/docs/management/ec-serial-code-group-edit/)
+- [クーポンコード一覧](/ja/docs/management/ec-serial-code-list/)
+- [クーポンコード ダウンロード](/ja/docs/management/ec-serial-code-download/)
+- [クーポンコード アップロード](/ja/docs/management/ec-serial-code-upload/)
+- [クーポンコード履歴](/ja/docs/management/ec-serial-code-history/)

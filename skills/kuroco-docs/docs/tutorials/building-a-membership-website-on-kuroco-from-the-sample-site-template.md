@@ -146,9 +146,9 @@ CORS_ALLOW_ORIGINSの「Add Origin」をクリックします。
 ### KurocoFrontの設定
 KurocoFrontを利用し、Kurocoと先程cloneしたGitHubリポジトリを連携します。
 
-[KurocoFront] -> [GitHub] をクリックし、KurocoFrontを表示します。
+[外部システム連携] -> [GitHub] をクリックし、KurocoFrontを表示します。
 
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/bd4e237dba89ac81d82e7297dfc39692.png)
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/7553b3e477fd07848ee5a61724007648.png)
 「GitHubリポジトリと接続する」をクリックします。
 
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/e41debef535542ae805cda392baec9a7.png)
@@ -190,7 +190,7 @@ GitHubへログインが求められますので、ログインをします。
 
 ### build.ymlファイル修正
 /.github/workflow/build.yml ファイルを修正します。  
-[KurocoFront] -> [GitHub]をクリックし、「リポジトリ」のテキストエリア内をコピーします。
+[外部システム連携] -> [GitHub]をクリックし、「リポジトリ」のテキストエリア内をコピーします。
 
 ![Image (fetched from Gyazo)](https://t.gyazo.com/teams/diverta/53bf0aa8fc530571879dfecda6062eba.png)
 /.github/workflow/build.yml を開き、コピーした内容で上書きします。
@@ -267,3 +267,11 @@ Kurocoの管理画面より、[コンテンツ] -> [Default]より「追加」�
 
 ご不明点やご質問ありましたら[お問い合わせ](https://kuroco.zendesk.com/)よりご連絡ください。  
 また、コードの不具合等ありましたら[リポジトリ](https://github.com/diverta/front_nuxt_auth)よりissueまたはPRをお願いします。
+
+## 関連ドキュメント
+- [会員制サンプルサイトを利用する](/ja/docs/tutorials/kuroco-sample-site/)
+- [会員制サンプルサイトの解説](/ja/docs/tutorials/explanation-of-kuroco-sample-site/)
+- [会員制サンプルサイトで、開発環境と本番環境を分ける方法](/ja/docs/tutorials/separating-development-and-production-environments-for-your-sample-membership-site/)
+- [GitHubからKurocoFrontへソースをデプロイする方法](/ja/docs/tutorials/connect-to-github-with-kuroco-front/)
+- [front_nuxt_authのテンプレートを利用したいのですが、参考ドキュメントはありますか？](/ja/docs/faq/can-i-verify-the-front-nuxt-auth-template/)
+- [GitHubリポジトリにpushした際にエラーが表示されます。エラー解決方法を教えてください。](/ja/docs/faq/i-get-an-error-message-when-i-push-to-the-github-repository/)

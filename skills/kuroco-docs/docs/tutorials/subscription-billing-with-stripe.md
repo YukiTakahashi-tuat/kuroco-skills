@@ -293,3 +293,9 @@ Strileの開発者ツールである[Stripe CLI](https://stripe.com/docs/stripe-
 Stripe CLIの詳細については以下を参照してください。
 - [Stripe CLI を使ってみる](https://stripe.com/docs/stripe-cli)
 - [Stripe CLI でイベントをリッスンする](https://stripe.com/docs/stripe-cli/about-events)
+
+## 関連ドキュメント
+- [Stripe](/ja/docs/management/stripe/)
+- [有料会員プラン一覧](/ja/docs/management/ec-premium-member-plan-list/)
+- [グループ](/ja/docs/management/group/)
+- [社内ネットワークからアクセスした場合のみスーパーユーザーとなるグループを作成する](/ja/docs/tutorials/how-to-make-new-group/)

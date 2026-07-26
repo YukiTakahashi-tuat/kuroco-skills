@@ -155,3 +155,9 @@ Swagger UI画面が表示されるので、先ほど作成したエンドポイ�
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/57169d719b97a84526d0a16c757e5387.png)
 
 以上でパスワードリセットの設定と、Swagger UIでの確認方法を完了します。
+
+## 関連ドキュメント
+- [エンドポイントの設定方法](/ja/docs/tutorials/configure-endpoint/)
+- [reCAPTCHAを利用したパスワードリマインダーを作成する](/ja/docs/tutorials/using-recaptcha-for-password-reminders/)
+- [Swagger UIを利用して、APIのセキュリティを確認する](/ja/docs/tutorials/how-to-use-swagger-ui/)
+- [メッセージひな形](/ja/docs/management/email-template/)

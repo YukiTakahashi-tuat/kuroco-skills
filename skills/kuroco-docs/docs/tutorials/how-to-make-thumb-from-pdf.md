@@ -281,3 +281,10 @@ PDFをアップロードしたら、[追加する]をクリックしコンテン
 :::tip
 画像作成されるまで、数分かかる場合があります。画像が登録されていない場合、時間を置いてから再度ご確認ください。
 :::
+
+## 関連ドキュメント
+- [Firebaseと連携して、Storageにファイルを保存する](/ja/docs/tutorials/firebase/)
+- [バッチ処理](/ja/docs/management/batch/)
+- [Kurocoのバッチ処理を利用する](/ja/docs/tutorials/how-to-use-batch/)
+- [コンテンツ定義を作成する](/ja/docs/tutorials/adding-a-topics/)
+- [エンドポイントの設定方法](/ja/docs/tutorials/configure-endpoint/)

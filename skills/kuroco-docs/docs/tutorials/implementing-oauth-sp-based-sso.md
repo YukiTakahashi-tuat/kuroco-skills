@@ -39,9 +39,9 @@ GitHub側の仕様の変更により、Client ID、Client secretsの取得方法
 
 ## Kurocoの設定
 ### OAuth SP設定を追加する
-[外部システム連携] -> [OAuth SP]をクリックします。  
+[外部システム連携] -> [ID連携] -> [OAuth SP]をクリックします。  
 
-![fetched from Gyazo](https://t.gyazo.com/teams/diverta/0f1899141f0ed2ae0a9d01a4466e6630.png)
+![fetched from Gyazo](https://t.gyazo.com/teams/diverta/73eb838e1113048df534ea34be2b9b34.png)
 [追加]をクリックします。
 
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/aa509003cbad6d80b36a622488e8d68e.png)
@@ -89,9 +89,9 @@ Client IDと、生成されたClient secretsをメモしておきます。
 
 ## KurocoのOAuth SP設定を更新する
 GitHubの設定が完了したら、再度Kurocoの設定に戻ります。  
-[外部システム連携] -> [OAuth SP]をクリックします。  
+[外部システム連携] -> [ID連携] -> [OAuth SP]をクリックします。  
 
-![fetched from Gyazo](https://t.gyazo.com/teams/diverta/0f1899141f0ed2ae0a9d01a4466e6630.png)
+![fetched from Gyazo](https://t.gyazo.com/teams/diverta/73eb838e1113048df534ea34be2b9b34.png)
 
 [OAuth SP設定を追加する](#oauth-sp設定を追加する)で追加したOAuth SPの名称をクリックします。  
 
@@ -137,3 +137,11 @@ GitHub以外のIdPでSSOを実装する場合は参考にして下さい。
 :::tip
 保存されていないデータはテストできません。テストを実行する前に、まず設定データを更新する必要があります。
 :::
+
+## 関連ドキュメント
+- [OAuth SP](/ja/docs/management/sso-oauth-sp/)
+- [SSOによるログインをフロントエンドで利用する](/ja/docs/tutorials/implementing-oauth-sp-based-sso-front/)
+- [Microsoftを利用してOAuth認証によるSSOを実装する](/ja/docs/tutorials/implement-login-with-microsoft/)
+- [SPAでのSSO認証フローを実装する](/ja/docs/tutorials/implementing-sso-login-flow-in-spa/)
+- [SAML SP](/ja/docs/management/sso-saml-sp/)
+- [OAuthを使用したシングルサインオンはできますか](/ja/docs/faq/can-I-use-single-sign-on-using-oauth/)

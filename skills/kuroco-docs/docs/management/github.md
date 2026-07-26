@@ -7,9 +7,9 @@ weight: 1
 GitHubでは、GitHubリポジトリへの接続/連携を設定できます。
 
 ## GitHubの確認方法
-[KurocoFront] -> [GitHub]をクリックします。
+[外部システム連携] -> [GitHub]をクリックします。
 
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/a6e302e6751b17838e4ae45b89f39a82.png)
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/7553b3e477fd07848ee5a61724007648.png)
 
 ## GitHubの項目説明
 ### GitHub設定
@@ -36,16 +36,28 @@ GitHubリポジトリとの連携方法は、[GitHubからKurocoFrontへソー�
 
 GitHubと接続していると、ワークフロー実行リストの確認ができます。 
 
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/34243f92dda2e0f28775364475166932.png)
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/86b02fcf7b58b83e557ccf1a58ea73cf.png)
 
 |項目   |説明  |
 | :--- | :--- |
+|ブランチで絞り込み|表示するワークフロー実行リストをブランチで絞り込みます。|
 |ID|Githubのrun_idを表示します。|
 |名前|Actionsの名前、実行者、日付を表示します。|
 |ステータス|Actionsの実行ステータスを表示します。|
 |再実行|クリックするとGithub Actionsを再実行します。|
 
+### AIエージェント(β) - GitHub Personal Access Token
+
+AIエージェント(β) がこのリポジトリにアクセスするための GitHub Personal Access Token (PAT) を設定します。
+
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/3ea19f06c104f5939fc8b55f4012cc68.png)
+
+|項目   |説明  |
+| :--- | :--- |
+|GitHub PAT|ghp_から始まるGitHub Personal Access Token (PAT)を入力します。|
+
 ## 関連ドキュメント
 - [GitHubからKurocoFrontへソースをデプロイする方法](/ja/docs/tutorials/connect-to-github-with-kuroco-front/)
 - [GitHubActionsでgenerateに失敗した場合に、ビルドを中止しSlackに結果を通知する方法](/ja/docs/tutorials/handling-a-generate-error-in-github-actions/)
 - [コンテンツの更新時にGitHub Actionsを自動実行する](/ja/docs/tutorials/auto-run-github-with-contents-update/)
+- [GitHubを使用せずにKurocoFrontにデプロイできますか？](/ja/docs/faq/can-i-deploy-kurocofront-without-using-github/)

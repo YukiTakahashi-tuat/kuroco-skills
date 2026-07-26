@@ -12,9 +12,9 @@ Kuroco管理画面の設定ができます。
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/8971314fe7b7c03799a8a3052749a73c.png)
 
 ## 管理画面の項目説明
-<a><img src="https://t.gyazo.com/teams/diverta/81a90c884bf22127fd4ed09cd9dc5b11.png" style={{ width: 600, maxHeight: 'none' }} /></a>
-<a><img src="https://t.gyazo.com/teams/diverta/f30248eb47d3d9ab4ca683dc68d80fdf.png" style={{ width: 600, maxHeight: 'none' }} /></a>
-<a><img src="https://t.gyazo.com/teams/diverta/98fcd35830de2037e5b82a86b445b1fe.png" style={{ width: 600, maxHeight: 'none' }} /></a>
+<a><img src="https://t.gyazo.com/teams/diverta/7b7bc99d3fc5b3c016673b189ee78674.png" style={{ width: 600, maxHeight: 'none' }} /></a>
+<a><img src="https://t.gyazo.com/teams/diverta/dce01981b4a77b34398e83cde674669f.png" style={{ width: 600, maxHeight: 'none' }} /></a>
+<a><img src="https://t.gyazo.com/teams/diverta/03c15d2b50801d597a5a7cb17c61cd20.png" style={{ width: 600, maxHeight: 'none' }} /></a>
 
 |項目   |説明  |
 | :--- | :--- |
@@ -24,7 +24,11 @@ Kuroco管理画面の設定ができます。
 |ロゴURL|ロゴのURLを入力します。|
 |管理画面のアクセス制限(IPアドレス)|管理画面のIPアドレス制限を設定します。<br/>[有効にする]にチェックを入れてIPアドレスを入力すると、登録したIPアドレスからのみ、アクセスが可能になります。<br/>IPアドレスは、単一のアドレスとして指定することも、CIDR表記を用いて指定することも可能です。<br/>`#コメント`の形式でメモを追加できます。|
 |KurocoFilesのアクセス制限(IPアドレス)|KurocoFilesのIPアドレス制限を設定します。<br/>[有効にする]にチェックを入れてIPアドレスを入力すると、登録したIPアドレスからのみ、KurocoFilesへのアクセスが可能になります。<br/>IPアドレスは、単一のアドレスとして指定することも、CIDR表記を用いて指定することも可能です。<br/>`#コメント`の形式でメモを追加できます。|
-|ファイルマネージャーで無効化するリソース<VersionLabel version="RC" />|チェックしたリソースタイプはファイルマネージャーに表示されなくなります。|
+|Admin MCPのアクセス制限(IPアドレス)|Admin MCPエンドポイント（`/direct/rcms_api/admin_mcp/`）のIPアドレス制限を設定します。<br/>[有効にする]にチェックを入れてIPアドレスを入力すると、登録したIPアドレスからのみ、Admin MCPへのアクセスが可能になります。<br/>IPアドレスは、単一のアドレスとして指定することも、CIDR表記を用いて指定することも可能です。<br/>`#コメント`の形式でメモを追加できます。<br/>管理画面内のAIエージェント機能によるAdmin MCPアクセスもこの制限の対象になります。<br/>詳細は[MCP サーバ リファレンス](/ja/docs/reference/mcp-server/#ip-アドレスによるアクセス制限)を参照してください。|
+|ファイルマネージャーで無効化するリソース|チェックしたリソースタイプはファイルマネージャーに表示されなくなります。|
+|ファイルマネージャ画像最大幅|ファイルマネージャで画像をアップロードする際の最大幅をピクセル単位で指定します。指定した幅より大きい画像は自動的にリサイズされます。<br/>`0`の場合は制限なしになります。|
+|ファイルマネージャ画像最大高さ|ファイルマネージャで画像をアップロードする際の最大高さをピクセル単位で指定します。指定した高さより大きい画像は自動的にリサイズされます。<br/>`0`の場合は制限なしになります。|
+|ファイルマネージャ画像品質|ファイルマネージャで画像を保存する際のJPEG品質を指定します。<br/>`1`〜`100`の値を入力してください。値が範囲外の場合は`80`が使用されます。|
 |拒否IPアドレスの設定|APIとKurocoFilesへのアクセスを拒否するIPアドレスを入力します。管理画面には適用されません。<br/>`#コメント`の形式でメモを追加できます。|
 |セッション有効期限|セッションの有効期限を300～604800の秒数で入力します。<br/>管理画面とAPIのセッション有効期限が同時に変更できます。|
 |オートログイン有効期間|オートログインの有効期限を日単位で入力します。<br/>管理画面とAPIのオートログイン有効期限が同時に変更できます。|
@@ -35,3 +39,10 @@ Kuroco管理画面の設定ができます。
 |最大メンバー拡張項目数|最大メンバー拡張項目数を入力します。<br/>25～999まで設定が可能です。|
 |次のコンテンツID|自動採番されるコンテンツIDの値を調整します。<br/>この値は増加のみ可能です。上限に達すると新しいコンテンツを追加できなくなります。|
 |[更新する]ボタン|クリックすると入力した内容を反映します。|
+
+## 関連ドキュメント
+- [サイト管理](/ja/docs/management/site-settings/)
+- [アカウント設定](/ja/docs/management/account/)
+- [ファイルマネージャー](/ja/docs/management/file-manager/)
+- [セッションの有効期限は変更できますか？](/ja/docs/faq/can-i-change-the-session-timeout-duration/)
+- [複数のIPアドレスをまとめて設定できますか？](/ja/docs/faq/is-it-possible-to-set-multiple-ip-addresses-at-once/)

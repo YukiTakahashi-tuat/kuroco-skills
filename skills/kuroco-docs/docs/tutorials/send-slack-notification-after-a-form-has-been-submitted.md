@@ -125,9 +125,9 @@ KurocoNotificationのアプリを追加します。
 
 ## Kurocoの設定
 ### KurocoとSlackの連携
-Kuroco管理画面より[外部システム連携] -> [Slack]をクリックします。  
+Kuroco管理画面より[チャネル] -> [メッセージング] -> [Slack]をクリックします。  
 
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/31dc2f829d4290e7f9819136d1de35da.png)
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/568e5421e71f00b08fa282a6b021b695.png)
 
 Slack連携設定画面が表示されるので、「有効にする」にチェックを入れます。「Bot User OAuth Token」には先ほどコピーしたBot User OAuth Tokenを入力し、[更新する]をクリックします。
 
@@ -170,9 +170,9 @@ Slack連携設定画面が表示されるので、「有効にする」にチェ
 - Slackでメンションを個人宛にする場合は`<@SlackのメンバーID>`と書きます。
 
 ### フォーム基本設定
-[キャンペーン]->[フォーム]をクリックします。  
+[チャネル] -> [WEB] -> [フォーム]をクリックします。  
 
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/90c0104f0063041211a36c7bef46c553.png)
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/75a19c3ed4da661b3cf6cc5d46cee513.png)
 
 フォームのタイトルをクリックします。  
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/00f449ac3c9e94e4b7f46bc9481ad3b1.png)

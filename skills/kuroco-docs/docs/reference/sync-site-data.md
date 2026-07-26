@@ -97,7 +97,6 @@ Kurocoでは、親サイトと子サイト間でサイトデータを同期で�
 | |Google Analytics|◯|◯|◯|
 | |Vaddy|◯|◯|◯|
 | |Stripe|×|×|×|
-| |HubSpot|×|×|×|
 | |Twitter|×|×|×|
 | |LINE|×|×|×|
 
@@ -117,3 +116,10 @@ Kurocoでは、親サイトと子サイト間でサイトデータを同期で�
 - 最大メンバー拡張項目数
 
 注4：タグは同期されませんが、タグカテゴリは同期されます。
+
+## 関連ドキュメント
+- [サイト一覧](/ja/docs/management/site-list/)
+- [開発環境を作成する手順](/ja/docs/tutorials/kurocofront-app-domain-for-front-end-staging-site/)
+- [本番環境のデータを検証環境に同期するボタンを設置する](/ja/docs/tutorials/place-a-button-to-synchronize-production-data-with-the-validation-environment/)
+- [サブサイトをプレビューサイトにする](/ja/docs/tutorials/make-the-subsite-a-preview-site/)
+- [親サイトの変更はできますか？](/ja/docs/faq/can-i-change-parent-site/)

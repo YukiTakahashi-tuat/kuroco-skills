@@ -30,3 +30,8 @@ Kurocoを利用するためにまずはアカウント登録が必要です。
 
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/de5a9ba789ab79fb1152b58f4517d1bd.png)
 以上でアカウント登録完了です。
+
+## 関連ドキュメント
+- [ログインする](/ja/docs/tutorials/login/)
+- [Kurocoビギナーズガイド](/ja/docs/tutorials/beginners-guide/)
+- [Kurocoを利用したプロジェクトの進行イメージ](/ja/docs/tutorials/starting-a-project-on-kuroco/)

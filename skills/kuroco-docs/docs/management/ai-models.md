@@ -7,7 +7,7 @@ weight: 1
 AIモデル一覧ではEmbedding modelsとCompletions modelsのそれぞれで、利用可能なモデルとその参考単価が確認できます。
 
 ## AIの確認方法
-[AI/RAG] -> [AIモデル一覧]をクリックします。
+[AI] -> [AIモデル一覧]をクリックします。
 
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/ed2cb6db8fa8ffa3ebba371bb667b26e.png)
 
@@ -39,3 +39,11 @@ AIモデル一覧ではEmbedding modelsとCompletions modelsのそれぞれで�
 | 最大トークン数(出力)| モデルが生成可能な最大出力トークン数を表示します。|
 |メモ|モデルに関する追加情報や特徴を記載します（例：モデルの特性や制限事項など）。|
 |URL|モデルの公式ドキュメントや利用ガイドへのリンクを表示します。|
+
+## 関連ドキュメント
+- [クイックスタート](/ja/docs/management/ai-quickstart/)
+- [ベクトルデータ](/ja/docs/management/openai/)
+- [AI辞書](/ja/docs/management/ai-dictionary/)
+- [Kuroco RAGの設定方法](/ja/docs/tutorials/setting-up-kurocorag/)
+- [AIによる回答を生成する](/ja/docs/tutorials/generating-ai-responses/)
+- [どのようなときに従量課金として計上されますか](/ja/docs/about/how-much-does-kuroco-cost/)

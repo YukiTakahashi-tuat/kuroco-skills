@@ -8,9 +8,9 @@ WEBクローラーでは作成したWEBクローラーの一覧の確認・追�
 
 ## WEBクローラー一覧
 ### 確認方法
-[AI/RAG] -> [WEBクローラー]をクリックします。
+[チャネル] -> [WEB] -> [WEBクローラー]をクリックします。
 
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/4b97cf9ee90c406b7d964a65159f534d.png)
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/ee73ffbcb6617fc401526124a65d31ba.png)
 
 ### 項目説明
 
@@ -26,9 +26,9 @@ WEBクローラーでは作成したWEBクローラーの一覧の確認・追�
 
 ## WEBクローラー編集
 ### 確認方法
-[AI/RAG] -> [WEBクローラー]をクリックします。
+[チャネル] -> [WEB] -> [WEBクローラー]をクリックします。
 
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/4b97cf9ee90c406b7d964a65159f534d.png)
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/ee73ffbcb6617fc401526124a65d31ba.png)
 
 WEBクローラー一覧ページから編集をしたいWEBクローラーの[タイトル]をクリックします。
 
@@ -36,37 +36,50 @@ WEBクローラー一覧ページから編集をしたいWEBクローラーの[�
 
 #### 基本設定
 
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/20c4484172ef8ef22d7df6164c9ca750.jpg)
+<a><img src="https://t.gyazo.com/teams/diverta/f754acc8027eb04604968ae2050c9bea.png" style={{ width: 600, maxHeight: 'none' }} /></a>
+<a><img src="https://t.gyazo.com/teams/diverta/3714802640b8d0ebb1abeafc07c37b33.png" style={{ width: 600, maxHeight: 'none' }} /></a>
 
 |項目|説明|
 |:--|:--|
 |タイトル|WEBクローラーのタイトルを設定します。|
+|ステータス|WEBクローラーの有効状態を切り替えます。|
 |メモ|メモを記入します。|
-|データインポートAPI|以下の条件のエンドポイントが表示されるので、データインポートに利用するエンドポイントを選択します。<ul><li>セキュリティ:動的アクセストークン</li><li>モデル/オペレーション：Topics::insert</li><li>topics_group_id:特定のIDを指定</li><li>lightweight_mode:有効</li><li>upsert_by_columns：slug</li></ul>※topics_group_idに指定するコンテンツ定義は特定の項目を持っている必要があります。必要なコンテンツ定義の項目は[クロールデータの保存に必要なコンテンツ定義](#クロールデータの保存に必要なコンテンツ定義)の項目を参照してください。|
-|クロール対象|クロールの対象を選択します。現在サポートされている対象は以下です。<ul><li>WEBページをクロール</li></ul>|
+|連携先コンテンツ定義|このクローラーに紐付いているコンテンツ定義の一覧を表示します（既存のWEBクローラーの編集時のみ表示されます）。紐付けはコンテンツ定義の編集画面の「連携クローラー設定」で行います。|
+|クロール対象|クロールの対象を選択します。現在サポートされている対象は以下です。<ul><li>WEBページをクロール</li><li>Kuroco RAGのS3フォルダをクロール</li><li>指定したS3フォルダをクロール</li></ul>|
+|S3バケット内の対象ディレクトリ|クロール対象がS3フォルダの場合に表示されます。S3バケット内の対象ディレクトリを入力します。|
 |クロール数制限|クロール数の制限を設定します。0を指定すると無制限になります。|
+|予定|クロールのスケジュール実行を設定します。「毎日」を有効にすると、指定した時刻にクロールが自動で実行されます。時刻を指定しない場合は`03:00`が設定されます。|
+|テキストデータ収集|テキストデータの収集を有効にする場合はオンにします。クロール対象が「WEBページをクロール」の場合に表示されます。|
+|ファイル収集（PDFやOfficeファイル）|PDF・Officeファイル（.pdf/.xlsx/.xls/.docx/.pptx）の収集を有効にする場合はオンにします。クロール対象が「WEBページをクロール」の場合に表示されます。|
 |画像収集する|画像収集する場合は有効にします。|
 |強制更新|強制更新する場合は有効にします。|
-|ステータス|WEBクローラーの有効状態を選択します。|
 
 #### WEBページのクロール設定
+
+クロール対象が「WEBページをクロール」の場合に表示されます。
+
 ##### 全般
 
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/479fed9d3d12a2e4273c53c51358b5e0.jpg)
+<a><img src="https://t.gyazo.com/teams/diverta/3c7c1000897c13d40075e826570b2bab.png" style={{ width: 600, maxHeight: 'none' }} /></a>
+<a><img src="https://t.gyazo.com/teams/diverta/d697499d03b51595cabe764b45616d7e.png" style={{ width: 600, maxHeight: 'none' }} /></a>
 
 |項目|説明|
 |:--|:--|
 |開始URL|クロールを開始するURLを入力します。改行区切りで複数入力できます。|
 |許可されているURL|クロールを許可するURLを入力します。改行区切りで複数入力できます。|
 |サイトマップURL|サイトマップのURLを入力します。|
-|拒否されるURL|クロールの拒否をするURLを入力します。|
+|拒否されるURL|クロールの拒否をするURLを入力します。改行区切りで複数入力できます。|
+|許可される次ページURL|二次リンクの追跡で許可するURLを入力します。改行区切りで複数入力できます。|
+|拒否される次ページURL|二次リンクの追跡で拒否するURLを入力します。改行区切りで複数入力できます。|
 |許可される言語|複数の言語がある場合、許可する言語を入力します。|
 |リンクの追跡|HTMLのリンクをたどってクロールする場合は有効にします。|
-|二次リンクの追跡|二次リンクの追跡をする場合は有効にします。|
+|二次リンクの追跡|許可されているURLからの次のリンク先までたどる場合は有効にします。|
 
 ##### データ変換・インポート設定
 
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/522b54a0b73e47d521c223c884a45568.jpg)
+このセクションはHTMLのクロールに関する設定です。管理画面では「HTML」バッジ付きの折りたたみセクションとして表示されます。
+
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/19a8f66e740334c579c16f1df7af9aa5.png)
 
 |項目|説明|
 |:--|:--|
@@ -99,13 +112,12 @@ WEBクローラー一覧ページから編集をしたいWEBクローラーの[�
 | - 画像src                     | | テキスト         | image_src            ||
 | - altタグ                     | | テキスト       | alt                  ||
 | last-modified                 |1 | 日付フォーマット<br/>時間(hh:mm)も設定する:有効 | last-modified        ||
-​
 
 ## クロールを実行 履歴
 ### 確認方法
-[AI/RAG] -> [WEBクローラー]をクリックします。
+[チャネル] -> [WEB] -> [WEBクローラー]をクリックします。
 
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/4b97cf9ee90c406b7d964a65159f534d.png)
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/ee73ffbcb6617fc401526124a65d31ba.png)
 
 WEBクローラー一覧ページから編集をしたいWEBクローラーの[履歴]をクリックします。
 
@@ -118,7 +130,7 @@ WEBクローラー一覧ページから編集をしたいWEBクローラーの[�
 |項目|説明|
 |:--|:--|
 | ステータス      | 現在のクロールの状態を表示します。|
-| クロール対象    | クロールする対象を表示します|
+| クロール対象    | クロールする対象を表示します。|
 | コンテンツ      | クロールしたページが登録されるコンテンツ定義名を表示します。|
 | 開始URL        | クロールが開始されるURLを表示します。|
 | 開始日時       | クロールの実行が開始された日時を表示します。|
@@ -128,3 +140,10 @@ WEBクローラー一覧ページから編集をしたいWEBクローラーの[�
 | クロール数     | クロール中に処理されたページ数を表示します。|
 | ログ           | クリックするとクロールに関するログを確認できます。|
 | 再実行         | クリックするとクロールを再実行します。|
+
+## 関連ドキュメント
+- [ベクトルデータ](/ja/docs/management/openai/)
+- [KurocoRAGログ](/ja/docs/management/vector-search-log-list/)
+- [コンテンツ定義](/ja/docs/management/content-structure-topics-group/)
+- [Kuroco RAGの設定方法](/ja/docs/tutorials/setting-up-kurocorag/)
+- [あいまい検索用のベクトルテンプレートを用意する](/ja/docs/tutorials/how-to-implement-vector-search/)

@@ -130,9 +130,9 @@ room_idはご自身の環境のIDを利用してください。
 - Chatworkでメンションを個人宛にする場合は`[To:{account_id}]`と書きます。
 
 ### フォーム基本設定を設定する
-[キャンペーン]->[フォーム]をクリックします。  
+[チャネル] -> [WEB] -> [フォーム]をクリックします。  
 
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/90c0104f0063041211a36c7bef46c553.png)
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/75a19c3ed4da661b3cf6cc5d46cee513.png)
 
 フォームのタイトルをクリックします。  
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/00f449ac3c9e94e4b7f46bc9481ad3b1.png)

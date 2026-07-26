@@ -137,3 +137,10 @@ category: system
 ### 80MB以上のファイルをアップロードしたい場合
 Amazon S3/Google Cloud Storageと連動する仕組みがありますので、80MB以上の大きさのファイル（※5GBまで）をアップロードされる場合は、そちらの利用もご検討ください。  
 Google Cloud Storageの設定は[Firebase](/ja/docs/management/firebase/)をご確認ください。
+
+## 関連ドキュメント
+- [ファイルマネージャー](/ja/docs/management/file-manager/)
+- [画像の動的変換について](/ja/docs/reference/api-convert-image/)
+- [Amazon S3](/ja/docs/management/amazon-s3/)
+- [Firebase](/ja/docs/management/firebase/)
+- [コンテンツ投稿時にアップロードできるファイルの最大容量を教えてください。](/ja/docs/faq/what-is-the-maximum-size-of-files-that-can-be-uploaded/)

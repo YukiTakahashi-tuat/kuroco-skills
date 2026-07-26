@@ -26,3 +26,10 @@ ECメインメニューから[支払い方法設定]をクリックします。
 |並び順|数の大きな順に並びます。一覧画面で入力して、画面下の[並び順を更新する]をクリックすると、一覧画面上で並び順だけ変更することができます。|
 |編集|クリックすると支払方法編集のページに遷移します。|
 |削除|クリックすると支払方法を削除します。|
+
+## 関連ドキュメント
+- [支払い方法編集](/ja/docs/management/ec-paymenttype-edit/)
+- [ECメインメニュー](/ja/docs/management/ec/)
+- [管理画面よりECの設定を行う](/ja/docs/tutorials/ec-management/)
+- [Paygentと連携するには](/ja/docs/tutorials/ec-paygent/)
+- [EC決済方法別設定](/ja/docs/reference/ec-paymet-setting/)

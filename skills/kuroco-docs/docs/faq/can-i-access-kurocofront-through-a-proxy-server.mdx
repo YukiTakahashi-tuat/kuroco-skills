@@ -2,6 +2,7 @@
 title: KurocoFrontをProxy Serverを通して別のサーバーから使うにはどのようにすればよいですか？
 description: https://bar.example.com/foo/ で https://bar.g.kuroco-front.app/foo/ の表示をプロキシーを通して表示させる場合の設定は以下のようになります。
 category: howto
+subcategory: frontend
 ---
 
 import StructuredDataFaqs from '@site/src/components/StructuredDataFaqs';
@@ -29,3 +30,9 @@ ProxyPass /foo https://bar.g.kuroco-front.app/foo
 ProxyPassReverse /foo https://bar.g.kuroco-front.app/foo
 ProxyPreserveHost Off
 ```
+
+## 関連ドキュメント
+- [KurocoFrontについて](/ja/docs/about/kurocofront/)
+- [KurocoFront設定](/ja/docs/management/kuroco-front-settings/)
+- [KurocoFrontで独自ドメインを利用する手順](/ja/docs/tutorials/using-a-custom-domain-name-on-kurocofront/)
+- [Kuroco Frontを使わずに自身のサーバーでサイトの表示をできますか？](/ja/docs/faq/can-i-display-the-site-on-my-own-server-without-using-kuroco-front/)

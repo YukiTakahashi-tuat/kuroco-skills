@@ -7,8 +7,8 @@ weight: 94
 フォームコピーでは、既に作成済みのフォームをコピーして新しいフォームを作成できます。
 
 ## フォームコピーの確認方法
-[キャンペーン] -> [フォーム]をクリックします。  
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/0ce8a9cf475516e61389f0a13e211ba1.png)
+[チャネル] -> [WEB] -> [フォーム]をクリックします。  
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/75a19c3ed4da661b3cf6cc5d46cee513.png)
 
 コピーしたいフォームの[タイトル]をクリックします。  
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/f68fa638bc405db1a3425d539026cbd3.png)
@@ -24,3 +24,9 @@ weight: 94
 
 コピー内容を確認し、必要に応じて編集後に[追加する]をクリックしてフォームを保存します。  
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/e6dd04b1573579bb8c51c4cc7daac093.png)
+
+## 関連ドキュメント
+- [フォーム一覧](/ja/docs/management/inquiry-forms/)
+- [フォーム基本設定](/ja/docs/management/inquiry-basic-settings/)
+- [フォーム項目設定](/ja/docs/management/form-field-settings/)
+- [フォーム画面を構築する](/ja/docs/tutorials/setting-up-inquiry-forms/)

@@ -28,3 +28,10 @@ SKUが追加されていないと[SKU/規格]は表示されません。先にSK
 |CSVダウンロード|CSVファイルでSKU一覧のダウンロードができます。|
 |SKU:SKU ID|SKUのIDを表示します。|
 |SKU:規格を追加|クリックすると商品規格編集のページに遷移し、SKUの規格を追加することができます。|
+
+## 関連ドキュメント
+- [SKU設定](/ja/docs/management/ec-sku-setting/)
+- [商品規格編集](/ja/docs/management/ec-class-edit/)
+- [商品規格SKU編集](/ja/docs/management/ec-combination-edit/)
+- [SKUデータダウンロード](/ja/docs/management/ec-product-download/)
+- [管理画面よりECの設定を行う](/ja/docs/tutorials/ec-management/)

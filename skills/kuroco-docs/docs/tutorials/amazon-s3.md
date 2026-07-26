@@ -187,3 +187,9 @@ Kuroco管理画面の[コンテンツ定義](/ja/docs/management/content-structu
 WYSIWYG項目の全般設定で「リソースを指定」にS3のパスを入力すると、WYSIWYGからアップロードしたファイルが指定したS3のフォルダに保存されます。
 
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/939d61087f02b0566c541c5d30fb39a7.png)
+
+## 関連ドキュメント
+- [Amazon S3](/ja/docs/management/amazon-s3/)
+- [ファイルマネージャー](/ja/docs/management/file-manager/)
+- [Firebaseと連携して、Storageにファイルを保存する](/ja/docs/tutorials/firebase/)
+- [GCS, S3に設定したファイルの有効期限について](/ja/docs/reference/expiration-for-files-in-gcs-and-s3/)

@@ -35,7 +35,7 @@ Kuroco RAGのご利用を希望する場合は以下からお問い合わせく�
 
 ## Kurocoの設定
 ### AIを有効にする
-[AI/RAG] -> [ベクトルデータ]をクリックします。
+[AI] -> [ベクトルデータ]をクリックします。
 
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/4e47d56cef62185748d29321b79ba79d.png)
 
@@ -342,3 +342,10 @@ GPTがKurocoとの通信を試みますので、[許可する]をクリックし
 
 以上でKuroco RAGを利用したGPTの作成が完了しました。  
 このように、Kuroco RAGはGPTに与える情報の管理と連携を容易にする役割を担い、GPTは外部のコンテンツを参照することで生成AIの精度が向上します。
+
+## 関連ドキュメント
+- [ベクトルデータ](/ja/docs/management/openai/)
+- [KurocoRAGログ](/ja/docs/management/vector-search-log-list/)
+- [あいまい検索用のベクトルテンプレートを用意する](/ja/docs/tutorials/how-to-implement-vector-search/)
+- [AIによる回答を生成する](/ja/docs/tutorials/generating-ai-responses/)
+- [静的アクセストークンによるAPIアクセス制限の方法](/ja/docs/tutorials/restricting-api-access-with-statictoken/)

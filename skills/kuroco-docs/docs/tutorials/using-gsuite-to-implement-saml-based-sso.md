@@ -114,3 +114,9 @@ SSO SAML SP一覧画面より、先ほど追加したSP設定の「ログインS
 アクセスすると、Google ログイン画面に遷移します。
 ![Image (fetched from Gyazo)](https://t.gyazo.com/teams/diverta/d4afc2bf385a0db7cbd8757b9d919080.png)
 こちらでSAMLログインができるようになります。
+
+## 関連ドキュメント
+- [SAML SP](/ja/docs/management/sso-saml-sp/)
+- [Auth0を利用してSAML認証によるSSOを実装する](/ja/docs/tutorials/using-auth0-to-implement-saml-based-sso/)
+- [GMOトラスト・ログインを利用してSAML認証によるSSOを実装する](/ja/docs/tutorials/using-gmo-trust-login-to-implement-saml-based-sso/)
+- [SAML認証を使用したシングルサインオンを利用できますか](/ja/docs/faq/can-I-use-single-sign-on-using-saml/)

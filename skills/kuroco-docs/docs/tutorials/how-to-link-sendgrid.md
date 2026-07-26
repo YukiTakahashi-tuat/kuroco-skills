@@ -84,7 +84,7 @@ API Keyは画面を閉じると再表示できませんので、メモしてお�
 |ENGAGEMENT DATA|Select All|
 |Event Webhook Status|ENABLED|
 
-HTTP Post URL は [[外部システム連携]->[SendGrid]](/ja/docs/management/sendgrid/)のWebhook URLを入力してください。  
+HTTP Post URL は [[チャネル] -> [メール] -> [SendGrid]](/ja/docs/management/sendgrid/)のWebhook URLを入力してください。  
 
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/c226e1ca7b560e977a7d7374dfb3055e.jpg)
 
@@ -95,8 +95,8 @@ HTTP Post URL は [[外部システム連携]->[SendGrid]](/ja/docs/management/s
 ここからはKurocoの管理画面にて作業します。
 
 ### 6. KurocoとSendGridを連携する  
-Kuroco管理画面にアクセスし、[外部システム連携] -> [SendGrid]をクリックします。
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/90fc4f1c6c95052a69351fb521f72577.png)
+Kuroco管理画面にアクセスし、[チャネル] -> [メール] -> [SendGrid]をクリックします。
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/3a9b92facaa18e63dfc55d7a529dcc8e.png)
 
 [更新する]にチェックを入れて、「3. SendGrid APIKEYを確認する」で取得したSendGrid APIKEYを入力、送信許可ドメイン・メールアドレスは空にして[更新する]をクリックします。  
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/50b61dbdde4377105eadb10d7cf7ebeb.png)
@@ -122,3 +122,11 @@ SendGrid連携後すぐに大量のメールを送信すると、送信したメ
 最初は少量〜中程度の量から配信し、次第に量を増やしていくことで、IPアドレスが正当な送信元であるというレピュテーション(メール送信者の信頼度)を得てください。  
 詳しくはSendGridの[IPアドレスのウォームアップ](https://sendgrid.kke.co.jp/blog/?p=326)を参照してください。
 :::
+
+## 関連ドキュメント
+- [SendGrid](/ja/docs/management/sendgrid/)
+- [SendGridログ](/ja/docs/management/sendgrid-log-list/)
+- [メールの送信元に独自ドメインを利用するにはどうしたらよいでしょうか？](/ja/docs/faq/can-i-use-my-custom-domain-for-the-sender-address/)
+- [メール送信の料金はSendGridと契約していても発生しますか？](/ja/docs/faq/do-i-have-to-pay-for-sending-emails-even-if-i-use-sendgrid/)
+- [SendGridと連携後、メール内のURLが勝手に置換されてしまいます。直せますか？](/ja/docs/faq/after-linking-with-sendgrid-url-in-email-is-replaced/)
+- [Kurocoから送信されるメールが迷惑メールになってしまいます。解決方法を教えてください。](/ja/docs/faq/emails-sent-from-kuroco-are-going-to-spam-what-should-i-do/)

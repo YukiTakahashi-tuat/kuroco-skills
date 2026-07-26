@@ -164,3 +164,9 @@ KurocoFilesログではキーワードやログ日時による絞り込みと、
 | 文字コード | CSVファイルの文字コードを設定します。 |
 | キャンセル | ダウンロードをキャンセルします。 |
 | ダウンロードする | ダウンロードします。 |
+
+## 関連ドキュメント
+- [ログ管理](/ja/docs/management/log-management/)
+- [KurocoFrontログ](/ja/docs/management/front-log-list/)
+- [ファイルマネージャー](/ja/docs/management/file-manager/)
+- [画像・ファイル管理におけるKurocoFilesとKurocoFrontの使い分けについて](/ja/docs/tutorials/difference-between-kurocofiles-and-kurocofront/)

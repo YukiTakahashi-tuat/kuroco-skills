@@ -75,3 +75,7 @@ weight: 55
 |コメント|更新時に残したコメントを表示します。|
 |内容|更新した内容を表示します。|
 
+## 関連ドキュメント
+- [カスタム処理](/ja/docs/management/function/)
+- [カスタム処理と紐づいたAPIエンドポイントを作成する](/ja/docs/tutorials/creating-a-custom-function-endpoint/)
+- [カスタム処理に利用できるトリガと変数の一覧](/ja/docs/reference/trigger-variables/)

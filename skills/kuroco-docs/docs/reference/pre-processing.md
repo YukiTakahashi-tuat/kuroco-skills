@@ -301,3 +301,10 @@ $errors配列が複数のエラー要素を含む場合、エラー個数分の�
 - 変数名が正しいか
 - 変数に格納したデータの形式が正しいか
 - カスタム処理の構文が正しいか
+
+## 関連ドキュメント
+- [カスタム処理](/ja/docs/management/function/)
+- [カスタム処理を利用して、APIのメイン処理に渡すリクエスト値を書き換える](/ja/docs/tutorials/how-to-overwrite-request-for-api-main-process-by-using-function/)
+- [カスタム処理を利用して、APIに独自のバリデーションを実装する](/ja/docs/tutorials/how-to-implement-original-validation-in-api-by-using-function/)
+- [後処理](/ja/docs/reference/post-processing/)
+- [カスタム処理に利用できるトリガと変数の一覧](/ja/docs/reference/trigger-variables/)

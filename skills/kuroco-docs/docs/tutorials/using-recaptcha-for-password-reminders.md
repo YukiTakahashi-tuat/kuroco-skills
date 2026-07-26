@@ -228,3 +228,9 @@ Submitボタンをクリックすると、フォームの内容に加えて、re
 reCAPTCHAの詳しい設定方法は下記Googleのドキュメントをご参照ください。  
 [Google Developers reCAPTCHA v2](https://developers.google.com/recaptcha/docs/display)
 
+## 関連ドキュメント
+- [パスワードリマインダー/パスワードリセットを設定する](/ja/docs/tutorials/how-to-use-password-reminder/)
+- [reCAPTCHA](/ja/docs/management/recaptcha/)
+- [メッセージひな形](/ja/docs/management/email-template/)
+- [reCAPTCHAを利用したフォームを作成する](/ja/docs/tutorials/using-recaptcha/)
+- [問い合わせフォームに大量のスパムメールが届きます。対策はありませんか？](/ja/docs/faq/how-do-i-reduce-spam-inquiries/)

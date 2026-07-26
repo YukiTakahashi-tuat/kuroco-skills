@@ -563,3 +563,11 @@ API情報画面の[特権付き静的トークン]の[生成する]をクリッ�
 **セキュリティ設定：特権付き静的トークン の場合の注意点**  
 特権付き静的トークンによるリクエストはCookieとは異なり、ドメインを一致させる必要がありません。  
 静的アクセストークンと同様に、ヘッダーに適切にトークンが設定されている場合、ローカルからアクセスが可能です。
+
+## 関連ドキュメント
+- [API セキュリティ](/ja/docs/management/api-security/)
+- [API](/ja/docs/management/api-list/)
+- [Swagger UIを利用して、コンテンツのデータ構造を確認する](/ja/docs/tutorials/using-swagger-to-check-the-structure-of-data/)
+- [静的アクセストークンによるAPIアクセス制限の方法](/ja/docs/tutorials/restricting-api-access-with-statictoken/)
+- [コンテンツ一覧/詳細ページを作成する](/ja/docs/tutorials/integrate-kuroco-with-nuxt/)
+- [SwaggerUIで確認できないリクエストがあります。確認する方法はありますか？](/ja/docs/faq/how-do-i-verify-requests-that-cannot-be-verified-with-swagger-ui/)

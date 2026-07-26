@@ -42,3 +42,9 @@ ECメインメニューから[クーポンコード設定]をクリックしま�
 |対象商品|対象商品を選択します。|
 |文字コード|ダウンロードする文字コードを指定します。|
 |ダウンロードする|クリックすると指定した条件でクーポンコードの使用履歴をダウンロードします。|
+
+## 関連ドキュメント
+- [クーポンコード設定](/ja/docs/management/ec-serial-code-group-list/)
+- [クーポンコード アップロード](/ja/docs/management/ec-serial-code-upload/)
+- [クーポンコード一覧](/ja/docs/management/ec-serial-code-list/)
+- [クーポンコード履歴](/ja/docs/management/ec-serial-code-history/)

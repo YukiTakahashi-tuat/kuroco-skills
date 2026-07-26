@@ -150,3 +150,12 @@ API経由でコンテンツが更新された場合でもGitHubアクション�
 GitHubリポジトリのActionsタブに遷移すると、GitHub Actionsが実行されたことを確認できます。
 
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/8058a89201a49bd18fb1a21a6a7a0ac2.png)
+
+## 関連ドキュメント
+- [GitHub](/ja/docs/management/github/)
+- [承認ワークフロー](/ja/docs/management/workflow/)
+- [GitHubからKurocoFrontへソースをデプロイする方法](/ja/docs/tutorials/connect-to-github-with-kuroco-front/)
+- [APIでのコンテンツ更新・追加時にワークフローは利用できますか？](/ja/docs/faq/can-i-add-or-update-workflow-content-via-api/)
+- [コンテンツ更新以外の任意のタイミングでGitHubActionsを使ったdeployを行うには？](/ja/docs/faq/how-can-i-deploy-with-githubactions-at-any-time/)
+- [SSGにしています。コンテンツ更新後すぐにフロントに反映させるにはどうしたらいいですか？](/ja/docs/faq/how-do-i-reflect-updated-ssg-contents-on-the-frontend/)
+- [GitHubを使用せずにKurocoFrontにデプロイできますか？](/ja/docs/faq/can-i-deploy-kurocofront-without-using-github/)

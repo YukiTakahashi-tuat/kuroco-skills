@@ -26,3 +26,9 @@ weight: 60
 
 ## 一括処理
 タグ一覧の左端のチェックボックスにチェックを入れて、[公開にする][非公開にする][削除する]のいずれかをクリックすると、選択したタグに対して一括で処理を行います。
+
+## 関連ドキュメント
+- [タグ](/ja/docs/management/tag/)
+- [タグカテゴリ](/ja/docs/management/tag-category/)
+- [タグアップロード](/ja/docs/management/tag-upload/)
+- [タグ名にスペースを含めたい](/ja/docs/faq/can-i-use-spaces-in-tag-names/)

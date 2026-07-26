@@ -1,0 +1,35 @@
+---
+title: コンテンツの所有者を変更できますか？
+description: CSVアップロード時にmember_id列を更新することで、コンテンツの所有者を変更できます。この操作はスーパーユーザーのみ利用可能です。
+category: howto
+subcategory: content
+---
+
+import StructuredDataFaqs from '@site/src/components/StructuredDataFaqs';
+
+<StructuredDataFaqs faqs={[
+    { question: "コンテンツの所有者を変更できますか？", answer: "CSVアップロード時にmember_id列を更新することで、コンテンツの所有者を変更できます。この操作はスーパーユーザーのみ利用可能です。" }
+]} />
+
+CSVアップロード時に`member_id`列を更新することで、コンテンツの所有者を変更できます。
+
+:::caution
+この操作は**スーパーユーザー**のみ利用可能です。スーパーユーザー以外のユーザーはCSVアップロードでコンテンツの所有者を変更できません。
+:::
+
+## コンテンツの所有者を変更する方法
+
+1. コンテンツ定義の一覧画面より、対象のコンテンツ定義の[ダウンロード]リンクをクリックします。
+2. `member_id`列を含むCSVファイルをダウンロードします。
+3. `member_id`列を編集し、新しい所有者のメンバーIDを設定します。
+4. 編集したCSVファイルを[アップロード]リンクからアップロードします。
+
+### 注意事項
+
+- `member_id`の値は数値のメンバーIDである必要があります。
+- CSVで新規コンテンツを追加する際に`member_id`列が空の場合、アップロードを実行したユーザーがコンテンツの所有者として設定されます。
+- CSVで新規コンテンツを追加する場合は、指定された`member_id`でコンテンツが追加されます。
+
+## 関連ドキュメント
+- [コンテンツアップロード/ダウンロード](/ja/docs/management/content-structure-topics-csv/)
+- [CSVでコンテンツを一括更新する](/ja/docs/tutorials/bulk-upload-in-csv/)

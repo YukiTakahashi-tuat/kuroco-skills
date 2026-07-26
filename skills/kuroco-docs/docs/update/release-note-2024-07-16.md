@@ -76,3 +76,12 @@ description: 2024年7月16日のアップデートで、Kuroco正式版に反映
 
 その他、細かな改修や内部処理の修正などは、掲載しない場合もございますのでご了承ください。  
 また、バグの修正は正式版反映日を待たずに、先行して反映されている場合がございます。
+
+## 関連ドキュメント
+- [拡張項目設定](/ja/docs/management/extra-information/)
+- [OAuth SP](/ja/docs/management/sso-oauth-sp/)
+- [Paygentで3Dセキュアを使用する](/ja/docs/tutorials/ec-using-3d-secure-with-paygent/)
+- [コンテンツ定義で利用できる項目設定一覧](/ja/docs/reference/list-of-extra-column-available-on-content/)
+- [管理画面プラグインで利用可能なスロット一覧](/ja/docs/reference/management-plugin-slot/)
+- [2024.04.17 リリースノート](/ja/docs/update/release-note-2024-04-17/)
+- [Kuroco リリースロードマップ](/ja/docs/update/kuroco-roadmap/)

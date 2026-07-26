@@ -146,3 +146,10 @@ weight: 1
 - トリガー：コンテンツの追加後
 - テキストフィールド：19
 そのため、別のカスタム処理で上記の呼び出し元を利用できませんのでご注意ください。
+
+## 関連ドキュメント
+- [カスタム処理](/ja/docs/management/function/)
+- [コンテンツ定義を作成する](/ja/docs/tutorials/adding-a-topics/)
+- [コンテンツの特定項目が更新されたらメールで通知する](/ja/docs/tutorials/notify-by-email-when-specific-items-in-the-content-are-updated/)
+- [カスタム処理に利用できるトリガと変数の一覧](/ja/docs/reference/trigger-variables/)
+- [コンテンツ更新後のトリガが二重に呼ばれるのはなぜですか？](/ja/docs/faq/why-is-the-trigger-called-twice-after-content-update/)

@@ -101,3 +101,10 @@ weight: 1
 ```
 
 - 特定の項目に対するエラーの場合は `field` に対象項目が含まれています。
+
+## 関連ドキュメント
+- [コンテンツ定義](/ja/docs/management/content-structure-topics-group/)
+- [コンテンツ定義で利用できる項目設定一覧](/ja/docs/reference/list-of-extra-column-available-on-content/)
+- [APIのエラーメッセージ一覧はありますか？](/ja/docs/faq/where-can-i-find-a-list-of-api-error-messages/)
+- [APIが動かないです。どうしたらよいですか？](/ja/docs/faq/what-should-i-do-if-the-api-is-not-working/)
+- [エラー発生時の確認方法を教えてください](/ja/docs/faq/what-should-i-do-in-case-of-errors/)

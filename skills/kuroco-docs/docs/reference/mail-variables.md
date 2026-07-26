@@ -112,6 +112,89 @@ approval_alertバッチ実行時（1日1回7時実行）
 | $module_id | モジュールID |
 | $publish_ymdhi | 承認の反映日時 |
 
+### approvalflow/approve_reject_phase
+**送信タイミング**  
+承認ワークフローの中間段階への差し戻し時
+
+**宛先**  
+差し戻し先の承認段階の承認者、承認ワークフロー基本設定のメール通知宛
+
+**利用できる変数**  
+
+|変数名   |説明 |
+| :--- | :--- |
+| $reject_member_nm | 差し戻し実行者名 |
+| $apply_member_nm | 申請者名 |
+| $apply_date | 申請日 |
+| $publish_ymdhi | 承認の反映日時 |
+| $comment | 更新コメント（差し戻し理由） |
+| $reject_date | 差し戻し日時 |
+| $to_approval_group_nm | 差し戻し先の承認グループ名 |
+| $link | 申請データへのURL |
+| $title | 申請対象タイトル |
+| $onetime_link | フロントエンドの下書きプレビューURL |
+
+:::note
+`$onetime_link` は以下の条件をすべて満たす場合のみ値がセットされます。条件を満たさない場合は空になります。
+- モジュールが `topics`
+- 差し戻し先の承認段階のメンバー設定で「ワンタイムURL通知」が有効な承認者が1人以上いる
+:::
+
+### approvalflow/approve_flow_move
+**送信タイミング**  
+承認ワークフローの別のワークフローへの差し戻し時
+
+**宛先**  
+申請者、差し戻し先のワークフロー第1段階の承認者、承認ワークフロー基本設定のメール通知宛
+
+**利用できる変数**  
+
+|変数名   |説明 |
+| :--- | :--- |
+| $reject_date | 差し戻し日時 |
+| $reject_member_nm | 差し戻し実行者名 |
+| $from_flow_nm | 差し戻し元のワークフロー名 |
+| $to_flow_nm | 差し戻し先のワークフロー名 |
+| $apply_date | 申請日 |
+| $publish_ymdhi | 承認の反映日時 |
+| $apply_member_nm | 申請者名 |
+| $comment | 更新コメント |
+| $link | 申請データへのURL |
+| $title | 申請対象タイトル |
+| $onetime_link | フロントエンドの下書きプレビューURL |
+
+:::note
+`$onetime_link` は申請者宛メールでは常に空です。承認者宛メールでは以下の条件をすべて満たす場合のみ値がセットされます。
+- モジュールが `topics`
+- 差し戻し先ワークフローの第1段階のメンバー設定で「ワンタイムURL通知」が有効な承認者が1人以上いる
+:::
+
+### approvalflow/approve_withdraw
+**送信タイミング**  
+承認ワークフローの申請取り下げ時
+
+**宛先**  
+ワークフロー承認者（現在の承認待ち段階）、承認ワークフロー基本設定のメール通知宛
+
+**利用できる変数**  
+
+|変数名   |説明 |
+| :--- | :--- |
+| $apply_member_id | 申請者メンバーID |
+| $apply_member_nm | 申請者名 |
+| $apply_date | 申請日 |
+| $comment | 取り下げコメント |
+| $withdraw_date | 取り下げ日時 |
+| $withdraw_member_nm | 取り下げ実行者名 |
+| $publish_ymdhi | 承認の反映日時 |
+| $draft_id | 下書きID |
+| $draft_details | 下書き詳細情報 |
+| $link | 申請データへのURL |
+| $title | 申請対象タイトル |
+| $module_data | モジュールデータ |
+| $module_nm | モジュール名 |
+| $module_id | モジュールID |
+
 ### approvalflow/scheduled_publish
 **送信タイミング**  
 承認完了したコンテンツが、承認の反映日時になり承認内容が反映されたタイミング
@@ -467,6 +550,9 @@ approval_alertバッチ実行時（1日1回7時実行）
 | $name1 | メンバーの姓 |
 | $name2 | メンバーの名 |
 | $email | メンバーのEメールアドレス |
+| $member_id | メンバーID |
+| $password | パスワード（自動生成時は平文表示、それ以外は「あなたが登録したパスワード」の固定文言） |
+| $show_password | パスワード表示フラグ（1: 平文 / 0: 固定文言） |
 
 #### APIからの登録時
 **条件**  
@@ -490,7 +576,8 @@ APIからのメンバー登録時
 | $data | フォームデータ |
 | $form_data | フォームデータ |
 | $member_id | メンバーID |
-| $password | パスワード(伏せ字表示) |
+| $password | パスワード（自動生成時は平文表示、それ以外は「あなたが登録したパスワード」の固定文言） |
+| $show_password | パスワード表示フラグ（1: 平文 / 0: 固定文言） |
 | $site_title | サイト名 |
 | $site_url | サイトのURL |
 | $preregist_key | 仮登録キー |
@@ -732,3 +819,10 @@ CSVアップロードおよび`Member::bulk_upsert`のエンドポイントに�
 **備考**  
 この識別子はデータベースのフィールド名として存在しますが、メールテンプレートとしては使用されていません。
 -->
+
+## 関連ドキュメント
+- [メッセージひな形](/ja/docs/management/email-template/)
+- [メール送信](/ja/docs/management/inquiry-send-mail/)
+- [お礼メールをカスタマイズできますか？](/ja/docs/faq/can-i-customize-my-thank-you-e-mail/)
+- [問い合わせのお礼メールに、お客様が入力した内容を転載することはできますか？](/ja/docs/faq/how-do-i-include-inquiry-details-in-the-thankyou-email/)
+- [カスタム処理やメッセージひな形でインデントが空白で反映されてしまいます](/ja/docs/faq/indentation-is-reflected-as-spaces-in-custom-functions-or-message-templates/)

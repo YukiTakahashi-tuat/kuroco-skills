@@ -1,0 +1,197 @@
+---
+title: WEBクローラーの設定方法
+description: KurocoのWEBクローラー機能を使って外部WebページをクロールしKurocoのコンテンツに取り込む手順を、公式ドキュメントサイトの一部をクロールする実例で説明します。
+---
+
+## 概要
+
+このチュートリアルでは、KurocoのWEBクローラー機能を使って外部Webページをクロールし、収集した内容をKurocoのコンテンツとして取り込む手順を説明します。
+
+WEBクローラーは、bot（クローラー）が指定したWebページを巡回し、テキスト・画像・ファイルなどを収集してKurocoのコンテンツに取り込む機能です。収集したコンテンツはKuroco RAGのベクトルデータに変換してAIの回答に利用したり、差分検知と組み合わせて更新通知に利用したりできます。
+
+:::caution
+WEBクローラーを実行すると、クロール結果の登録や実行状態の更新のためにAPIリクエストが発生し、利用料が発生します。
+
+APIリクエスト数は設定や実行結果によって異なります。実際のリクエスト数は[APIリクエストログ](/ja/docs/management/api-request-log-list/)で確認してください。利用状況と料金の計算方法については、[利用状況](/ja/docs/management/usage/)を参照してください。
+:::
+
+このチュートリアルでは、Kuroco公式ドキュメントサイトの更新情報ディレクトリ（`https://kuroco.app/ja/docs/update/`）を対象に、リリースノート（`release-note-*`）を除外してクロールする例を扱います。この設定では2ページ（[Kuroco リリースロードマップ](https://kuroco.app/ja/docs/update/kuroco-roadmap/)と[Kurocoのバージョン管理について](https://kuroco.app/ja/docs/update/roadmap-kuroco-version/)）のみがクロールされます。
+
+### 学べること
+
+このチュートリアルを終えると、次のことができるようになります。
+
+- 収集対象のWebページを指定したWEBクローラーを作成する
+- クロール結果の保存先となるコンテンツ定義を作成し、クローラーと連携する
+- クロールを手動で実行し、履歴と収集結果を確認する
+- クロール結果をAIの回答や更新通知に活用する方法を理解する
+
+### 前提条件
+
+:::info
+- **Kurocoアカウント**: 有効なKurocoアカウントが必要です。アカウントをお持ちでない場合は、[無料トライアル](https://kuroco.app/ja/free_trial/)からアカウント登録してください。
+:::
+
+## クローラーの設定
+
+まず、収集対象のWebページを定義するWEBクローラーを作成します。
+
+**1. WEBクローラー一覧を開く**
+
+管理画面の左メニューから[チャネル] -> [WEB] -> [WEBクローラー]をクリックします。
+
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/ee73ffbcb6617fc401526124a65d31ba.png)
+
+WEBクローラー一覧が表示されます。右上の[+ 追加]をクリックすると、WEBクローラー編集画面が開きます。
+
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/f260edd8481f9e50f1a86718e4a5f11c.png)
+
+**2. 基本設定を入力する**
+
+[基本設定]で以下を設定します。
+
+| 項目 | 入力値 |
+|------|------|
+| タイトル | `Crawl Test`（任意の識別名） |
+| ステータス | 「有効にする」をオンにします |
+| クロール対象 | 「WEBページをクロール」を選択します |
+| クロール数制限 | `0`（無制限）のままにします |
+
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/2346b274172990c75000c8691bb99469.png)
+
+**3. 収集設定を入力する**
+
+今回はテキストを収集するため、[テキストデータ収集]をオンにします。ファイルや画像を収集する場合は、あわせて[ファイル収集（PDFやOfficeファイル）]や[画像収集する]をオンにします。
+
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/41f6152d3c01ad710fdbd89e9fc79201.png)
+
+**4. WEBページのクロール設定を入力する**
+
+クロール対象に「WEBページをクロール」を選択すると、[WEBページのクロール設定]が表示されます。今回の例では以下を設定します。
+
+| 項目 | 入力値 |
+|------|------|
+| 開始URL | `https://kuroco.app/ja/docs/update/kuroco-roadmap/` |
+| 許可されているURL | `https://kuroco.app/ja/docs/update/` |
+| 拒否されるURL | `https://kuroco.app/ja/docs/update/release-note-` |
+| リンクの追跡 | オンにします |
+
+[開始URL]からクロールを開始し、[リンクの追跡]でページ内のリンクをたどります。[許可されているURL]で`/ja/docs/update/`配下のみに対象を限定し、[拒否されるURL]でリリースノート（`release-note-*`）を除外します。
+
+<a><img src="https://t.gyazo.com/teams/diverta/48c84fbaf50becc11c180028b34181ce.png" style={{ width: 400, maxHeight: 'none' }} /></a>
+<a><img src="https://t.gyazo.com/teams/diverta/8c239b2a25b1a2932bd012bdcaff429f.png" style={{ width: 400, maxHeight: 'none' }} /></a>
+
+
+**5. 保存する**
+
+画面を一番下までスクロールし、[更新する]をクリックして保存します。
+
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/b148f7dbfdfa961f6b26f0d4b3a78832.png)
+
+## コンテンツ定義の設定
+
+次に、クロール結果を保存するコンテンツ定義を作成し、手順で作成したクローラーと連携します。
+
+**1. コンテンツ定義を追加する**
+
+左メニューの[コンテンツ定義]を開き、右上の[+ 追加]をクリックします。
+
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/7bad681738063e7695a7e97924abb758.png)
+
+**2. データ種別を「クローリング」にする**
+
+コンテンツ定義名を入力し、[全般]タブの[データ種別]で「クローリング」を選択します。クロール結果の保存に必要な項目は自動で追加されるため、項目設定は変更しないでください。
+
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/2cc8dbbfdc27cf6b3bc96d2b4b5d705f.png)
+
+:::info
+[クローリング]タブは、[データ種別]で「クローリング」を選択すると左サイドバーに表示されます。選択しない場合はタブが表示されません。
+:::
+
+**3. 連携クローラーを設定する**
+
+左サイドバーの[クローリング]をクリックし、以下を設定します。
+
+| 項目 | 入力値 |
+|------|------|
+| Webページを有効にする | オンにします |
+| 連携クローラー設定 | 「クローラーの設定」で作成したクローラーを選択します |
+
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/cebe53047df7c137e36db1336cce5d81.png)
+
+[+ 追加する]をクリックして保存します。保存後、Contents・URL・ハッシュ値・言語・画像・last-modifiedなどの項目が自動で追加されます。
+
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/ee795b81a0da05e4d9d8e41dba56c4d9.png)
+
+:::note
+[連携クローラー設定]には、すでに作成済みのクローラーが表示されます。
+:::
+
+## クロールの動作確認
+
+### クロールを実行
+
+コンテンツ定義との連携が完了したら、クロールを手動で実行して結果を確認します。
+
+左メニューの[チャネル] -> [WEB] -> [WEBクローラー]から作成したクローラーのタイトルをクリックして編集画面を開きます。
+
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/d85879a340247073962e3c5b574ca37a.png)
+
+右上の[クロールを実行]をクリックします。
+
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/9109b2c566774ff9aaaa19f7456e91b3.png)
+
+:::note
+ステータスを「有効」にしても自動ではすぐに実行されません。初回の動作確認は[クロールを実行]で手動実行してください。
+:::
+
+### 履歴の確認
+
+WEBクローラー編集画面の右上にある[履歴]をクリックすると、実行履歴が確認できます。
+
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/ded00330fbae2e3cacd3ca78bfff0f22.png)
+
+反映までタイムラグがあるため、[リロードする]をクリックして最新の状態を確認します。ステータスが完了に変わり、クロール数が表示されれば成功です。今回の設定では、[Kuroco リリースロードマップ]と[Kurocoのバージョン管理について]の2ページがクロールされます。
+
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/d0af7f5e819b3488fcc6f5e91316f8aa.png)
+
+### コンテンツの確認
+
+左メニューから、連携先のコンテンツをクリックします。クロールで収集されたページがコンテンツとして登録されていることを確認できます。
+
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/596153bfc86aab6c7dc26cce5c58fe94.png)
+
+各コンテンツを開くと、Markdown形式に変換された本文やURLなどが格納されていることを確認できます。
+
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/5e24d9155543788e931b11b174e5ebbf.png)
+
+:::note
+WEBクローラーには差分検知の仕組みがあり、再クロール時に前回と内容が変わっていないページは更新されません。すべてのページを強制的に更新する場合は、クローラーの[基本設定]で[強制更新]をオンにします。
+:::
+
+## クロール結果の活用例
+
+### AIからの回答として使用する
+
+クロールしたコンテンツはKuroco RAGのベクトルデータに変換できるため、AI/RAG機能と組み合わせて活用できます。例えば、製品ドキュメントサイトをクロールしたコンテンツをもとに、ユーザーからの質問にAIが回答できるようになります。
+
+1. [AI] -> [ベクトルデータ]で[ベクトルデータ](/ja/docs/management/vector-data/)が生成されていることを確認します。
+2. チャットボットのAPIを設定し、クロールしたコンテンツ定義をデータソースとして指定します。
+
+チャットボットの設定方法については、以下のドキュメントを参照してください。
+- [AIによる回答を生成する](/ja/docs/tutorials/generating-ai-responses/)
+- [Kuroco RAGの設定方法](/ja/docs/tutorials/setting-up-kurocorag/)
+
+### 更新通知として使用する
+
+差分検知の仕組みとカスタム関数を組み合わせると、更新通知の仕組みを構築できます。例えば、コンテンツ定義のカスタム関数トリガーに`{sendmail}`や`{slack_post_message}`を設定すると、クロール対象ページに変更があった際に通知を送れます。
+
+また、より細かい頻度でクロールを自動実行したい場合は、Smartyプラグイン`{kick_spider}`とバッチ処理を組み合わせる方法があります。詳しくは[kick_spider](/ja/docs/reference/smarty-plugin/#kick_spider)を参照してください。
+
+## 関連ドキュメント
+
+- [WEBクローラー](/ja/docs/management/spider-list/)
+- [コンテンツ定義](/ja/docs/management/content-structure-topics-group/)
+- [kick_spider（Smartyプラグイン）](/ja/docs/reference/smarty-plugin/#kick_spider)
+- [Kuroco RAGの設定方法](/ja/docs/tutorials/setting-up-kurocorag/)
+- [ベクトルデータ](/ja/docs/management/vector-data/)

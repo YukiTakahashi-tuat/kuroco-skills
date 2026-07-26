@@ -2,6 +2,7 @@
 title: Kurocoへの移行時に既存記事のURLを変えずに移行できますか？
 description: Kurocoへの移行時に既存記事のURL（例：/blog/12345/）を変えずに移行することは可能です。移行記事にはslugを設定し、新規記事にはトリガーでslugを自動生成する方法が利用できます。
 category: howto
+subcategory: domain
 ---
 
 import StructuredDataFaqs from '@site/src/components/StructuredDataFaqs';
@@ -77,7 +78,7 @@ slugは[コンテンツ編集](/ja/docs/management/content-structure-topics/#con
 
 ## ステップ4：フロントエンドでslugを使ってコンテンツを取得する
 
-フロントエンドでは、URLから取り出したIDを使い、[Topics::details](/ja/docs/reference/topics-api/)エンドポイントへslugをパスパラメータとして渡してコンテンツを取得します。
+フロントエンドでは、URLから取り出したIDを使い、Topics::details エンドポイントへslugをパスパラメータとして渡してコンテンツを取得します。
 
 ### Fetchの例（JavaScript）
 

@@ -2,6 +2,7 @@
 title: Nuxt.jsのSSGを使用してAPIコール回数を削減できますか？
 description: 事前に一覧の全データをローカルに保存しておくことで、ページ内リンクされていないページを生成することが可能です。
 category: howto
+subcategory: frontend
 ---
 
 import StructuredDataFaqs from '@site/src/components/StructuredDataFaqs';
@@ -237,3 +238,8 @@ npm run generate
 
 Nuxt 3のSSGでAPIコール回数を削減するには、**プリフェッチ方式**が効果的です。この方法を使うことで、多数のページを効率的に生成しながら、APIコール回数を最小限に抑えることができます。特に大規模なサイトや、APIコール回数に制限がある場合に有効な手法です。
 
+## 関連ドキュメント
+- [Nuxt.jsのSSGでページ内リンクされていないページを生成することはできますか？](/ja/docs/faq/can-i-use-nuxt-js-ssg-to-generate-pages-that-are-not-linked-in-the-page/)
+- [コーポレートサンプルサイトをSSGにする](/ja/docs/tutorials/corporate-sample-site-to-ssg/)
+- [Kuroco利用料の最適化](/ja/docs/tutorials/how-to-optimize-kuroco-usage-costs/)
+- [SSGにしています。コンテンツ更新後すぐにフロントに反映させるにはどうしたらいいですか？](/ja/docs/faq/how-do-i-reflect-updated-ssg-contents-on-the-frontend/)

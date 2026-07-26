@@ -2,6 +2,7 @@
 title: GitHub Actionsのビルド&デプロイに時間がかかってしまいます。解決方法はありますか？
 description: GitHub Actionsのビルド&デプロイに時間がかかってしまう要因として、以下が考えられます。
 category: trouble
+subcategory: deploy
 ---
 
 import StructuredDataFaqs from '@site/src/components/StructuredDataFaqs';
@@ -108,3 +109,11 @@ KurocoFilesとは、管理画面から更新ができるファイルアップロ
 構築しているサイトがSSGの場合、サイト全体のページ数が多いとビルドの際に生成されるファイルの量も増えてしまいます。
 
 一覧系ページの2ページ目以降のページを静的に生成している場合、`axios`を利用し非同期処理にて2ページ目以降を表示することで生成するページ数を少なくできます。
+
+## 関連ドキュメント
+- [ファイルマネージャー](/ja/docs/management/file-manager/)
+- [エンドポイント 設定項目一覧](/ja/docs/reference/endpoint-settings/)
+- [画像の動的変換について](/ja/docs/reference/api-convert-image/)
+- [Nuxt.jsのSSGを使用してAPIコール回数を削減できますか？](/ja/docs/faq/can-i-use-nuxt-js-ssg-to-reduce-api-calls/)
+- [サイト内で利用している静的ファイル（画像、JS、CSSなど）はどこに配置するのが良いでしょうか？](/ja/docs/faq/how-to-place-static-files/)
+- [GitHubのArtifactsを格納するStorageの容量を節約したいのですが、方法はありますか？](/ja/docs/faq/how-do-i-free-up-storage-space-for-github-artifacts/)

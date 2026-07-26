@@ -46,3 +46,9 @@ ECメインメニューから[売上集計]をクリックします。
 |手数料|注文の手数料を表示します。|
 |配送料|注文の配送料を表示します。|
 |合計|注文の合計金額を表示します。|
+
+## 関連ドキュメント
+- [売上/配送管理](/ja/docs/management/ec-shipping-data-search/)
+- [売上ランキング](/ja/docs/management/ec-sale-ranking/)
+- [注文一覧](/ja/docs/management/ec-order-list/)
+- [商品設定](/ja/docs/management/ec-product-edit/)

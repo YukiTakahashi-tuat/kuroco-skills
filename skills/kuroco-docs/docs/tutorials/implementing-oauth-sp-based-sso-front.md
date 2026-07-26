@@ -68,9 +68,9 @@ Kuroco管理画面の[API]をクリックします。
 以上で、APIの設定が完了しました。
 
 ### OAuth SP設定を追加する
-[外部システム連携] -> [OAuth SP]をクリックします。  
+[外部システム連携] -> [ID連携] -> [OAuth SP]をクリックします。  
 
-![fetched from Gyazo](https://t.gyazo.com/teams/diverta/0f1899141f0ed2ae0a9d01a4466e6630.png)
+![fetched from Gyazo](https://t.gyazo.com/teams/diverta/73eb838e1113048df534ea34be2b9b34.png)
 [追加]をクリックします。
 
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/aa509003cbad6d80b36a622488e8d68e.png)

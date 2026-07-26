@@ -66,3 +66,11 @@ description: 2025年1月15日のアップデートで、Kuroco正式版に反映
 
 その他、細かな改修や内部処理の修正などは、掲載しない場合もございますのでご了承ください。  
 また、バグの修正は正式版反映日を待たずに、先行して反映されている場合がございます。
+
+## 関連ドキュメント
+- [コンテンツ](/ja/docs/management/content-structure-topics/)
+- [ファイルマネージャー](/ja/docs/management/file-manager/)
+- [Swagger UIを利用して、APIのセキュリティを確認する](/ja/docs/tutorials/how-to-use-swagger-ui/)
+- [エンドポイント 設定項目一覧](/ja/docs/reference/endpoint-settings/)
+- [2024.10.17 リリースノート](/ja/docs/update/release-note-2024-10-17/)
+- [Kuroco リリースロードマップ](/ja/docs/update/kuroco-roadmap/)

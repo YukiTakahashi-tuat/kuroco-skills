@@ -44,3 +44,11 @@ weight: 29
 ![Image (fetched from Gyazo)](https://t.gyazo.com/teams/diverta/3187c9f3e1c61828cb37018018d679ae.png)  
 
 [更新する]のボタンをクリックすると、新規メンバー登録設定の変更内容が反映されます。
+
+## 関連ドキュメント
+- [新規メンバー登録条件](/ja/docs/management/registration-conditions/)
+- [初期グループ設定](/ja/docs/management/default-group-settings/)
+- [拡張項目設定](/ja/docs/management/extra-information/)
+- [メッセージひな形](/ja/docs/management/email-template/)
+- [新規会員登録画面を構築する](/ja/docs/tutorials/setting-up-registration-form/)
+- [メンバー詳細設定で利用できる拡張項目一覧](/ja/docs/reference/list-of-extra-column-available-on-member-field-settings/)

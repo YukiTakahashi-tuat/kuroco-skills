@@ -7,8 +7,8 @@ weight: 95
 フォームの設定・返信管理ができます。
 
 ## フォーム一覧の確認方法
-[キャンペーン] -> [フォーム]をクリックします。  
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/0ce8a9cf475516e61389f0a13e211ba1.png)
+[チャネル] -> [WEB] -> [フォーム]をクリックします。  
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/75a19c3ed4da661b3cf6cc5d46cee513.png)
 
 ## フォーム一覧の項目説明
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/9f15d8c8623f7dda8539036cbd1a5548.png)

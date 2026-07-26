@@ -8,7 +8,7 @@ AI辞書では登録したAI辞書の一覧の確認・追加・更新ができ�
 
 ## AI辞書一覧
 ### 確認方法
-[AI/RAG] -> [AI辞書]をクリックします。
+[AI] -> [AI辞書]をクリックします。
 
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/baa17512d8d9093320a41f0918d029e2.png)
 
@@ -27,7 +27,7 @@ AI辞書では登録したAI辞書の一覧の確認・追加・更新ができ�
 
 ## AI辞書編集
 ### 確認方法
-[AI/RAG] -> [AI辞書]をクリックします。
+[AI] -> [AI辞書]をクリックします。
 
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/baa17512d8d9093320a41f0918d029e2.png)
 
@@ -48,3 +48,10 @@ AI辞書一覧ページから編集をしたいAI辞書の[タイトル]をク�
 |優先順位|AI辞書の優先順位を設定します。|
 |メモ|メモを記入します。|
 |CSVで更新|文字コードを指定してCSVファイルをアップロードするとAI辞書の登録をします。|
+
+## 関連ドキュメント
+- [クイックスタート](/ja/docs/management/ai-quickstart/)
+- [AIモデル一覧](/ja/docs/management/ai-models/)
+- [ベクトルデータ](/ja/docs/management/openai/)
+- [Kuroco RAGの設定方法](/ja/docs/tutorials/setting-up-kurocorag/)
+- [AIによる回答を生成する](/ja/docs/tutorials/generating-ai-responses/)

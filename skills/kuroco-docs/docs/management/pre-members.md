@@ -66,3 +66,9 @@ weight: 1
 |更新する|仮メンバーの変更を反映します。|
 |削除する|表示している仮メンバーの仮登録を取消します。|
 |更新コメント|仮メンバーを更新する際にコメントを残すことができます。|
+
+## 関連ドキュメント
+- [仮メンバーアップロード](/ja/docs/management/pre-members-upload/)
+- [メンバー](/ja/docs/management/member/)
+- [会員登録画面に仮登録機能を実装する](/ja/docs/tutorials/setting-up-pre-member-registration-form/)
+- [新規会員登録画面を構築する](/ja/docs/tutorials/setting-up-registration-form/)

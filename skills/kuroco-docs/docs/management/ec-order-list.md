@@ -83,3 +83,10 @@ ECメインメニューから[注文一覧]をクリックします。
 
 ### 一括処理
 一覧の左端のチェックボックスにチェックを入れて、[削除する][キャンセルする]のいずれかをクリックすると、選択した注文に対して一括で処理を行います。
+
+## 関連ドキュメント
+- [注文情報編集](/ja/docs/management/ec-order-edit/)
+- [売上/配送管理](/ja/docs/management/ec-shipping-data-search/)
+- [かご落ちリスト](/ja/docs/management/ec-order-list-abandoned/)
+- [売上集計](/ja/docs/management/ec-sale-total/)
+- [管理画面よりECの設定を行う](/ja/docs/tutorials/ec-management/)

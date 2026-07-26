@@ -138,9 +138,9 @@ CORS_ALLOW_CREDENTIALSの[Allow Credentials]にチェックが入っているこ
 
 ### 配信の作成
 リマインドメールの送付は配信の機能を利用します。  
-[キャンペーン] -> [配信] をクリックします。  
+[チャネル] -> [一括配信] をクリックします。  
 
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/937f317a262e1eb033582dbc8cdef98f.png)
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/b7e3e73f672e541124a780460b560ccc.png)
 
 [追加]をクリックします。  
 

@@ -2,6 +2,7 @@
 title: 独自ドメインを設定しましたがサイトが表示できません。何を確認すれば良いでしょうか？
 description: 独自ドメインを設定したにもかかわらず、サイトが表示できない/エラーとなる場合は下記をご確認ください。
 category: trouble
+subcategory: frontend
 ---
 
 import StructuredDataFaqs from '@site/src/components/StructuredDataFaqs';
@@ -24,7 +25,7 @@ import StructuredDataFaqs from '@site/src/components/StructuredDataFaqs';
 
 ## GitHub連携の確認
 GitHubとの連携がうまくできているかの確認をお願いします。  
-[KurocoFront] -> [GitHub]より下記2点をご確認ください。
+[外部システム連携] -> [GitHub]より下記2点をご確認ください。
 
 - リポジトリ：対象のリポジトリが選択されているか
 - GitHubの連携対象：対象ブランチが選択されているか
@@ -39,7 +40,7 @@ Kuroco_front.jsonについては、[kuroco_front.jsonとは何ですか？](/ja/
 
 ## .github/workflows 配下のYAMLファイル内容確認
 KurocoFrontにてビルドするために、.github/workslows ディレクトリ配下にYAMLファイルを作成する必要があります。  
-YAMLファイルの内容は、[KurocoFront] -> [GitHub]ページの[リポジトリ] -> [GitHub Actions workflow file フロントエンド ドメイン]に表示されている内容を記載してください。  
+YAMLファイルの内容は、[外部システム連携] -> [GitHub]ページの[リポジトリ] -> [GitHub Actions workflow file フロントエンド ドメイン]に表示されている内容を記載してください。  
 YAMLファイル内に独自ドメインなども記載されていますので、リポジトリのコピーやドメインの変更をされている場合などはそちらもご確認ください。
 
 ![fetched from Gyazo](https://t.gyazo.com/teams/diverta/4342bb0927ec2710b5d6ccab27e961ff.png)
@@ -47,3 +48,11 @@ YAMLファイル内に独自ドメインなども記載されていますので�
 
 ## 上記で解決しない場合
 上記の対応方法で解決しない場合は [お問い合わせフォーム](https://kuroco.zendesk.com/hc/ja)よりお問い合わせください。
+
+## 関連ドキュメント
+- [独自ドメイン/TLS証明書](/ja/docs/management/custom-domain-tls-certificate/)
+- [GitHub](/ja/docs/management/github/)
+- [KurocoFrontで独自ドメインを利用する手順](/ja/docs/tutorials/using-a-custom-domain-name-on-kurocofront/)
+- [GitHubからKurocoFrontへソースをデプロイする方法](/ja/docs/tutorials/connect-to-github-with-kuroco-front/)
+- [kuroco_front.jsonとは何ですか？](/ja/docs/faq/what-is-kuroco_front_json/)
+- [独自ドメインの変更方法を教えてください。](/ja/docs/faq/how-do-i-change-my-domain-name/)

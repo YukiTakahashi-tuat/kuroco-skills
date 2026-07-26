@@ -22,3 +22,9 @@ ECメインメニューから[ポイント履歴]をクリックします。
 |ユーザー獲得ポイント累計|ユーザーが獲得したポイントの累計を表示します。|
 |ユーザー使用ポイント累計|ユーザーが使用したポイントの累計を表示します。|
 |更新する|クリックするとポイント履歴の表示を更新します。|
+
+## 関連ドキュメント
+- [ポイント一覧](/ja/docs/management/ec-point-list/)
+- [ポイント編集](/ja/docs/management/ec-point-edit/)
+- [売上/配送管理](/ja/docs/management/ec-shipping-data-search/)
+- [ECメインメニュー](/ja/docs/management/ec/)

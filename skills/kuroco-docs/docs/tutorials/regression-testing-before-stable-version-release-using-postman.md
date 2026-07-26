@@ -220,3 +220,9 @@ FAILになった項目は正式版のレスポンスと比較します。
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/94967cbd110eb1585f990dd76088bf1f.png)
 
 Postmanを利用した正式版反映前のリグレッションテストの説明は以上になります。
+
+## 関連ドキュメント
+- [Kurocoのバージョン管理について](/ja/docs/update/roadmap-kuroco-version/)
+- [静的アクセストークンによるAPIアクセス制限の方法](/ja/docs/tutorials/restricting-api-access-with-statictoken/)
+- [API](/ja/docs/management/api-list/)
+- [アップデートのスケジュールを教えてください](/ja/docs/faq/what-is-your-update-schedule-like/)

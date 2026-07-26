@@ -69,8 +69,8 @@ Twilio製品を使い始めるまでの手順が表示されています。[Get 
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/fdf41fbef7aaf6fd97b2bfad2b40c52f.png)
 
 ### 6. Kurocoの管理画面に設定する 
-次にKuroco管理画面へ移動し、[外部システム連携] -> [テキスト メッセージ(SMS)]に遷移します。  
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/00d0f4d1b303f38cf7ce0528314c370e.png)
+次にKuroco管理画面へ移動し、[チャネル] -> [メッセージング] -> [テキスト メッセージ(SMS)]に遷移します。  
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/a045602f9263d0d3684fbe5138e7a6fd.png)
 
 [テキスト メッセージ(SMS)]欄のチェックボックスにチェックを入れ、先ほど控えたAccount SID、Auth Token、My Twilio Phone numberを入力して[更新する]をクリックください。  
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/d72f80200fe2a30ed372168c5043b0dd.png)
@@ -121,3 +121,9 @@ KurocoからのSMS送信は"090","080","070","060"から始まる日本国内の
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/f9857e6ee5d51d6c9fdc4a8e5d99f0e4.png)
 
 以上でKurocoとTwilioを連携しSMSを送信できるようになります。
+
+## 関連ドキュメント
+- [テキスト メッセージ(SMS)](/ja/docs/management/twilio/)
+- [カスタム処理](/ja/docs/management/function/)
+- [ログイン画面に2段階認証を実装する](/ja/docs/tutorials/implementing-two-step-verification-on-login-form/)
+- [会員登録画面に2段階認証を実装する](/ja/docs/tutorials/implementing-two-step-verification-on-registration-form/)

@@ -58,7 +58,7 @@ Kuroco管理画面で「メンバー一覧」の上の[メンバー]をクリッ
 次に、Kurocoの管理画面でSCIM SP設定を追加します。
 
 **1. SCIM SP設定ページにアクセスする**  
-[外部システム連携] -> [SCIM SP](/ja/docs/management/sso-scim-sp/)をクリックし、SCIM SP一覧ページにアクセスします。  
+[外部システム連携] -> [ID連携] -> [SCIM SP](/ja/docs/management/sso-scim-sp/)をクリックし、SCIM SP一覧ページにアクセスします。  
 [追加]ボタンをクリックして新しいSCIM SPを追加します。
 
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/1d29c0b47595ff306c8a3b1a08dac21b.png)
@@ -159,11 +159,28 @@ Member attribute mappingを設定しないと、名前やメールアドレス�
 - テナントURLとシークレットトークンが正しく入力されていること
 :::
 
-**7. 属性マッピングを確認する（任意）**  
-[マッピング]セクションで、Microsoft Entra IDの属性がKurocoにどのようにマッピングされるかを確認・編集できます。  
-デフォルトのマッピングで問題ない場合は、この手順をスキップできます。
+**7. 属性マッピングを設定する**  
+[マッピング]セクションを開き、[Provision Microsoft Entra ID Users]をクリックして、Microsoft Entra IDの属性がKurocoにどのようにマッピングされるかを設定します。
 
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/4aff6dafc69ffdcbb68b8744df0908ee.png)
+
+Kurocoでは、SCIMの`userName`属性をメールアドレスとして扱います。Microsoft Entra IDのデフォルトでは`userName`に`mailNickname`や`objectId`などがマッピングされている場合があるため、必ず以下のとおり`userPrincipalName`に変更してください。
+
+| customappsso属性（Kuroco側） | Microsoft Entra ID属性 |
+| :-- | :--- |
+| `userName` | `userPrincipalName` |
+| `name.givenName` | `givenName` |
+| `name.familyName` | `surname` |
+
+設定手順:
+1. 属性マッピングの一覧から、`customappsso Attribute`が`userName`の行をクリックします。
+2. [ソース属性]を`userPrincipalName`に変更します。
+3. [OK]をクリックして保存します。
+4. ページ下部の[保存]をクリックして、マッピング全体を保存します。
+
+:::caution
+`userName`に`userPrincipalName`以外（例：`mailNickname`、`objectId`など）がマッピングされていると、Kurocoに送信されるメールアドレスが不正な形式となり、メンバー登録に失敗します。必ず`userPrincipalName`を指定してください。
+:::
 
 :::info
 Kuroco側のMember attribute mapping設定と、Microsoft Entra ID側の属性マッピング設定は、整合性が取れている必要があります。
@@ -225,6 +242,7 @@ SCIMプロビジョニングを導入した後は、Microsoft Entra IDとKuroco�
 以下の設定は、SCIMプロビジョニングの同期対象外であり、Kurocoの管理画面で管理します。
 
 - グループの権限設定（グループ自体の作成とメンバー割り当てはEntra IDから同期されますが、そのグループにどのような権限を付与するかはKuroco側で設定が必要です）
+- Kuroco独自のグループの作成・削除およびグループへのメンバー割り当て（Entra IDで管理しないKuroco固有のグループは、Kuroco管理画面で作成し、メンバーを割り当てます）
 - KurocoのコンテンツやAPIのアクセス権限
 - SCIM SP設定のメンテナンス
 
@@ -250,3 +268,9 @@ SCIMプロビジョニングでは、Microsoft Entra IDから送信されたユ�
 :::info
 初回のプロビジョニングでは、メンバーIDによる紐付けはまだ存在しないため、Internal Key to Store External IDまたはメールアドレスを使用して紐付けが行われます。一度紐付けが確立されると、それ以降はメンバーIDによる紐付けが優先されます。
 :::
+
+## 関連ドキュメント
+- [SCIM SP](/ja/docs/management/sso-scim-sp/)
+- [Microsoftを利用してOAuth認証によるSSOを実装する](/ja/docs/tutorials/implement-login-with-microsoft/)
+- [IDaaSを使用してMicrosoft Entra External ID（旧 Azure AD B2C）SSOを実装する](/ja/docs/tutorials/using-idaas-to-implement-azure-ad-b2c-sso/)
+- [メンバー詳細設定](/ja/docs/management/new-member-settings/)

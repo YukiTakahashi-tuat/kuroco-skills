@@ -143,3 +143,9 @@ Slackの通知に[rtCamp/action-slack-notify](https://github.com/rtCamp/action-s
 設定後、generateエラーが発生した際に下記のようにSlackに通知されます。
 
 ![Image (fetched from Gyazo)](https://t.gyazo.com/teams/diverta/381ab88698119c2583c27c40c4e175c7.png)
+
+## 関連ドキュメント
+- [GitHubActionsのビルド結果をslack-sendで通知する](/ja/docs/tutorials/handling-a-slack-send-in-github-actions/)
+- [GitHubからKurocoFrontへソースをデプロイする方法](/ja/docs/tutorials/connect-to-github-with-kuroco-front/)
+- [コンテンツの更新時にGitHub Actionsを自動実行する](/ja/docs/tutorials/auto-run-github-with-contents-update/)
+- [GitHubリポジトリにpushした際にエラーが表示されます。エラー解決方法を教えてください。](/ja/docs/faq/i-get-an-error-message-when-i-push-to-the-github-repository/)

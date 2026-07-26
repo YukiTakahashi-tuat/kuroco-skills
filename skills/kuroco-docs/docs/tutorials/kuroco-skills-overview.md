@@ -1,7 +1,6 @@
 ---
 title: Kuroco Skills for Claude Code の使い方
 description: Claude Code を使った Kuroco 開発を効率化する Kuroco Skills のインストール方法と基本的な使い方を解説します。
-beta_version: BETA
 ---
 
 [Kuroco Skills](https://github.com/diverta/kuroco-skills) は、[Claude Code](https://code.claude.com/docs/ja/overview) 向けのスキルパッケージです。
@@ -16,11 +15,16 @@ Kuroco は AI 連携のために以下のインターフェースを提供して
 | 管理画面 | Web UI | 管理者向けの Kuroco 管理画面 |
 | Admin API | REST API | API 経由の管理操作（`/direct/rcms_api/admin_api/`） |
 | Admin CLI | CLI ツール | Admin API のラッパー CLI（`kuroco-admin`） |
+| Admin MCP | MCP サーバ | Admin API の MCP サーバ（`/direct/rcms_api/admin_mcp/`）、Bearer トークン認証 |
 | Client API | REST API | フロントエンドアプリ向けの公開 API（`/rcms-api/{id}/`） |
 | Client API | MCP サーバ | Client API の MCP サーバ (`/rcms-api/{id}/mcp`) |
 | Client CLI | CLI ツール | Client API のラッパー CLI（`kuroco-client`） |
 
-Kuroco Skills は `kuroco-admin-api` スキルを通じて、Admin CLI を内部的に利用し Claude Code から Admin API を操作できるようにします。
+管理操作の AI 連携には 2 つの経路があります。
+
+- Kuroco Skills の `kuroco-admin-api` スキルは内部で Admin CLI を呼び出します。管理画面と同じログインセッションを使うため、ローカル開発に適しています。
+- Admin MCP サーバは MCP 対応クライアント（Claude Code、Claude Desktop など）に直接登録でき、Bearer トークンで認証します。無人エージェント、OAuth ベースの認可、スコープ／読み取り専用のアクセス制御に適しています。
+
 Client CLI は、独立して使用可能なスタンドアロンのコマンドラインツールです。
 
 ## Kuroco Skills とは
@@ -176,13 +180,33 @@ bun build --compile kuroco-admin.ts --outfile kuroco-admin
 cp kuroco-admin /usr/local/bin/
 ```
 
+:::caution action リネーム前のバイナリは再ビルドが必要
+admin_api ゲートウェイのメタエンドポイントは `MODE=...` から `action=...` に変更されています。それ以前にビルドしたバイナリは旧エンドポイントを呼ぶため動作しません。すでに `kuroco-admin` をビルド済みの場合は、最新ソースを取得して再ビルドしてください。
+
+```bash
+cd /path/to/admin_cli
+git pull
+bun build --compile kuroco-admin.ts --outfile kuroco-admin
+cp kuroco-admin /usr/local/bin/
+```
+:::
+
 **ステップ 3: Kuroco 管理画面にログインする**
 
 ```bash
 kuroco-admin login --url https://example.g.kuroco-mng.app
 ```
 
-メールアドレスとパスワードの入力を求められます。セッション Cookie は `~/.kuroco-admin/cookies.txt` に保存されます。
+メールアドレスとパスワードの入力を求められます。セッション Cookie は `~/.kuroco-admin/cookies.txt`（mode `0o600`）に保存されます。
+
+:::tip 非対話の認証
+CI/CD や無人エージェントでは、`login` の代わりに以下の環境変数を設定します。環境変数は保存済みの認証情報より優先されます。
+
+```bash
+export KUROCO_ADMIN_URL="https://example.g.kuroco-mng.app"
+export KUROCO_ADMIN_COOKIE="__Host-rcms_api_access_token=xxxxxxxx"
+```
+:::
 
 #### 使い方
 
@@ -210,6 +234,43 @@ Claude は内部で以下の `kuroco-admin` CLI コマンドを使い分けて�
 :::caution
 変更操作（作成・更新・削除）を実行する前に、Claude は必ずユーザーに確認を求めます。
 意図しない操作が実行されることはありませんが、指示は具体的に記述することを推奨します。
+:::
+
+### MCP 対応クライアントから Admin MCP に接続する
+
+Model Context Protocol にネイティブ対応するクライアント（Claude Code、Claude Desktop、Codex CLI など）向けに、Kuroco は Admin API を **Admin MCP サーバ**として直接公開しています。CLI のビルドは不要です。
+
+エンドポイントは `/direct/rcms_api/admin_mcp/` にマウントされ、HTTP POST + JSON-RPC 2.0 を受け付けます。ホストに応じて 2 種類の認証方式に対応します。
+
+| ホスト | 認証方式 |
+|------|---------|
+| 管理画面 URL（`ROOT_MNG_URL`） | 管理セッション Cookie（管理画面ログインと同じ） |
+| API URL（`ROOT_API_URL`） | `Authorization` ヘッダの Bearer トークン |
+
+Bearer トークンは 2 種類を受け付けます。
+
+- **OAuth Authorization Server アクセストークン**: `/direct/login/oauth_idp/{idpid}/token` から `target_domain=AdminMCP` で発行。RFC 8707 / RFC 9728 に準拠した audience 拘束あり。エンドユーザー認可フロー向けの推奨方式です。
+- **特権 static トークン**（`api_id=-1`）: 有効な管理セッションから `AdminMCPServer::generateToken()` で発行する Bearer。OAuth ハンドシェイクを張れないツール（プログラム的にトークンを取得して使うスクリプト、対話ログインを伴わない CI など）向けの経路です。
+
+モジュールスコープ付き URL（`/x/<csv>/readonly`）の指定方法、認識される CSV エントリ、ツール名の規則などの詳細は [MCP サーバ リファレンス](/ja/docs/reference/mcp-server/#admin-mcp-サーバ) を参照してください。
+
+#### Claude Code への登録例
+
+```bash
+# OAuth Authorization Server 認可（エンドユーザー向けの推奨）
+claude mcp add --transport http kuroco-admin \
+  https://example.g.kuroco.app/direct/rcms_api/admin_mcp/x/topics_group_1,member/readonly
+
+# Static Bearer トークン（CI／無人エージェント向け）
+claude mcp add --transport http kuroco-admin \
+  https://example.g.kuroco.app/direct/rcms_api/admin_mcp/x/topics_group_1,member \
+  --header "Authorization: Bearer <privileged-static-token>"
+```
+
+他クライアント別の設定方法や、ヘッダ受け渡しの詳細は [MCP クライアント設定](/ja/docs/reference/mcp-client-configuration/) を参照してください。
+
+:::caution 課金についての注意は同じ
+`/direct/rcms_api/admin_mcp/` 配下のリクエストも `/direct/` 経由として **Kuroco の課金対象**となります（Admin CLI と同様）。読み取り中心のエージェントには `/readonly`、CSV のモジュール指定は本当に必要な範囲に絞ることを推奨します。
 :::
 
 ## 更新方法

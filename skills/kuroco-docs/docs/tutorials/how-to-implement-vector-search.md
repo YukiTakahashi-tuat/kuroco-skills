@@ -19,7 +19,7 @@ description: コンテンツをベクトルデータに変換することで、�
 
 ## コンテンツの準備をする
 ### AIを有効にする
-[AI/RAG] -> [ベクトルデータ]をクリックします。
+[AI] -> [ベクトルデータ]をクリックします。
 
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/4e47d56cef62185748d29321b79ba79d.png)
 

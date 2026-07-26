@@ -124,7 +124,7 @@ export default defineNuxtConfig({
 
 ### 5. staging.ymlファイルを追加する
 次に、stgブランチで変更をpushした際にGithub Actionsを動作させるためのYAMLファイルを追加します。  
-Kuroco管理画面より[KurocoFront] -> [GitHub]をクリックし、「GitHub Actions workflow file ステージングサイト」のテキストエリア内をコピーします。  
+Kuroco管理画面より[外部システム連携] -> [GitHub]をクリックし、「GitHub Actions workflow file ステージングサイト」のテキストエリア内をコピーします。  
 
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/5b1c730611960bf6093cec97e57c8f2b.png)
 
@@ -239,9 +239,9 @@ git checkout -b dev
 
 #### GitHub連携
 サブサイトが作成できたら、サブサイトとGithubを連携します。  
-[KurocoFront]->[GitHub]をクリックします。  
+[外部システム連携] -> [GitHub]をクリックします。  
 
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/82b6fc214478f77f140a52c48c3b69a4.png)
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/7553b3e477fd07848ee5a61724007648.png)
 
 [GitHubリポジトリと接続する]をクリックし、GitHubと連携します。  
 
@@ -306,7 +306,7 @@ module.exports = {
 
 ### 6. develop.ymlファイルを追加する
 次に、devブランチで変更をpushした際にGithub Actionsを動作させるためのYAMLファイルを追加します。  
-先ほど作成した開発環境用のKuroco管理画面より[KurocoFront] -> [GitHub]をクリックします。  
+先ほど作成した開発環境用のKuroco管理画面より[外部システム連携] -> [GitHub]をクリックします。  
 「GitHub Actions workflow file フロントエンドドメイン」のテキストエリア内をコピーします。  
 
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/70307b849d208b5e30ea58be6a8467d1.jpg)

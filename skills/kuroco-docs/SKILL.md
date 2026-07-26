@@ -2,8 +2,8 @@
 name: kuroco-docs
 metadata:
   author: Diverta inc.
-  version: "1.0.1"
-  lastUpdated: "2026-07-21"
+  version: "1.0.2"
+  lastUpdated: "2026-07-27"
 description: Kuroco公式ドキュメント（チュートリアル・リファレンス・管理画面ガイド・FAQ・リリースノート）をスキル同梱のファイルから検索・参照する。Kurocoの機能の使い方、設定方法、仕様、トラブルシューティングなど、公式ドキュメントに基づく正確な情報が必要なときに使用。
 ---
 

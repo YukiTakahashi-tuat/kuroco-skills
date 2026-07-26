@@ -29,3 +29,10 @@ weight: 70
 - 新規追加：カテゴリIDが空の場合は、新規追加になります。
 - 更新：カテゴリIDが存在している場合は、更新になります。
 - 削除：カテゴリIDを指定して、削除フラグに1を入れると、削除になります。
+
+## 関連ドキュメント
+- [コンテンツカテゴリ](/ja/docs/management/content-structure-topics-category/)
+- [コンテンツアップロード/ダウンロード](/ja/docs/management/content-structure-topics-csv/)
+- [コンテンツ定義](/ja/docs/management/content-structure-topics-group/)
+- [CSVでコンテンツを一括更新する](/ja/docs/tutorials/bulk-upload-in-csv/)
+- [CSVによるコンテンツのアップロードはできますか？](/ja/docs/faq/can-i-upload-topics-using-csv-files/)

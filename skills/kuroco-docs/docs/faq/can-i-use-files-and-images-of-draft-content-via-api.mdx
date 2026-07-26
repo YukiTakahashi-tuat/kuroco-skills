@@ -1,0 +1,38 @@
+---
+title: 下書き保存されたコンテンツのファイル・画像をそのまま利用してAPI経由でコンテンツの登録・更新できますか？
+description: できます。Topics::draft_details APIのレスポンスに含まれるfile_idを、Topics::insert / Topics::updateのファイル項目に指定してください。
+category: howto
+subcategory: api
+---
+
+import StructuredDataFaqs from '@site/src/components/StructuredDataFaqs';
+
+<StructuredDataFaqs faqs={[
+    { question: "下書き保存されたコンテンツのファイル・画像をそのまま利用してAPI経由でコンテンツの登録・更新できますか？", answer: "できます。Topics::draft_details APIのレスポンスに含まれるfile_idを、Topics::insert / Topics::updateのファイル項目に指定してください。" }
+]} />
+
+できます。  
+API経由で下書き保存されたコンテンツのファイル・画像を、再度アップロードすることなくそのまま利用してコンテンツの登録・更新を行えます。
+
+## 仕様
+
+`Topics::draft_details` API（承認待ちデータも同様）のレスポンスに、下書き保存時のファイル・画像の `file_id` が含まれます。
+
+```json
+"images": [
+  {
+    "id": "210861_ext_05_0",
+    "url": "https://.../files/temp/t=pv_.../topics/2c36f971ab1f93a1ecc0f1b21fe8673f/210861_ext_5_0.jpg",
+    "desc": "",
+    "url_org": "https://...",
+    "file_id": "files/temp/topics/2c36f971ab1f93a1ecc0f1b21fe8673f/210861_ext_5_0.jpg"
+  }
+]
+```
+
+- レスポンスの `file_id`（例: `files/temp/topics/.../210861_ext_5_0.jpg`）を取得します。
+- この `file_id` をそのまま `Topics::insert` / `Topics::update` API のファイル項目に指定することで、保存済みのファイル・画像をそのまま利用して追加・更新できます。
+- 繰り返しあり・なしいずれのファイル項目でも利用できます。
+
+## 関連ドキュメント
+- [APIでのコンテンツ更新・追加時にワークフローは利用できますか？](/ja/docs/faq/can-i-add-or-update-workflow-content-via-api/)

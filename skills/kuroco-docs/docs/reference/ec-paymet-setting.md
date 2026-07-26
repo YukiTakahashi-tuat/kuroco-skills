@@ -41,3 +41,10 @@ EC機能の[支払方法設定](/ja/docs/management/ec-paymenttype-list/)から�
 - 月単位支払い（キャンセル時当月支払なし）: 購入時にはキャリア側決済処理は行わず、その後毎月の月単位決済日のタイミングで都度キャリア側の決済処理が行われます。
 - 月単位支払い（再購入時当月支払あり）: 「月単位支払い（キャンセル時当月支払なし）」と同じ挙動となりますが、過去に同一商品をキャンセルした注文が存在した場合には「月単位支払い＋購入時支払い」と同じく、購入時に初回のキャリア決済します。
 ※こちらはキャンセル→注文を連続で繰り返した場合、3回目以降も都度決済が行われますので注意してください。
+
+## 関連ドキュメント
+- [支払方法設定](/ja/docs/management/ec-paymenttype-list/)
+- [支払い方法編集](/ja/docs/management/ec-paymenttype-edit/)
+- [管理画面よりECの設定を行う](/ja/docs/tutorials/ec-management/)
+- [Paygentと連携するには](/ja/docs/tutorials/ec-paygent/)
+- [ECのAPIでカード決済を行うには？](/ja/docs/faq/how-can-i-get-card-token/)

@@ -28,3 +28,9 @@ ECメインメニューから[ポイント設定]をクリックします。
 
 ## 一括処理
 一覧の左端のチェックボックスにチェックを入れて、[削除する]をクリックすると、選択したポイント付与条件に対して一括で処理を行います。
+
+## 関連ドキュメント
+- [ポイント編集](/ja/docs/management/ec-point-edit/)
+- [ポイント履歴](/ja/docs/management/ec-point-history/)
+- [ECメインメニュー](/ja/docs/management/ec/)
+- [管理画面よりECの設定を行う](/ja/docs/tutorials/ec-management/)

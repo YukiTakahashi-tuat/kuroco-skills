@@ -33,3 +33,9 @@ SKU一覧のページから[SKUデータダウンロード]のタブをクリッ
 |文字コード|ダウンロードする文字コードを指定します。|
 |出力列設定|[出力する列を選択する。]をクリックすると、列名一覧が表示されます。出力したい列を選択します。|
 |ダウンロードする|設定した条件でSKUデータをダウンロードします。|
+
+## 関連ドキュメント
+- [SKU一覧](/ja/docs/management/ec-combination-list/)
+- [SKU設定](/ja/docs/management/ec-sku-setting/)
+- [商品一覧](/ja/docs/management/ec-product-list/)
+- [商品規格編集](/ja/docs/management/ec-class-edit/)

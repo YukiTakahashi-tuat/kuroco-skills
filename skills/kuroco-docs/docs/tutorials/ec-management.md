@@ -367,3 +367,12 @@ SKUを追加すると[SKU一覧]にて下記のように確認ができます。
 以上で管理画面での設定が完了です。
 
 次に、APIを設定します。[ECサイト構築に必要なAPIの設定を行う](/ja/docs/tutorials/ec-api/)をご確認ください。
+
+## 関連ドキュメント
+- [ECメインメニュー](/ja/docs/management/ec/)
+- [店舗情報設定](/ja/docs/management/ec-shopmaster-edit/)
+- [商品設定](/ja/docs/management/ec-product-edit/)
+- [SKU設定](/ja/docs/management/ec-sku-setting/)
+- [ECサイト構築に必要なAPIの設定を行う](/ja/docs/tutorials/ec-api/)
+- [ECサイトを作成する フロントエンドを作成する](/ja/docs/tutorials/ec-front-end/)
+- [Paygentと連携するには](/ja/docs/tutorials/ec-paygent/)

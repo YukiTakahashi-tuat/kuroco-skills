@@ -6,8 +6,8 @@ weight: 67
 
 配信したメッセージを確認できます。
 ## 配信メッセージ画面への遷移方法
-[キャンペーン] -> [配信] をクリックします。
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/dcd462e69d4f6a044f2a5486491e52f7.png)
+[チャネル] -> [一括配信] をクリックします。
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/b7e3e73f672e541124a780460b560ccc.png)
 
 配信一覧画面のタイトルをクリックします。
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/5eeeb19a4f3bc92a330faf543750e91b.png)
@@ -32,3 +32,10 @@ weight: 67
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/f17097fb24359189f5cb76f68f0eeaec.png)
 
 メッセージ一覧の左端のチェックボックスにチェックを入れて、[削除する]をクリックすると、選択したメッセージを一括で削除します。
+
+## 関連ドキュメント
+- [配信 メッセージ作成](/ja/docs/management/notification-message-editor/)
+- [配信一覧](/ja/docs/management/notification-list/)
+- [トラッキング](/ja/docs/management/notification-tracking/)
+- [配信 基本設定](/ja/docs/management/notification-basic-settings/)
+- [メールマガジンを送付する](/ja/docs/tutorials/sending-email-notifications/)

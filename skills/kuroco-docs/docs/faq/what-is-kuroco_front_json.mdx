@@ -74,7 +74,7 @@ Next.js:`/public`
     "stale_while_revalidate":"86400",
     "error_page": {
         "status404":"/404.html",
-        "status401":"/401.html"
+        "status401":"/401.html",
         "status_ip_503":"/ip_503.html"
     }
 }
@@ -114,13 +114,35 @@ Next.js:`/public`
 
 |項目|説明|設定例|
 |:-------|:-------|:-------|
-|source|リダイレクト対象URIを正規表現で記述します。|/old_path/|
-|destination|リダイレクト先を記述します。status:302:を先頭にセットすると302リダイレクトになります。status:404をセットすると404エラーになる特別な挙動が設定可能です。 |/new_path/|
+|source|リダイレクト対象URIを正規表現で記述します。`()`でキャプチャグループを指定できます。|^/old_articles/([^/]+?)/|
+|destination|リダイレクト先を記述します。`$1`などでsourceのキャプチャグループを参照できます。status:302:を先頭にセットすると302リダイレクトになります。status:404をセットすると404エラーになる特別な挙動が設定可能です。 |/new_articles/$1/|
  
 ".*"の時のみ、ファイルの存在がしない時のみ動作する挙動になります。  
 複数設定可能です。  
 上から順番にチェックをします。  
 リダイレクト時はQueryStringを保持してリダイレクトします。destinationにもQueryStringは指定できますが、sourceの指定にQueryStringは利用できません。  
+
+#### キャプチャグループの利用
+
+sourceの正規表現に`()`で指定したキャプチャグループは、destinationで`$1`、`$2`…の順に参照できます。リダイレクト元URLの一部をリダイレクト先に引き継ぎたい場合に利用します。
+
+```json
+"redirects": [
+    {
+        "source": "^/old_articles/([^/]+?)/",
+        "destination": "/new_articles/$1/"
+    }
+],
+```
+
+上記の場合、アクセスされたURLに応じて次のようにリダイレクトされます。
+
+|アクセスされたURL|リダイレクト先|
+|:-------|:-------|
+|/old_articles/123/|/new_articles/123/|
+|/old_articles/abc/|/new_articles/abc/|
+
+`()`は複数指定でき、左から順に`$1`、`$2`…に対応します。  
 
 ### redirects_by_ie：IEでのアクセス時にリダイレクト
 ```json
@@ -216,3 +238,11 @@ HTTPレスポンスが200の時だけ有効になります。
 具体的な運用ケースとしては開発環境のみBasic認証を設定したい場合に利用出来ます。  
 
 実際の設定例は[GitHubからKurocoFrontへソースをデプロイする方法](/ja/docs/tutorials/connect-to-github-with-kuroco-front/#githubactions%E7%94%A8build%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%81%AE%E4%BF%AE%E6%AD%A3)を参照してください。
+
+## 関連ドキュメント
+- [KurocoFrontについて](/ja/docs/about/kurocofront/)
+- [KurocoFront設定](/ja/docs/management/kuroco-front-settings/)
+- [GitHubからKurocoFrontへソースをデプロイする方法](/ja/docs/tutorials/connect-to-github-with-kuroco-front/)
+- [ページをリロードしたり、URLに直接アクセスすると 404 Not Found になります。](/ja/docs/faq/reloading-the-page-or-accessing-it-directly-will-result-in-404-not-found/)
+- [Basic認証は利用できますか？](/ja/docs/faq/can-i-use-basic-authentication/)
+- [特定のIPアドレス以外はメンテナンスページを表示したいです](/ja/docs/faq/how-to-display-maintenance-page-except-for-specific-ip-addresses/)

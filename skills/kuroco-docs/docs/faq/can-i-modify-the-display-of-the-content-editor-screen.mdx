@@ -2,6 +2,7 @@
 title: コンテンツ編集画面の表示を変更できますか？
 description: コンテンツ定義ごとに、[コンテンツ定義編集]の「CSS」や「JavaScript」を利用して、編集画面の表示を調整できます。  
 category: howto
+subcategory: admin
 ---
 
 import StructuredDataFaqs from '@site/src/components/StructuredDataFaqs';
@@ -65,6 +66,15 @@ window.addEventListener('load', function() {
         }
     });
 });
+{/literal}
+```
+
+設定例：GitHub Actionsワークフローを強制的に有効にする
+```js
+{literal}
+// GitHub Actions ワークフローを強制的に有効にする
+var radio = document.querySelector('input[name="dispatch_github_workflow"][value="1"]');
+if (radio) radio.checked = true;
 {/literal}
 ```
 

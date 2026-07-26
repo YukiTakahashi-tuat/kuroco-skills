@@ -8,8 +8,8 @@ weight: 66
 アドレスをひとつひとつ登録することも、CSVで一括登録（アップロード）も可能です。
 
 ## 購読者一覧画面への遷移方法
-[キャンペーン] -> [配信] をクリックします。
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/dcd462e69d4f6a044f2a5486491e52f7.png)
+[チャネル] -> [一括配信] をクリックします。
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/b7e3e73f672e541124a780460b560ccc.png)
 
 配信一覧画面のタイトルをクリックします。
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/5eeeb19a4f3bc92a330faf543750e91b.png)

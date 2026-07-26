@@ -166,3 +166,10 @@ Kuroco管理画面の[コンテンツ定義](/ja/docs/management/content-structu
 WYSIWYG項目の全般設定で「リソースを指定」にGCSのパスを入力すると、WYSIWYGからアップロードしたファイルが指定したGCSのフォルダに保存されます。
 
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/a1b98b35034215b4bc9471dddb7c14c1.png)
+
+## 関連ドキュメント
+- [Firebase](/ja/docs/management/firebase/)
+- [Amazon S3と連携して、Storageにファイルを保存する](/ja/docs/tutorials/amazon-s3/)
+- [Vimeoと連携して動画をアップロードする](/ja/docs/tutorials/how-to-connect-to-vimeo/)
+- [バッチ処理を利用し、PDFの1ページ目をサムネイル画像にする](/ja/docs/tutorials/how-to-make-thumb-from-pdf/)
+- [GCS, S3に設定したファイルの有効期限について](/ja/docs/reference/expiration-for-files-in-gcs-and-s3/)

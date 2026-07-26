@@ -64,3 +64,12 @@ Kurocoでは、CDNにFastlyを利用しています。これまで、Fastlyの�
 
 その他、細かな改修や内部処理の修正などは、掲載しない場合もございますのでご了承ください。
 また、バグの修正は正式版反映日を待たずに、先行して反映されている場合がございます。
+
+## 関連ドキュメント
+- [API](/ja/docs/management/api-list/)
+- [管理画面プラグイン](/ja/docs/management/management-plugin/)
+- [静的アクセストークンによるAPIアクセス制限の方法](/ja/docs/tutorials/restricting-api-access-with-statictoken/)
+- [Kuroco管理画面にワンタイムパスワードを利用した2要素認証を設定する](/ja/docs/tutorials/set-up-a-one-time-password-for-logging-into-the-kuroco-admin-panel/)
+- [APIのキャッシュについて](/ja/docs/reference/api-cache/)
+- [2025.07.24 リリースノート](/ja/docs/update/release-note-2025-07-24/)
+- [Kuroco リリースロードマップ](/ja/docs/update/kuroco-roadmap/)

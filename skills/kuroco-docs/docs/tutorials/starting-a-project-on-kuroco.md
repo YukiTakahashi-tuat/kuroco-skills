@@ -271,3 +271,9 @@ IPアドレス制限・Basic認証を解除します。
 ## 15. サイト運用
 サイト公開と同時に運用フェーズが開始します。運用マニュアルを準備し、クライアント側で運用できるようサポートします。
 
+## 関連ドキュメント
+- [Kurocoビギナーズガイド](/ja/docs/tutorials/beginners-guide/)
+- [コンテンツ定義を作成する](/ja/docs/tutorials/adding-a-topics/)
+- [エンドポイントの設定方法](/ja/docs/tutorials/configure-endpoint/)
+- [GitHubからKurocoFrontへソースをデプロイする方法](/ja/docs/tutorials/connect-to-github-with-kuroco-front/)
+- [KurocoFrontで独自ドメインを利用する手順](/ja/docs/tutorials/using-a-custom-domain-name-on-kurocofront/)

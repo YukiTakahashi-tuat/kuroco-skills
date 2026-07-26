@@ -71,3 +71,9 @@ weight: 58
 |編集制限|このカテゴリの編集を制限する・しないを選択します。デフォルトは「制限なし」にチェックがあります。<br/>「制限あり」にするときは、編集を許可するグループを選択してください。グループは複数選択できます。|
 |更新する|タグカテゴリの変更内容を反映します。|
 |削除する|表示しているタグカテゴリを削除します。|
+
+## 関連ドキュメント
+- [タグ](/ja/docs/management/tag/)
+- [タグ一覧](/ja/docs/management/tag-list/)
+- [タグアップロード](/ja/docs/management/tag-upload/)
+- [APIのレスポンスをタグカテゴリで絞り込みたい](/ja/docs/faq/filtering-api-responses-by-tag-category/)

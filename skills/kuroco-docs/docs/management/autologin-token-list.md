@@ -26,3 +26,9 @@ weight: 49
 |作成日時|自動ログイントークンが作成された日時を表示します。|
 |有効期限|自動ログイントークンの有効期限を表示します。|
 |削除する|一覧の左端のチェックボックスにチェックを入れて、[削除する]をクリックすると選択した自動ログイントークンを削除します。|
+
+## 関連ドキュメント
+- [メンバー](/ja/docs/management/member/)
+- [ログインログ](/ja/docs/management/login-log-list/)
+- [オートログインの有効期間について教えてください](/ja/docs/faq/what-is-the-validity-period-for-auto-logins/)
+- [ログインの有効期限を設定することはできますか](/ja/docs/faq/can-i-set-a-login-expiration-date/)

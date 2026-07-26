@@ -222,3 +222,9 @@ curl -X 'GET' \
 :::tip
 `status`をSwaggerUI上で指定できない理由は、[FAQ -> SwaggerUIで確認できないリクエストがあります。確認する方法はありますか？](/ja/docs/faq/how-do-i-verify-requests-that-cannot-be-verified-with-swagger-ui/)を参照してください。
 :::
+
+## 関連ドキュメント
+- [カスタム処理と紐づいたAPIエンドポイントを作成する](/ja/docs/tutorials/creating-a-custom-function-endpoint/)
+- [カスタム処理](/ja/docs/management/function/)
+- [Swagger UIを利用して、APIのセキュリティを確認する](/ja/docs/tutorials/how-to-use-swagger-ui/)
+- [カスタム処理に利用できるトリガと変数の一覧](/ja/docs/reference/trigger-variables/)
