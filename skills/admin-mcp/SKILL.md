@@ -2,7 +2,7 @@
 name: kuroco-admin-mcp
 metadata:
   author: Diverta inc.
-  version: "1.1.0"
+  version: "1.2.0"
   lastUpdated: "2026-07-27"
 description: Kuroco Admin MCP（管理MCPサーバー）の接続設定・認証・ツール利用を支援する。AIエージェントからKurocoの管理操作を行う際の推奨手段で、OAuth 2.0 / CIMDによる認証、スコープ設計（mcp:admin、mcp:tools.read等）、Claude Desktop・claude.ai・Claude Codeからの接続設定、ツールの使い方をカバー。MCP経由での管理画面操作、Issuer URLやprotected resource metadataの設定、MCPツールが見えない等のトラブルシュートに使用。
 ---
@@ -25,6 +25,8 @@ OAuth 2.0 に準拠しており、追加ツールのインストール不要で�
 
 > **公式リファレンス:** [MCP クライアント設定リファレンス](https://kuroco.app/ja/docs/reference/mcp-client-configuration/)
 > 仕様は活発に更新されているため、接続手順の最終確認は公式ドキュメントを参照すること。
+> 同梱の kuroco-docs スキルからも参照できる: `../kuroco-docs/docs/reference/mcp-server.md`（MCP サーバ）
+> / `reference/mcp-client-configuration.md`（クライアント設定）
 
 **類似機能との区別（混同注意）:**
 
@@ -39,7 +41,7 @@ OAuth 2.0 に準拠しており、追加ツールのインストール不要で�
 ## エンドポイント
 
 ```
-POST https://<site_key>.g.kuroco-mng.app/direct/rcms_api/admin_mcp/x/<module>[,<module>][/readonly]
+POST https://<site_key>.g.kuroco.app/direct/rcms_api/admin_mcp/x/<module>[,<module>][/readonly]
 ```
 
 | URL | 意味 |
@@ -52,6 +54,10 @@ POST https://<site_key>.g.kuroco-mng.app/direct/rcms_api/admin_mcp/x/<module>[,<
 
 **重要なルール:**
 
+- **エンドポイントのドメインは API ドメイン（`<site_key>.g.kuroco.app`）。** 管理ドメイン
+  （`.g.kuroco-mng.app`）は管理画面・Issuer URL 用であり、MCP エンドポイントには使わない。
+  URL は手で組み立てず、[Admin MCP 情報ページ](#管理画面-admin-mcp-情報ページ)に
+  表示される値をそのまま使うこと。
 - **`/x/<スコープ>` は必須。** bare の `/direct/rcms_api/admin_mcp/` は **400** を返す
   （旧仕様の「スコープ省略＝全ツール」は廃止済み。全ツールは必ず `/x/all`）。
 - **ベースパスは末尾スラッシュ必須。** ディスパッチャURL（デフォルト audience）は
@@ -86,6 +92,12 @@ POST https://<site_key>.g.kuroco-mng.app/direct/rcms_api/admin_mcp/x/<module>[,<
   クライアントは管理画面で手動登録する
 - Protected Resource Metadata (RFC 9728) は認証不要で公開:
   `GET /.well-known/oauth-protected-resource/direct/rcms_api/admin_mcp/`
+- **CI／無人エージェントは `client_credentials` グラント**を使う。CIMD クライアントでは
+  利用できないため手動登録が必要（認可サーバー・クライアント双方の「対応するグラントタイプ」に
+  `client_credentials` を含め、クライアントのトークンエンドポイント認証方式は
+  `client_secret_basic` / `client_secret_post`）。トークン要求時は `resource` パラメータ
+  （RFC 8707）にスコープ付き URL を指定する。リフレッシュトークンは発行されないため、
+  対話的クライアントの常用には向かない（対話利用は `authorization_code` を使う）
 
 ### 方式2: 特権静的トークン
 
@@ -96,6 +108,21 @@ OAuth 導入前からの管理ツール向け方式。`Authorization: Bearer <�
 
 管理画面内の UI（AI エージェント支援、ツールチェッカー等）からの呼び出し専用。
 外部クライアントからは使用しない。
+
+### IP アドレスによるアクセス制限
+
+Admin MCP エンドポイントは**管理画面の IP アドレス制限の対象外**（送信元 IP が一定しない
+クラウド型 MCP クライアントに対応するため）。接続元を限定する場合は、専用の許可 IP リストを
+**[環境設定]→[管理画面] の「Admin MCPのアクセス制限(IPアドレス)」**で有効化する。
+
+- 判定は**認証より前**。許可外 IP からはトークンの正否にかかわらず `403`
+  （`Access from this IP address is not allowed.`）が返る
+- 対象: Admin MCP エンドポイント（`?MODE=tools` 含む）とファイルアップロード
+  （`/direct/rcms_api/mcp_upload/`）。Bearer・管理セッションの両経路に適用され、
+  **管理画面内の AI エージェント機能にも適用される**
+- 対象外: `?MODE=protected_resource_metadata`（RFC 9728 メタデータ配信）
+- `client_credentials` によるトークン取得と発行済みトークンでの呼び出しは
+  「管理画面のアクセス制限(IPアドレス)」の対象外（効くのは Admin MCP 専用リストのみ）
 
 ---
 
@@ -143,14 +170,14 @@ Admin MCP 用認可サーバーの権限は個別スコープ選択ではなく*
 CIMD 有効時（推奨・設定最小）:
 
 ```bash
-claude mcp add --transport http kuroco https://<site_key>.g.kuroco-mng.app/direct/rcms_api/admin_mcp/x/all
+claude mcp add --transport http kuroco https://<site_key>.g.kuroco.app/direct/rcms_api/admin_mcp/x/all
 claude mcp login kuroco
 ```
 
 最小権限で特定モジュールのみ接続する場合（サーバー名は接続ごとに区別できる名前を付ける）:
 
 ```bash
-claude mcp add --transport http kuroco-blog https://<site_key>.g.kuroco-mng.app/direct/rcms_api/admin_mcp/x/topics_group_5
+claude mcp add --transport http kuroco-blog https://<site_key>.g.kuroco.app/direct/rcms_api/admin_mcp/x/topics_group_5
 claude mcp login kuroco-blog
 ```
 
@@ -158,7 +185,7 @@ claude mcp login kuroco-blog
 
 ```bash
 claude mcp add --transport http kuroco \
-  https://<site_key>.g.kuroco-mng.app/direct/rcms_api/admin_mcp/x/all \
+  https://<site_key>.g.kuroco.app/direct/rcms_api/admin_mcp/x/all \
   --client-id "<client_id>" --client-secret "<client_secret>"
 ```
 
@@ -166,7 +193,7 @@ claude mcp add --transport http kuroco \
 
 ```bash
 claude mcp add --transport http kuroco \
-  https://<site_key>.g.kuroco-mng.app/direct/rcms_api/admin_mcp/x/all \
+  https://<site_key>.g.kuroco.app/direct/rcms_api/admin_mcp/x/all \
   --header "Authorization: Bearer <特権静的トークン>"
 ```
 
@@ -191,7 +218,8 @@ MCP エンドポイントを入力。CIMD 有効時はそのまま接続、手�
 |---------|-----|------|
 | `{mt}-{verb}` | `topics-list`, `topics-create`, `topics-update`, `topics-delete` | コントローラー操作（INSERT→create 等、MODE ごとに別ツール） |
 | `{mt}-{sub}-{verb}` | `topics-group-list`, `topics-group-create` | サブエンティティ（グループ定義等） |
-| `{mt}-bulk-{verb}` 等 | `topics-bulk-publish` | 一括処理ツール |
+| `{mt}-bulk_{mode}` | `topics-bulk_delete` | 一括処理（list コントローラの MODE には `bulk_` プレフィックス） |
+| `{mt}-get` | `topics-get` | 単一レコードの ID 指定取得 |
 | `{Service}-{method}` | `Email-send` | サービスモデル |
 | メタツール | `topics-describe`, `files-create-upload` | topics のフィールド定義確認／ファイルアップロード |
 
@@ -227,7 +255,7 @@ MCP エンドポイントを入力。CIMD 有効時はそのまま接続、手�
 4. **INSERT / UPDATE / DELETE は実行前にユーザーに確認すること**
 5. **複数レコードの書き込みは並列せず 1 件ずつ実行する。** 各書き込みはサーバー側で
    検索インデックス再構築・キャッシュ削除・トリガー処理を伴い、並列書き込みは
-   レート制限（HTTP 429）の対象になる。一括処理ツール（例: `topics-bulk-publish`）が
+   レート制限（HTTP 429）の対象になる。一括処理ツール（`topics-bulk_delete` 等の `bulk_` 系）が
    あればそちらを優先する
 6. **成功レスポンスにも `errors` 配列が含まれることがある。** 常に確認する
 
@@ -295,6 +323,7 @@ MCP エンドポイントを入力。CIMD 有効時はそのまま接続、手�
 |------|-----------|
 | 400 Bad Request | URL に `/x/<スコープ>` がない。`/x/all` 等を付ける |
 | 401 + `WWW-Authenticate` | トークン無効/期限切れ。`resource_metadata` の URL から再認証。Bearer 提示時はセッションにフォールバックしないことに注意 |
+| 403 `Access from this IP address is not allowed.` | Admin MCP の IP アドレス制限。[環境設定]→[管理画面]の「Admin MCPのアクセス制限(IPアドレス)」に接続元 IP を追加 |
 | 接続はできるがツールが空/少ない | 上記「ツールが見えない場合のチェックリスト」を確認 |
 | audience 不一致でトークン拒否 | エンドポイント URL の末尾スラッシュ・パス表記がトークン発行時と厳密一致しているか確認 |
 | `generate_token` が権限エラー | `mcp:admin` スコープが必要。権限レベル「全権限」の認可サーバーで接続し直す |
