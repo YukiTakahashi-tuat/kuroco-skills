@@ -6,9 +6,9 @@ weight: 1
 
 このページでは、KurocoとVimeoを連携し、Kurocoから動画のアップロード・表示をする方法を説明します。
 
-## Firebaseと連携する
-Vimeoと連携して動画をアップロードするために、Firebaseと連携がされている必要があります。  
-まずは[Firebaseと連携して、Storageにファイルを保存する](/ja/docs/tutorials/firebase/)のチュートリアルを参考にFirebaseと連携してください。
+## FirebaseまたはAmazon S3と連携する
+Vimeoと連携して動画をアップロードするために、FirebaseまたはAmazon S3と連携がされている必要があります。  
+まずは[Firebaseと連携して、Storageにファイルを保存する](/ja/docs/tutorials/firebase/)、または[Amazon S3と連携して、Storageにファイルを保存する](/ja/docs/tutorials/amazon-s3/)のチュートリアルを参考に、いずれかと連携してください。
 
 ## Vimeoと連携する
 **1. Vimeoのアカウントを登録する**  
@@ -92,7 +92,7 @@ Plus以上のプランを契約している場合、アップロードのデフ�
 
 ## 連携したVimeoの利用方法
 **1. コンテンツ定義を編集する**  
-Firebase, Vimeoそれぞれとの連携が完了すると、[コンテンツ定義編集](/ja/docs/management/content-structure-topics-group/#コンテンツ定義編集)のページで拡張項目に「動画ファイル(Vimeo/)」が選択できるようになります。  
+FirebaseまたはAmazon S3とVimeoの連携が完了すると、[コンテンツ定義編集](/ja/docs/management/content-structure-topics-group/#コンテンツ定義編集)のページで拡張項目に「動画ファイル(Vimeo/)」が選択できるようになります。  
 対象のコンテンツ定義より、「動画ファイル(Vimeo)」を設定します。  
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/f863f031ff9f3914bc597c836487d944.png)
 
@@ -113,3 +113,9 @@ Firebase, Vimeoそれぞれとの連携が完了すると、[コンテンツ定�
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/70961f15062f8e2bee5092d380a6a7fa.jpg)
 
 以上でKurocoとVimeoを連携し動画をアップロードできるようになりました。
+
+## 関連ドキュメント
+- [Vimeo](/ja/docs/management/vimeo/)
+- [Firebaseと連携して、Storageにファイルを保存する](/ja/docs/tutorials/firebase/)
+- [Amazon S3と連携して、Storageにファイルを保存する](/ja/docs/tutorials/amazon-s3/)
+- [コンテンツ定義で利用できる項目設定一覧](/ja/docs/reference/list-of-extra-column-available-on-content/)

@@ -225,9 +225,9 @@ Slackにアプリは追加されていますが、設定完了していないの
 ## Kurocoの設定
 最後に、Kurocoに先ほどコピーしたトークンを設定します。
 
-Kuroco管理画面より[外部システム連携] -> [slack]をクリックします。
+Kuroco管理画面より[チャネル] → [メッセージング] → [Slack]をクリックします。
 
-![Image (fetched from Gyazo)](https://t.gyazo.com/teams/diverta/51b6fd87be764e8945ee91b73385257b.png)
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/568e5421e71f00b08fa282a6b021b695.png)
 Slack連携設定画面が表示されるので、「有効にする」にチェックを入れます。「Bot User OAuth Token」には先ほどコピーしたBot User OAuth Tokenを入力し、[更新する]をクリックします。
 
 ![Image (fetched from Gyazo)](https://t.gyazo.com/teams/diverta/4f1e33e04d5b30a897143ea1f8054485.png)
@@ -269,3 +269,9 @@ Kurocoの管理画面[コンテンツ] -> [マスタ] -> [アクション絵文�
 :::info
 [管理画面マニュアル -> マスタ](/ja/docs/management/master/)
 :::
+
+## 関連ドキュメント
+- [Slack](/ja/docs/management/slack/)
+- [サイト一覧](/ja/docs/management/site-list/)
+- [マスタ](/ja/docs/management/master/)
+- [お問い合わせの受信通知をSlackで送信する](/ja/docs/tutorials/send-slack-notification-after-a-form-has-been-submitted/)

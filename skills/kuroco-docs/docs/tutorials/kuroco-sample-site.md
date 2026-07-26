@@ -115,3 +115,11 @@ https://github.com/diverta/front_nuxt_auth
 - [管理画面マニュアル：コンテンツ](/ja/docs/management/content-structure-topics/)
 
 ご不明点やご質問ありましたら[お問い合わせ](https://kuroco.zendesk.com/)よりご連絡ください。
+
+## 関連ドキュメント
+- [会員制サンプルサイトの解説](/ja/docs/tutorials/explanation-of-kuroco-sample-site/)
+- [会員制サンプルサイトをコピーして、Kurocoで会員制サイトを構築する方法](/ja/docs/tutorials/building-a-membership-website-on-kuroco-from-the-sample-site-template/)
+- [アカウント登録する](/ja/docs/tutorials/signup/)
+- [会員制サンプルサイトで、開発環境と本番環境を分ける方法](/ja/docs/tutorials/separating-development-and-production-environments-for-your-sample-membership-site/)
+- [API](/ja/docs/management/api-list/)
+- [Kurocoビギナーズガイド](/ja/docs/tutorials/beginners-guide/)

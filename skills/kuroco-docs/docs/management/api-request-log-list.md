@@ -122,3 +122,9 @@ APIリクエストログではキーワードやログ日時による絞り込�
 | 文字コード | CSVファイルの文字コードを設定します。 |
 | キャンセル | ダウンロードをキャンセルします。 |
 | ダウンロードする | ダウンロードします。 |
+
+## 関連ドキュメント
+- [ログ管理](/ja/docs/management/log-management/)
+- [APIログ](/ja/docs/management/api-log-list/)
+- [API解析](/ja/docs/management/api-analytics/)
+- [APIが動かないです。どうしたらよいですか？](/ja/docs/faq/what-should-i-do-if-the-api-is-not-working/)

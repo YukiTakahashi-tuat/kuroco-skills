@@ -62,3 +62,9 @@ Jamstack公式のYouTubeチャンネルです。[Jamstack Conf October 2020](htt
 ### [JAMStack: The Complete Guide | Udemy](https://www.udemy.com/course/jamstack/)
 
 UdemyによるJamstack学習コンテンツです。英語ですが字幕付きです。
+
+## 関連ドキュメント
+- [Jamstackについて](/ja/docs/about/jamstack/)
+- [Jamstackと一般的なWebサイトの違い](/ja/docs/about/jamstack-website/)
+- [Jamstackの利点と欠点](/ja/docs/about/why-jamstack/)
+- [Jamstackのアーキテクチャパターン](/ja/docs/about/jamstack-architecture/)

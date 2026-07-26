@@ -95,3 +95,11 @@ API経由での操作と、クリアされるキャッシュの範囲は以下�
 ## 関連項目
 
 [APIのキャッシュについて](/ja/docs/reference/api-cache/)
+
+## 関連ドキュメント
+- [APIのキャッシュについて](/ja/docs/reference/api-cache/)
+- [コンテンツカテゴリ毎にキャッシュがクリアされるリストのエンドポイントを作成する](/ja/docs/tutorials/create-an-endpoint-that-clears-the-cache-by-content-category/)
+- [Smartyプラグイン](/ja/docs/reference/smarty-plugin/)
+- [API](/ja/docs/management/api-list/)
+- [CDNにキャッシュされたレスポンスかどうかの確認方法を教えてください](/ja/docs/faq/how-do-i-verify-responses-in-the-cdn-cache/)
+- [KurocoFilesのキャッシュはいつクリアされますか？](/ja/docs/faq/when-are-cached-kurocofiles-cleared/)

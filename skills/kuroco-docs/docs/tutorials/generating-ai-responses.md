@@ -1,6 +1,6 @@
 ---
 title: AIによる回答を生成する
-description: KurocoのAI機能では、ChatGPTのように質問に回答するAIを容易に利用できます。[AI/RAG] -> [ベクトルデータ]のAIを有効にするだけですぐに利用開始できます。
+description: KurocoのAI機能では、ChatGPTのように質問に回答するAIを容易に利用できます。[AI] -> [ベクトルデータ]のAIを有効にするだけですぐに利用開始できます。
 ---
 
 ## 概要
@@ -19,7 +19,7 @@ KurocoのAI機能では、ChatGPTのように質問に回答するAIを容易に
 
 ## AIの準備をする
 ### AIを有効にする
-[AI/RAG] -> [ベクトルデータ]をクリックします。
+[AI] -> [ベクトルデータ]をクリックします。
 
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/4e47d56cef62185748d29321b79ba79d.png)
 
@@ -191,3 +191,11 @@ OpenAIのエンドポイントは生成された回答にランダム性を加�
 以上のようにKurocoのAPIを利用することで、AIによる回答を簡単に得ることができます。  
 
 AIを効果的に活用するには、AIが必要とする情報を正確に登録し、適切にpromptを設定することが不可欠です。回答の精度を上げるための設定にも注目して、KurocoとAIを利用した機能を実装してみましょう。  
+
+## 関連ドキュメント
+- [ベクトルデータ](/ja/docs/management/openai/)
+- [クイックスタート](/ja/docs/management/ai-quickstart/)
+- [AI辞書](/ja/docs/management/ai-dictionary/)
+- [AIモデル一覧](/ja/docs/management/ai-models/)
+- [Kuroco RAGの設定方法](/ja/docs/tutorials/setting-up-kurocorag/)
+- [あいまい検索用のベクトルテンプレートを用意する](/ja/docs/tutorials/how-to-implement-vector-search/)

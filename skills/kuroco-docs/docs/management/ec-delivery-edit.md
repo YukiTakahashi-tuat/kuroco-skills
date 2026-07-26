@@ -35,3 +35,9 @@ ECメインメニューから[販売方法設定]をクリックします。
 |項目   |説明  |
 | :--- | :--- |
 |更新する|クリックすると販売方法の編集内容を反映します。|
+
+## 関連ドキュメント
+- [販売方法設定](/ja/docs/management/ec-delivery-list/)
+- [支払い方法編集](/ja/docs/management/ec-paymenttype-edit/)
+- [支払方法設定](/ja/docs/management/ec-paymenttype-list/)
+- [管理画面よりECの設定を行う](/ja/docs/tutorials/ec-management/)

@@ -120,3 +120,9 @@ PV数の降順で10件取得する為のAPI設定は下記となります。
 |オペレーション|list|  
 |パラメータ|topics_group_id: `(対象のコンテンツ定義ID)`<br/>cnt: `10`<br/>order_query: `pv:desc`|
 
+## 関連ドキュメント
+- [Google Analytics](/ja/docs/management/google-analytics/)
+- [バッチテンプレート](/ja/docs/management/batch-template/)
+- [Google Analytics連携方法](/ja/docs/tutorials/how-to-link-google-analytics/)
+- [Kurocoのバッチ処理を利用する](/ja/docs/tutorials/how-to-use-batch/)
+- [カスタムディメンションで設定されている数値の集計結果を確認する方法はありますか？](/ja/docs/faq/how-to-generate-reports-using-custom-dimensions/)

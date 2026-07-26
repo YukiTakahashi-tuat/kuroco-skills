@@ -1,6 +1,7 @@
 ---
 title: ECのAPIでカード決済を行うには？
 category: howto
+subcategory: api
 description: KurocoのECモジュールのAPIでカード決済するにはカード番号などの情報をAPIに直接渡すのでは無く、決済サービス会社の用意したAPIを利用しカード番号などを元にカードトークン情報を取得し、そのトークン情報をKurocoのAPIに設定する必要があります。
 ---
 
@@ -397,3 +398,10 @@ export const paygentErrorCodeDetails = {
   },
 };
 ```
+
+## 関連ドキュメント
+- [Paygentと連携するには](/ja/docs/tutorials/ec-paygent/)
+- [Paygentで3Dセキュアを使用する](/ja/docs/tutorials/ec-using-3d-secure-with-paygent/)
+- [ECサイト構築に必要なAPIの設定を行う](/ja/docs/tutorials/ec-api/)
+- [EC決済方法別設定](/ja/docs/reference/ec-paymet-setting/)
+- [カートを利用せずに直接商品を指定して購入するには？](/ja/docs/faq/how-can-i-purchase-without-cart/)

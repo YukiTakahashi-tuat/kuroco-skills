@@ -730,3 +730,10 @@ ROW::2::row2
     ...
 }
 ```
+
+## 関連ドキュメント
+- [フォーム項目設定](/ja/docs/management/form-field-settings/)
+- [フォーム基本設定](/ja/docs/management/inquiry-basic-settings/)
+- [フォーム画面を構築する](/ja/docs/tutorials/setting-up-inquiry-forms/)
+- [フォームの項目に初期値やプレースホルダーを設定できますか？](/ja/docs/faq/can-i-set-initial-value-or-placeholder-fof-form-items/)
+- [フォーム項目設定の並び順がAPIに反映しません](/ja/docs/faq/the-ordering-of-form-fields-is-not-reflected-in-the-api/)

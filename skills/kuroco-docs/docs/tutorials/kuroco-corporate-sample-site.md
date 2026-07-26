@@ -214,9 +214,9 @@ GitHubのリポジトリを確認すると、ファイルがpushされている�
 ### KurocoFrontの設定
 KurocoFrontを利用し、Kurocoと先程cloneしたGitHubリポジトリを連携します。
 
-[KurocoFront] -> [GitHub] をクリックし、KurocoFrontを表示します。
+[外部システム連携] -> [GitHub] をクリックし、KurocoFrontを表示します。
 
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/bd4e237dba89ac81d82e7297dfc39692.png)
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/7553b3e477fd07848ee5a61724007648.png)
 「GitHubリポジトリと接続する」をクリックします。
 
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/e41debef535542ae805cda392baec9a7.png)
@@ -263,7 +263,7 @@ GitHubへログインが求められますので、ログインをします。
 
 ### build.ymlファイル修正
 /.github/workflow/build.yml ファイルを修正します。  
-[KurocoFront] -> [GitHub]にアクセスし、Frameworkをnuxt3に設定して、「リポジトリ」のテキストエリア内をコピーします。
+[外部システム連携] -> [GitHub]にアクセスし、Frameworkをnuxt3に設定して、「リポジトリ」のテキストエリア内をコピーします。
 
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/044a64e252e181fc475a4d4d5aecba1b.png)
 
@@ -288,3 +288,11 @@ Kuroco管理画面より、「サイトを表示」をクリックします。
 
 ご不明点やご質問ありましたら[お問い合わせ](https://kuroco.zendesk.com/)よりご連絡ください。  
 また、コードの不具合等ありましたら[リポジトリ](https://github.com/diverta/front_nuxt_corporate)よりissueまたはPRをお願いします。
+
+## 関連ドキュメント
+- [コーポレートサンプルサイトをSSGにする](/ja/docs/tutorials/corporate-sample-site-to-ssg/)
+- [GitHubからKurocoFrontへソースをデプロイする方法](/ja/docs/tutorials/connect-to-github-with-kuroco-front/)
+- [会員制サンプルサイトを利用する](/ja/docs/tutorials/kuroco-sample-site/)
+- [メディアサンプルサイトを利用する](/ja/docs/tutorials/kuroco-media-sample-site/)
+- [サイト一覧](/ja/docs/management/site-list/)
+- [Kurocoビギナーズガイド](/ja/docs/tutorials/beginners-guide/)

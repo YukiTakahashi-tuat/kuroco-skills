@@ -68,3 +68,9 @@ Google Authenticatorをインストールした端末を紛失した場合など
 サイトの管理者に連絡をして、管理者が管理画面のメンバー情報からワンタイムパスワードを解除してください。  
 
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/7987f4483c0d832b82cc2bfdeee01fb0.png)
+
+## 関連ドキュメント
+- [サイト管理](/ja/docs/management/site-settings/)
+- [メンバー](/ja/docs/management/member/)
+- [Kuroco管理画面でPasskeyを使用した二要素認証の設定方法](/ja/docs/tutorials/set-up-passkey-for-logging-into-the-kuroco-admin-panel/)
+- [ログイン画面に2段階認証を実装する](/ja/docs/tutorials/implementing-two-step-verification-on-login-form/)

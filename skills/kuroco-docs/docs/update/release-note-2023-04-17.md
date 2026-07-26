@@ -64,3 +64,11 @@ description: 2023年4月17日のアップデートで、Kuroco正式版に反映
 
 その他、細かな改修や内部処理の修正などは、掲載しない場合もございますのでご了承ください。  
 また、バグの修正は正式版反映日を待たずに、先行して反映されている場合がございます。
+
+## 関連ドキュメント
+- [コンテンツカテゴリ](/ja/docs/management/content-structure-topics-category/)
+- [売上ランキング](/ja/docs/management/ec-sale-ranking/)
+- [ファイルにcreditとdescriptionのmeta情報を追加する](/ja/docs/tutorials/file-credit-and-description-information/)
+- [Smartyプラグイン](/ja/docs/reference/smarty-plugin/)
+- [2023.01.17 リリースノート](/ja/docs/update/release-note-2023-01-17/)
+- [Kuroco リリースロードマップ](/ja/docs/update/kuroco-roadmap/)

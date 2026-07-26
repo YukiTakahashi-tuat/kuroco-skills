@@ -37,3 +37,10 @@ weight: 28
 
 ### 更新するボタン
 [更新する]のボタンをクリックすると、グループ設定の変更内容が反映されます。
+
+## 関連ドキュメント
+- [メンバー招待](/ja/docs/management/member-invite/)
+- [メンバー詳細設定](/ja/docs/management/new-member-settings/)
+- [メンバー](/ja/docs/management/member/)
+- [サイト管理](/ja/docs/management/site-settings/)
+- [メンバーを招待する](/ja/docs/tutorials/how-to-invite-new-member/)

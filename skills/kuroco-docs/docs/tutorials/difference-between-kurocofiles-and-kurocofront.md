@@ -68,3 +68,11 @@ GitHubからコミットハッシュ毎に一括で更新をされ、一括でCD
 
 おすすめ用途を記載しておりますが、必ずこちらの運用をしなくてはいけないということではないので、サイト運用者と相談の上決定してください。  
 ご不明点ございましたら[お問い合わせフォーム](https://kuroco.zendesk.com/)よりご連絡ください。
+
+## 関連ドキュメント
+- [ファイルマネージャー](/ja/docs/management/file-manager/)
+- [KurocoFrontについて](/ja/docs/about/kurocofront/)
+- [KurocoFilesディレクトリとドメインの使い分けについて](/ja/docs/tutorials/kurocofiles-directories-and-domains-usage/)
+- [GitHubからKurocoFrontへソースをデプロイする方法](/ja/docs/tutorials/connect-to-github-with-kuroco-front/)
+- [画像の動的変換について](/ja/docs/reference/api-convert-image/)
+- [サイト内で利用している静的ファイル（画像、JS、CSSなど）はどこに配置するのが良いでしょうか？](/ja/docs/faq/how-to-place-static-files/)

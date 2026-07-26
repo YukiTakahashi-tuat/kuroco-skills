@@ -8,8 +8,8 @@ SAML IdPではサイトに登録されたIDP設定の一覧の確認・追加・
 
 ## SAML IdP一覧
 ### 確認方法
-[外部システム連携] -> [SAML IdP]をクリックします。  
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/b07be516764ff4e80fc7039756412154.png)
+[外部システム連携] -> [ID連携] -> [SAML IdP]をクリックします。  
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/303daa2694d787fe12510c28037bd87c.png)
 
 ### 項目説明
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/25b4a42344fc174a6f9865cee3cddbdc.png)
@@ -24,8 +24,8 @@ SAML IdPではサイトに登録されたIDP設定の一覧の確認・追加・
 
 ## SAML IdPの編集
 ### 編集方法
-[外部システム連携] -> [SAML IdP]をクリックします。  
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/b07be516764ff4e80fc7039756412154.png)
+[外部システム連携] -> [ID連携] -> [SAML IdP]をクリックします。  
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/303daa2694d787fe12510c28037bd87c.png)
 
 SAML IdP一覧ページから編集をしたいIDP設定の[ログインSAML IdP Name]をクリックします。  
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/5b32f003b86bc099f0f4843a238f225c.png)
@@ -75,3 +75,8 @@ AWS Cognitoでは、設定が2つの部分に分かれています。設定バ�
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/2212bcdcf566ba7ad9374afa847bdeca.png)
 
 AWS側でXMLが更新されたら、その後でバインディングメソッドを「POST」に変更するとSSOが機能します。
+
+## 関連ドキュメント
+- [SAML SP](/ja/docs/management/sso-saml-sp/)
+- [SAML認証を使用したシングルサインオンを利用できますか](/ja/docs/faq/can-I-use-single-sign-on-using-saml/)
+- [Auth0を利用してSAML認証によるSSOを実装する](/ja/docs/tutorials/using-auth0-to-implement-saml-based-sso/)

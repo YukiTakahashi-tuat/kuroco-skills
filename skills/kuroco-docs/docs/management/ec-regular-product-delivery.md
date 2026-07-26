@@ -52,3 +52,9 @@ ECメインメニューから[定期購入管理]をクリックします。
 |操作者|操作を実行したメンバーを表示します。|
 |対象人数|操作の対象となった人数を表示します。|
 |CSVダウンロードする|[ダウンロード]をクリックすると操作の内容詳細をCSVでダウンロードします。|
+
+## 関連ドキュメント
+- [定期購入一覧](/ja/docs/management/ec-regular-product-list/)
+- [定期購入管理](/ja/docs/management/ec-regular-product-edit/)
+- [定期購入者一覧](/ja/docs/management/ec-regular-member-list/)
+- [売上/配送管理](/ja/docs/management/ec-shipping-data-search/)

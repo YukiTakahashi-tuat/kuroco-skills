@@ -1146,3 +1146,11 @@ index dcdd806..e79e075 100644
 
 今回は基本的な説明のため、簡単にログイン画面を作成して最低限のログイン制御を実現しました。
 実際に利用する際には、フォームのバリデーション処理や、`@nuxt/auth` などのライブラリをご利用いただく必要性が考えられますが、基本的なログイン構築の流れの理解としてご利用いただければ幸いです。
+
+## 関連ドキュメント
+- [API セキュリティ](/ja/docs/management/api-security/)
+- [コンテンツ一覧/詳細ページを作成する](/ja/docs/tutorials/integrate-kuroco-with-nuxt/)
+- [ログイン画面を構築する](/ja/docs/tutorials/integrate-login/)
+- [KurocoとNuxt.jsで、新規会員登録画面を構築する](/ja/docs/tutorials/setting-up-registration-form-nuxt2/)
+- [Swagger UIを利用して、APIのセキュリティを確認する](/ja/docs/tutorials/how-to-use-swagger-ui/)
+- [profile APIの役割について](/ja/docs/faq/about-profile-api/)

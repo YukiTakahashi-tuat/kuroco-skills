@@ -50,6 +50,19 @@ Vue.jsプラグインの設定方法については、下記のチュートリ�
 | メンバー情報          | "member_id": "MEMBER::member_id" | ログインされているメンバー情報を`MEMBER::field_name`の形式で指定します。<br/>指定可能な項目: <ul><li>`member_id`</li><li>`email`</li><li>`name1`</li><li>`name2`</li></ul>                                          |
 | 定数 | "url": "CONST::ROOT_URL"         | "環境設定" -> "定数" ページで設定されている定数を`CONST::constant_name`の形式で指定します。 |
 
+#### 共通スロットパラメータ
+
+以下のスロットパラメータは、すべてのVueプラグインのスロットで共通して利用可能です。ここにまとめて記載しているため、各スロットの個別説明には記載していません。
+
+| パラメータ | 値 | 説明 | 例 |
+| :--- | :--- | :--- | :--- |
+| group_id | <ul><li>`group_id=G`</li><li>`group_id[]=G`</li></ul>`G`はメンバーグループID | 指定したグループに所属するメンバーにのみプラグインを表示 | <ul><li>グループ2のみ: `group_id=2`</li><li>グループ2または3: `group_id[]=2&group_id[]=3`</li></ul> |
+| group_id[not] | <ul><li>`group_id[not]=G`</li><li>`group_id[not][]=G`</li></ul>`G`は除外するメンバーグループID | 指定したグループに所属するメンバーにはプラグインを非表示 | <ul><li>グループ3を除外: `group_id[not]=3`</li><li>グループ2と3を除外: `group_id[not][]=2&group_id[not][]=3`</li></ul> |
+
+`group_id` を設定しない場合、プラグインはすべてのログインユーザーに表示されます。
+
+スロット固有のパラメータと組み合わせることも可能です。たとえば、コンテンツ構造ID 1 の編集画面でグループ2のメンバーにのみ表示する場合: `topics_group_id=1&group_id=2`
+
 ### コンテンツ
 
 [コンテンツ](/ja/docs/management/content-structure-topics/)画面で利用可能なスロットです。
@@ -155,7 +168,6 @@ topics_listをスロット名に指定したプラグインが存在する場合
 | パラメータ | 値 | 説明 | 例 |
 | :-- | :-- | :-- | :-- |
 | topics_group_id | `topics_group_id={G}`、`{G}`はコンテンツ定義IDを指定します | プラグインによって置き換えられるコンテンツ定義ID | `topics_group_id=1`|
-| group_id | `group_id={G1,G2,...}`、`{G1}`と`{G2}`はメンバーグループのIDを指定します | プラグインが適用されるメンバーグループ | `group_id=1,2`     |
 
 
 ##### props
@@ -187,7 +199,7 @@ topics_listをスロット名に指定したプラグインが存在する場合
 
 | パラメータ | 値 | 説明 | 例 |
 | :--- | :--- | :--- | :--- |
-| group_id | `group_id={G1,G2,...}`、`{G1}`と`{G2}`はメンバーグループのIDを指します | プラグインが適用されるメンバーグループ | `group_id=1,2` |
+| inquiry_id | `inquiry_id={I}`、`{I}`はフォームIDを指定します | プラグインの表示対象となるフォームID | `inquiry_id=1` |
 
 
 #### 回答一覧 (上部)
@@ -209,7 +221,7 @@ topics_listをスロット名に指定したプラグインが存在する場合
 
 | パラメータ | 値 | 説明 | 例 |
 | :--- | :--- | :--- | :--- |
-| group_id | `group_id={G1,G2,...}`、`{G1}`と`{G2}`はメンバーグループのIDを指します | プラグインが適用されるメンバーグループ | `group_id=1,2` |
+| inquiry_id | `inquiry_id={I}`、`{I}`はフォームIDを指定します | プラグインの表示対象となるフォームID | `inquiry_id=1` |
 
 #### 回答一覧 (テーブル)
 [回答](/ja/docs/management/inquiry-answer/)画面の一覧テーブルを差し替えます。
@@ -223,8 +235,13 @@ topics_listをスロット名に指定したプラグインが存在する場合
 | ソース | コンポーネント名 | InquiryBnList | Vueコンポーネント名(固定値) |
 |  | マニフェストキー | vendors.\*;InquiryBnList.\* |  |  |
 | 対象 | ページURI | /inquiry/inquiry_bn_list/ | 回答一覧画面URL |  |
-|  | スロット名 | modules/inquiry/InquiryBnList |  |
-|  | スロットパラメータ | - |  |
+|  | スロット名 | inquiry_bn_list |  |
+
+##### スロットパラメータ
+
+| パラメータ | 値 | 説明 | 例 |
+| :--- | :--- | :--- | :--- |
+| inquiry_id | `inquiry_id={I}`、`{I}`はフォームIDを指定します | プラグインの表示対象となるフォームID | `inquiry_id=1` |
 
 ### メンバー
 
@@ -244,11 +261,6 @@ topics_listをスロット名に指定したプラグインが存在する場合
 | 対象 | ページURI | /member/member_edit/ | メンバー編集画面URL |  |
 |  | スロット名 | 拡張項目の識別子 | [拡張項目設定](/ja/docs/management/extra-information/)画面で設定したデータ名 | ext_text |
 
-##### スロットパラメータ
-
-| パラメータ | 値 | 説明 | 例 |
-| :--- | :--- | :--- | :--- |
-| group_id | `group_id={G1,G2,...}`、`{G1}`と`{G2}`はメンバーグループのIDを指します | プラグインが適用されるメンバーグループ | `group_id=1,2` |
 
 ##### props
 
@@ -286,3 +298,11 @@ headタグにCSSを挿入します。
 | :--- | :--- | :--- | :--- |
 | group_id | group_id=G<br/>group_id[]=G<br/>(`N`: グループID) | 指定したグループに所属するユーザーにCSSを適用します。 | `group_id=2` <br/>2に所属するユーザーに適用<br/><br/>`group_id[]=2&group_id[]=3`<br/>2または3に所属するユーザーに適用 |
 | group_id[not] | group_id[not]=N<br/>group_id[not][]=N<br/>(`N`: グループID) | 指定したグループに所属しないユーザーにCSSを適用します。 | `group_id[not]=2`<br/>2に所属しないユーザーに適用<br/><br/>`group_id[not][]=2&group_id[not][]=3`<br/>2または3に所属しないユーザーに適用 |
+
+## 関連ドキュメント
+- [管理画面プラグイン](/ja/docs/management/management-plugin/)
+- [管理画面プラグインを利用して、コンテンツ編集画面に任意のVueコンポーネントを適用する](/ja/docs/tutorials/apply-vue-to-a-kuroco-management-screen-with-the-plugin/)
+- [管理画面プラグインを使ってKuroco管理画面に任意のCSSを適用する](/ja/docs/tutorials/apply-css-to-a-kuroco-management-screen-with-the-plugin/)
+- [管理画面プラグインを利用して、Kuroco管理画面に任意のページを追加する](/ja/docs/tutorials/create-custom-pages-in-the-kuroco-admin-panel-using-the-admin-panel-plugin/)
+- [管理画面プラグインから認証が必要なエンドポイントにリクエストを送るにはどうしたらいいですか？](/ja/docs/faq/how-can-i-request-an-authenticated-endpoint-from-the-admin-plugin/)
+- [管理画面プラグインでCSSを複数ページに適用することはできますか？](/ja/docs/faq/is-it-possible-to-apply-css-to-multiple-pages-using-the-admin-panel-plugin/)

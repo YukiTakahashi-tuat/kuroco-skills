@@ -292,3 +292,10 @@ Response body
   "x-rcms-request-id": "xxxxxxxx-xxxx-xxxx-xxxx-xxxx"
 }
 ```
+
+## 関連ドキュメント
+- [カスタム処理](/ja/docs/management/function/)
+- [エンドポイントの設定方法](/ja/docs/tutorials/configure-endpoint/)
+- [カスタム処理を利用して、APIのメイン処理に渡すリクエスト値を書き換える](/ja/docs/tutorials/how-to-overwrite-request-for-api-main-process-by-using-function/)
+- [カスタム処理を利用して、コンテンツ定義に独自のバリデーションを実装する](/ja/docs/tutorials/how-to-implement-original-validation-in-contents-edit-by-using-function/)
+- [前処理](/ja/docs/reference/pre-processing/)

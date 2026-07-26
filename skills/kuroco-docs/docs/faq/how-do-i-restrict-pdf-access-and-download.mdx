@@ -2,6 +2,7 @@
 title: PDFファイルの表示やダウンロードを制限する方法はありますか？
 description: PDFファイルのダウンロードや印刷制限のご要望はよくいただきますが、様々な方法があります。下記以外についても、確認があれば[サポート]までご連絡ください。
 category: howto
+subcategory: file
 ---
 
 import StructuredDataFaqs from '@site/src/components/StructuredDataFaqs';
@@ -30,3 +31,10 @@ PDFファイルのダウンロードや印刷制限のご要望はよくいた�
 
 ## 問い合わせ後のみにPDFダウンロードリンクをメールで送信したい
 - KurocoでGCSかS3で連携し、メールテンプレートで```{storage_url path=$path var='url' expire="+1 hour" }```のように有効期限付きURL生成機能を利用する
+
+## 関連ドキュメント
+- [ファイルマネージャー](/ja/docs/management/file-manager/)
+- [Amazon S3と連携して、Storageにファイルを保存する](/ja/docs/tutorials/amazon-s3/)
+- [GCS, S3に設定したファイルの有効期限について](/ja/docs/reference/expiration-for-files-in-gcs-and-s3/)
+- [ltdフォルダのファイルにつくt=・・・のURLの有効期限はいくつですか？](/ja/docs/faq/how-long-is-the-t-url-in-the-ltd-folder-valid/)
+- [閲覧権限のないファイルへアクセスした場合に任意のページにリダイレクトさせることはできますか？](/ja/docs/faq/is-it-possible-to-redirect-to-any-page-when-accessing-files-in-the-ltd-directory/)

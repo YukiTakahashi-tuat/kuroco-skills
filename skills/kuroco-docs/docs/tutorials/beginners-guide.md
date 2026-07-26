@@ -102,8 +102,8 @@ Nuxt.jsをインストールしたディレクトリのまま実行するよう�
 
 ### GitHubとKurocoの連携
 続いてGitHubとKurocoを連携します。  
-Kurocoの管理画面から[KurocoFront]->[GitHub]をクリックします。  
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/a6e302e6751b17838e4ae45b89f39a82.png)
+Kurocoの管理画面から[外部システム連携] -> [GitHub]をクリックします。  
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/7553b3e477fd07848ee5a61724007648.png)
 
 [GitHubリポジトリと接続する]をクリックします。  
 ![fetched from Gyazo](https://t.gyazo.com/teams/diverta/0962196e6c3f9d4592902a67fa7615f3.png)
@@ -411,3 +411,10 @@ https://sample-service-site.g.kuroco-front.app/
 - [KurocoとNuxt.jsで、新規会員登録画面を構築する](/ja/docs/tutorials/setting-up-registration-form/)
 - [KurocoとNuxt.jsで、ログイン画面を構築する](/ja/docs/tutorials/integrate-login/)
 - [KurocoとNuxt.jsで、プレビュー画面を構築する](/ja/docs/tutorials/integrate-preview-page/)
+
+## 関連ドキュメント
+- [コンテンツ一覧/詳細ページを作成する](/ja/docs/tutorials/integrate-kuroco-with-nuxt/)
+- [エンドポイントの設定方法](/ja/docs/tutorials/configure-endpoint/)
+- [GitHubからKurocoFrontへソースをデプロイする方法](/ja/docs/tutorials/connect-to-github-with-kuroco-front/)
+- [Swagger UIを利用して、コンテンツのデータ構造を確認する](/ja/docs/tutorials/using-swagger-to-check-the-structure-of-data/)
+- [KurocoFrontについて](/ja/docs/about/kurocofront/)

@@ -52,3 +52,9 @@ weight: 1
 
 [メッセージひな形](/ja/docs/management/email-template/#メッセージひな形)を参考に内容を編集し、[更新する]をクリックしたら招待メールの編集は完了です。  
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/a4d3d89f9e0a5ab0c63c817399a562f5.jpg)
+
+## 関連ドキュメント
+- [メンバー招待](/ja/docs/management/member-invite/)
+- [新規メンバー登録条件](/ja/docs/management/registration-conditions/)
+- [メッセージひな形](/ja/docs/management/email-template/)
+- [メンバーを追加する](/ja/docs/tutorials/how-to-add-new-member/)

@@ -2,6 +2,7 @@
 title: コンテンツ一覧の並び順を、任意の順序に変更できますか？
 descrption: コンテンツの並び順は[API]メニューの「エンドポイントの設定」で調整できます。エンドポイント一覧画面より並び順を変更したいエンドポイントの[更新]をクリックし、並び順を変更してください。
 category: howto
+subcategory: content
 ---
 
 import StructuredDataFaqs from '@site/src/components/StructuredDataFaqs';
@@ -55,6 +56,12 @@ import StructuredDataFaqs from '@site/src/components/StructuredDataFaqs';
 - open_sta_date / open_end_dateはAPIのパラメータ設定でadd_open_ymdhiが有効な場合に利用可能です。
 - vector_distanceはvector_searchまたはsimilar_search_idのクエリパラメータを使用したベクトル検索時に利用可能です。
 
+#### 複数のコンテンツ定義を指定した場合
+1つのエンドポイントで複数のコンテンツ定義（記事グループ）を対象にしている場合、`order_query`で指定できるフィールドには次の制限があります。
+
+- 拡張項目（`ext_col_nn`）で並び替える場合、[複数のコンテンツ定義をまたぐ検索](/ja/docs/tutorials/implement-a-search-function/#参考複数のコンテンツ定義をまたぐ検索を実装する)と同様に、対象のコンテンツ定義すべてで「項目設定の種類」「コンテンツ項目のSlug」「コンテンツ項目のID」が同一になっている必要があります。いずれかが異なる拡張項目は並び替えの対象になりません。
+- 「日付を利用しない」の設定が異なるコンテンツ定義が混在している場合（`ymd`を利用する定義と`order_no`を利用する定義が混在している場合）、`ymd`・`post_time`・`order_no`はいずれも並び替えキーとして利用できません。この場合は`update_ymdhi`など、対象のコンテンツ定義に共通するフィールドで並び替えてください。
+
 #### 並び順
 - asc（昇順、小さい順） 
 - desc（降順、大きい順）
@@ -68,3 +75,14 @@ topics_idの昇順で表示したい場合、以下のように記入してく�
 :::caution
 項目が繰り返しを利用している場合は、うまく動作しない可能性があります。
 :::
+
+:::info
+`order_query`を指定しない場合のデフォルトの並び順については[コンテンツ一覧のデフォルトの並び順は何ですか？](/ja/docs/faq/what-is-the-default-sort-order-for-content-list/)を参照してください。
+:::
+
+## 関連ドキュメント
+- [API](/ja/docs/management/api-list/)
+- [エンドポイントの設定方法](/ja/docs/tutorials/configure-endpoint/)
+- [エンドポイント 基本設定/詳細設定一覧](/ja/docs/reference/endpoint-parameters/)
+- [位置情報による並び替え](/ja/docs/reference/order-by-location/)
+- [コンテンツ一覧のデフォルトの並び順は何ですか？](/ja/docs/faq/what-is-the-default-sort-order-for-content-list/)

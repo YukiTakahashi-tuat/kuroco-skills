@@ -53,3 +53,10 @@ weight: 74
 | 生成されるCSVの行数 |ダウンロードされるデータの件数が表示されます。|
 | 文字コード | ダウンロードする文字コードを指定します。 |
 | キャンセル | モーダルを閉じます。 |
+
+## 関連ドキュメント
+- [ログインログ](/ja/docs/management/login-log-list/)
+- [管理画面ログ](/ja/docs/management/admin-log-list/)
+- [APIログ](/ja/docs/management/api-log-list/)
+- [メールログ](/ja/docs/management/mail-log-list/)
+- [ログイン履歴の記録ロジックに関して教えてください](/ja/docs/faq/what-is-the-logic-behind-the-login-history/)

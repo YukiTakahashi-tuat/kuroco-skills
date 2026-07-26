@@ -8,8 +8,8 @@ SCIM SPではサイトに登録されたSCIM SP設定の一覧の確認・追加
 
 ## SCIM SP一覧
 ### 確認方法
-[外部システム連携] -> [SCIM SP]をクリックします。  
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/d7097d66ff5118c56b91e36cfd97b137.png)
+[外部システム連携] -> [ID連携] -> [SCIM SP]をクリックします。  
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/0bb7f32569b64579b5e066f6d7826945.png)
 
 ### 項目説明
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/d6ed381aca973dec6eebe78dc9a13879.png)
@@ -25,8 +25,8 @@ SCIM SPではサイトに登録されたSCIM SP設定の一覧の確認・追加
 
 ## SCIM SPの編集
 ### 編集方法
-[外部システム連携] -> [SCIM SP]をクリックします。  
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/d7097d66ff5118c56b91e36cfd97b137.png)
+[外部システム連携] -> [ID連携] -> [SCIM SP]をクリックします。  
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/0bb7f32569b64579b5e066f6d7826945.png)
 
 SCIM SP一覧ページから編集をしたいSCIM SP設定のIDもしくは名前をクリックします。  
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/190c55dd36d3c939882bfc4a9684cf44.png)
@@ -58,3 +58,9 @@ Member attribute mappingでは、最大20個のメンバー属性を外部シス
 | :-- | :-- |
 | 外部属性キー | 外部APIを通じて外部システムから渡されるデータを含むキーです。（この値は外部システムのドキュメントを参照する必要があります） |
 | 内部属性キー | この値をKurocoに保存する列のキーです。（現在はテキストフィールドのみ使用可能で、特別なユースケースとしてメールアドレスやname1/name2/ニックネームを含むことができます） |
+
+## 関連ドキュメント
+- [Microsoft Entra IDを使用してSCIMプロビジョニングを実装する](/ja/docs/tutorials/implementing-scim-provisioning-with-microsoft-entra-id/)
+- [SAML SP](/ja/docs/management/sso-saml-sp/)
+- [IDaaS SP](/ja/docs/management/sso-idaas-sp/)
+- [グループ](/ja/docs/management/group/)

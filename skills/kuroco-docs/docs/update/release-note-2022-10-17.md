@@ -43,3 +43,11 @@ description: 2022年10月17日のアップデートで、Kuroco正式版に反�
 - 承認ワークフローで承認の反映日時の時刻が未設定の場合の動作を修正しました。
 - [環境設定]->[管理画面]のロゴURLが設定できない不具合を修正しました。
 - コンテンツのcsvアップロードの不具合を修正しました。
+
+## 関連ドキュメント
+- [GitHubからKurocoFrontへソースをデプロイする方法](/ja/docs/tutorials/connect-to-github-with-kuroco-front/)
+- [WYSIWYGエディタの使用方法](/ja/docs/reference/wysiwyg/)
+- [副言語について](/ja/docs/reference/secondary-language/)
+- [Iframely自動変換を利用するには？](/ja/docs/faq/how-to-auto-convert-iframes/)
+- [2023.01.17 リリースノート](/ja/docs/update/release-note-2023-01-17/)
+- [Kuroco リリースロードマップ](/ja/docs/update/kuroco-roadmap/)

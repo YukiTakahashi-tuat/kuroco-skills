@@ -99,3 +99,10 @@ Kurocoのサービスについて下記のセキュリティチェックシー�
 - [脆弱性診断で指摘を受けたのでどうすればいいか教えてください](/ja/docs/faq/my-site-was-diagnosed-with-a-security-vulnerability/)
 - [セキュリティチェックシートへの記入をお願いできますか？](/ja/docs/faq/can-you-audit-my-security-checklist/)
 
+## 関連ドキュメント
+- [災害対策（DR）](/ja/docs/about/disaster-recovery/)
+- [API セキュリティ](/ja/docs/management/api-security/)
+- [VAddy](/ja/docs/management/vaddy/)
+- [VAddyと連携してAPIエンドポイントに対する自動診断を設定する。](/ja/docs/tutorials/integrating-with-vaddy/)
+- [脆弱性診断・検査に関して教えてください](/ja/docs/faq/what-vulnerability-diagnostic-and-assessment-services-do-you-provide/)
+- [セキュリティチェックシートへの記入をお願いできますか？](/ja/docs/faq/can-you-audit-my-security-checklist/)

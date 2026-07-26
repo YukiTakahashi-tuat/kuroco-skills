@@ -34,3 +34,10 @@ KurocoとはAPIファーストのHeadless CMSです。
 
 ドキュメントだけでは解決しない場合、ぜひSlackコミュニティにご参加ください。サポート担当チームと直接やりとりができます。
 - [Kuroco Slackコミュニティへ](/ja/docs/about/support/)
+
+## 関連ドキュメント
+- [ヘッドレスCMSとは？国産の開発者が語る背景、メリット、デメリット、従来のCMSとの比較まで](/ja/docs/about/what-is-a-headless-cms/)
+- [Jamstackについて](/ja/docs/about/jamstack/)
+- [Kurocoビギナーズガイド](/ja/docs/tutorials/beginners-guide/)
+- [アカウント登録する](/ja/docs/tutorials/signup/)
+- [サポート](/ja/docs/about/support/)

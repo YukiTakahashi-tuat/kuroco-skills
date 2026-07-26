@@ -155,6 +155,7 @@ weight: 1
 ||get_unlisted_data|チェックを入れるとレスポンスに一覧に載せないデータも含まれるようになります。|
 ||comment_cond_date|コメント数を取得する際の日付条件を設定します。（例：7日前の場合「-7 day」）|
 ||get_favorite_cnt|チェックを入れるとレスポンスにお気に入り数が追加されます。|
+||get_last_favorite_ymdhi|チェックを入れるとレスポンスに各コンテンツが最後にお気に入りされた日時（`last_favorite_ymdhi`）が追加されます。`favorite_action_type`を併用した場合は種別ごとの日時も取得できます。`last_favorite_ymdhi`での並べ替え（`order_query`）にも対応しています。|
 ||my_favorite_list|チェックを入れると自分のお気に入りでコンテンツを絞り込みます。|
 ||my_comment_list|チェックを入れると自分のコメントしたコンテンツを絞り込みます。|
 ||my_own_list|チェックを入れると自分の所有コンテンツを絞り込みます。|
@@ -174,6 +175,7 @@ weight: 1
 ||ignore_restrict_flg|チェックを入れるとアクセス制限を無視します。|
 ||use_pre_embedding_text|チェックを入れると事前に生成されたembeddingテキストを使用します。|
 ||max_list_chars|一覧表示時の最大文字数を指定します。0の場合は制限なし。|
+||langs_open_flg|チェックを入れると、各コンテンツに全設定言語の公開状態を示す`langs_open_flg`オブジェクト（例: `{"en":1,"ja":0}`）がレスポンスに追加されます。言語ごとに個別のAPIリクエストを行わずに言語切替の表示が可能になります。|
 
 #### details
 |項目   |パラメータ   |説明  |
@@ -218,6 +220,7 @@ weight: 1
 ||ignore_restrict_flg|チェックを入れるとアクセス制限を無視します。|
 ||use_pre_embedding_text|チェックを入れると事前に生成されたembeddingテキストを使用します。|
 ||max_list_chars|一覧表示時の最大文字数を指定します。0の場合は制限なし。|
+||langs_open_flg|チェックを入れると、各コンテンツに全設定言語の公開状態を示す`langs_open_flg`オブジェクト（例: `{"en":1,"ja":0}`）がレスポンスに追加されます。言語ごとに個別のAPIリクエストを行わずに言語切替の表示が可能になります。|
 
 #### preview
 |項目   |パラメータ   |説明  |
@@ -245,6 +248,7 @@ weight: 1
 ||get_unlisted_data|チェックを入れるとレスポンスに一覧に載せないデータも含まれるようになります。|
 ||comment_cond_date|コメント数を取得する際の日付条件を設定します。（例：7日前の場合「-7 day」）|
 ||get_favorite_cnt|チェックを入れるとレスポンスにお気に入り数が追加されます。|
+||get_last_favorite_ymdhi|チェックを入れるとレスポンスに各コンテンツが最後にお気に入りされた日時（`last_favorite_ymdhi`）が追加されます。`favorite_action_type`を併用した場合は種別ごとの日時も取得できます。`last_favorite_ymdhi`での並べ替え（`order_query`）にも対応しています。|
 ||my_favorite_list|チェックを入れると自分のお気に入りでコンテンツを絞り込みます。|
 ||my_comment_list|チェックを入れると自分のコメントしたコンテンツを絞り込みます。|
 ||my_own_list|チェックを入れると自分の所有コンテンツを絞り込みます。|
@@ -490,6 +494,7 @@ weight: 1
 ||send_email_flg|チェックを入れるとメンバー情報登録完了時にユーザーへメール送信します。|
 ||ignore_force_chpwd|チェックを入れると初回ログイン時のパスワード変更をスキップします。|
 ||use_recaptcha|チェックを入れると、reCAPTCHAを使用します。|
+||allow_ec_point<VersionLabel version="BETA" />|ec_pointパラメータによる確定ポイントの設定・更新を許可します。self_onlyが有効な場合は許可されません。|
 
 #### update
 |項目   |パラメータ   |説明  |
@@ -503,6 +508,7 @@ weight: 1
 ||send_email_flg|チェックを入れるとメンバー情報更新完了時にユーザーへメール送信します。|
 ||check_current_pwd|チェックを入れると現在のパスワードの確認を行います。|
 ||keep_without_allowed_group_ids|チェックを入れると許可グループ外のメンバーも更新対象に含めます。|
+||allow_ec_point<VersionLabel version="BETA" />|ec_pointパラメータによる確定ポイントの設定・更新を許可します。self_onlyが有効な場合は許可されません。|
 
 #### delete
 |項目   |パラメータ   |説明  |
@@ -591,6 +597,7 @@ weight: 1
 | :--- | :--- | :--- |
 |基本設定|group_ids|表示したいグループIDを指定します。|
 ||only_count|パフォーマンス向上のため検索結果データを含まない結果件数のみを返します。|
+||exclude_group_ids|除外したいグループIDを指定します。指定したグループIDはレスポンスに含まれません。|
 
 ## アクティビティ
 ### Comment
@@ -1044,13 +1051,35 @@ weight: 1
 #### upload
 |項目 |パラメータ |説明 |
 | :--- | :--- | :--- |
-|基本設定|storage|アップロードストレージを選択します。選択可能値: `KurocoFiles`, `GCS`, `S3`|
-||access_control|アップロードしたファイルのアクセス制御を指定します。選択可能値: `public`, `private`|
+|基本設定|storage|アップロードしたファイルの一時保存先を選択します。選択可能値: `KurocoFiles`, `GCS`, `S3`。未設定・`GCS`・`S3`の場合で、かつサイトがGCS/S3と連携している場合、ファイルはGCS/S3（外部ストレージ）にアップロードされます。|
+||access_control|アップロードしたファイルのアクセス制御を指定します。選択可能値: `public`, `private`。デフォルトは`public`です。この設定はGCS/S3にアップロードする場合（`storage`が未設定・`GCS`・`S3`で、かつサイトがGCS/S3と連携している場合）にのみ有効です。`public`の場合、外部ストレージ上のファイルに署名なしのURLで直接アクセスできます。`private`の場合、外部ストレージ上のファイルには署名付きURL（有効期限あり）でのみアクセスできます。`storage`が`KurocoFiles`の場合やGCS/S3連携が設定されていない場合は、ファイルは外部ストレージにアップロードされないため、この設定は影響しません。|
 ||size|アップロード許可する最大ファイルサイズを指定します。|
 ||types|アップロード許可する拡張子を指定します。|
 
 #### temp_upload_url
 設定できるパラメータなし。
+
+### FileManager
+#### upload
+|項目 |パラメータ |説明 |
+| :--- | :--- | :--- |
+|基本設定|storage|アップロードストレージの設定を選択します。選択可能値: `kurocofiles_public`, `kurocofiles_private`, `cloud_public`, `cloud_private`|
+||max_size|最大アップロードファイルサイズを指定します。|
+||types|許可する拡張子を指定します。|
+||directory|ベースディレクトリを指定します。|
+||allow_overwrite|ファイルの上書きを許可するかどうかを指定します。|
+
+#### delete
+|項目 |パラメータ |説明 |
+| :--- | :--- | :--- |
+|基本設定|storage|アップロードストレージの設定を選択します。選択可能値: `kurocofiles_public`, `kurocofiles_private`, `cloud_public`, `cloud_private`|
+||directory|ベースディレクトリを指定します。|
+
+#### list
+|項目 |パラメータ |説明 |
+| :--- | :--- | :--- |
+|基本設定|storage|アップロードストレージの設定を選択します。選択可能値: `kurocofiles_public`, `kurocofiles_private`, `cloud_public`, `cloud_private`|
+||directory|ベースディレクトリを指定します。|
 
 ## タグ
 ### Tag
@@ -1108,12 +1137,17 @@ weight: 1
 ||type|グルーピングの結果形式を指定します。選択可能値: `array`, `object`（デフォルト: `array`）|
 
 #### insert
-設定できるパラメータなし。
+|項目 |パラメータ |説明 |
+| :--- | :--- | :--- |
+|基本設定|required_columns|アップロードするCSV/JSONのヘッダー行に必須のカラム名を指定します。指定したカラムがデータに含まれていない場合、400エラーが返されます。|
+||allowed_columns|アップロードするCSV/JSONのヘッダー行に許可するカラム名を指定します。指定したカラム以外がデータに含まれている場合、400エラーが返されます。|
 
 #### update
 |項目 |パラメータ |説明 |
 | :--- | :--- | :--- |
 |基本設定|csvtable_id|対象にするcsvテーブルIDを指定します。|
+||required_columns|アップロードするCSV/JSONのヘッダー行に必須のカラム名を指定します。指定したカラムがデータに含まれていない場合、400エラーが返されます。|
+||allowed_columns|アップロードするCSV/JSONのヘッダー行に許可するカラム名を指定します。指定したカラム以外がデータに含まれている場合、400エラーが返されます。|
 
 #### delete
 設定できるパラメータなし。
@@ -1355,6 +1389,7 @@ weight: 1
 | :--- | :--- | :--- |
 |基本設定|model|言語モデルを選択します。|
 ||prompt|モデルに与える入力テキストで、モデルが生成するテキストの出発点となります。モデルは、この入力に基づいて文脈に適した応答や続きを生成します。プロンプトは、質問の形式、指示、またはシナリオの形式で与えることができます。モデルは、プロンプトに関連する情報に基づいて、意味のあるテキストを生成しようとします。|
+||schema|JSON Schemaを指定します。指定すると、AIの出力が指定したスキーマに従った構造化JSON形式で返されます。|
 ||max_tokens_out|出力の最大トークン数を指定します。|
 ||input_dict_sys_nm|入力辞書のシステム名を指定します。|
 ||output_dict_sys_nm|出力辞書のシステム名を指定します。|
@@ -1445,17 +1480,9 @@ weight: 1
 ||spider_history_id|対象にするスパイダー履歴IDを指定します。|
 ||target_urls|クロール対象のURLを指定します。|
 
-## Integrations
-### EdgeIntegration
-#### process
-|項目 |パラメータ |説明 |
-| :--- | :--- | :--- |
-|基本設定|integration|受信したデータを処理する連携実装を定義します。|
-
-#### list
-|項目 |パラメータ |説明 |
-| :--- | :--- | :--- |
-|基本設定|only_count|パフォーマンス向上のため検索結果データを含まない結果件数のみを返します。|
-
-#### details
-設定できるパラメータなし。
+## 関連ドキュメント
+- [エンドポイント 設定項目一覧](/ja/docs/reference/endpoint-settings/)
+- [API](/ja/docs/management/api-list/)
+- [エンドポイントの設定方法](/ja/docs/tutorials/configure-endpoint/)
+- [エンドポイント設定後の注意点](/ja/docs/tutorials/points-to-note-after-endpoint-configuration/)
+- [エンドポイントに送るパラメータについて、フロントエンドからクエリでリクエストするのと、Kurocoの管理画面で設定するのとで違いがありますか？](/ja/docs/faq/what-is-the-difference-between-requesting-endpoint-parameters-via-a-query-and-setting-them-in-kuroco-admin-panel/)

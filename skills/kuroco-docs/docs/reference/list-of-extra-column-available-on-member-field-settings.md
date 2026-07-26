@@ -373,3 +373,10 @@ details: {
     }
 },
 ```
+
+## 関連ドキュメント
+- [拡張項目設定](/ja/docs/management/extra-information/)
+- [メンバー詳細設定](/ja/docs/management/new-member-settings/)
+- [メンバー](/ja/docs/management/member/)
+- [メンバーを追加する](/ja/docs/tutorials/how-to-add-new-member/)
+- [コンテンツ定義で利用できる項目設定一覧](/ja/docs/reference/list-of-extra-column-available-on-content/)

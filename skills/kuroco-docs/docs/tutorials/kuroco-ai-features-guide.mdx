@@ -1,0 +1,211 @@
+---
+title: Kuroco の AI 機能ガイド
+description: Kuroco が提供する AI 機能（MCP 連携、AIエージェント、コンテンツ定義のAI自動処理、RAG・ベクトル検索など）の全体像と、それぞれの詳細ドキュメントへの入り口をまとめたガイドです。
+---
+
+Kuroco は、コンテンツ管理や API に AI を組み込むための複数の機能を提供しています。
+このページでは、Kuroco の AI 機能の全体像と、それぞれの詳細ドキュメントへの入り口をまとめています。個々の設定手順は各リンク先のドキュメントを参照してください。
+
+## Kuroco の AI 機能の全体像
+
+Kuroco の AI 機能は、コンテンツの取り込みや AI による処理、ユーザーへの返信など、次の機能で構成されています。表は以降のセクションの順に沿って主な機能をまとめています（最後の「チャネルへの返信」は[機能を組み合わせてできること](#機能を組み合わせてできること)で扱います）。
+
+| 領域 | 主な機能 | できること |
+| :--- | :--- | :--- |
+| コンテンツ定義のAI自動処理 | AI自動後処理 / AIバリデーション | コンテンツの保存時に、AIによるフィールドの自動生成・加工や、内容の妥当性チェックを実行します。 |
+| コンテンツの自動取り込み（AI への入力データ） | メール受信 / クローリング / Slack / LINE / Microsoft Teams | メール・Webページ・チャットメッセージをコンテンツとして自動登録し、AI 処理やベクトル検索の入力データにできます。 |
+| AIエージェント | AIエージェント（自律実行）/ トリガーメール | Kuroco 内のデータを利用してタスクを実行させます。メール受信を契機に自律実行することもできます。 |
+| MCP 連携 | Client API の MCP / Admin MCP | 公開 API や管理 API を MCP ツールとして LLM クライアントに公開し、AIから呼び出させます。 |
+| Kuroco Skills for Claude Code / 管理 API の操作 | Kuroco Skills / Admin CLI / Admin MCP | Claude Code から Kuroco の管理操作や開発を行えます。 |
+| RAG・ベクトル検索・AIモデル | ベクトルデータ / RAG / OpenAI エンドポイント / AI辞書 / AIモデル一覧 | コンテンツをベクトル化して検索・RAG に利用したり、AI 系エンドポイントで応答を生成します。 |
+| チャネルへの返信 | Slack / LINE / テキスト メッセージ(SMS) / X | AI で処理した結果を、トリガーメールアドレス経由で各チャネルからユーザーに返せます。 |
+
+以下、それぞれの領域について概要と関連ドキュメントを説明します。
+
+## コンテンツ定義のAI自動処理
+
+コンテンツ定義の[拡張機能]にある[AI自動処理]タブでは、コンテンツが保存されたタイミングでAIを自動で動かす設定ができます。目的の異なる 2 つの機能があります。
+
+| 機能 | 目的 |
+| :--- | :--- |
+| **AI自動後処理** | コンテンツ保存後にAIがフィールドを自動加工・生成します。 |
+| **AIバリデーション** | コンテンツ保存時にAIが内容の妥当性をチェックします。 |
+
+どちらもプロンプト（AI自動後処理では AI への指示、AIバリデーションでは AI に渡す判定基準）を記述し、実行するタイミングや AI に渡す[入力フィールド]を設定します。実行タイミングの選択肢は機能ごとに異なります。AI自動後処理では、加えて処理結果を書き込む[出力フィールド]や、処理を[モデルを使用]（LLMに直接任せる）と[AIエージェントを使用]のどちらで行うかを設定します。
+
+AIバリデーションには次の動作仕様があります。
+
+- 各ルールは独立して評価され、却下したすべてのルールがそれぞれエラーを返します。
+- 通常のバリデーション（必須チェックなど）が通過した後、最後に実行されます。
+- **フェイルクローズ**：AIリクエスト自体が失敗した場合は、未検証の内容を通さず保存をブロックします。
+- 承認も含め、各判定はアプリケーションログに記録されます。
+
+:::info
+設定項目の詳細は[コンテンツ定義の拡張機能 — AI自動処理](/ja/docs/management/content-structure-extensions/#ai自動処理)を参照してください。実装例として、保存時に本文を自動翻訳する手順を[コンテンツ更新時にAIで自動翻訳する](/ja/docs/tutorials/ai-post-processing-translation/)で解説しています。
+:::
+
+## コンテンツの自動取り込み（AI への入力データ）
+
+コンテンツ定義には、外部からの入力をコンテンツとして自動登録する機能があります。取り込んだコンテンツは、前述のAI自動後処理・AIバリデーションや、ベクトルデータへの変換（RAG）、AIエージェントの処理対象として活用できます。
+
+いずれもコンテンツ定義編集画面の[全般]にある「データ種別」を選択すると、対応する設定タブが表示されます。
+
+| データ種別 | 取り込む内容 |
+| :--- | :--- |
+| メール | 設定した受信アドレスへのメールを受信し、コンテンツとして自動登録します。 |
+| クローリング | クロールで取得した Web ページのデータ（URL・コンテンツ・言語など）を格納します。 |
+| Slack | Slack の受信 webhook イベントと送信 API メッセージを、1 メッセージ 1 レコードで保存します。 |
+| LINE | LINE Messaging API から受信した Webhook イベントを、1 メッセージ 1 レコードで保存します。 |
+| Microsoft Teams | Microsoft Teams Bot Framework から受信した message activity を、1 メッセージ 1 レコードで保存します。 |
+
+:::info
+各データ種別の設定項目は[コンテンツ定義の拡張機能](/ja/docs/management/content-structure-extensions/)の[メール受信](/ja/docs/management/content-structure-extensions/#メール受信)・[クローリング](/ja/docs/management/content-structure-extensions/#クローリング)・[Slack](/ja/docs/management/content-structure-extensions/#slack)・[LINE](/ja/docs/management/content-structure-extensions/#line)・[Microsoft Teams](/ja/docs/management/content-structure-extensions/#microsoft-teams)の各セクションを参照してください。クローラーの設定は[WEBクローラー](/ja/docs/management/spider-list/)、Microsoft Teams 連携の手順は[Microsoft Teams と連携する](/ja/docs/tutorials/microsoft-teams-setup/)を参照してください。
+:::
+
+## AIエージェント 
+
+AIエージェントは、Kuroco 内のデータを利用してさまざまなタスクを実行させる機能です。エージェント編集画面で[自律実行]を有効にすると、人手の確認なしにエージェントを起動できます。
+
+エージェントの起動には、**トリガーメールアドレス**を利用できます。`{ai_agent_id}@agent.r-cms.jp` 形式のアドレス（ローカル部はエージェントID または Slug）宛にメールを送信すると、実際のメールとしては送信されず、代わりにエージェントが起動します。受信したメールの件名・本文がエージェントへの指示として渡されます。
+
+実行時のツール操作は、エージェントの権限ポリシー（Admin MCP の読み取り専用設定など）に従います。
+
+また、管理画面では、対応する画面の[AIエージェント]からサイドバーを開き、表示中のページについてエージェントに質問や依頼ができます（AIエージェントアシスト）。
+
+:::caution
+- エージェントを起動するには、エージェントのステータスが有効で、かつエージェント編集画面の[自律実行]が有効になっている必要があります。
+- エージェントの実行に起因して送信されたメールは、ループ防止のため再度エージェントを起動しません。ただし、エージェントが行った操作をきっかけに別機能から送信される通知メール（例：エージェントが行った承認により送信されるワークフロー通知）は、新しいトリガーとして扱われます。
+:::
+
+:::info
+- トリガーメールアドレスの仕様（Slug のルールや前提条件を含む）は[トリガーメールアドレス — AIエージェント](/ja/docs/reference/trigger-email-address/#aiエージェント)を参照してください。
+- 管理画面のサイドバーの使い方は[AIエージェントアシスト](/ja/docs/management/ai-agent-assist/)を参照してください。
+- エージェントから GitHub リポジトリへアクセスするための GitHub Personal Access Token (PAT) の設定は[GitHub](/ja/docs/management/github/)を参照してください。
+:::
+
+## MCP 連携
+
+Kuroco は Model Context Protocol (MCP) を実装しており、Claude、ChatGPT、IDE アシスタントなどの LLM クライアントが、HTTP 経由で Kuroco の API を型付きツールとして呼び出せます。用途に応じて 2 種類の MCP サーバがあります。
+
+| MCP サーバ | エンドポイント | 用途 |
+| :--- | :--- | :--- |
+| Client API の MCP | `/rcms-api/{id}/mcp` | 公開 API エンドポイントをツールとして公開し、LLM のレスポンスを充実させたり、コンテンツを作成・更新させます。 |
+| Admin MCP | `/direct/rcms_api/admin_mcp/` | 管理 API（admin_api）を MCP サーバとして公開します。Bearer トークン認証に対応し、無人エージェントやスコープ／読み取り専用のアクセス制御に適しています。 |
+
+Client API の MCP を有効にするには、セキュリティを特権付き静的トークンに設定した API 定義で、MCP サーバーの設定を有効にします。MCP を有効にしたエンドポイントには入力データ定義の設定が必須です。
+
+:::info
+- 公開 API を MCP ツールとして公開する手順は[Model Context Protocol (MCP) と Kuroco の連携](/ja/docs/tutorials/expose-a-kuroco-api-with-mcp/)を参照してください。
+- クライアント別の設定方法は[MCP クライアント設定リファレンス](/ja/docs/reference/mcp-client-configuration/)を参照してください。OAuth を利用できないクライアントなどでリクエストヘッダーによる認証を使う場合は[認証ヘッダーによる MCP クライアント設定リファレンス](/ja/docs/reference/mcp-client-configuration-authentication-header/)を参照してください。
+:::
+
+## Kuroco Skills for Claude Code と管理 API の操作
+
+[Kuroco Skills](https://github.com/diverta/kuroco-skills) は、[Claude Code](https://code.claude.com/docs/ja/overview) 向けのスキルパッケージです。Kuroco の API 連携、コンテンツ管理、フロントエンド統合、バッチ処理などに関するベストプラクティスを Claude Code に学習させます。
+
+管理操作の AI 連携には次の 2 つの経路があります。
+
+- Kuroco Skills の `kuroco-admin-api` スキルは内部で Admin CLI（`kuroco-admin`）を呼び出します。管理画面と同じログインセッションを使うため、ローカル開発に適しています。
+- Admin MCP サーバは MCP 対応クライアントに直接登録でき、Bearer トークンで認証します。無人エージェント、OAuth ベースの認可、スコープ／読み取り専用のアクセス制御に適しています。
+
+:::info
+- インストール方法と基本的な使い方は[Kuroco Skills for Claude Code の使い方](/ja/docs/tutorials/kuroco-skills-overview/)を参照してください。
+- 各スキルの詳細と Admin MCP サーバのリファレンスは[Kuroco Skills リファレンス](/ja/docs/reference/kuroco-skills-detail/)を参照してください。
+:::
+
+## RAG・ベクトル検索・AIモデル
+
+Kuroco は、コンテンツをベクトルデータに変換して検索・RAG に利用する機能や、AI 系のエンドポイントを提供しています。管理画面の[AI]メニューから設定します。
+
+![Image from Gyazo](https://i.gyazo.com/9f13ade415ed6e27182a828a08122fe1.png)
+
+| 画面 | できること |
+| :--- | :--- |
+| [AI] -> [クイックスタート] | Kuroco AI API のレスポンスを確認します（RAG の動作確認）。 |
+| [AI] -> [ベクトルデータ] | AI の機能の有効化と、コンテンツをベクトル化するバッチ処理のステータスを確認します。 |
+| [AI] -> [AI辞書] | 置換や禁止ワードなどの AI辞書の確認・追加・更新を行います。 |
+| [AI] -> [AIモデル一覧] | 利用可能な Embedding モデル・Completions モデルと価格・トークン数を確認します。 |
+
+:::info
+- RAG の初期設定の手順は[Kuroco RAGの設定方法](/ja/docs/tutorials/setting-up-kurocorag/)、動作確認は[クイックスタート](/ja/docs/management/ai-quickstart/)、ベクトルデータの設定は[ベクトルデータ](/ja/docs/management/openai/)を参照してください。
+- チュートリアルとして[AIによる回答を生成する](/ja/docs/tutorials/generating-ai-responses/)、[あいまい検索用のベクトルテンプレートを用意する](/ja/docs/tutorials/how-to-implement-vector-search/)があります。
+- 辞書とモデルの設定項目は[AI辞書](/ja/docs/management/ai-dictionary/)、[AIモデル一覧](/ja/docs/management/ai-models/)を参照してください。
+- OpenAI モデルの API エンドポイント（`chat` / `rag_search` / `chat_contents_search` など）の一覧は[エンドポイント 設定項目一覧 — AI](/ja/docs/reference/endpoint-settings/#ai)を参照してください。
+- Kuroco AI API のリクエスト履歴は[KurocoRAGログ](/ja/docs/management/vector-search-log-list/)で確認できます。
+:::
+
+## 機能を組み合わせてできること
+
+Kuroco の AI 機能は組み合わせて利用できます。代表的な例を紹介します。
+
+### 承認ワークフローの承認をAIに実行させる
+
+トリガーメールアドレスは、フォームの[配信先メールアドレス]やカスタム処理のメール送信（`sendmail`）など、メールの送信先を指定できる箇所で利用できます。ここに AIエージェントのトリガーメールアドレスを指定することで、メール送信を契機に AIエージェントを組み込めます。
+
+自律実行を有効にした AIエージェントをトリガーメールアドレス（`{ai_agent_id}@agent.r-cms.jp`）で起動し、承認ワークフローの承認・却下といった管理操作を実行させられます。エージェントが行った承認により送信されるワークフロー通知メールは、新しいトリガーとして扱われるため、通知を起点に次の処理へつなげることもできます。
+
+### 問い合わせ（フォーム）の通知をAIエージェントで処理する
+
+フォームの通知先メールアドレス（[配信先メールアドレス]）には、トリガーメールアドレスを指定できます。ここに AIエージェントのトリガーメールアドレスを設定すると、フォーム送信を契機にエージェントが起動し、送信内容を指示として受け取って対応を実行できます。
+
+:::info
+フォームの通知先の設定は[フォーム基本設定](/ja/docs/management/inquiry-basic-settings/)、トリガーメールアドレスを送信先に指定できる箇所は[トリガーメールアドレス](/ja/docs/reference/trigger-email-address/)を参照してください。
+:::
+
+### コンテンツ保存時にAIで自動翻訳する
+
+コンテンツ定義の[AI自動後処理]を使うと、日本語で入力した本文を保存したタイミングで、AIが英語に翻訳して別フィールドへ自動入力する、といった処理を実行できます。手順は[コンテンツ更新時にAIで自動翻訳する](/ja/docs/tutorials/ai-post-processing-translation/)で解説しています。
+
+### AIの処理結果をチャネル経由でユーザーに返す
+
+AI で処理した結果は、チャネルのメッセージング機能を通じてユーザーに返せます。メール送信先にチャネルごとのトリガーメールアドレスを指定すると、実際のメールとしては送信されず、対応するチャネルへメッセージが送信されます。
+
+| 送信先 | アドレス形式 |
+| :--- | :--- |
+| Slack | `{channel}@slack.r-cms.jp` |
+| LINE | `{LINE ID}@text.line.r-cms.jp` |
+| テキスト メッセージ(SMS) | `{tel}@twilio.r-cms.jp` |
+| X（旧Twitter） | `{twitter_id}@tweets.twitter.r-cms.jp` |
+
+各チャネルへの送信には、対象チャネルの連携設定が有効になっている必要があります。
+
+:::info
+各チャネルの設定は[Slack](/ja/docs/management/slack/)・[LINE](/ja/docs/management/line/)・[テキスト メッセージ(SMS)](/ja/docs/management/twilio/)・[Twitter](/ja/docs/management/twitter/)、送信先の指定形式は[トリガーメールアドレス](/ja/docs/reference/trigger-email-address/)を参照してください。
+:::
+
+## 課金に関する注意
+
+:::caution
+Admin CLI や Admin MCP が利用する `/direct/rcms_api/admin_api/`・`/direct/rcms_api/admin_mcp/` へのリクエストは、`/direct/` 経由として Kuroco の課金対象となります。AI エージェントが自律的に操作を繰り返す場合、意図せず多数のリクエストが発生する可能性があります。読み取り中心のエージェントには `/readonly` を付与し、公開するモジュールの範囲を必要な分に絞ることを推奨します。
+
+また、Kuroco の費用・利用状況（課金項目「AI処理ユニット」を含む）は[利用状況](/ja/docs/management/usage/)で確認できます。費用の最適化については[Kuroco利用料の最適化](/ja/docs/tutorials/how-to-optimize-kuroco-usage-costs/)を参照してください。
+:::
+
+## 関連ドキュメント
+
+- [コンテンツ定義の拡張機能](/ja/docs/management/content-structure-extensions/)
+- [コンテンツ更新時にAIで自動翻訳する](/ja/docs/tutorials/ai-post-processing-translation/)
+- [WEBクローラー](/ja/docs/management/spider-list/)
+- [Microsoft Teams と連携する](/ja/docs/tutorials/microsoft-teams-setup/)
+- [フォーム基本設定](/ja/docs/management/inquiry-basic-settings/)
+- [トリガーメールアドレス](/ja/docs/reference/trigger-email-address/)
+- [AIエージェントアシスト](/ja/docs/management/ai-agent-assist/)
+- [GitHub](/ja/docs/management/github/)
+- [Slack](/ja/docs/management/slack/)
+- [LINE](/ja/docs/management/line/)
+- [テキスト メッセージ(SMS)](/ja/docs/management/twilio/)
+- [Twitter](/ja/docs/management/twitter/)
+- [Model Context Protocol (MCP) と Kuroco の連携](/ja/docs/tutorials/expose-a-kuroco-api-with-mcp/)
+- [MCP クライアント設定リファレンス](/ja/docs/reference/mcp-client-configuration/)
+- [認証ヘッダーによる MCP クライアント設定リファレンス](/ja/docs/reference/mcp-client-configuration-authentication-header/)
+- [Claude.ai での MCP コネクタの登録方法](/ja/docs/tutorials/claude-ai-mcp-connector-setup/)
+- [Kuroco Skills for Claude Code の使い方](/ja/docs/tutorials/kuroco-skills-overview/)
+- [Kuroco Skills リファレンス](/ja/docs/reference/kuroco-skills-detail/)
+- [クイックスタート](/ja/docs/management/ai-quickstart/)
+- [ベクトルデータ](/ja/docs/management/openai/)
+- [AI辞書](/ja/docs/management/ai-dictionary/)
+- [AIモデル一覧](/ja/docs/management/ai-models/)
+- [エンドポイント 設定項目一覧](/ja/docs/reference/endpoint-settings/)
+- [KurocoRAGログ](/ja/docs/management/vector-search-log-list/)
+- [利用状況](/ja/docs/management/usage/)
+- [Kuroco利用料の最適化](/ja/docs/tutorials/how-to-optimize-kuroco-usage-costs/)

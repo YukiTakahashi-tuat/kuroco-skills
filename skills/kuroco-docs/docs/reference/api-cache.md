@@ -102,3 +102,12 @@ Cookie認証を行なっている場合は、レスポンスヘッダのvaryに`
 ## 関連項目
 - [エンドポイント 設定項目一覧](/ja/docs/reference/endpoint-settings/#エンドポイントの作成画面)
 - [KurocoFilesのキャッシュはいつクリアされますか？](/ja/docs/faq/when-are-cached-kurocofiles-cleared/)
+
+## 関連ドキュメント
+- [APIキャッシュクリアのタイミングと範囲](/ja/docs/reference/cache-clear-operation/)
+- [API](/ja/docs/management/api-list/)
+- [利用状況](/ja/docs/management/usage/)
+- [Kuroco利用料の最適化](/ja/docs/tutorials/how-to-optimize-kuroco-usage-costs/)
+- [エンドポイント 設定項目一覧](/ja/docs/reference/endpoint-settings/)
+- [CDNにキャッシュされたレスポンスかどうかの確認方法を教えてください](/ja/docs/faq/how-do-i-verify-responses-in-the-cdn-cache/)
+- [KurocoFilesのキャッシュはいつクリアされますか？](/ja/docs/faq/when-are-cached-kurocofiles-cleared/)

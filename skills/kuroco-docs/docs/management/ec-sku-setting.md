@@ -87,3 +87,10 @@ SKU設定一覧のページから右上の[＋追加]をクリックするか、
 | :--- | :--- |
 |追加する|SKU設定の変更を反映します。|
 |更新コメント|SKU設定を更新する際にコメントを残すことができます。|
+
+## 関連ドキュメント
+- [SKU設定一覧](/ja/docs/management/ec-product-group-list/)
+- [SKU一覧](/ja/docs/management/ec-combination-list/)
+- [商品設定](/ja/docs/management/ec-product-edit/)
+- [コンテンツ定義](/ja/docs/management/content-structure-topics-group/)
+- [管理画面よりECの設定を行う](/ja/docs/tutorials/ec-management/)

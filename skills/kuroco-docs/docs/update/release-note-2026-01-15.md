@@ -91,3 +91,12 @@ description: 2026年1月15日のアップデートで、Kuroco正式版に反映
 
 その他、細かな改修や内部処理の修正などは、掲載しない場合もございますのでご了承ください。
 また、バグの修正は正式版反映日を待たずに、先行して反映されている場合がございます。
+
+## 関連ドキュメント
+- [API](/ja/docs/management/api-list/)
+- [ログインログ](/ja/docs/management/login-log-list/)
+- [Model Context Protocol (MCP) と Kuroco の連携](/ja/docs/tutorials/expose-a-kuroco-api-with-mcp/)
+- [MCP クライアント設定リファレンス](/ja/docs/reference/mcp-client-configuration/)
+- [JSON Schemaパターンサンプル](/ja/docs/reference/json-column-schema/)
+- [2025.10.20リリースノート](/ja/docs/update/release-note-2025-10-20/)
+- [Kuroco リリースロードマップ](/ja/docs/update/kuroco-roadmap/)

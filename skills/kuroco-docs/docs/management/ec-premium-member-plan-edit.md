@@ -33,3 +33,10 @@ ECメインメニューから[有料会員設定]をクリックします。
 | :--- | :--- |
 |更新する|クリックすると有料会員プランの編集内容を反映します。|
 |削除する|クリックすると表示している有料会員プランを削除します。|
+
+## 関連ドキュメント
+- [有料会員プラン一覧](/ja/docs/management/ec-premium-member-plan-list/)
+- [商品設定](/ja/docs/management/ec-product-edit/)
+- [グループ](/ja/docs/management/group/)
+- [ECメインメニュー](/ja/docs/management/ec/)
+- [Stripeと連携して有料会員の機能を実装する。](/ja/docs/tutorials/subscription-billing-with-stripe/)

@@ -1,31 +1,85 @@
 ---
 title: iPhoneやSafariでAPIと連携できないです。
-description: Cookieをセキュリティ用のトークンとして利用する場合、APIドメインとフロントエンドのドメインが違うとサードパティクッキーの問題があり、SafariでAPI連携ができません。結果、SafariでAPIが動かない。Safariでログインができない。といった事象が発生します。
+description: Cookieによる認証を利用する場合、APIドメインとフロントエンドの登録可能ドメイン（eTLD+1）が異なると、Safariは認証Cookieをサードパーティ扱いしてブロックします。本ページでは原因、推奨構成、CNAMEベースのカスタムドメインに対するSafariの「7日間Cookie上限」について説明します。
 category: trouble
+subcategory: api-error
 ---
 
 import StructuredDataFaqs from '@site/src/components/StructuredDataFaqs';
 
 <StructuredDataFaqs faqs={[
-    { question: "iPhoneやSafariでAPIと連携できないです。", answer: "Cookieをセキュリティ用のトークンとして利用する場合、APIドメインとフロントエンドのドメインが違うとサードパティクッキーの問題があり、SafariでAPI連携ができません。結果、SafariでAPIが動かない。Safariでログインができない。といった事象が発生します。" }
+    { question: "iPhoneやSafariでAPIと連携できないです。", answer: "Cookieによる認証を利用している場合、フロントエンドのドメインとKuroco APIドメインは同じ登録可能ドメイン（例：www.example.com と api.example.com）を共有している必要があります。そうでない場合、Safariは認証Cookieをサードパーティとみなして破棄します。親ドメインを揃えた場合でも、KurocoのカスタムAPIドメインは g.kuroco.app へのCNAMEであるため、SafariはCookieの有効期間を7日に制限することがあります。7日以上アクセスがなかったユーザーは再ログインが必要になります。Safariで7日を超える長期セッションが必要な場合は、Cookie認証ではなくトークン認証を利用してください。" }
 ]} />
 
-Cookieをセキュリティ用のトークンとして利用する場合、APIドメインとフロントエンドのドメインが違うとサードパティクッキーの問題があり、SafariでAPI連携ができません。  
-結果、SafariでAPIが動かない。Safariでログインができない。といった事象が発生します。  
+## 症状
 
-解決するには、APIドメインとフロントエンドドメインをサブドメイン違いで設定をする必要があるため、[独自ドメイン/TLS証明書](/ja/docs/management/custom-domain-tls-certificate/)でAPIドメインを設定し、[アカウント設定](/ja/docs/management/account/)からAPIドメインを変更ください。  
-（Chromeでは正常に動作しますので、開発やテストの段階ではまずChromeで構築していただくことをお勧めします。）
+Safari（macOS / iOS / iPadOS）でCookie認証が断続的に失敗します。ログイン直後にAPIが 401 / 403 を返す、ユーザーが何度もログアウトされる、同じフローがChromeでは動作する、といった事象が起きます。これは Kuroco API が発行する認証Cookieが**サードパーティCookie**として扱われているためです。
 
-## API連携ができない例 
-- フロントエンドドメイン：`https://www.example.com`  
-- APIドメイン：`https://example.a.kuroco.app` 
+## なぜ発生するのか
 
-## API連携ができる例
-- フロントエンドドメイン：`https://www.example.com`  
-- APIドメイン：`https://api.example.com` 
+Cookieが**ファーストパーティ**として扱われるのは、Cookieのホストとページが同じ**登録可能ドメイン（eTLD+1）**を共有している場合のみです。クロスサイトCookieに対するブラウザの既定動作は次の通りです。
 
-**※Cookieをセキュリティ用のトークンとして利用しない場合はサブドメイン違いになっていなくても問題ありません。**
+| ブラウザ | クロスサイトCookieの既定動作 |
+| --- | --- |
+| Safari | デフォルトでブロック（`SameSite=None; Secure` を付けても、「サイト越えトラッキングを防ぐ」が既定で有効なため拒否） |
+| Firefox | Total Cookie Protectionによりトップレベルサイトごとに分離 |
+| Chrome / Edge | `SameSite=None; Secure` で許可 |
+
+Kurocoのデフォルト構成では登録可能ドメインが異なります — `www.example.com`（eTLD+1: `example.com`）と `example.a.kuroco.app`（eTLD+1: `kuroco.app`）— このため Safari は認証Cookieを破棄します。
+
+## 推奨構成
+
+カスタム APIドメインを設定し、フロントエンドとAPIで同じ登録可能ドメインを共有します。次のどちらでも構いません。
+
+- `https://www.example.com` + `https://api.example.com`
+- `https://example.com` + `https://api.example.com`
+
+これによりCookieはファーストパーティ扱いとなり、デフォルトの `SameSite=Lax` で十分、Safari / Firefox の制限も対象外になります。
+
+設定手順:
+
+1. [独自ドメイン/TLS証明書](/ja/docs/management/custom-domain-tls-certificate/)で `api.example.com` を登録し、Kuroco環境に紐づける
+2. [アカウント設定](/ja/docs/management/account/)からAPIベースURLを更新する
+
+## ⚠️ 注意：Safariの7日間Cookie上限
+
+親ドメインを揃えても、SafariはCookieの `Max-Age` / `Expires` を**7日**に制限する場合があります。KurocoのカスタムAPIドメインは `<sitekey>.g.kuroco.app` へのCNAMEで構成されており、WebKitのCNAMEクローキング対策（Safari 14で導入、Safari 16.4でページのサーバーとIPレンジが大きく異なる A/AAAA レコードにも拡張）がこの種のホストのCookieを7日に丸めるためです。CNAMEからAレコードに切り替えても回避できません — KurocoのAPI配信IPはフロントの配信IPとは別レンジになるため、Safari 16.4 以降は同じ扱いになります。
+
+Cookie自体はブロックされず、アクティブなセッション中は正常に動作します。ただし7日以上アクセスのないユーザーは再ログインが必要になります。
+
+| ユースケース | 影響 |
+| --- | --- |
+| 毎日利用される社内ツール / ダッシュボード | ✅ 実質的に問題なし |
+| マーケティングサイト / 短期セッション用途 | ✅ 実質的に問題なし |
+| ログイン頻度が低い一般公開サイト | ⚠️ Safariユーザーが予期せずログアウトされる可能性あり |
+| Safariで長期の「ログイン状態を保持」 | ❌ Cookieでは不可。トークン認証を利用 |
+
+### 回避策：トークン認証
+
+**トークン認証**に切り替えてください。アクセストークンはCookieではなく `X-RCMS-API-ACCESS-TOKEN` リクエストヘッダーで送られるため、ITPのCookie制限の対象外です。リフレッシュトークンを使えば、ユーザーに再ログインを強いることなくアクセストークンを更新できます。
+
+## 設定例
+
+### ❌ API連携ができない例（Safariがクロスサイト Cookie をブロック）
+- フロントエンド：`https://www.example.com`
+- API：`https://example.a.kuroco.app`
+
+### ✅ 推奨構成
+- フロントエンド：`https://www.example.com`（または `https://example.com`）
+- API：`https://api.example.com`
+
+**※Cookie認証を利用していない場合は、ドメインを変更する必要はありません。** トークン認証は本問題の影響を受けません。
+
+## 開発時のヒント
+
+本事象は Chrome のデフォルト設定では発生しないため、開発時は Chrome が便利です。本番リリース前には Safari（macOS / iOS）でログインフロー、セッション継続、（長期セッションが要件であれば）7日以上アクセスしなかった後の挙動を確認してください。
 
 :::info
-APIドメインの設定方法は、[KurocoFrontで独自APIドメインを利用する手順](/ja/docs/tutorials/using-your-own-api-domain-with-kurocofront/)をご確認ください。
+APIドメインの設定手順の詳細は、[KurocoFrontで独自APIドメインを利用する手順](/ja/docs/tutorials/using-your-own-api-domain-with-kurocofront/)をご確認ください。
 :::
+
+## 関連ドキュメント
+- [独自ドメイン/TLS証明書](/ja/docs/management/custom-domain-tls-certificate/)
+- [アカウント設定](/ja/docs/management/account/)
+- [KurocoFrontで独自APIドメインを利用する手順](/ja/docs/tutorials/using-your-own-api-domain-with-kurocofront/)
+- [Kurocoで利用するドメインの種類について教えてください](/ja/docs/faq/what-types-of-domains-does-kuroco-use/)

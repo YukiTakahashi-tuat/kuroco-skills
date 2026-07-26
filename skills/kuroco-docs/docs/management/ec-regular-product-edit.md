@@ -44,3 +44,9 @@ ECメインメニューから[定期購入管理]をクリックします。
 | :--- | :--- |
 |更新|発送予定回数、発送済み回数に入力した内容を反映します。|
 |CSVダウンロードする|定期購入の一覧をCSVでダウンロードします。<br/>「文字コード」より「Shitf-JIS」「UTF-8」が選択できます。|
+
+## 関連ドキュメント
+- [定期購入一覧](/ja/docs/management/ec-regular-product-list/)
+- [配送処理](/ja/docs/management/ec-regular-product-delivery/)
+- [定期購入者一覧](/ja/docs/management/ec-regular-member-list/)
+- [商品設定](/ja/docs/management/ec-product-edit/)

@@ -85,3 +85,10 @@ weight: 1
     }
 ]
 ```
+
+## 関連ドキュメント
+- [カスタム処理](/ja/docs/management/function/)
+- [バッチテンプレート](/ja/docs/management/batch-template/)
+- [カスタム処理に利用できるトリガと変数の一覧](/ja/docs/reference/trigger-variables/)
+- [KurocoのSmarty基本構文](/ja/docs/reference/basic-syntax-kuroco-smarty/)
+- [メッセージひな形に利用できる変数一覧](/ja/docs/reference/mail-variables/)

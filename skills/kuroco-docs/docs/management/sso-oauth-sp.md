@@ -8,8 +8,8 @@ OAuth SPではサイトに登録されたOAuth SP設定の一覧の確認・追�
 
 ## OAuth SP一覧
 ### 確認方法
-[外部システム連携] -> [OAuth SP]をクリックします。  
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/ba270a2e72fdd151b9b88d7e24f3c9de.png)
+[外部システム連携] -> [ID連携] -> [OAuth SP]をクリックします。  
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/73eb838e1113048df534ea34be2b9b34.png)
 
 ### 項目説明
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/97be099bb1544556a07e99dc5fcaae50.png)
@@ -23,8 +23,8 @@ OAuth SPではサイトに登録されたOAuth SP設定の一覧の確認・追�
 
 ## OAuth SPの編集
 ### 編集方法
-[外部システム連携] -> [OAuth SP]をクリックします。  
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/ba270a2e72fdd151b9b88d7e24f3c9de.png)
+[外部システム連携] -> [ID連携] -> [OAuth SP]をクリックします。  
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/73eb838e1113048df534ea34be2b9b34.png)
 
 OAuth SP一覧ページから編集をしたいOAuth SP設定の[OAuth SPの名称]をクリックします。
 

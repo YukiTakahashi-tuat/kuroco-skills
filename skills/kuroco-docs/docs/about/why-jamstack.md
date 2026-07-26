@@ -79,3 +79,9 @@ Jamstackではデプロイ時に静的HTMLを生成（プリレンダリング�
 動的サイトを提供するCMSの場合、管理画面で文言やコンテンツの作成ができるでしょう。開発者ではない運用担当者がちょっと並び替えを行ったり、文言修正できます。しかしJamstackの場合はテンプレートを修正してデプロイし直す必要があるかも知れません。
 
 開発者の工数を減らす場合には、運用担当者が修正する部分を動的コンテンツにする必要があります。静的な部分と動的な部分とを見極め、運用担当者の運用負荷を減らす工夫が必要でしょう。
+
+## 関連ドキュメント
+- [Jamstackについて](/ja/docs/about/jamstack/)
+- [Jamstackと一般的なWebサイトの違い](/ja/docs/about/jamstack-website/)
+- [Jamstackのアーキテクチャパターン](/ja/docs/about/jamstack-architecture/)
+- [Jamstackを学ぶためのリソース](/ja/docs/about/jamstack-resources/)

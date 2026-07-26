@@ -137,5 +137,8 @@ Kuroco管理画面には検索の機能がついており、
 - メッセージひな形
 - コンテンツ定義で定義したコンテンツ
 
-
-
+## 関連ドキュメント
+- [コンテンツ](/ja/docs/management/content-structure-topics/)
+- [ログ管理](/ja/docs/management/log-management/)
+- [Kurocoのキーワード検索の種類](/ja/docs/reference/keyword-search-types/)
+- [Filter検索のパラメータ](/ja/docs/reference/filter-query/)

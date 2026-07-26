@@ -23,3 +23,9 @@ ECメインメニューから[有料会員設定]をクリックします。
 |購入すべき商品名[商品ID]|有料会員プランに所属するために購入する商品名を表示します。|
 |付与される会員グループ名[グループID]|有料会員プランに付与されるグループ名を表示します。|
 |編集|クリックすると有料会員プラン編集のページに遷移します。|
+
+## 関連ドキュメント
+- [有料会員プラン編集](/ja/docs/management/ec-premium-member-plan-edit/)
+- [グループ](/ja/docs/management/group/)
+- [ECメインメニュー](/ja/docs/management/ec/)
+- [Stripeと連携して有料会員の機能を実装する。](/ja/docs/tutorials/subscription-billing-with-stripe/)

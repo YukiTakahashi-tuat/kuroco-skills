@@ -23,3 +23,8 @@ weight: 1
 数字をクリックすると対象のページへ遷移します。  
 
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/c0f1c5844332207c33c9cad07446f372.png)
+
+## 関連ドキュメント
+- [Kuroco管理画面の検索機能について](/ja/docs/reference/search-function-on-kuroco-admin-panel/)
+- [管理画面](/ja/docs/management/management-screen/)
+- [Kurocoのキーワード検索の種類](/ja/docs/reference/keyword-search-types/)

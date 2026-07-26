@@ -81,11 +81,11 @@ description: カスタムメンバーフィルターを登録することで、�
 
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/518dbf2edf623c2afeb5d51e1de70eca.png)
 ### 配信のあて先
-[キャンペーン] -> [配信]より、[対象配信の基本設定](/ja/docs/management/notification-basic-settings/#existing-notification)「デフォルトのあて先」で利用可能です。
+[チャネル] -> [一括配信]より、[対象配信の基本設定](/ja/docs/management/notification-basic-settings/#existing-notification)「デフォルトのあて先」で利用可能です。
 
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/73a78ee38609acf82afdcc3423903f8e.png)
 ### フォーム基本設定の閲覧制限
-[キャンペーン] -> [フォーム]より、[対象フォームの基本設定](/ja/docs/management/inquiry-basic-settings)「APIリクエスト制限」で利用可能です。
+[チャネル] -> [WEB] -> [フォーム]より、[対象フォームの基本設定](/ja/docs/management/inquiry-basic-settings)「APIリクエスト制限」で利用可能です。
 
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/b7058e3371dff85ff6507d36d4b5ef20.jpg)
 ### エンドポイントの設定の認証
@@ -97,3 +97,9 @@ description: カスタムメンバーフィルターを登録することで、�
 [メンバー管理] -> [[メンバー](/ja/docs/management/member)]の「詳細検索」で利用可能です。
 
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/997889c11160a62c02d1a02a344df8b3.png)
+
+## 関連ドキュメント
+- [カスタムメンバーフィルター](/ja/docs/management/custom-member-filter/)
+- [カスタムメンバーフィルターカテゴリ](/ja/docs/management/custom-member-filter-category/)
+- [メンバー](/ja/docs/management/member/)
+- [カスタムメンバーフィルターで利用できるカスタム処理の変数](/ja/docs/reference/variables-for-custom-function-available-in-custom-member-filters/)

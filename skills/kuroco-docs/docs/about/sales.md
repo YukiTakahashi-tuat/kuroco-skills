@@ -81,3 +81,10 @@ Kurocoに関する営業時に利用できる資料をまとめています。�
 ## 参考資料
 ### 超上流から攻めるIT化の原理原則17ヶ条（外部サイト）
 <a href="https://www.ipa.go.jp/files/000005109.pdf" className="button button--primary px-5 py-3"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" className="align-text-bottom mr-2 u-svg-icon-stroke-white"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>ダウンロード</a>
+
+## 関連ドキュメント
+- [関連サービスに関するご契約](/ja/docs/about/service_request/)
+- [Kuroco パートナープログラム](/ja/docs/about/partners/)
+- [有償サポート](/ja/docs/about/paid-support/)
+- [Kurocoを利用したプロジェクトの進行イメージ](/ja/docs/tutorials/starting-a-project-on-kuroco/)
+- [セキュリティ](/ja/docs/about/security/)

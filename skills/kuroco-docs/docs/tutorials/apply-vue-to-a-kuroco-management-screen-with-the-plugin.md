@@ -296,3 +296,10 @@ npm run lint:fix
 本チュートリアルでは、コンテンツ編集画面の拡張項目に管理画面プラグインを適用しました。プラグインは他の画面に対しても適用できますが、その設定方法は適用対象の画面要素(スロット)によって異なります。
 
 利用可能なスロットとその設定内容については、[管理画面プラグインで利用可能なスロット一覧](/ja/docs/reference/management-plugin-slot/) を参照してください。
+
+## 関連ドキュメント
+- [管理画面プラグイン](/ja/docs/management/management-plugin/)
+- [管理画面プラグインを使ってKuroco管理画面に任意のCSSを適用する](/ja/docs/tutorials/apply-css-to-a-kuroco-management-screen-with-the-plugin/)
+- [管理画面プラグインを利用して、Kuroco管理画面に任意のページを追加する](/ja/docs/tutorials/create-custom-pages-in-the-kuroco-admin-panel-using-the-admin-panel-plugin/)
+- [管理画面プラグインで利用可能なスロット一覧](/ja/docs/reference/management-plugin-slot/)
+- [管理画面プラグインから認証が必要なエンドポイントにリクエストを送るにはどうしたらいいですか？](/ja/docs/faq/how-can-i-request-an-authenticated-endpoint-from-the-admin-plugin/)

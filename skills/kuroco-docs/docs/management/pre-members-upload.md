@@ -40,3 +40,9 @@ weight: 1
 ### 登録される内容
 上記のCSVファイルをアップロードすると下記のように登録されます。  
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/4688f04b6513cbcf3b458da92e82b9f1.png)
+
+## 関連ドキュメント
+- [仮メンバー](/ja/docs/management/pre-members/)
+- [メンバーアップロード](/ja/docs/management/member-upload/)
+- [メンバー](/ja/docs/management/member/)
+- [会員登録画面に仮登録機能を実装する](/ja/docs/tutorials/setting-up-pre-member-registration-form/)

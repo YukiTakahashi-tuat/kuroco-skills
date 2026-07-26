@@ -42,3 +42,10 @@ Jamstackをより深く学ぶのに役立つリソースを紹介しています
 ### [Jamstackのアーキテクチャパターン](/ja/docs/about/jamstack-architecture/)
 
 Jamstackのアーキテクチャパターンと、それぞれの違いについて解説しています。
+
+## 関連ドキュメント
+- [Jamstackと一般的なWebサイトの違い](/ja/docs/about/jamstack-website/)
+- [Jamstackの利点と欠点](/ja/docs/about/why-jamstack/)
+- [Jamstackのアーキテクチャパターン](/ja/docs/about/jamstack-architecture/)
+- [Jamstackを学ぶためのリソース](/ja/docs/about/jamstack-resources/)
+- [ヘッドレスCMSとは？国産の開発者が語る背景、メリット、デメリット、従来のCMSとの比較まで](/ja/docs/about/what-is-a-headless-cms/)

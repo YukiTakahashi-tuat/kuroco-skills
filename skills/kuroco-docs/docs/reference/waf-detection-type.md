@@ -72,3 +72,8 @@ weight: 1
 | XMLエンコーディングエラー|XML-ERROR|「Content-Type」リクエストヘッダー内にXMLを含むと指定されたPOST、PUT、またはPATCHリクエストの本体で、XMLの解析エラーが含まれている場合があります。これは、プログラミングエラーまたは自動化されたまたは悪意のあるリクエストに関連することがよくあります。| 
 
 ## More Information - [Signal Sciences](https://docs.fastly.com/signalsciences/using-signal-sciences/signals/using-system-signals/)   
+
+## 関連ドキュメント
+- [KurocoでWAFを利用できますか？](/ja/docs/faq/can-i-use-wafs-with-kuroco/)
+- [API セキュリティ](/ja/docs/management/api-security/)
+- [セキュリティ](/ja/docs/about/security/)

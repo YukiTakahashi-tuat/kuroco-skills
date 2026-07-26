@@ -216,6 +216,30 @@ Kuroco管理画面のサイドメニューから[コンテンツ定義]をクリ
 {/if}
 ```
 
+### 削除対象のコンテンツが他コンテンツの関連情報選択に設定されている場合にエラーを返す
+
+```smarty
+{*
+  topics_group_idに関連情報選択を持つコンテンツ定義のIDを指定します。
+*}
+{if $smarty.request.MODE|lower === 'delete'}
+  {assign_array var="method_params" values=""}
+  {assign_array var="method_params.topics_group_id" values="9,20"}
+  {assign_array var="method_params.filter_request_allow_list" values=":q|topics:[topics_id]"}
+  {assign var="method_params.filter" value=":R(topics:q|topics_id eq `$topics_id`|)"}
+  {assign var="method_params.cnt" value=1}
+  {api_method
+      var='related_topics'
+      model='Topics'
+      method='list'
+      version='1'
+      method_params=$method_params}
+  {if $related_topics.list|@count > 0}
+    {assign var="errors." value="このコンテンツは他のコンテンツの関連情報に設定されているため、削除できません。"}
+  {/if}
+{/if}
+```
+
 :::tip
 CSVアップロード時にバリデーションをかける場合は`$smarty.post`の代わりに`$uploaded_row`の変数で行データを参照してください。
 :::

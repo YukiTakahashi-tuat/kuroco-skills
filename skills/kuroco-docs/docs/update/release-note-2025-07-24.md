@@ -96,3 +96,12 @@ description: 2025年7月24日のアップデートで、Kuroco正式版に反映
 
 その他、細かな改修や内部処理の修正などは、掲載しない場合もございますのでご了承ください。
 また、バグの修正は正式版反映日を待たずに、先行して反映されている場合がございます。
+
+## 関連ドキュメント
+- [承認ワークフロー](/ja/docs/management/workflow/)
+- [サブ項目(JSON)を使用して複雑な構造を持つコンテンツ項目を設定する](/ja/docs/tutorials/setting-up-json-field/)
+- [サブサイトをプレビューサイトにする](/ja/docs/tutorials/make-the-subsite-a-preview-site/)
+- [コンテンツ定義で利用できる項目設定一覧](/ja/docs/reference/list-of-extra-column-available-on-content/)
+- [メンバー管理のメールアドレスに利用できる文字とバリデーション仕様を教えてください](/ja/docs/faq/what-characters-can-be-used-as-email/)
+- [2025.04.21 リリースノート](/ja/docs/update/release-note-2025-04-21/)
+- [Kuroco リリースロードマップ](/ja/docs/update/kuroco-roadmap/)

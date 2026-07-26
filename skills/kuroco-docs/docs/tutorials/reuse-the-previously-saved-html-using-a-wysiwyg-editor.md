@@ -48,3 +48,10 @@ WYSIWYGエディタのTemplatsアイコンをクリックし、利用するテ�
 テンプレート名にカーソルを載せると、テンプレートの内容がプレビューされるので、確認してクリックすると、エディタ内にテンプレートの内容が挿入されます。  
 
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/b7cc8098401250c98ee89a08cb80fcbd.gif)
+
+## 関連ドキュメント
+- [WYSIWYG専用テンプレート](/ja/docs/management/wysiwygtemplate/)
+- [WYSIWYGエディタの使用方法](/ja/docs/reference/wysiwyg/)
+- [Kuroco管理画面のWYSIWYGエディタに任意のCSSを適用する](/ja/docs/tutorials/apply-css-to-a-kuroco-management-screen-wysiwyg-editor/)
+- [WYSIWYG カスタムカラーの設定方法](/ja/docs/reference/wysiwyg-custom-color-settings/)
+- [WYSIWYGエディタに入力されたソースが自動変換されないように出来ますか？](/ja/docs/faq/can-i-prevent-sources-entered-into-the-wysiwyg-editor-from-being-automatically-converted/)

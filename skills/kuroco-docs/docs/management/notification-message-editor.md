@@ -7,9 +7,9 @@ weight: 65
 配信のメッセージ内容を作成します。
 
 ## メッセージ作成画面への遷移方法
-[キャンペーン] -> [配信] をクリックします。
+[チャネル] -> [一括配信] をクリックします。
 
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/dcd462e69d4f6a044f2a5486491e52f7.png)
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/b7e3e73f672e541124a780460b560ccc.png)
 
 配信一覧画面のタイトルをクリックします。
 

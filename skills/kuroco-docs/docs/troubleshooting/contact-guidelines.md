@@ -116,3 +116,9 @@ description: お問い合わせ頂いたお客様をスムーズなサポート�
 - また、１つのスレッド内で複数のやり取りが含まれると混乱を招く恐れがあります。
 - もちろん相互に関連の強い質問は１つの投稿でお送りいただいて構いません。迷った際は、書きやすい形でご記載ください。
 
+## 関連ドキュメント
+- [よくあるお問い合わせ](/ja/docs/troubleshooting/before-sending-your-inquiry/)
+- [サポート](/ja/docs/about/support/)
+- [エラー発生時の確認方法を教えてください](/ja/docs/faq/what-should-i-do-in-case-of-errors/)
+- [HARファイルの作り方を教えてください](/ja/docs/faq/how-do-i-create-a-har-file/)
+- [問い合わせ先のslackとフォームの違いを教えてください](/ja/docs/faq/what-is-the-difference-in-usage-between-slack-and-contact-form-inquiries/)

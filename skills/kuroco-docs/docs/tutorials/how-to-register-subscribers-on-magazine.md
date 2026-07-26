@@ -8,8 +8,8 @@ description: 配信の購読者を登録する方法を説明します。購読�
 
 ## 配信の購読者を登録する方法
 ### 購読者のページにへアクセスする 
-[キャンペーン] -> [配信] をクリックします。  
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/68f9854f5a31d6d0d497e18156a48a36.png)
+[チャネル] -> [一括配信] をクリックします。  
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/b7e3e73f672e541124a780460b560ccc.png)
 
 購読者の登録をしたい配信のタイトルをクリックします。  
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/d2229dfa74261bed02bd1ee064ed6a33.png)
@@ -54,3 +54,10 @@ description: 配信の購読者を登録する方法を説明します。購読�
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/6288afeb30407c2f67be67d0da040b74.png)
 
 以上で購読者の登録は完了です。
+
+## 関連ドキュメント
+- [配信 購読者一覧](/ja/docs/management/notification-subscribers/)
+- [配信一覧](/ja/docs/management/notification-list/)
+- [メールマガジンを送付する](/ja/docs/tutorials/sending-email-notifications/)
+- [配信購読者の登録・停止フォームを作成する](/ja/docs/tutorials/implement-a-magazine-subscription-unsubscription-form/)
+- [複数のメールマガジンを一度に登録・解除するページを作成する](/ja/docs/tutorials/create-a-page-to-subscribe-and-unsubscribe-to-multiple-magazines-at-once/)

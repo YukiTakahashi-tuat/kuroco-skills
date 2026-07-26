@@ -126,3 +126,10 @@ SendGridのWebhookリファレンスは、SendGrid -> [Event Webhook Reference](
 | 文字コード | CSVファイルの文字コードを設定します。 |
 | キャンセル | ダウンロードをキャンセルします。 |
 | ダウンロードする | ダウンロードします。 |
+
+## 関連ドキュメント
+- [SendGrid](/ja/docs/management/sendgrid/)
+- [ログ管理](/ja/docs/management/log-management/)
+- [メールログ](/ja/docs/management/mail-log-list/)
+- [SendGrid連携方法](/ja/docs/tutorials/how-to-link-sendgrid/)
+- [SendGridに残るログの保存場所・期間・内容について教えてください](/ja/docs/faq/sendgrid-log-storage-retention-content-details/)

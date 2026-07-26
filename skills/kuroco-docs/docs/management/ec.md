@@ -36,3 +36,11 @@ ECのメニューは「商品」「注文」「レポート」「設定」にわ
 - 有料会員設定
 - ポイント設定
 - クーポンコード設定
+
+## 関連ドキュメント
+- [店舗情報設定](/ja/docs/management/ec-shopmaster-edit/)
+- [注文一覧](/ja/docs/management/ec-order-list/)
+- [SKU設定](/ja/docs/management/ec-sku-setting/)
+- [管理画面よりECの設定を行う](/ja/docs/tutorials/ec-management/)
+- [ECサイト構築に必要なAPIの設定を行う](/ja/docs/tutorials/ec-api/)
+- [ECサイトを作成する フロントエンドを作成する](/ja/docs/tutorials/ec-front-end/)

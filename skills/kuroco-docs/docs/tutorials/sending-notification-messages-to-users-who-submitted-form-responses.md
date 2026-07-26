@@ -40,9 +40,9 @@ Kurocoはフォームの回答を送付したユーザーを自動的にメン�
 
 ### フォームを作成する
 次にフォームの作成をします。  
-[キャンペーン]->[フォーム]をクリックします。  
+[チャネル] -> [WEB] -> [フォーム]をクリックします。  
 
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/9cb73b8bdc38914de2d5e907514665ec.png)
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/75a19c3ed4da661b3cf6cc5d46cee513.png)
 
 [追加]をクリックします。  
 
@@ -164,9 +164,9 @@ Request bodyに以下を入力して[Execute]をクリックします。
 
 ### 配信を作成する
 続いてセミナー申込者宛にメッセージを送る配信を追加します。  
-[キャンペーン]->[配信]をクリックします。  
+[チャネル] -> [一括配信]をクリックします。  
 
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/c1d24c5814bbb4a5ec9ffa05638dddf0.png)
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/b7e3e73f672e541124a780460b560ccc.png)
 
 [追加]をクリックします。  
 

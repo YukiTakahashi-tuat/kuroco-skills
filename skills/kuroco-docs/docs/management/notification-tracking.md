@@ -6,9 +6,9 @@ description: 配信のトラッキングを確認できます。
 配信トラッキングを確認できます。
 
 ## トラッキングへの遷移方法
-[キャンペーン] -> [配信] をクリックします。
+[チャネル] -> [一括配信] をクリックします。
 
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/dcd462e69d4f6a044f2a5486491e52f7.png)
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/b7e3e73f672e541124a780460b560ccc.png)
 
 配信一覧画面のタイトルをクリックします。
 
@@ -33,3 +33,10 @@ description: 配信のトラッキングを確認できます。
 |  開封率  |  配信の開封率を表示します。  |
 |  クリック数  | 配信メッセージ内にURLの記載がある場合、該当URLがクリックされた数を表示します。<br/>URLが複数ある場合、複数行表示されます。   |
 |  送信開始日時  |  送信を開始した日時が表示されます。  |
+
+## 関連ドキュメント
+- [配信メッセージ](/ja/docs/management/notification-messages/)
+- [配信一覧](/ja/docs/management/notification-list/)
+- [配信 メッセージ作成](/ja/docs/management/notification-message-editor/)
+- [SendGridログ](/ja/docs/management/sendgrid-log-list/)
+- [メールマガジンを送付する](/ja/docs/tutorials/sending-email-notifications/)

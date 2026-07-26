@@ -48,3 +48,9 @@ ECメインメニューから[定期購読者数集計]をクリックします�
 |商品種別|商品種別が表示します。|
 |自動継続|この商品が自動継続かどうかを表示します。|
 |定期購入者数|この商品を定期購入しているユーザーの人数を表示します。|
+
+## 関連ドキュメント
+- [定期購入管理](/ja/docs/management/ec-regular-product-edit/)
+- [定期購入一覧](/ja/docs/management/ec-regular-product-list/)
+- [配送処理](/ja/docs/management/ec-regular-product-delivery/)
+- [商品設定](/ja/docs/management/ec-product-edit/)

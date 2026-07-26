@@ -44,3 +44,9 @@ $processed_jsonは、PostProcessでの変換後の出力結果を投入できま
 ## 注意
 これらの地理データはIPアドレスベースで分類されていますが、正確性を保証するものではありません。あくまでも目安としてご利用ください。
 
+## 関連ドキュメント
+- [カスタム処理](/ja/docs/management/function/)
+- [API 後処理](/ja/docs/management/api-postprocessing/)
+- [後処理](/ja/docs/reference/post-processing/)
+- [Kurocoで利用可能な定数一覧](/ja/docs/reference/constant-variables/)
+- [ユーザーのIPアドレスを取得できますか？](/ja/docs/faq/can-i-obtain-the-users-ip-address/)

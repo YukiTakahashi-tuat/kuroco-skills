@@ -75,3 +75,9 @@ Kuroco管理画面にアクセスし、[外部システム連携] -> [VAddy]を�
 脆弱性診断は日次で、午前3時頃に実施されます。  
 
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/d3673d45d08fb49559c68e47d512b066.png)
+
+## 関連ドキュメント
+- [VAddy](/ja/docs/management/vaddy/)
+- [セキュリティ](/ja/docs/about/security/)
+- [脆弱性診断・検査に関して教えてください](/ja/docs/faq/what-vulnerability-diagnostic-and-assessment-services-do-you-provide/)
+- [脆弱性診断で指摘を受けたのでどうすればいいか教えてください](/ja/docs/faq/my-site-was-diagnosed-with-a-security-vulnerability/)

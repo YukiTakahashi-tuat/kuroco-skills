@@ -22,3 +22,9 @@ ECメインメニューから[売上ランキング]をクリックします。
 |順位|順位を表示します。|
 |商品名|商品名を表示します。|
 |販売数|販売数を表示します。|
+
+## 関連ドキュメント
+- [売上集計](/ja/docs/management/ec-sale-total/)
+- [売上/配送管理](/ja/docs/management/ec-shipping-data-search/)
+- [注文一覧](/ja/docs/management/ec-order-list/)
+- [ECメインメニュー](/ja/docs/management/ec/)

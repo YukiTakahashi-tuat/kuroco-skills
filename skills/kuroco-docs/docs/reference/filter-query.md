@@ -238,3 +238,10 @@ order_query パラメータは、結果の並び順を指定するために使�
 | perPage     | 1ページあたりの結果件数 | perPage=20 |
 | filter_lang | 絞り込みに利用する言語  | filter_lang=en |
 | _lang       | レスポンスするコンテンツの言語 | _lang=en  |
+
+## 関連ドキュメント
+- [検索機能を実装する](/ja/docs/tutorials/implement-a-search-function/)
+- [関連しているデータを条件にしたfilter機能](/ja/docs/reference/r-filter/)
+- [Kurocoのキーワード検索の種類](/ja/docs/reference/keyword-search-types/)
+- [APIのレスポンスをコンテンツカテゴリで絞り込みたい](/ja/docs/faq/filtering-api-responses-by-content-category/)
+- [APIのレスポンスをタグカテゴリで絞り込みたい](/ja/docs/faq/filtering-api-responses-by-tag-category/)

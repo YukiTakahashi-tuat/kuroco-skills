@@ -135,3 +135,9 @@ Smartyエラーログではキーワードやログ日時による絞り込み�
 | 文字コード | CSVファイルの文字コードを設定します。 |
 | キャンセル | ダウンロードをキャンセルします。 |
 | ダウンロードする | ダウンロードします。 |
+
+## 関連ドキュメント
+- [ログ管理](/ja/docs/management/log-management/)
+- [Smarty エラーが発生しました。原因を教えてください。](/ja/docs/faq/how-do-i-handle-errors-in-smarty/)
+- [KurocoのSmarty基本構文](/ja/docs/reference/basic-syntax-kuroco-smarty/)
+- [Smartyのマニュアルはありますか？](/ja/docs/faq/where-can-i-find-the-manual-for-smarty/)

@@ -135,3 +135,10 @@ KurocoRAGログではキーワードやログ日時による絞り込みと、�
 | 文字コード | CSVファイルの文字コードを設定します。 |
 | キャンセル | ダウンロードをキャンセルします。 |
 | ダウンロードする | ダウンロードします。 |
+
+## 関連ドキュメント
+- [ログ管理](/ja/docs/management/log-management/)
+- [ベクトルデータ](/ja/docs/management/openai/)
+- [WEBクローラー](/ja/docs/management/spider-list/)
+- [Kuroco RAGの設定方法](/ja/docs/tutorials/setting-up-kurocorag/)
+- [あいまい検索用のベクトルテンプレートを用意する](/ja/docs/tutorials/how-to-implement-vector-search/)

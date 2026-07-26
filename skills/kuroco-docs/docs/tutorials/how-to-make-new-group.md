@@ -41,3 +41,9 @@ weight: 1
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/ede52bd4c3fadd19862e3742e3361152.png)
 
 このユーザーの場合は、社内ネットワークからログインした際は「編集権限」と「管理者権限(社内NWのみ有効)」の権限が適用され、その他のIPアドレスからログインした際は「編集権限」のみ権限が適用されます。
+
+## 関連ドキュメント
+- [グループ](/ja/docs/management/group/)
+- [メンバー](/ja/docs/management/member/)
+- [メンバーを追加する](/ja/docs/tutorials/how-to-add-new-member/)
+- [複数のIPアドレスをまとめて設定できますか？](/ja/docs/faq/is-it-possible-to-set-multiple-ip-addresses-at-once/)

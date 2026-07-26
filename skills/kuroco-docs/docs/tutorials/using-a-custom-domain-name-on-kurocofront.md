@@ -76,9 +76,9 @@ TLS証明書がCDNに反映し終わるまで、10数分程度かかる場合が
 ### 4. YAMLファイルの修正
 KurocoFrontを利用していてYAMLファイルを作成している場合、YAMLファイルの修正が必要となります。
 
-[KurocoFront] -> [GitHub]をクリックします。
+[外部システム連携] -> [GitHub]をクリックします。
 
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/ac081b53305ac0dba3fdda28e1f460ff.png)
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/7553b3e477fd07848ee5a61724007648.png)
 
 「リポジトリ」の「GitHub Actions workflow file フロントエンド ドメイン」の内容を確認します。  
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/2c19058aac0fedbaadbfb88ba3b33111.png)

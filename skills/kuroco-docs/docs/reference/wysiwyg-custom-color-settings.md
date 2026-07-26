@@ -50,3 +50,10 @@ Kurocoで利用するWYSIWYGの[Font Color]や[Font Background Color]の色を�
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/7a675dc0bf3063350f5dcec12c0dd308.png)
 
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/8a0b52d6f848898f95af85c668af8905.png)
+
+## 関連ドキュメント
+- [コンテンツ定義](/ja/docs/management/content-structure-topics-group/)
+- [コンテンツ定義で利用できる項目設定一覧](/ja/docs/reference/list-of-extra-column-available-on-content/)
+- [WYSIWYGエディタの使用方法](/ja/docs/reference/wysiwyg/)
+- [WYSIWYG専用テンプレート](/ja/docs/management/wysiwygtemplate/)
+- [Kuroco管理画面のWYSIWYGエディタに任意のCSSを適用する](/ja/docs/tutorials/apply-css-to-a-kuroco-management-screen-wysiwyg-editor/)

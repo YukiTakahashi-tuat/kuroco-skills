@@ -2,6 +2,7 @@
 title: コンテンツ更新後のトリガが二重に呼ばれるのはなぜですか？
 description: トリガの処理内に自身のトリガの実行条件を満たす処理を書いた場合、つまり、トリガのループを作る処理を書いた場合にトリガが2回呼ばれることがあります。
 category: trouble
+subcategory: content
 ---
 
 import StructuredDataFaqs from '@site/src/components/StructuredDataFaqs';
@@ -60,3 +61,10 @@ KurocoではAPIを多段で呼び出すことを禁止されています。例�
     {return}
 {/if}
 ```
+
+## 関連ドキュメント
+- [カスタム処理](/ja/docs/management/function/)
+- [カスタム処理に利用できるトリガと変数の一覧](/ja/docs/reference/trigger-variables/)
+- [後処理](/ja/docs/reference/post-processing/)
+- [コンテンツの更新後のトリガをCSVアップロードの場合にキャンセルできますか？](/ja/docs/faq/can-i-cancel-the-trigger-after-updating-the-content-in-the-case-of-a-csv-upload/)
+- [カスタム処理からKurocoのAPIを呼び出せますか？](/ja/docs/faq/how-to-request-kuroco-api-from-smarty-function/)

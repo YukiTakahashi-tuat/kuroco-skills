@@ -3,7 +3,7 @@ title: 関連サービスに関するご契約
 description: Kurocoのご利用はオンライン上の申し込み画面で完結しますが、これに付随して有償サポートや優先実装などをご依頼いただく場合には、弊社との契約が必要となります。本ドキュメントでは、その際のご案内をまとめています。
 ---
 
-Kurocoのご利用はオンライン上の申し込み画面で完結しますが、これに付随して[有償サポート](/ja/docs/about/technical-support/)や[優先実装](/ja/docs/about/technical-support/#7-優先実装依頼)などをご依頼いただく場合には、弊社との契約が必要となります。  
+Kurocoのご利用はオンライン上の申し込み画面で完結しますが、これに付随して[有償サポート](/ja/docs/about/paid-support/)や[優先実装](/ja/docs/about/paid-support/#7-優先実装依頼)などをご依頼いただく場合には、弊社との契約が必要となります。  
 以下に、そのご案内をまとめます。
 
 :::info
@@ -78,3 +78,10 @@ Kuroco利用料は基本的に従量制となっておりますが、個別に�
 
 電子契約サービスがご利用いただけない場合は、その旨を担当者までご連絡ください。
 書面によるご契約で対応する際は、原則として契約書類への法人印の押印をお願いしております。
+
+## 関連ドキュメント
+- [有償サポート](/ja/docs/about/paid-support/)
+- [サポート](/ja/docs/about/support/)
+- [請求情報](/ja/docs/management/site-payment/)
+- [Kuroco利用料の支払方法を教えてください](/ja/docs/faq/how-do-i-pay-the-kuroco-fee/)
+- [契約者・管理者の情報を変更したいです。手続きを教えてください。](/ja/docs/faq/i-need-to-change-contractor-or-admin-details-how-do-i-proceed/)

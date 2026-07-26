@@ -65,3 +65,11 @@ description: 2024年1月17日のアップデートで、Kuroco正式版に反映
 
 その他、細かな改修や内部処理の修正などは、掲載しない場合もございますのでご了承ください。  
 また、バグの修正は正式版反映日を待たずに、先行して反映されている場合がございます。
+
+## 関連ドキュメント
+- [Kurocoからのメール送信に任意のメール配信サービスを使用する(blastengine)](/ja/docs/tutorials/use-any-email-delivery-service-to-send-emails-from-kuroco-blastengine/)
+- [カスタム処理に利用できるトリガと変数の一覧](/ja/docs/reference/trigger-variables/)
+- [Smartyプラグイン](/ja/docs/reference/smarty-plugin/)
+- [コンテンツ定義で利用できる項目設定一覧](/ja/docs/reference/list-of-extra-column-available-on-content/)
+- [2023.10.16 リリースノート](/ja/docs/update/release-note-2023-10-16/)
+- [Kuroco リリースロードマップ](/ja/docs/update/kuroco-roadmap/)

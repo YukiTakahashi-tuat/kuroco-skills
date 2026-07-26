@@ -20,3 +20,8 @@ weight: 16
 | :--- | :--- |
 |文字コード|ダウンロードするファイルの文字コードを設定します。|
 |[ダウンロード]ボタン|グループの一覧をダウンロードします。|
+
+## 関連ドキュメント
+- [グループ](/ja/docs/management/group/)
+- [グループアップロード](/ja/docs/management/group-upload/)
+- [メンバーダウンロード](/ja/docs/management/member-download/)

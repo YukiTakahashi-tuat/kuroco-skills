@@ -8,8 +8,8 @@ IDaaS SPではサイトに登録されたIDaaS SP設定の一覧の確認・追�
 
 ## IDaaS SP一覧
 ### 確認方法
-[外部システム連携] -> [IDaaS SP]をクリックします。  
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/221feba3a3f1448f9dc984ae8ce8dae3.png)
+[外部システム連携] -> [ID連携] -> [IDaaS SP]をクリックします。  
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/3a0a44ca2391e0b85c3355fe1118ed30.png)
 
 ### 項目説明
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/7be50dc9a915959aed80178b67481a3e.png)
@@ -24,8 +24,8 @@ IDaaS SPではサイトに登録されたIDaaS SP設定の一覧の確認・追�
 
 ## IDaaS SPの編集
 ### 編集方法
-[外部システム連携] -> [IDaaS SP]をクリックします。  
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/221feba3a3f1448f9dc984ae8ce8dae3.png)
+[外部システム連携] -> [ID連携] -> [IDaaS SP]をクリックします。  
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/3a0a44ca2391e0b85c3355fe1118ed30.png)
 
 IDaaS SP一覧ページから編集をしたいIDaaS SP設定の[ログインIDaaS SP Name]をクリックします。  
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/743ae918236e79110270cd173c7ccdd3.png)
@@ -71,3 +71,9 @@ IDaaS SP一覧ページから編集をしたいIDaaS SP設定の[ログインIDa
 |テスト|IDaaS SPのテストを実行し、どのフィールドに必要なデータが含まれているかを確認できます。<br/>保存されていないデータはテストできないため、テストを実行する前に、まず設定データを更新する必要があります。|
 |削除する|IDaaS SPの設定を削除します。|
 
+## 関連ドキュメント
+- [IDaaSを使用してMicrosoft Entra External ID（旧 Azure AD B2C）SSOを実装する](/ja/docs/tutorials/using-idaas-to-implement-azure-ad-b2c-sso/)
+- [OAuth SP](/ja/docs/management/sso-oauth-sp/)
+- [SAML SP](/ja/docs/management/sso-saml-sp/)
+- [SCIM SP](/ja/docs/management/sso-scim-sp/)
+- [SPAでのSSO認証フローを実装する](/ja/docs/tutorials/implementing-sso-login-flow-in-spa/)

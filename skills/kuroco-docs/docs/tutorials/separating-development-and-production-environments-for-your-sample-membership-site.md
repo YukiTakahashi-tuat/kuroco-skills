@@ -168,7 +168,7 @@ concurrency:
 ```
 
 次に、開発環境用の`.github/workflows/develop.yml`を修正します。   
-Kuroco管理画面より[KurocoFront] -> [GitHub]をクリックし、「GitHub Actions workflow file ステージングサイト」のテキストエリア内をコピーします。  
+Kuroco管理画面より[外部システム連携] -> [GitHub]をクリックし、「GitHub Actions workflow file ステージングサイト」のテキストエリア内をコピーします。  
 
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/5b1c730611960bf6093cec97e57c8f2b.png)
 
@@ -281,3 +281,11 @@ public
 ビルドが完了後、開発環境のMETA TITLEを確認いただくと、**[開発] Nuxt Auth** と表示されていることが確認できます。
 
 以上で確認完了です。
+
+## 関連ドキュメント
+- [会員制サンプルサイトをコピーして、Kurocoで会員制サイトを構築する方法](/ja/docs/tutorials/building-a-membership-website-on-kuroco-from-the-sample-site-template/)
+- [KurocoFrontで独自ドメインを利用する手順](/ja/docs/tutorials/using-a-custom-domain-name-on-kurocofront/)
+- [開発環境を作成する手順](/ja/docs/tutorials/kurocofront-app-domain-for-front-end-staging-site/)
+- [GitHubからKurocoFrontへソースをデプロイする方法](/ja/docs/tutorials/connect-to-github-with-kuroco-front/)
+- [KurocoFront設定](/ja/docs/management/kuroco-front-settings/)
+- [ステージサイトにだけBasic認証をかけられますか？](/ja/docs/faq/can-i-use-basic-authentication-only-on-the-staging-site/)

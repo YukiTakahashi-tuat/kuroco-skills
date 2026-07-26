@@ -142,3 +142,10 @@ weight: 75
 | Logout  | ログアウト |
 | apiLogin Success  | APIログイン成功 |
 | apiLogin Failed  | APIログイン失敗 |
+
+## 関連ドキュメント
+- [ログ管理](/ja/docs/management/log-management/)
+- [管理画面ログ](/ja/docs/management/admin-log-list/)
+- [新しいIPアドレスからログインがあった場合に通知を送る](/ja/docs/tutorials/send-a-notification-when-there-is-a-login-from-a-new-ip-address/)
+- [ログイン履歴の記録ロジックに関して教えてください](/ja/docs/faq/what-is-the-logic-behind-the-login-history/)
+- [ログインロックについて教えてください。](/ja/docs/faq/what-causes-accounts-to-be-locked/)

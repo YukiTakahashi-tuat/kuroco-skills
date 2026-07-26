@@ -114,3 +114,8 @@ JavaScriptログではキーワードやログ日時による絞り込みと、�
 | 文字コード | CSVファイルの文字コードを設定します。 |
 | キャンセル | ダウンロードをキャンセルします。 |
 | ダウンロードする | ダウンロードします。 |
+
+## 関連ドキュメント
+- [ログ管理](/ja/docs/management/log-management/)
+- [KurocoFrontログ](/ja/docs/management/front-log-list/)
+- [PCのブラウザでJSエラーを確認する方法を教えてください。](/ja/docs/faq/how-to-check-for-js-errors-in-a-pc-browser/)

@@ -330,3 +330,10 @@ export default {
 
 ### カートを利用せずに商品を購入する場合
 今回のチュートリアルでは、銀行振込による決済、および商品の発送を伴う運用を想定していますのでカートに商品を追加し、購入というフローとなっていますが、有料会員の購入などカートを利用せずに商品を指定して購入処理を行いたい場合は『[カートを利用せずに直接商品を指定して購入するには？](/ja/docs/faq/how-can-i-purchase-without-cart/)』を参照してください
+
+## 関連ドキュメント
+- [管理画面よりECの設定を行う](/ja/docs/tutorials/ec-management/)
+- [ECサイト構築に必要なAPIの設定を行う](/ja/docs/tutorials/ec-api/)
+- [ログイン画面を構築する](/ja/docs/tutorials/integrate-login/)
+- [EC機能 API設定とSwagger UIを利用した動作確認の方法](/ja/docs/tutorials/how-to-use-purchase-by-swagger/)
+- [カートを利用せずに直接商品を指定して購入するには？](/ja/docs/faq/how-can-i-purchase-without-cart/)

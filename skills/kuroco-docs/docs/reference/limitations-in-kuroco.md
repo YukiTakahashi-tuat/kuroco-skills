@@ -152,3 +152,10 @@ PostgreSQLのINT4形式なので、理論上は、-2147483647 から 2147483647
 :::info
 お知らせ -> [無料利用ユーザーのバッチ処理・API送信に制限をかけます](/ja/docs/information/2026-01-27/)
 :::
+
+## 関連ドキュメント
+- [ファイルマネージャーで利用できるファイルの種類](/ja/docs/reference/what-file-formats-does-the-file-manager-support/)
+- [コンテンツ投稿時にアップロードできるファイルの最大容量を教えてください。](/ja/docs/faq/what-is-the-maximum-size-of-files-that-can-be-uploaded/)
+- [メンバー管理のパスワードに利用できる文字を教えてください](/ja/docs/faq/what-characters-are-allowed-in-passwords/)
+- [KurocoFrontの利用に制限事項はありますか](/ja/docs/faq/are-there-any-restrictions-on-using-kurocofront/)
+- [使用できないURLを教えてください](/ja/docs/faq/what-urls-cannot-be-used/)

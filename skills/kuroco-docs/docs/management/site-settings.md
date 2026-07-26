@@ -40,11 +40,13 @@ weight: 25
 |メンバー登録ドメイン拒否リスト|登録を拒否するメールアドレスのドメインを改行区切りで入力します。<br/>`#コメント`の形式でメモを追加できます。実装例: `diverta.co.jp #ディバータ`|
 
 ### メンバー
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/ae27c7e721900940a7ce24ce36cec19b.png)
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/913637964a4915585b08cd14c4ce6e1e.png)
+<!-- TODO: スクリーンショット: メンバーセクション（「ECポイント機能」追加後の画面）に差し替え -->
 
 |項目名|説明|
 |:---|:---|
-|仮登録メール有効期間|仮登録メール有効期間(分)を入力します。デフォルトは720分となっています。|
+|招待メール有効期間|招待メール有効期間(分)を入力します。デフォルトは720分となっています。|
+|ECポイント機能|チェックを入れると、ECを利用していない場合でも、ポイント機能（メンバー編集画面のポイント情報タブなど）を利用できるようにします。ECを利用している場合、ポイント機能は本設定に関わらず利用できます。|
 
 ### ログイン
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/26e4b30d9edc0e119d60aaf73cc6fec7.png)
@@ -86,3 +88,10 @@ weight: 25
 [更新する]をクリックすると変更内容が反映されます。
 
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/7fb9c93a0fea5703a76c4ea65cbdfdb0.png)
+
+## 関連ドキュメント
+- [メンバー詳細設定](/ja/docs/management/new-member-settings/)
+- [アカウント設定](/ja/docs/management/account/)
+- [ログインロックについて教えてください。](/ja/docs/faq/what-causes-accounts-to-be-locked/)
+- [パスワードの最大・最小文字数を変更できますか](/ja/docs/faq/can-i-change-the-password-character-limits/)
+- [過去のパスワードを利用できないようにする設定はできますか？](/ja/docs/faq/can-i-disable-password-reuse/)

@@ -75,3 +75,9 @@ Kuroco管理画面のグローバルメニューより[コンテンツ定義]を
 ## 参考
 コンテンツ定義では、アクセス制限やバリデーション等細かい設定が可能となります。  
 詳しくは管理画面マニュアルの[コンテンツ定義編集](/ja/docs/management/content-structure-topics-group/)を参照ください。
+
+## 関連ドキュメント
+- [コンテンツ定義](/ja/docs/management/content-structure-topics-group/)
+- [コンテンツ](/ja/docs/management/content-structure-topics/)
+- [エンドポイントの設定方法](/ja/docs/tutorials/configure-endpoint/)
+- [コンテンツ定義で利用できる項目設定一覧](/ja/docs/reference/list-of-extra-column-available-on-content/)

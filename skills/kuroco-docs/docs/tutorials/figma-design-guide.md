@@ -242,3 +242,7 @@ Figma ファイルは以下のページ構成で整理してください。
 ---
 
 以上
+
+## 関連ドキュメント
+- [Kurocoを利用したプロジェクトの進行イメージ](/ja/docs/tutorials/starting-a-project-on-kuroco/)
+- [KurocoFrontについて](/ja/docs/about/kurocofront/)

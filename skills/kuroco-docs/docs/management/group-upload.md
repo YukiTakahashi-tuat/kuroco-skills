@@ -30,3 +30,9 @@ weight: 15
 ### ファイル設定 (メンバー)の挙動
 - 追加：グループIDとメンバーIDを指定して、削除フラグに0を入れると、グループに所属するメンバーの追加になります。
 - 削除：グループIDとメンバーIDを指定して、削除フラグに1を入れると、グループに所属するメンバーの削除になります。
+
+## 関連ドキュメント
+- [グループ](/ja/docs/management/group/)
+- [グループダウンロード](/ja/docs/management/group-download/)
+- [メンバーアップロード](/ja/docs/management/member-upload/)
+- [社内ネットワークからアクセスした場合のみスーパーユーザーとなるグループを作成する](/ja/docs/tutorials/how-to-make-new-group/)

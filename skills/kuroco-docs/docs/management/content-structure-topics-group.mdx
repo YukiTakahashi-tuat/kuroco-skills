@@ -67,16 +67,20 @@ weight: 100
 編集をしたいコンテンツ定義の[タイトル]をクリックします。  
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/c48cd7e48025055dcf9748696054c0fa.png)
 
-### 項目説明
+### 項目説明(基本)
 #### 全般
 ##### 全般
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/1259f26e09b44ed570b9222f2a21721b.png)
+
+<a><img src="https://t.gyazo.com/teams/diverta/b5f9dfed47f55f70563e361d2352c7b0.png" style={{ width: 600, maxHeight: 'none' }} /></a>
+<a><img src="https://t.gyazo.com/teams/diverta/db22604368acb559585c43cd1d6a37fe.png" style={{ width: 600, maxHeight: 'none' }} /></a>
 
 |項目   |説明  |
 | :--- | :--- |
 |ID|コンテンツ定義のグループIDを表示します。<br/>IDは自動で採番されます。|
-|名前|コンテンツ定義のグループ名を入力します。|
-|説明|コンテンツ定義の説明を入力します。|
+|コンテンツ定義名|コンテンツ定義のグループ名を入力します。|
+|API説明（OpenAPI / MCP連携用）|コンテンツ定義の説明を入力します。このコンテンツ定義のAPIスキーマ説明文として、OpenAPI仕様および admin_api / MCPツールに公開されます。|
+|データ種別|データの取り込み元を選択します。選択した種別に対応する拡張機能タブがサイドメニューに表示され、その取り込みが有効になります。<br/>選択肢は以下のとおりです。<ul><li>**コンテンツ**: 取り込み元を使用しません（デフォルト）。</li><li>**メール**: メールの受信に必要な項目（差出人、宛先、本文、添付ファイルなど）が自動で追加されます。</li><li>**クローリング**: Webページ用の項目（URL、説明、画像、last-modifiedなど）と関連する初期設定が保存時に自動で適用されます。</li><li>**Slack**: Slackの受信webhookイベントと送信APIメッセージが1メッセージ1レコードで保存されます。</li><li>**LINE**: LINE Messaging APIから受信したWebhookイベントが1メッセージ1レコードで保存されます。</li><li>**Microsoft Teams**: Microsoft Teams Bot Frameworkから受信したmessage activityが1メッセージ1レコードで保存されます。</li></ul>|
+|コンテンツ公開を前提にしない|有効にすると、コンテンツ編集画面の「公開／非公開」ラベルが「利用する／利用しない」に切り替わります。<br/>社内向けデータベースやナレッジ管理など、Kurocoを公開サイトのCMSとしてではなく認証必須の業務アプリの基盤として利用するユースケースに適しています。<br/>※ この設定を有効にする場合、閲覧制限（secure_level）の設定が必須になります。|
 
 ##### 公開設定
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/cf343ca7f3a326c38c0b876ca7f166ba.png)
@@ -129,7 +133,7 @@ weight: 100
 |CSS|コンテンツ編集画面のCSSを設定することができます。<br/>※Smartyが有効になっているので、`{ }`を使用する場合は、`{literal}` `{/literal}`で囲むように記述します。|
 |JavaScript|コンテンツ編集画面のJSを設定することができます。|
 {/*
-|AI Post-Processing<VersionLabel version="BETA" />|コンテンツの追加・更新時にAIによる後処理（翻訳などの任意の処理）を自動で実行するかどうかを設定します。<br/>*この機能を利用するには、定数 `USE_AI_POSTPROCESS` を `1` に設定する必要があります。詳しくは[Kurocoで利用可能な定数一覧](/ja/docs/reference/constant-variables/)を参照してください。*|
+|AI Post-Processing|コンテンツの追加・更新時にAIによる後処理（翻訳などの任意の処理）を自動で実行するかどうかを設定します。<br/>*この機能を利用するには、定数 `USE_AI_POSTPROCESS` を `1` に設定する必要があります。詳しくは[Kurocoで利用可能な定数一覧](/ja/docs/reference/constant-variables/)を参照してください。*|
 */}
 
 #### 権限設定
@@ -167,6 +171,9 @@ weight: 100
 |キーワードテンプレート(AI/Vector)|OpenAIに参照させたいデータを空白区切りで登録します。Smartyを使って必要なコンテンツの内容を出力してください。改行は自動で空白に置換されます。|
 |キーワードテンプレート(AI/Vector)向けのAI辞書|設定すると、キーワードテンプレートに対してAI辞書を適用します。|
 
+### 項目説明(拡張機能)
+コンテンツ定義編集画面の左サイドメニューに「拡張機能」として表示される追加機能の設定項目です。各項目の詳細は [コンテンツ定義の拡張機能](/ja/docs/management/content-structure-extensions/) を参照してください。
+
 ### 各ボタン/更新コメント
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/523118bc8f202bcc33d30a1538b1d599.png)
 
@@ -203,6 +210,7 @@ weight: 100
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/9fe953e6f32f18b74f2df9a4c65dc590.gif)
 
 ## 関連ドキュメント
+- [コンテンツ定義の拡張機能](/ja/docs/management/content-structure-extensions/)
 - [コンテンツ定義を作成する](/ja/docs/tutorials/adding-a-topics/)
 - [WYSIWYGエディターのプレースホルダー機能を実装する](/ja/docs/tutorials/how-to-use-ckeditor-placeholder-feature/)
 - [カテゴリ拡張設定を利用する](/ja/docs/tutorials/using-category-ext-configuration/)

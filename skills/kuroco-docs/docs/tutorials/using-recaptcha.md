@@ -228,3 +228,9 @@ reCAPTCHAの詳しい設定方法は下記Googleのドキュメントをご参�
 :::caution
 トークンの正当性確認は非ログインユーザーの場合のみ動作します。ログインユーザーの場合は検証処理をスキップします。
 :::
+
+## 関連ドキュメント
+- [フォーム画面を構築する](/ja/docs/tutorials/setting-up-inquiry-forms/)
+- [reCAPTCHA](/ja/docs/management/recaptcha/)
+- [reCAPTCHAを利用したパスワードリマインダーを作成する](/ja/docs/tutorials/using-recaptcha-for-password-reminders/)
+- [問い合わせフォームに大量のスパムメールが届きます。対策はありませんか？](/ja/docs/faq/how-do-i-reduce-spam-inquiries/)

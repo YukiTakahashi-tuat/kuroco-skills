@@ -134,3 +134,9 @@ weight: 75
 | 文字コード | CSVファイルの文字コードを設定します。 |
 | キャンセル | ダウンロードをキャンセルします。 |
 | ダウンロードする | ダウンロードします。 |
+
+## 関連ドキュメント
+- [カスタム処理](/ja/docs/management/function/)
+- [ログ管理](/ja/docs/management/log-management/)
+- [Smartyプラグイン](/ja/docs/reference/smarty-plugin/)
+- [カスタム処理でデバッグを目的としたログを出力できますか？](/ja/docs/faq/can-the-original-process-output-logs-for-debugging-purposes/)

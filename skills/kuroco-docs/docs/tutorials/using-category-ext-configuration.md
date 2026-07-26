@@ -67,3 +67,9 @@ category: コンテンツ管理
 表示名は変更されますが、エンドポイントからのレスポンスは`ext_col_01`～`ext_col_05`で変わりません。  
 
 エンドポイントからのレスポンスを確認する方法は [Swagger UIを利用して、コンテンツのデータ構造を確認する](/ja/docs/tutorials/using-swagger-to-check-the-structure-of-data/) を参照ください。  
+
+## 関連ドキュメント
+- [コンテンツ定義](/ja/docs/management/content-structure-topics-group/)
+- [コンテンツカテゴリ](/ja/docs/management/content-structure-topics-category/)
+- [Swagger UIを利用して、コンテンツのデータ構造を確認する](/ja/docs/tutorials/using-swagger-to-check-the-structure-of-data/)
+- [APIのレスポンスをコンテンツカテゴリで絞り込みたい](/ja/docs/faq/filtering-api-responses-by-content-category/)

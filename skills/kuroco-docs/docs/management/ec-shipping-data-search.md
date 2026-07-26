@@ -63,3 +63,10 @@ ECメインメニューから[売上/配送管理]をクリックします。
 |売上のみ|クリックするとチェックを入れた注文に対して、売上処理をします。|
 |発送のみ|クリックするとチェックを入れた注文に対して、発送処理をします。|
 |更新する|クリックすると発送予定日の情報を更新します。|
+
+## 関連ドキュメント
+- [注文一覧](/ja/docs/management/ec-order-list/)
+- [注文情報編集](/ja/docs/management/ec-order-edit/)
+- [商品設定](/ja/docs/management/ec-product-edit/)
+- [ECメインメニュー](/ja/docs/management/ec/)
+- [管理画面よりECの設定を行う](/ja/docs/tutorials/ec-management/)

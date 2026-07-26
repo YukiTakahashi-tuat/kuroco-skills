@@ -31,3 +31,10 @@ ECメインメニューから[EC]をクリックし、表示されたプルダ�
 
 ## 一括処理
 公開情報横のチェックボックスにチェックを入れて、[公開にする][非公開にする][削除する]のいずれかをクリックすると、選択した商品に対して一括で処理を行います。
+
+## 関連ドキュメント
+- [商品設定](/ja/docs/management/ec-product-edit/)
+- [商品規格SKU編集](/ja/docs/management/ec-combination-edit/)
+- [SKU設定](/ja/docs/management/ec-sku-setting/)
+- [SKU設定一覧](/ja/docs/management/ec-product-group-list/)
+- [管理画面よりECの設定を行う](/ja/docs/tutorials/ec-management/)

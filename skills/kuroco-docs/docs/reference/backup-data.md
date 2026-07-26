@@ -74,3 +74,9 @@ KurocoFilesには、ファイルマネージャー内のファイルが含まれ
 設定の際の[環境設定] -> [管理画面]については下記フィールドのみバックアップされます。
 - ログイン画面の文言
 - オートログイン有効期間
+
+## 関連ドキュメント
+- [バックアップ](/ja/docs/management/backup/)
+- [同期項目一覧](/ja/docs/reference/sync-site-data/)
+- [本番環境のデータを検証環境に同期するボタンを設置する](/ja/docs/tutorials/place-a-button-to-synchronize-production-data-with-the-validation-environment/)
+- [災害対策（DR）](/ja/docs/about/disaster-recovery/)

@@ -221,3 +221,11 @@ ec_payment_id: 決済する支払い方法のID
 先ほどSwagger UIを利用して購入した注文は[注文一覧](/ja/docs/management/ec-order-list/)から確認できます。
 ![Image (fetched from Gyazo)](https://t.gyazo.com/teams/diverta/fba6f8eeba5c77c0d11f855365ef2ce6.png?witdh=600)
 以上でECサイト構築の際、必要になるAPIの設定とSwagger UIを使った注文手順の確認方法の説明を終了します。
+
+## 関連ドキュメント
+- [管理画面よりECの設定を行う](/ja/docs/tutorials/ec-management/)
+- [ECサイト構築に必要なAPIの設定を行う](/ja/docs/tutorials/ec-api/)
+- [ECサイトを作成する フロントエンドを作成する](/ja/docs/tutorials/ec-front-end/)
+- [Swagger UIを利用して、APIのセキュリティを確認する](/ja/docs/tutorials/how-to-use-swagger-ui/)
+- [API セキュリティ](/ja/docs/management/api-security/)
+- [ECのAPIでカード決済を行うには？](/ja/docs/faq/how-can-i-get-card-token/)

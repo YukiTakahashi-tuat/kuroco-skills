@@ -62,3 +62,9 @@ CLSのスコア改善については、以下のドキュメントを参照く�
 ### リクエスト数を減らす
 リクエスト数を減らすことで、サーバーへの負荷を減らし、ページのロード時間を短縮します。
 CSSやJavaScriptファイルの結合、スプライト画像の使用などにより実現可能です。
+
+## 関連ドキュメント
+- [KurocoでできるCore Web Vitalsへの対応の進め方](/ja/docs/tutorials/core-web-vitals-with-kuroco/)
+- [画像の動的変換について](/ja/docs/reference/api-convert-image/)
+- [APIのキャッシュについて](/ja/docs/reference/api-cache/)
+- [Nuxt.jsのSSGを使用してAPIコール回数を削減できますか？](/ja/docs/faq/can-i-use-nuxt-js-ssg-to-reduce-api-calls/)

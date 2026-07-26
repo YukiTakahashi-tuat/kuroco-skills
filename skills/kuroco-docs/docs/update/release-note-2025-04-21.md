@@ -93,3 +93,11 @@ description: 2025年4月21日のアップデートで、Kuroco正式版に反映
 - コンテンツのCSVアップロードで関連情報選択項目の繰り返しの一部が空文字の場合にエラーが発生する不具合を修正しました。
 - 複数の繰り返し画像を含むコンテンツに対してAPIで画像の並び替えを行った場合、最後の画像しか並び替えできない不具合を修正しました。
 - Topics::previewのエンドポイントで設定したget_favorite_cnt true, add_my_favorite_flg true のパラメータが効かない不具合を修正しました。
+
+## 関連ドキュメント
+- [WEBクローラー](/ja/docs/management/spider-list/)
+- [SAML SP](/ja/docs/management/sso-saml-sp/)
+- [API セキュリティ](/ja/docs/management/api-security/)
+- [カスタム処理に利用できるトリガと変数の一覧](/ja/docs/reference/trigger-variables/)
+- [2025.01.15 リリースノート](/ja/docs/update/release-note-2025-01-15/)
+- [Kuroco リリースロードマップ](/ja/docs/update/kuroco-roadmap/)

@@ -25,3 +25,8 @@ weight: 48
 - 新規追加：タグIDが空の場合は、新規追加になります。
 - 更新：タグIDが存在している場合は、更新になります。
 - 削除：タグIDを指定して、削除フラグに1を入れると、削除になります。
+
+## 関連ドキュメント
+- [タグ](/ja/docs/management/tag/)
+- [タグカテゴリ](/ja/docs/management/tag-category/)
+- [タグ一覧](/ja/docs/management/tag-list/)

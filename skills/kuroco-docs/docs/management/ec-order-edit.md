@@ -99,3 +99,9 @@ ECメインメニューから[注文一覧]をクリックします。
 |更新する|クリックすると注文情報の編集内容を反映します。|
 |前回の更新コメント|前回の注文情報更新時のコメントを表示します。|
 |更新コメント|注文情報を更新する際にコメントを残すことができます。|
+
+## 関連ドキュメント
+- [注文一覧](/ja/docs/management/ec-order-list/)
+- [売上/配送管理](/ja/docs/management/ec-shipping-data-search/)
+- [クーポンコード履歴](/ja/docs/management/ec-serial-code-history/)
+- [管理画面よりECの設定を行う](/ja/docs/tutorials/ec-management/)

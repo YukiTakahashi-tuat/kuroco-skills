@@ -41,8 +41,8 @@ GMOトラスト・ログインのドキュメントも参考にしてくださ�
 
 ## Kurocoの設定
 ### 外部システム連携の設定
-Kuroco管理画面の左メニューから[外部システム連携] -> [SAML SP]をクリックします。  
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/b7fa87cc1c53847202ca468d27a08bfa.png)
+Kuroco管理画面の左メニューから[外部システム連携] -> [ID連携] -> [SAML SP]をクリックします。  
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/176a78956266a9e56c2b0304d681af33.png)
 
 [追加]ボタンをクリックします。  
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/2447f5b4ad701d6a91126ab47d5c0675.png)
@@ -106,3 +106,9 @@ SAML JIT(Kurocoにユーザー登録がされていない場合に自動でユ�
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/fb362e473797e82fe8cfa5bcc3aad961.png)
 
 こちらでSAMLログインができるようになります。
+
+## 関連ドキュメント
+- [SAML SP](/ja/docs/management/sso-saml-sp/)
+- [Auth0を利用してSAML認証によるSSOを実装する](/ja/docs/tutorials/using-auth0-to-implement-saml-based-sso/)
+- [Google Workspaceを利用してSAML認証によるSSOを実装する](/ja/docs/tutorials/using-gsuite-to-implement-saml-based-sso/)
+- [SAML認証を使用したシングルサインオンを利用できますか](/ja/docs/faq/can-I-use-single-sign-on-using-saml/)

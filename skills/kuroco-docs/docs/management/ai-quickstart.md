@@ -4,10 +4,10 @@ category: 外部システム連携
 weight: 1
 ---
 
-クイックスタートではKuroco RAGを利用する際の流れが確認できます。
+クイックスタートではKuroco AI APIのレスポンスが確認できます。
  
 ## クイックスタートの確認方法
-[AI/RAG] -> [クイックスタート]をクリックします。
+[AI] -> [クイックスタート]をクリックします。
 
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/4f04f9ce357ad7785693f02653dc9987.png)
 
@@ -35,5 +35,5 @@ weight: 1
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/d83c585b23752e1f90f2cdf9e3809e21.png)
 
 ## 関連ドキュメント
-- [OpenAIと連携してKurocoのAPIを通してAIによる回答を生成する](/ja/docs/tutorials/obtaining-chatgpt-responses-through-kuroco-openai-endpoint)
+- [AIによる回答を生成する](/ja/docs/tutorials/generating-ai-responses)
 - [Kuroco RAGの設定方法](/ja/docs/tutorials/setting-up-kurocorag/)

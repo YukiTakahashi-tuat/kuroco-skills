@@ -2,6 +2,7 @@
 title: 効果測定タグ(コンバージョンタグ)は利用できますか？
 description: フォームの[基本設定]で、効果測定タグ(コンバージョンタグ)を設置し、フロントエンドで利用できます。
 category: howto
+subcategory: frontend
 ---
 
 import StructuredDataFaqs from '@site/src/components/StructuredDataFaqs';
@@ -17,7 +18,7 @@ import StructuredDataFaqs from '@site/src/components/StructuredDataFaqs';
 
 キャンペーン管理画面の以下の手順で効果測定タグ(コンバージョンタグ)を設定できます：
 
-1. [キャンペーン] > [フォーム] を開く  
+1. [チャネル] > [WEB] > [フォーム] を開く  
 2. 対象フォームの [基本設定] を選択  
 3. 「フォーム完了タグ」項目に、設置したいタグ（例：トラッキングコードやカスタムHTMLなど）を入力  
 
@@ -28,3 +29,7 @@ import StructuredDataFaqs from '@site/src/components/StructuredDataFaqs';
 設定された「フォーム完了タグ」は、InquiryMessage::send のエンドポイントを利用した場合のレスポンスに含まれるようになります。  
 フロントエンド側でタグを取得・利用してください。
 
+## 関連ドキュメント
+- [フォーム基本設定](/ja/docs/management/inquiry-basic-settings/)
+- [フォーム画面を構築する](/ja/docs/tutorials/setting-up-inquiry-forms/)
+- [Nuxt.jsでGoogleAnalytics4(GA4)をどのように設定すればいいですか？](/ja/docs/faq/how-do-i-set-up-google-analytics-4-in-nuxtjs/)

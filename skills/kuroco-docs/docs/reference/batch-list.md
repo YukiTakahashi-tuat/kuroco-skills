@@ -31,16 +31,16 @@ Kurocoでは以下のバッチ処理がデフォルトで用意されていま�
 | :--- | :--- |:--- |
 |topics_cleanup_update_history|[コンテンツ定義編集](/ja/docs/management/content-structure-topics-group/#項目説明-1)の、更新履歴を残さないチェックボックスが有効して更新された時<br/>![Image from Gyazo](https://t.gyazo.com/teams/diverta/2012588e08dcce0b381a15b294eecb31.jpg)|コンテンツの更新履歴削除を行います。|
 |topics_bulk_postprocess|コンテンツ一括アップロード処理後|コンテンツ一括アップロード処理後に必要な処理を行います。(関連タグ数の再計算など)|
-|sync_counter|1時間毎|GAから取得したアクセス数を各コンテンツに同期する処理を行います。|
+|sync_counter|APIでカウンターをインクリメントした時|カウンター項目の値をコンテンツテーブルに同期する処理を行います。|
 |topics_group_settings_postupdate|コンテンツ定義編集更新後|コンテンツ定義編集更新後に必要な処理を行います。(DBのindex再構築など)|
 |topics_upload|[コンテンツアップロード](/ja/docs/management/content-structure-topics-csv/#項目説明)の [バッチ処理で実行する]押下時<br/>![Image from Gyazo](https://t.gyazo.com/teams/diverta/88854fc7b28c35696f067d2a05fcaf29.jpg)|コンテンツのアップロードを行います。[バッチ処理で実行する]を選択すると動作します。|
 |topics_download|[コンテンツダウンロード](/ja/docs/management/content-structure-topics-csv/#項目説明-1)の[バッチ処理で実行する]押下時及び[バッチ処理でファイルダウンロード実行する]押下時<br/>![Image from Gyazo](https://t.gyazo.com/teams/diverta/23d07398f7ac1f10aba6f7224193bfbf.png)|コンテンツのダウンロードを行います。[バッチ処理で実行]を選択すると動作します。|
-topics_keyword|「キーワード検索にテンプレートを利用する」または「ベクトルデータに変換する」にチェックが入っている場合、1時間毎|キーワードテンプレート / キーワードテンプレート(OpenAI)	の内容を元にキーワード検索用のデータを更新する。<br/>OpenAI用キーワード検索を利用する場合には合わせて`openai_embeddings`バッチも即時実行する。|
+|topics_keyword|「キーワード検索にテンプレートを利用する」または「ベクトルデータに変換する」にチェックが入っている場合、1時間毎|キーワードテンプレート / キーワードテンプレート(OpenAI)の内容を元にキーワード検索用のデータを更新する。<br/>OpenAI用キーワード検索を利用する場合には合わせて`ai_embeddings`バッチも即時実行する。|
 
 ## マイページ
 |タイトル|実行タイミング|実行内容|
 | :--- | :--- |:--- |
-|vaddy|[VAddy](/ja/docs/management/vaddy/)の、[更新する]ボタン押下時<br/>![Image from Gyazo](https://t.gyazo.com/teams/diverta/8afefb172ab3e40a272cb84fc0243c95.jpg)|外部API vaddyを使用して脆弱性診断を行います。<br/>参考：[VAddyと連携してAPIエンドポイントに対する自動診断を設定する。](/ja/docs/tutorials/integrating-with-vaddy/)|
+|vaddy|[VAddy](/ja/docs/management/vaddy/)の設定を[更新する]ボタンで保存後、毎日午前3時<br/>![Image from Gyazo](https://t.gyazo.com/teams/diverta/8afefb172ab3e40a272cb84fc0243c95.jpg)|外部API vaddyを使用して脆弱性診断を行います。<br/>参考：[VAddyと連携してAPIエンドポイントに対する自動診断を設定する。](/ja/docs/tutorials/integrating-with-vaddy/)|
 
 ## メンバー
 |タイトル|実行タイミング|実行内容|
@@ -73,4 +73,12 @@ topics_keyword|「キーワード検索にテンプレートを利用する」�
 ## 外部システム連携
 |タイトル|実行タイミング|実行内容|
 | :--- | :--- |:--- |
-|openai_embeddings|OpenAIの連携設定をした際、1時間毎|各コンテンツのOpenAI向けVectorデータの更新|
+|ai_embeddings|OpenAIの連携設定をした際、1時間毎|各コンテンツのOpenAI向けVectorデータの更新|
+
+## 関連ドキュメント
+- [バッチ処理](/ja/docs/management/batch/)
+- [バッチテンプレート](/ja/docs/management/batch-template/)
+- [バッチログ](/ja/docs/management/batch-log-list/)
+- [Kurocoのバッチ処理を利用する](/ja/docs/tutorials/how-to-use-batch/)
+- [バッチ処理の実行を指定の日時や週次に設定できますか？](/ja/docs/faq/can-i-schedule-batch-processing-at-specific-dates-or-weekly/)
+- [バッチ処理が起動しているか確認することはできますか？](/ja/docs/faq/is-it-possible-to-check-if-a-batch-process-is-running/)

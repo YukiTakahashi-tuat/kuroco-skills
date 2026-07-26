@@ -122,3 +122,11 @@ weight: 60
 |アクション|実行した処理の種類を表示します。<br/>アクションは以下の6種類です。<br/><ul><li>新規追加</li><li>更新</li><li>削除</li><li>申請</li><li>承認</li><li>承認差し戻し</li></ul>|
 |コメント|更新時に残したコメントを表示します。|
 |内容|更新した内容を表示します。|
+
+## 関連ドキュメント
+- [タグカテゴリ](/ja/docs/management/tag-category/)
+- [タグ一覧](/ja/docs/management/tag-list/)
+- [タグアップロード](/ja/docs/management/tag-upload/)
+- [承認ワークフロー](/ja/docs/management/workflow/)
+- [タグ名にスペースを含めたい](/ja/docs/faq/can-i-use-spaces-in-tag-names/)
+- [APIのレスポンスをタグカテゴリで絞り込みたい](/ja/docs/faq/filtering-api-responses-by-tag-category/)

@@ -15,7 +15,7 @@ MCP は AI クライアントをツールサーバーに接続するためのオ
 
 ### 主な特徴
 
-- **HTTP トランスポート**: Kuroco の MCP はストリーミング HTTP トランスポートを使用し、[MCP 仕様](https://modelcontextprotocol.io/specification)に準拠しています。
+- **HTTP トランスポート**: Kuroco の MCP は [MCP 仕様](https://modelcontextprotocol.io/specification)の Streamable HTTP トランスポートに準拠しています（レスポンスはストリーミングではなく、単一の JSON レスポンスとして返されます）。
 - **高度なカスタマイズ性**: Kuroco API とカスタム関数を組み合わせて、多様なユースケースに対応したツールを公開できます。
 - **既存のエンドポイントで動作**: 既存の Kuroco API エンドポイントをそのまま LLM ツールとして公開できます。
 
@@ -179,7 +179,7 @@ Claude Code はリモート HTTP トランスポートとヘッダー認証に�
 次のコマンドで Kuroco MCP サーバーを Claude Code に登録します：
 
 ```bash
-claude mcp add --transport http kuroco https://your-kuroco-domain.com/mcp --header "X-RCMS-API-ACCESS-TOKEN: <your-token>"
+claude mcp add --transport http kuroco https://your-kuroco-domain.com/rcms-api/{api_id}/mcp --header "X-RCMS-API-ACCESS-TOKEN: <your-token>"
 ```
 
 登録後、Claude Code のチャットから Kuroco のコンテンツを取得したり、コンテンツの作成・更新ができます。
@@ -216,3 +216,12 @@ claude mcp remove kuroco
 [MCP クライアント設定リファレンス](/ja/docs/reference/mcp-client-configuration/)
 
 主要なチャット・コーディング系クライアント（Claude、ChatGPT Apps、Copilot、Codex / Cursor / Zed、GitHub Copilot、Jan、カスタム実装）向けの設定手順をまとめています。
+
+Claude.ai のコネクタ機能（OAuth 認証）で接続する場合は、[Claude.ai での MCP コネクタの登録方法](/ja/docs/tutorials/claude-ai-mcp-connector-setup/) を参照してください。
+
+## 関連ドキュメント
+- [MCP クライアント設定リファレンス](/ja/docs/reference/mcp-client-configuration/)
+- [Claude.ai での MCP コネクタの登録方法](/ja/docs/tutorials/claude-ai-mcp-connector-setup/)
+- [API](/ja/docs/management/api-list/)
+- [API セキュリティ](/ja/docs/management/api-security/)
+- [静的アクセストークンによるAPIアクセス制限の方法](/ja/docs/tutorials/restricting-api-access-with-statictoken/)

@@ -66,3 +66,8 @@ weight: 35
 | :--- | :--- |
 |更新する|ワークフロータグの変更を反映します。|
 |削除する|表示しているワークフロータグを削除します。|
+
+## 関連ドキュメント
+- [承認ワークフロー](/ja/docs/management/workflow/)
+- [承認ワークフローを使用する](/ja/docs/tutorials/how-to-use-workflow/)
+- [APIでのコンテンツ更新・追加時にワークフローは利用できますか？](/ja/docs/faq/can-i-add-or-update-workflow-content-via-api/)

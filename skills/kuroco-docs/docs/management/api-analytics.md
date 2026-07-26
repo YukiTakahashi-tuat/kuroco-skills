@@ -126,3 +126,10 @@ API解析ではキーワードやログ日時による絞り込みと、詳細�
 | 文字コード | CSVファイルの文字コードを設定します。 |
 | キャンセル | ダウンロードをキャンセルします。 |
 | ダウンロードする | ダウンロードします。 |
+
+## 関連ドキュメント
+- [APIログ](/ja/docs/management/api-log-list/)
+- [ログ管理](/ja/docs/management/log-management/)
+- [Kuroco利用料の最適化](/ja/docs/tutorials/how-to-optimize-kuroco-usage-costs/)
+- [APIのキャッシュについて](/ja/docs/reference/api-cache/)
+- [CDNにキャッシュされたレスポンスかどうかの確認方法を教えてください](/ja/docs/faq/how-do-i-verify-responses-in-the-cdn-cache/)

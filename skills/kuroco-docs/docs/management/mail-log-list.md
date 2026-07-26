@@ -136,3 +136,10 @@ weight: 72
 | 文字コード | CSVファイルの文字コードを設定します。 |
 | キャンセル | ダウンロードをキャンセルします。 |
 | ダウンロードする | ダウンロードします。 |
+
+## 関連ドキュメント
+- [ログ管理](/ja/docs/management/log-management/)
+- [SendGridログ](/ja/docs/management/sendgrid-log-list/)
+- [SendGrid](/ja/docs/management/sendgrid/)
+- [メールが送信できない場合の確認方法を教えてください。](/ja/docs/faq/how-do-i-fix-email-delivery-failure/)
+- [フォームのお礼メールが届かないときの確認箇所を教えてください](/ja/docs/faq/i-did-not-receive-a-thankyou-email-what-do-i-do/)

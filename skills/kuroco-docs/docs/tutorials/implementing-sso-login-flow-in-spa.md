@@ -137,9 +137,9 @@ SSOの種類によって、ログインURLの確認場所が異なります：
 
 | SSO種別 | 管理画面の場所 | URL表示項目 |
 | :--- | :--- | :--- |
-| OAuth SP | [外部システム連携] → [OAuth SP] → 編集画面 | ログインURL |
-| SAML SP | [外部システム連携] → [SAML SP] → 編集画面 | ログインSAML SP ACS URI |
-| IDaaS SP | [外部システム連携] → [IDaaS SP] → 編集画面 | ログインURL |
+| OAuth SP | [外部システム連携] → [ID連携] → [OAuth SP] → 編集画面 | ログインURL |
+| SAML SP | [外部システム連携] → [ID連携] → [SAML SP] → 編集画面 | ログインSAML SP ACS URI |
+| IDaaS SP | [外部システム連携] → [ID連携] → [IDaaS SP] → 編集画面 | ログインURL |
 
 ```js
 // KurocoのAPIドメイン（独自ドメインを設定している場合はそのドメインを使用）

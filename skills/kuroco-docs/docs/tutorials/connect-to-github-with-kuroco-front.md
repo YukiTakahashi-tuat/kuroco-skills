@@ -17,7 +17,7 @@ GitHubにてKurocoFrontへデプロイしたいリポジトリを準備します
 :::
 
 ### 2. KurocoFrontよりGitHubリポジトリと接続する
-[KurocoFront] -> [GitHub] をクリックし、KurocoFrontを表示します。  
+[外部システム連携] -> [GitHub] をクリックし、KurocoFrontを表示します。  
 KurocoFrontより「GitHubリポジトリと接続する」をクリックします。
 
 ![fetched from Gyazo](https://t.gyazo.com/teams/diverta/875b9ce003a701696e278a4454c49535.jpg)
@@ -193,3 +193,12 @@ KurocoFrontへうまくデプロイできない場合や、エラーが表示さ
 - [KurocoFrontにファイルが反映されないのですが、何をチェックすればよいですか？](/ja/docs/faq/what-should-I-do-if-file-updates-are-not-reflected-in-kurocofront/) を参考に、設定の再確認をお願いします。
 
 また、GitHub Actionsの設定が分からない場合は[サポートのSlack](/ja/docs/about/support/)へご連絡ください。サポートいたします。
+
+## 関連ドキュメント
+- [GitHub](/ja/docs/management/github/)
+- [KurocoFront設定](/ja/docs/management/kuroco-front-settings/)
+- [KurocoFrontで独自ドメインを利用する手順](/ja/docs/tutorials/using-a-custom-domain-name-on-kurocofront/)
+- [KurocoFrontについて](/ja/docs/about/kurocofront/)
+- [kuroco_front.jsonとは何ですか？](/ja/docs/faq/what-is-kuroco_front_json/)
+- [KurocoFrontにファイルが反映されないのですが、何をチェックすればよいですか？](/ja/docs/faq/what-should-I-do-if-file-updates-are-not-reflected-in-kurocofront/)
+- [GitHubを使用せずにKurocoFrontにデプロイできますか？](/ja/docs/faq/can-i-deploy-kurocofront-without-using-github/)

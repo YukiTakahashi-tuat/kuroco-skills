@@ -164,3 +164,9 @@ jobs:
 
 通知が成功するとSlackに以下のように通知されます。
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/d9adc3954dad22ef61b39b7521f7f379.png)
+
+## 関連ドキュメント
+- [GitHubActionsでgenerateに失敗した場合に、ビルドを中止しSlackに結果を通知する方法](/ja/docs/tutorials/handling-a-generate-error-in-github-actions/)
+- [GitHubからKurocoFrontへソースをデプロイする方法](/ja/docs/tutorials/connect-to-github-with-kuroco-front/)
+- [コンテンツの更新時にGitHub Actionsを自動実行する](/ja/docs/tutorials/auto-run-github-with-contents-update/)
+- [GitHub Actionsワークフローのアクションを最新バージョンに保つ方法はありますか？](/ja/docs/faq/how-to-keep-github-actions-up-to-date/)

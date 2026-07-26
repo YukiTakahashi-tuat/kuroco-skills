@@ -7,8 +7,8 @@ weight: 93
 フォーム項目設定ではフォームで入力する項目の設定ができます。
 
 ## フォーム項目設定の確認方法
-[キャンペーン] -> [フォーム]をクリックします。  
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/0ce8a9cf475516e61389f0a13e211ba1.png)
+[チャネル] -> [WEB] -> [フォーム]をクリックします。  
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/75a19c3ed4da661b3cf6cc5d46cee513.png)
 
 編集したいフォームの[タイトル]をクリックします。 
 

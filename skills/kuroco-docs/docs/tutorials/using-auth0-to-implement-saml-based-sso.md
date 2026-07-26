@@ -43,8 +43,8 @@ Auth0に[ログイン](https://auth0.com/api/auth/login?redirectTo=dashboard)し
 
 ## Kurocoの設定
 ### SAML SPを追加する
-Kuroco管理画面の左メニューから[外部システム連携] -> [SAML SP]をクリックします。  
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/b7fa87cc1c53847202ca468d27a08bfa.png)
+Kuroco管理画面の左メニューから[外部システム連携] -> [ID連携] -> [SAML SP]をクリックします。  
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/176a78956266a9e56c2b0304d681af33.png)
 
 [追加]ボタンをクリックします。  
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/2447f5b4ad701d6a91126ab47d5c0675.png)
@@ -119,3 +119,10 @@ Addonの設定が開くので、Application Callback URLにKuroco管理画面で
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/a4e371b0916e53c04fe776c5d4efe6d1.png)
 
 こちらでSAMLログインができるようになります。
+
+## 関連ドキュメント
+- [SAML SP](/ja/docs/management/sso-saml-sp/)
+- [Google Workspaceを利用してSAML認証によるSSOを実装する](/ja/docs/tutorials/using-gsuite-to-implement-saml-based-sso/)
+- [GMOトラスト・ログインを利用してSAML認証によるSSOを実装する](/ja/docs/tutorials/using-gmo-trust-login-to-implement-saml-based-sso/)
+- [SPAでのSSO認証フローを実装する](/ja/docs/tutorials/implementing-sso-login-flow-in-spa/)
+- [SAML認証を使用したシングルサインオンを利用できますか](/ja/docs/faq/can-I-use-single-sign-on-using-saml/)

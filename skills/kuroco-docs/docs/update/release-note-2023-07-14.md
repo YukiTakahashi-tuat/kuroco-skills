@@ -27,7 +27,7 @@ description: 2023年7月14日のアップデートで、Kuroco正式版に反映
 
 ### API
 - 自分が登録しているマガジンを把握するためのAPIが追加されました。
-  - [エンドポイント 設定項目一覧#配信](/ja/docs/reference/endpoint-settings/#配信)
+  - [エンドポイント 設定項目一覧#配信](/ja/docs/reference/endpoint-settings/#一括配信)
 
 - コンテンツのCSVダウンロード・ファイルダウンロードをするAPIが追加されました。
   - [エンドポイント 設定項目一覧#コンテンツ](/ja/docs/reference/endpoint-settings/#コンテンツ)
@@ -86,3 +86,12 @@ description: 2023年7月14日のアップデートで、Kuroco正式版に反映
 
 その他、細かな改修や内部処理の修正などは、掲載しない場合もございますのでご了承ください。  
 また、バグの修正は正式版反映日を待たずに、先行して反映されている場合がございます。
+
+## 関連ドキュメント
+- [タグカテゴリ](/ja/docs/management/tag-category/)
+- [Google Analytics](/ja/docs/management/google-analytics/)
+- [Kuroco管理画面にワンタイムパスワードを利用した2要素認証を設定する](/ja/docs/tutorials/set-up-a-one-time-password-for-logging-into-the-kuroco-admin-panel/)
+- [カスタム処理に利用できるトリガと変数の一覧](/ja/docs/reference/trigger-variables/)
+- [Kuroco管理画面の検索機能について](/ja/docs/reference/search-function-on-kuroco-admin-panel/)
+- [2023.04.17 リリースノート](/ja/docs/update/release-note-2023-04-17/)
+- [Kuroco リリースロードマップ](/ja/docs/update/kuroco-roadmap/)

@@ -379,3 +379,11 @@ payment_list にはカートに入っている商品アイテムで共通に利�
 :::
 
 次に、フロントエンドを設定します。[フロントエンドを作成する](/ja/docs/tutorials/ec-front-end/)をご確認ください。
+
+## 関連ドキュメント
+- [管理画面よりECの設定を行う](/ja/docs/tutorials/ec-management/)
+- [ECサイトを作成する フロントエンドを作成する](/ja/docs/tutorials/ec-front-end/)
+- [ログイン画面を構築する](/ja/docs/tutorials/integrate-login/)
+- [EC機能 API設定とSwagger UIを利用した動作確認の方法](/ja/docs/tutorials/how-to-use-purchase-by-swagger/)
+- [エンドポイント 設定項目一覧](/ja/docs/reference/endpoint-settings/)
+- [ECのAPIでカード決済を行うには？](/ja/docs/faq/how-can-i-get-card-token/)

@@ -15,7 +15,7 @@ description: 2023年10月16日のアップデートで、Kuroco正式版に反�
   - [キーワード検索用文字列を用意する](/ja/docs/tutorials/how-to-implement-cutom-body-search/)
 
 - 一度のリクエストで複数のフォームに回答を追加できるようになりました。
-  - [エンドポイント 設定項目一覧 - bulk_upsert](/ja/docs/reference/endpoint-settings/#フォーム)
+  - [エンドポイント 設定項目一覧 - bulk_upsert](/ja/docs/reference/endpoint-settings/#web)
 
 - 生成したCSVダウンロードリンクを削除できるようになりました。
 
@@ -86,3 +86,12 @@ description: 2023年10月16日のアップデートで、Kuroco正式版に反�
 
 その他、細かな改修や内部処理の修正などは、掲載しない場合もございますのでご了承ください。  
 また、バグの修正は正式版反映日を待たずに、先行して反映されている場合がございます。
+
+## 関連ドキュメント
+- [コンテンツアップロード/ダウンロード](/ja/docs/management/content-structure-topics-csv/)
+- [カスタムメンバーフィルター](/ja/docs/management/custom-member-filter/)
+- [キーワード検索用文字列を用意する](/ja/docs/tutorials/how-to-implement-cutom-body-search/)
+- [コンテンツ定義で利用できる項目設定一覧](/ja/docs/reference/list-of-extra-column-available-on-content/)
+- [位置情報による並び替え](/ja/docs/reference/order-by-location/)
+- [2023.07.14 リリースノート](/ja/docs/update/release-note-2023-07-14/)
+- [Kuroco リリースロードマップ](/ja/docs/update/kuroco-roadmap/)

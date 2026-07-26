@@ -356,3 +356,10 @@ ext_group=trueを設定した`Topoics::update`のエンドポイントを利用�
   ]
 }
 ```
+
+## 関連ドキュメント
+- [コンテンツ定義](/ja/docs/management/content-structure-topics-group/)
+- [コンテンツ定義で利用できる項目設定一覧](/ja/docs/reference/list-of-extra-column-available-on-content/)
+- [APIを使ったファイルのアップロードについて](/ja/docs/reference/uploading-files-using-the-api/)
+- [コンテンツ定義編集で項目設定をグループ化したのですが、APIから返却される json はグループ化されません。どうすればいいですか？](/ja/docs/faq/how-to-group-json-response-for-grouped-content-definition-items/)
+- [コンテンツのbulk_upsert APIで画像・ファイル項目の更新はできますか？](/ja/docs/faq/can-i-update-topics-files-using-bulk_upsert-api/)

@@ -1,5 +1,5 @@
 ---
-title: 2026.04.22リリースノート
+title: 2026.04.22 リリースノート
 description: 2026年4月22日のアップデートで、Kuroco正式版に反映した内容を紹介します。
 ---
 
@@ -7,31 +7,20 @@ description: 2026年4月22日のアップデートで、Kuroco正式版に反映
 
 ## 新機能
 ### AI
-- AIエージェント(β)が利用可能になりました。Kuroco内のデータを利用して様々なタスクを実行させることができます。
-
-- Kuroco Skills for Claude Codeが利用可能になりました。管理画面APIを利用してClaude CodeからKurocoを直接操作できるスキルパッケージで、コンテンツ管理、API設定、バッチ処理、デプロイ自動化などが可能です。
-
-- コンテンツ更新後にAIによる後処理設定が利用可能になりました。コンテンツの作成・更新時に翻訳などの任意の処理をAIに自動実行させられるようになりました。
+- [AIエージェント(β)]が利用可能になりました。Kuroco内のデータを利用して様々なタスクを実行させることができます。
+- [Kuroco Skills for Claude Code](/ja/docs/tutorials/kuroco-skills-overview/)が利用可能になりました。管理画面APIを利用してClaude CodeからKurocoを直接操作できるスキルパッケージで、コンテンツ管理、API設定、バッチ処理、デプロイ自動化などが可能です。
+- [コンテンツ更新後にAIによる後処理設定]が利用可能になりました。コンテンツの作成・更新時に翻訳などの任意の処理をAIに自動実行させられるようになりました。
 
 ### API
-- 管理画面API（admin_api）が利用可能になりました。コンテンツ作成、メンバー管理、API設定など、管理画面の操作をAPI経由で実行できます。
-
-- Email APIが利用可能になりました。APIエンドポイント経由でメール送信が可能です。
-
-- LINE APIが利用可能になりました。APIエンドポイント経由でLINEメッセージの送信が可能です。
-
-- Slack APIが利用可能になりました。APIエンドポイント経由でSlackメッセージの送信が可能です。
-
+- [管理画面API（admin_api）](/ja/docs/reference/kuroco-skills-detail/)が利用可能になりました。コンテンツ作成、メンバー管理、API設定など、管理画面の操作をAPI経由で実行できます。
+- [Email API]が利用可能になりました。APIエンドポイント経由でメール送信が可能です。
+- [LINE API]が利用可能になりました。APIエンドポイント経由でLINEメッセージの送信が可能です。
+- [Slack API]が利用可能になりました。APIエンドポイント経由でSlackメッセージの送信が可能です。
 - Topics::listおよびTopics::detailsのエンドポイントに`langs_open_flg`パラメータが追加されました。有効にすると、各コンテンツに全設定言語の公開状態を示す`langs_open_flg`オブジェクト（例: `{"en":1,"ja":0}`）が含まれるようになり、言語ごとに個別のAPIリクエストを行わずに言語切替の表示が可能になります。
-
 - Topics::waiting_for_approval_details のエンドポイントで、topics_group_idが複数指定できるようになりました。
-
-- Topics::draft_list のエンドポイントで、topics_group_idが複数指定できるようになりました。
-
+- Topics:draft_list のエンドポイントで、topics_group_idが複数指定できるようになりました。
 - Files::temp_upload_url のエンドポイントが追加されました。
-
 - APIのレスポンススキーマが一部整備されました。
-
 - OpenAI::chatのエンドポイントに`schema`パラメータが追加されました。JSON Schemaを指定することで、AIの出力を構造化されたJSON形式で取得できます。
 
 ### 外部連携
@@ -48,15 +37,10 @@ description: 2026年4月22日のアップデートで、Kuroco正式版に反映
 
 ### コンテンツ
 - WYSIWYGの入力制限に「全てのタグを許可する」オプションが追加されました。有効にすると`<script>`タグや`<iframe>`タグを含む全てのタグが利用可能になります。
-
 - HTMLおよびWYSIWYG項目でSVGタグを安全に利用できる定数`USE_SAFE_SVG_TAGS`が追加されました。
-
 - CKEditor 5のツールバーに取り消し線（Strikethrough）ボタンが追加されました。コンテンツ定義の`wysiwyg_options`に`strikethrough::1`を設定すると、ツールバーのunderlineの後にstrikethroughボタンが表示されます。
-
 - 承認ワークフローで却下時の差し戻し先を選択可能になりました。
-
 - 申請者が承認ワークフローを取り下げできるようになりました。
-
 - 承認ワークフローの承認グループにカスタムメンバーフィルターを使用できるようになりました。
 
 ### カスタム処理
@@ -64,16 +48,19 @@ description: 2026年4月22日のアップデートで、Kuroco正式版に反映
 
 ## 仕様変更
 - Member::updateのエンドポイントで`check_current_pwd`のパラメータを有効にした場合、メールアドレスの変更に対しても`current_password`を検証するようになりました。
-
 - Member::updateのエンドポイントで`check_current_pwd`のパラメータを有効にした場合、`current_password`に関するエラーのキーが`login_pwd`になっていたので、`current_password`に修正しました。
-
 - 無料利用ユーザー（決済情報未登録のユーザー）に対して、バッチ処理（1時間あたり約100件）とAPI送信（1時間あたり約1,000件）の制限が適用されるようになりました。
-
+  :::info
+  お知らせ -> [無料利用ユーザーのバッチ処理・API送信に制限をかけます](/ja/docs/information/2026-01-27/)
+  :::
 - 「承認の反映日時」を指定して、バッチによりコンテンツが更新された場合の更新者を、メンバーID=1ではなく承認を実施したメンバーのIDで記録するようにしました。
-
 - Email二要素認証において、バックエンドの問題によりEmail/SMSが送信できなかった場合、デフォルトでログイン失敗となるようになりました。従来の動作（コード要求なしでログインを許可）を維持したい場合は、定数`REJECT_MFA_LOGIN_IF_SEND_FAILED`を`0`に設定してください。
+  :::info
+  お知らせ -> [メールが送信できない場合のEmail二要素認証の動作変更について](/ja/docs/information/2026-02-24/)
+  :::
 
 ## バグ修正
+
 - Topics::list のエンドポイントで後処理を設定している場合、`_output_format=csv`や`_output_format=zip`を指定するとHTTP 500エラーが発生する不具合を修正しました。
 - `{api}` プラグインでJSON形式のbodyを送信するとfatal errorが発生する不具合を修正しました。
 - Topics::list / Topics::details で、`search_keyword`フィルタを`filter_lang=en`と併用した際に500エラーが発生する不具合を修正しました。
@@ -99,3 +86,12 @@ description: 2026年4月22日のアップデートで、Kuroco正式版に反映
 
 その他、細かな改修や内部処理の修正などは、掲載しない場合もございますのでご了承ください。
 また、バグの修正は正式版反映日を待たずに、先行して反映されている場合がございます。
+
+## 関連ドキュメント
+- [コンテンツ定義の拡張機能](/ja/docs/management/content-structure-extensions/)
+- [承認ワークフロー](/ja/docs/management/workflow/)
+- [Kuroco Skills for Claude Code の使い方](/ja/docs/tutorials/kuroco-skills-overview/)
+- [コンテンツ更新時にAIで自動翻訳する](/ja/docs/tutorials/ai-post-processing-translation/)
+- [Kuroco Skills リファレンス](/ja/docs/reference/kuroco-skills-detail/)
+- [2026.01.15リリースノート](/ja/docs/update/release-note-2026-01-15/)
+- [Kuroco リリースロードマップ](/ja/docs/update/kuroco-roadmap/)

@@ -354,3 +354,10 @@ CORS_ALLOW_ORIGINSにフロントエンド共有で選択したフロントエ�
 :::tip
 サブサイトのKuroco利用料金はメインサイトにまとめて請求されます。  
 :::
+
+## 関連ドキュメント
+- [サイト一覧](/ja/docs/management/site-list/)
+- [コンテンツ一覧/詳細ページを作成する](/ja/docs/tutorials/integrate-kuroco-with-nuxt/)
+- [ログイン画面を構築する](/ja/docs/tutorials/integrate-login/)
+- [Kurocoに登録したコンテンツを複数のサイトから利用できますか](/ja/docs/faq/can-the-content-registered-in-kuroco-be-used-from-multiple-sites/)
+- [スーパーユーザーはサブサイトにもログインできますか？](/ja/docs/faq/can-superuser-also-log-in-to-sub-sites/)

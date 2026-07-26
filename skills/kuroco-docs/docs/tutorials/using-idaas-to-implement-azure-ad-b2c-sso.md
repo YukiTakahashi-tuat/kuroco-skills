@@ -227,3 +227,10 @@ URLをクリックすると、Microsoft Entra External IDログインページ�
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/b33e99da2ea192fdad0744eada5ba5a3.png)
 
 ここでMicrosoft Entra IDユーザーのEメールとパスワードを入力し、Kuroco SPにログインできます。
+
+## 関連ドキュメント
+- [IDaaS SP](/ja/docs/management/sso-idaas-sp/)
+- [Microsoftを利用してOAuth認証によるSSOを実装する](/ja/docs/tutorials/implement-login-with-microsoft/)
+- [Microsoft Entra IDを使用してSCIMプロビジョニングを実装する](/ja/docs/tutorials/implementing-scim-provisioning-with-microsoft-entra-id/)
+- [SPAでのSSO認証フローを実装する](/ja/docs/tutorials/implementing-sso-login-flow-in-spa/)
+- [OAuthを使用したシングルサインオンはできますか](/ja/docs/faq/can-I-use-single-sign-on-using-oauth/)

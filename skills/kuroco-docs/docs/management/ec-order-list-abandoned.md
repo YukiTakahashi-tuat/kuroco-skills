@@ -25,3 +25,8 @@ ECメインメニューから[かご落ちリスト]をクリックします。
 
 ## 一括処理
 一覧の左端のチェックボックスにチェックを入れて、[削除する]をクリックすると、選択したかご落ちに対して一括で処理を行います。
+
+## 関連ドキュメント
+- [注文一覧](/ja/docs/management/ec-order-list/)
+- [ECメインメニュー](/ja/docs/management/ec/)
+- [管理画面よりECの設定を行う](/ja/docs/tutorials/ec-management/)

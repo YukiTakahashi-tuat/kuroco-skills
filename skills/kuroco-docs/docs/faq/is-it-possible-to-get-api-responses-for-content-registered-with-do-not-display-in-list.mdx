@@ -2,6 +2,7 @@
 title: 「一覧に表示する > 載せない」で登録したコンテンツをAPIのレスポンスに含めることはできますか？
 description: 可能です。一覧に載せないデータも取得するためのパラメータ(get_unlisted_data)がございますので、有効にしてレスポンスを確認してください。
 category: howto
+subcategory: api
 ---
 
 import StructuredDataFaqs from '@site/src/components/StructuredDataFaqs';
@@ -34,3 +35,9 @@ APIのエンドポイント一覧で、Topics::list のエンドポイントの[
 「一覧に表示する > 載せない」で登録したコンテンツもレスポンスされていることが分かります。  
 「載せない」に設定したコンテンツは`topics_flg`が0になります。  
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/3a905365e068b67e36e469f80309b81f.png)
+
+## 関連ドキュメント
+- [コンテンツ](/ja/docs/management/content-structure-topics/)
+- [エンドポイントの設定方法](/ja/docs/tutorials/configure-endpoint/)
+- [エンドポイント 基本設定/詳細設定一覧](/ja/docs/reference/endpoint-parameters/)
+- [Swagger UIを利用して、コンテンツのデータ構造を確認する](/ja/docs/tutorials/using-swagger-to-check-the-structure-of-data/)

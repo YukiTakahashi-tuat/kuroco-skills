@@ -148,3 +148,9 @@ weight: 73
 | 文字コード | CSVファイルの文字コードを設定します。 |
 | キャンセル | ダウンロードをキャンセルします。 |
 | ダウンロードする | ダウンロードします。 |
+
+## 関連ドキュメント
+- [ログ管理](/ja/docs/management/log-management/)
+- [アプリケーションログ](/ja/docs/management/application-log-list/)
+- [ログインログ](/ja/docs/management/login-log-list/)
+- [管理画面の操作ログは確認できますか？](/ja/docs/faq/can-i-access-the-operational-logs-of-the-admin-panel/)

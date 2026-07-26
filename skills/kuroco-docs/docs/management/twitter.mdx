@@ -1,0 +1,42 @@
+---
+title: X
+description: X（旧Twitter）連携機能のための設定をします。
+---
+
+X（旧Twitter）連携機能のための設定をします。
+
+## Xの確認方法
+[チャネル] -> [WEB] -> [X]をクリックします。  
+
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/761838d2c516f70e41f4916e0d497798.png)
+
+## Xの項目説明
+
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/11c443849cd2b9b25d133ff34515c004.png)
+
+| Kuroco管理画面の項目 | X Developer Consoleの表記 | 説明 |
+| --- | --- | --- |
+| 有効にする | — | チェックを入れます。 |
+| API Key | コンシューマーキー | X Developer Consoleの「Consumer Key」を記入します。 |
+| API Key Secret | コンシューマーキーシークレット | X Developer Consoleの「Consumer Secret」を記入します。 |
+| Access Token | アクセストークン | X Developer Consoleの「Access Token」を記入します。 |
+| Access Token Secret | アクセストークンシークレット | X Developer Consoleの「Access Token Secret」を記入します。 |
+
+## テスト投稿
+
+X連携が有効で、かつAPI Keyが設定されている場合、テスト投稿フォームが表示されます。
+
+:::caution
+テスト送信すると、設定済みアカウントに実際にツイートが公開投稿されます。
+:::
+
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/20181a6d28cd6560f4038e737f59d113.png)
+
+| 項目 | 説明 |
+| :--- | :--- |
+| あて先 | 設定済みのアクセストークンに紐づくXアカウントが自動的に表示されます。投稿先はアクセストークンに紐づくアカウントで固定されます。 |
+| メッセージ | 投稿するテキストを入力します。 |
+| テストする | [テストする]をクリックすると、入力したメッセージをXに投稿します。投稿に成功すると「送信しました」と表示されます。 |
+
+## 関連ドキュメント
+- [X（旧Twitter）と連携し、コンテンツ投稿時にXへ自動投稿する](/ja/docs/tutorials/setting-up-twitter-integration/)

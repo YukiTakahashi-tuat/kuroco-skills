@@ -8,8 +8,8 @@ weight: 75
 
 ## フォームテンプレート一覧
 ### 確認方法
-[キャンペーン] -> [フォーム]をクリックします。  
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/0ce8a9cf475516e61389f0a13e211ba1.png)
+[チャネル] -> [WEB] -> [フォーム]をクリックします。  
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/75a19c3ed4da661b3cf6cc5d46cee513.png)
 
 フォーム一覧ページから[フォーム]をクリックし、表示されたプルダウンから[テンプレート設定]をクリックします。
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/6f98bf8a59bac8a6a5294d90c7b4df59.png)
@@ -34,8 +34,8 @@ weight: 75
 
 ## フォームテンプレートの編集
 ### 編集方法
-[キャンペーン] -> [フォーム]をクリックします。  
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/0ce8a9cf475516e61389f0a13e211ba1.png)
+[チャネル] -> [WEB] -> [フォーム]をクリックします。  
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/75a19c3ed4da661b3cf6cc5d46cee513.png)
 
 フォーム一覧ページから[フォーム]をクリックし、表示されたプルダウンから[テンプレート設定]をクリックします。
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/6f98bf8a59bac8a6a5294d90c7b4df59.png)
@@ -59,3 +59,8 @@ weight: 75
 |更新する|テンプレートの変更内容を反映します。|
 |削除する|表示しているテンプレートを削除します。|
 
+## 関連ドキュメント
+- [回答](/ja/docs/management/inquiry-answer/)
+- [メール送信](/ja/docs/management/inquiry-send-mail/)
+- [フォーム一覧](/ja/docs/management/inquiry-forms/)
+- [メッセージひな形](/ja/docs/management/email-template/)

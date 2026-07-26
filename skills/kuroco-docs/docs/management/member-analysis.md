@@ -38,3 +38,9 @@ weight: 1
 |選択肢|拡張項目設定で設定した選択肢と、選択肢を未選択の場合にカウントされる「上記以外」が表示されます。|
 |人数|選択肢を選んだメンバー数が表示されます。|
 |パーセンテージ|選択肢を選んだメンバーの割合が表示されます。<br/>小数点以下は切り捨てられます。|
+
+## 関連ドキュメント
+- [メンバー](/ja/docs/management/member/)
+- [拡張項目設定](/ja/docs/management/extra-information/)
+- [メンバーダウンロード](/ja/docs/management/member-download/)
+- [メンバー詳細設定で利用できる拡張項目一覧](/ja/docs/reference/list-of-extra-column-available-on-member-field-settings/)

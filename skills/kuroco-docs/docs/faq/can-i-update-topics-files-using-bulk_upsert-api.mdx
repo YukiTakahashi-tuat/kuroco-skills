@@ -2,6 +2,7 @@
 title: コンテンツのbulk_upsert APIで画像・ファイル項目の更新はできますか？
 description: コンテンツのbulk_upsert APIで画像・ファイル項目の更新は可能です。
 category: howto
+subcategory: api
 ---
 
 import StructuredDataFaqs from '@site/src/components/StructuredDataFaqs';
@@ -13,9 +14,11 @@ import StructuredDataFaqs from '@site/src/components/StructuredDataFaqs';
 コンテンツのbulk_upsert APIで画像・ファイル項目の更新は可能です。
 
 :::caution
-以下の項目のみ更新できます。GCS・S3・Vimeo項目の更新には対応していません。
+zipファイルを利用する方法では、以下の項目のみ更新できます。Vimeo項目の更新には対応していません。
 - 画像（KurocoFilesにアップロード）
 - ファイル（KurocoFilesにアップロード）
+
+GCS・S3項目を更新する場合は、[クラウドソースフォルダを利用する方法](#クラウドソースフォルダを利用したs3gcsファイルの更新)をご参照ください。
 :::
 
 ## zipファイルの用意
@@ -120,6 +123,49 @@ bulk_upsert APIでファイル項目を更新するには、zip形式のファ�
 :::info
 参考: [Smartyプラグイン](/ja/docs/reference/smarty-plugin/)  
 参考: [カスタム処理からKurocoのAPIを呼び出せますか？](/ja/docs/faq/how-to-request-kuroco-api-from-smarty-function/)  
+:::
+
+## クラウドソースフォルダを利用したS3/GCSファイルの更新
+
+クラウドストレージが有効な環境では、`cloud_source_dir`パラメータを利用して、クラウドストレージ上のファイルを直接参照してS3/GCS項目を更新できます。
+
+zipファイルのアップロードは不要で、クラウドストレージ上の指定フォルダからファイルがコピーされます。
+
+### 事前準備
+更新対象のファイルをクラウドストレージの任意のフォルダに配置します。パスはファイルマネージャのプライベートディレクトリ配下を指定します。
+
+例えば、`cloud_source_dir`に`upload/assets`を指定した場合、以下のパスが参照されます:
+- S3の場合: `files/a/private/upload/assets/`
+- GCSの場合: `files/g/private/upload/assets/`
+
+### リクエスト例
+
+```js
+{
+    "cloud_source_dir": "upload/assets",
+    "list": [
+        {
+            "topics_id": 1,
+            // ...
+            "s3_file_field": { "file_nm": "Document.pdf" } // cloud_source_dir内のファイル名
+        },
+        {
+            "topics_id": 2,
+            // ...
+            "s3_file_field": { "file_nm": "Image.png" }
+        }
+    ]
+}
+```
+
+:::caution
+- `s3_file_field`の部分はご自身のS3/GCS拡張項目のID(ext_X)かslugに変更してください。
+- `cloud_source_dir`で指定したフォルダ内に該当ファイルが存在する必要があります。
+- クラウドストレージが有効なサイトでのみ利用可能です。
+:::
+
+:::tip
+`cloud_source_dir`は、zipファイルによる画像・ファイル項目の更新と組み合わせて利用することもできます。その場合、S3/GCS項目は`cloud_source_dir`から、画像・ファイル項目は`assets_file`のzipからそれぞれ参照されます。
 :::
 
 ## 関連ドキュメント

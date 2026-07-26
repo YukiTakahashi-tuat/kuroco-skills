@@ -180,7 +180,7 @@ JavaScriptコンソールに以下のコードを入力して実行(エンター
 
 ## Kurocoの管理画面からLINEとの連携をする
 
-次にKuroco管理画面へ移動し、[外部システム連携] -> [LINE]に遷移します。
+次にKuroco管理画面へ移動し、[チャネル] -> [メッセージング] -> [LINE]に遷移します。
 
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/cdafbf54c83d9b00c93fdb3051059d4e.png)
 
@@ -304,3 +304,9 @@ Kuroco管理画面のメンバー一覧画面にメンバーが追加されて�
 **送信結果**
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/9ecbea49d63df38adc9e6b1e3b7f3c33.png)
 
+## 関連ドキュメント
+- [LINE](/ja/docs/management/line/)
+- [カスタム処理](/ja/docs/management/function/)
+- [LINEアカウントを使用してユーザー登録を行うと同時に公式アカウントの友達登録を行う](/ja/docs/tutorials/implementing-oauth-sp-for-line/)
+- [エンドポイントの設定方法](/ja/docs/tutorials/configure-endpoint/)
+- [カスタム処理に利用できるトリガと変数の一覧](/ja/docs/reference/trigger-variables/)

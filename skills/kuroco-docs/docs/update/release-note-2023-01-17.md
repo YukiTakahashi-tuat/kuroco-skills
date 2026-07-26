@@ -66,3 +66,11 @@ description: 2023年1月17日のアップデートで、Kuroco正式版に反映
 - コンテンツの編集画面から日本語でタグの追加ができないバグを修正しました。
 - カスタムメンバーフィルターを一覧ページから削除するとシステムエラーになるバグを修正しました。
 - 「エクセル向けCSVダウンロード」のチェックを外した状態で削除フラグが文字列で保存されている場合にCSVアップロードができないバグを修正しました。
+
+## 関連ドキュメント
+- [コンテンツ定義](/ja/docs/management/content-structure-topics-group/)
+- [ファイルマネージャー](/ja/docs/management/file-manager/)
+- [WordPressのXMLファイルをKurocoへインポートする](/ja/docs/tutorials/import-wordpress-xml-files-into-kuroco/)
+- [関連しているデータを条件にしたfilter機能](/ja/docs/reference/r-filter/)
+- [2022.10.17 リリースノート](/ja/docs/update/release-note-2022-10-17/)
+- [Kuroco リリースロードマップ](/ja/docs/update/kuroco-roadmap/)

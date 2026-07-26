@@ -52,7 +52,7 @@ description: 本ページでは弊社がオープンソースで提供してい�
 |パス|モデル::オペレーション|説明|
 |:--|:--|:--|
 |`/rcms-api/1/inquiry/{inquiry_id}`|InquiryForm::details|フォームの詳細を取得するAPIです。<br/>フォームの項目表示に使用します。|
-|`/rcms-api/1/inquiry/1`|InquiryMessage::send|フォームの回答を送付するAPIです。<br/>フォームの入力項目をPOSTすると[キャンペーン]->[フォーム]のフォームID=1に回答が追加されます。|
+|`/rcms-api/1/inquiry/1`|InquiryMessage::send|フォームの回答を送付するAPIです。<br/>フォームの入力項目をPOSTすると[チャネル] -> [WEB] -> [フォーム]のフォームID=1に回答が追加されます。|
 
 ### ファイル
 |パス|モデル::オペレーション|説明|

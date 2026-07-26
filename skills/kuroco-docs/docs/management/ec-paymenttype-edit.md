@@ -33,3 +33,10 @@ ECメインメニューから[支払い方法設定]をクリックします。
 | :--- | :--- |
 |更新する|クリックすると支払い方法の編集内容を反映します。|
 |削除する|クリックすると表示している支払い方法を削除します。|
+
+## 関連ドキュメント
+- [支払方法設定](/ja/docs/management/ec-paymenttype-list/)
+- [ECメインメニュー](/ja/docs/management/ec/)
+- [管理画面よりECの設定を行う](/ja/docs/tutorials/ec-management/)
+- [Paygentと連携するには](/ja/docs/tutorials/ec-paygent/)
+- [EC決済方法別設定](/ja/docs/reference/ec-paymet-setting/)

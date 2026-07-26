@@ -46,3 +46,10 @@ SKU一覧のページから、編集をしたいSKUのSKU IDをクリックし�
 |商品ID|商品IDを表示します。|
 |商品|商品名を表示します。|
 |商品を削除|一覧の左端のチェックボックスにチェックを入れて、[商品を削除]をクリックすると、選択した商品を削除します。|
+
+## 関連ドキュメント
+- [SKU一覧](/ja/docs/management/ec-combination-list/)
+- [商品規格編集](/ja/docs/management/ec-class-edit/)
+- [SKU設定](/ja/docs/management/ec-sku-setting/)
+- [商品設定](/ja/docs/management/ec-product-edit/)
+- [管理画面よりECの設定を行う](/ja/docs/tutorials/ec-management/)

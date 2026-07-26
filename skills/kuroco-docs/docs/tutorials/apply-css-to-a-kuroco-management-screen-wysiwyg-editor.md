@@ -66,3 +66,9 @@ WYSIWYGエディタに戻り、ソースモードで先ほどと同じHTMLを入
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/745e8f99b4791e4cfc68eaed1da38811.png)
 
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/34fde86b667ceb8949aec34d243b0786.png)
+
+## 関連ドキュメント
+- [ファイルマネージャー](/ja/docs/management/file-manager/)
+- [管理画面プラグインを使ってKuroco管理画面に任意のCSSを適用する](/ja/docs/tutorials/apply-css-to-a-kuroco-management-screen-with-the-plugin/)
+- [WYSIWYGエディタの使用方法](/ja/docs/reference/wysiwyg/)
+- [WYSIWYG カスタムカラーの設定方法](/ja/docs/reference/wysiwyg-custom-color-settings/)

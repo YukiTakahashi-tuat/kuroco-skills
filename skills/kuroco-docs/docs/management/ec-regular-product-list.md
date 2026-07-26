@@ -25,3 +25,9 @@ ECメインメニューから[定期購入管理]をクリックします。
 |定期購入者数|現在商品を定期購入しているユーザーの数|
 |定期購入者|定期購入者一覧へのリンク|
 |配送処理|定期購入商品の配送処理を行う画面へのリンク|
+
+## 関連ドキュメント
+- [定期購入管理](/ja/docs/management/ec-regular-product-edit/)
+- [配送処理](/ja/docs/management/ec-regular-product-delivery/)
+- [定期購入者一覧](/ja/docs/management/ec-regular-member-list/)
+- [商品設定](/ja/docs/management/ec-product-edit/)

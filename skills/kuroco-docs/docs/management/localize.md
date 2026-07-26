@@ -11,7 +11,7 @@ weight: 1
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/a9737d2b18c03dd08d3c60c7c3eab386.png)
 
 ## ローカライズの項目説明
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/4180132eec61e9b0d8d1195801e9f435.jpg)
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/f93b656e31bbb1f12c3762a99a4b40cc.jpg)
 
 |項目   |説明  |
 | :--- | :--- |
