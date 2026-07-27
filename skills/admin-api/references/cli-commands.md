@@ -117,8 +117,12 @@ JSON Schema形式で `data.request.properties` にフィールド定義、`data.
 `help` コマンドは追加パラメータを受け付けないため、ext_colが必要な場合は `exec` で代用:
 
 ```bash
-kuroco-admin exec --param MODE=schema --mt topics --ct topics_edit --param topics_group_id=99 --json
+kuroco-admin exec --mt topics --ct topics_edit --param action=schema --param topics_group_id=99 --json
 ```
+
+> **メタエンドポイントの dispatch は `action` パラメータ**（`whoami` / `discover` / `schema` / `zod_schema` / `advise`）。
+> `MODE` はコントローラ操作（INSERT/UPDATE/DELETE、および `action=schema` 時の oneOf 絞り込み）専用で、
+> dispatch には使えない（2026-05 に `MODE` から `action` へ改名済み）。
 
 ---
 

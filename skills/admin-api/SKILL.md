@@ -2,9 +2,9 @@
 name: kuroco-admin-api
 metadata:
   author: Diverta inc.
-  version: "2.0.1"
-  lastUpdated: "2026-07-21"
-description: Kuroco管理API（admin_api）をCLIツール「kuroco-admin」で操作する方法。APIモデル・メソッドの探索（discover、llms.txt取得）、スキーマ取得、コンテンツ作成やメンバー登録などの管理操作をBashからコマンド一発で実行できる。MCP接続を構成できない環境やシェルスクリプトへの組み込みでadmin_apiを実行したいときに使用。AIエージェントからの管理操作にはAdmin MCP（kuroco-admin-mcpスキル）が推奨。
+  version: "2.1.1"
+  lastUpdated: "2026-07-27"
+description: Kuroco管理API（admin_api）をCLIツール「kuroco-admin」で操作する方法。APIモデル・メソッドの探索（discover、advise、llms.txt取得）、スキーマ取得、コンテンツ作成やメンバー登録などの管理操作をBashからコマンド一発で実行できる。MCP接続を構成できない環境やシェルスクリプトへの組み込みでadmin_apiを実行したいときに使用。AIエージェントからの管理操作にはAdmin MCP（kuroco-admin-mcpスキル）が推奨。
 ---
 
 # Kuroco Admin API Skill
@@ -30,8 +30,8 @@ Kuroco管理API（admin_api）を `kuroco-admin` CLIで操作するスキル。
 
 > **最小操作フロー（読み取り: 2-3回、書き込み: 3-4回の tool call）:**
 > 1. `Bash`: 認証チェック（`kuroco-admin whoami --json`）
-> 2. `Bash`: API構造把握（`kuroco-admin discover --json` または `kuroco-admin advise "やりたいこと" --json`）
-> 3. **（書き込み時）** `Bash`: スキーマ取得（`kuroco-admin help topics/topics_edit --json`）
+> 2. `Bash`: API構造把握（`kuroco-admin discover --json` または `kuroco-admin advise "やりたいこと" --json`）— mt/ct が本スキル内の例などから確定している場合は省略可
+> 3. **（書き込み時）** `Bash`: スキーマ取得（`kuroco-admin help topics/topics_edit --json`。ext_col が必要な場合は [Step 3](#step-3-スキーマ取得書き込み操作では必須) の `exec --param action=schema` 形式）
 > 4. `Bash`: API実行（`kuroco-admin exec ...`）
 >
 > **advise が最も効率的。** やりたいことを自然言語で伝えるだけで、呼ぶべきAPI・手順・パラメータをAIが回答する。mt/ctが不明な場合はまず advise を使う。
@@ -77,6 +77,8 @@ kuroco-admin whoami --json
 - **失敗（exit 2）** → セッション切れ。`kuroco-admin login --url <URL>` で再ログイン
 
 ### Step 2: API構造把握
+
+**省略条件**: 対象の mt/ct が本スキル内の例や過去の実行結果から確定している場合、このステップは省略してよい（不要な discover/advise の反復はしない）。
 
 目的に応じて3つの方法を使い分ける:
 
@@ -130,13 +132,14 @@ kuroco-admin help topics/topics_edit --json
 `help` コマンドでは `topics_group_id` を指定できないため、`exec` で直接取得:
 
 ```bash
-kuroco-admin exec --param MODE=schema --mt topics --ct topics_edit --param topics_group_id=99 --json
+kuroco-admin exec --mt topics --ct topics_edit --param action=schema --param topics_group_id=99 --json
 ```
 
 > **注意:**
 > - `topics_group_id` を省略すると汎用フィールドのみ（ext_colが含まれない）
 > - `topics_group_id` を指定するとブロックエディタ・拡張項目のフィールド名（`ext_1`, `ext_14` 等）、型、必須フラグが取得できる
 > - list系コントローラ（`topics_list`等）はスキーマが空を返すため、書き込み用コントローラ（`topics_edit`）を指定すること
+> - **スキーマ取得先と実行先の ct は異なる場合がある**。Topics は「スキーマ取得＝`topics_edit`、INSERT/UPDATE/DELETE 実行＝`topics_edit_api`」で確定。他モジュールの実行用 ct は discover / advise の結果で確認すること
 > - レスポンスの `x-kuroco-type` でフィールドの種類（`wysiwyg`, `json`, `checkbox`, `file` 等）がわかる
 
 ### Step 4: API実行
@@ -192,7 +195,7 @@ kuroco-admin exec topics/topics_list \
 # 検索・フィルタリング
 kuroco-admin exec topics/topics_list \
   --param "topics_group_id[]=1" \
-  --param keyword=検索語 \
+  --param "keyword=検索語" \
   --param cnt=20 \
   --columns topics_id,subject \
   --json
@@ -205,7 +208,13 @@ kuroco-admin exec topics/topics_list \
   --json
 ```
 
-> **columns原則**: GETリクエストでは常に `--columns` を指定。対応エンドポイントではサーバー側フィルタリング、非対応でも無視されるだけなので常に指定して問題ない。
+> **columns原則**: 一覧取得・検索系のGETリクエストでは常に `--columns` を指定（`action=schema` 等のメタ情報取得は対象外）。対応エンドポイントではサーバー側フィルタリング、非対応でも無視されるだけなので常に指定して問題ない。
+>
+> **keyword の挙動**: デフォルトではタイトル（subject）・本文・カテゴリ・拡張項目を対象とした部分一致検索。スペース区切りは AND 検索、英数字の大文字小文字は区別しない。対象カラムは `target_col_for_keyword` で絞り込み可能（詳細: kuroco-docs `reference/keyword-search-types.md`）。
+>
+> **パラメータ挙動の確認**: 上記以外でパラメータの正確な挙動が本スキルに記載されていない場合は `kuroco-admin help <mt>/<ct> --json` で定義を確認する。
+>
+> **クォート規約**: シェルに解釈されうる値（`[]`・スペース・日本語等のマルチバイト値）を含む `--param` は `"key=value"` 全体をダブルクォートで囲む。
 
 ### POSTリクエスト（作成・更新・削除）
 
@@ -256,12 +265,13 @@ kuroco-admin exec Email/send --data '{"to":"user@example.com","subject":"件名"
 
 | ルール | 説明 |
 |--------|------|
-| **--json フラグ** | AI agent からの呼び出しでは常に `--json` を指定 |
+| **--json フラグ** | AI agent からの呼び出しでは常に `--json` を指定（例外: `--dry-run` はプレビュー出力のため `--json` 不要） |
 | **GET配列パラメータ** | `--param "topics_group_id[]=1"` のように `[]` suffix必須 |
 | **POST配列パラメータ** | `--data` 内でネイティブJSON配列（例: `{"topics_group_id": [1]}`） |
 | **件数制限** | レスポンスが大きい場合は `--param cnt=N` で制限 |
 | **columns指定** | `--columns col1,col2` でレスポンスカラムを最小限にする |
 | **変更操作の確認** | INSERT/UPDATE/DELETEは**実行前にユーザーに確認**すること |
+| **未確定値の解決** | 依頼のスコープに含まれるが依頼内容から値を決められないフィールドは、必須か否かによらず、推測やデフォルトで埋めず、フィールド名・型・候補値を提示してユーザーに確認 |
 | **dry-run活用** | 書き込み操作の前に `--dry-run` でリクエスト内容を確認 |
 
 > 詳細は [references/cli-commands.md](references/cli-commands.md) を参照
