@@ -2,8 +2,8 @@
 name: kuroco-content-structure-creation
 metadata:
   author: Diverta inc.
-  version: "1.0.1"
-  lastUpdated: "2026-07-21"
+  version: "1.0.2"
+  lastUpdated: "2026-07-27"
 description: Creates Kuroco content structures (TopicsGroup) via the MCP add_content_structure tool. Covers field type definitions (text, WYSIWYG, select, checkbox, image, file, relation, date, JSON, block editor, etc.), field groups, repeatable fields, and retrieving the authoritative Zod schema via the admin API. Use when creating or designing content definitions and custom fields through MCP.
 ---
 
@@ -14,7 +14,7 @@ Guide for creating Kuroco Content Structures (TopicsGroup) using an MCP tool.
 **Source of Truth**: The Zod schema is the **authoritative source** for field types, parameter names, and validation rules. The description in this skill is a convenience snapshot and **may be outdated**. Always retrieve the live schema via the admin API before constructing your JSON:
 
 ```
-GET /direct/rcms_api/admin_api/?MODE=zod_schema&schema=TopicsGroupSchema
+GET /direct/rcms_api/admin_api/?action=zod_schema&schema=TopicsGroupSchema
 ```
 
 This returns a JSON response with the full Zod schema source in the `content` field. See [Retrieving the Schema via API](#retrieving-the-schema-via-api) for details.
@@ -47,7 +47,7 @@ A Content Structure (TopicsGroup) defines the data schema for content items (Top
 The Zod schema is the **single source of truth** for all field types, accepted `type` values, required parameters, and validation rules. **Always retrieve it via the admin API before constructing your JSON.**
 
 ```
-GET /direct/rcms_api/admin_api/?MODE=zod_schema&schema=TopicsGroupSchema
+GET /direct/rcms_api/admin_api/?action=zod_schema&schema=TopicsGroupSchema
 ```
 
 Response:

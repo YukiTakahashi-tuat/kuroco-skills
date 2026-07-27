@@ -2,7 +2,7 @@
 name: kuroco-admin-api
 metadata:
   author: Diverta inc.
-  version: "2.1.0"
+  version: "2.1.1"
   lastUpdated: "2026-07-27"
 description: Kuroco管理API（admin_api）をCLIツール「kuroco-admin」で操作する方法。APIモデル・メソッドの探索（discover、advise、llms.txt取得）、スキーマ取得、コンテンツ作成やメンバー登録などの管理操作をBashからコマンド一発で実行できる。MCP接続を構成できない環境やシェルスクリプトへの組み込みでadmin_apiを実行したいときに使用。AIエージェントからの管理操作にはAdmin MCP（kuroco-admin-mcpスキル）が推奨。
 ---
@@ -31,7 +31,7 @@ Kuroco管理API（admin_api）を `kuroco-admin` CLIで操作するスキル。
 > **最小操作フロー（読み取り: 2-3回、書き込み: 3-4回の tool call）:**
 > 1. `Bash`: 認証チェック（`kuroco-admin whoami --json`）
 > 2. `Bash`: API構造把握（`kuroco-admin discover --json` または `kuroco-admin advise "やりたいこと" --json`）— mt/ct が本スキル内の例などから確定している場合は省略可
-> 3. **（書き込み時）** `Bash`: スキーマ取得（`kuroco-admin help topics/topics_edit --json`。ext_col が必要な場合は [Step 3](#step-3-スキーマ取得書き込み操作では必須) の `exec --param MODE=schema` 形式）
+> 3. **（書き込み時）** `Bash`: スキーマ取得（`kuroco-admin help topics/topics_edit --json`。ext_col が必要な場合は [Step 3](#step-3-スキーマ取得書き込み操作では必須) の `exec --param action=schema` 形式）
 > 4. `Bash`: API実行（`kuroco-admin exec ...`）
 >
 > **advise が最も効率的。** やりたいことを自然言語で伝えるだけで、呼ぶべきAPI・手順・パラメータをAIが回答する。mt/ctが不明な場合はまず advise を使う。
@@ -132,7 +132,7 @@ kuroco-admin help topics/topics_edit --json
 `help` コマンドでは `topics_group_id` を指定できないため、`exec` で直接取得:
 
 ```bash
-kuroco-admin exec --param MODE=schema --mt topics --ct topics_edit --param topics_group_id=99 --json
+kuroco-admin exec --mt topics --ct topics_edit --param action=schema --param topics_group_id=99 --json
 ```
 
 > **注意:**
@@ -208,7 +208,7 @@ kuroco-admin exec topics/topics_list \
   --json
 ```
 
-> **columns原則**: 一覧取得・検索系のGETリクエストでは常に `--columns` を指定（`MODE=schema` 等のメタ情報取得は対象外）。対応エンドポイントではサーバー側フィルタリング、非対応でも無視されるだけなので常に指定して問題ない。
+> **columns原則**: 一覧取得・検索系のGETリクエストでは常に `--columns` を指定（`action=schema` 等のメタ情報取得は対象外）。対応エンドポイントではサーバー側フィルタリング、非対応でも無視されるだけなので常に指定して問題ない。
 >
 > **keyword の挙動**: デフォルトではタイトル（subject）・本文・カテゴリ・拡張項目を対象とした部分一致検索。スペース区切りは AND 検索、英数字の大文字小文字は区別しない。対象カラムは `target_col_for_keyword` で絞り込み可能（詳細: kuroco-docs `reference/keyword-search-types.md`）。
 >

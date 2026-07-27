@@ -51,7 +51,7 @@ JSON Schema形式で `data.request.properties` にフィールド定義、`data.
 **ext_colを含むスキーマが必要な場合:**
 
 ```bash
-kuroco-admin exec --param MODE=schema --mt topics --ct topics_edit --param topics_group_id=99 --json
+kuroco-admin exec --mt topics --ct topics_edit --param action=schema --param topics_group_id=99 --json
 ```
 
 ---
