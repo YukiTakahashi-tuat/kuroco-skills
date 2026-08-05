@@ -83,7 +83,13 @@ logs モジュールでは CSV ダウンロードとログ削除が MCP に公�
 サイズはバイト数で書く。使えるカラム: `api_id` / `request` / `api_uri_id` /
 `cache_status` / `status` / `hit` / `execution_time` / `execution_time_additional` / `body_size`。
 
-**12時間制限もレート制限も無い**（生ログツールとの最大の違い）。
+**MCP の BigQuery コストガード（12時間制限・レート制限）の対象外**。
+`logs` モジュールのツールは原則ガードの対象だが、`api_analytics` は
+実装の除外リストに明示的に載っている（集計なので期間を延ばしても結果セットが増えず、
+12時間に絞ると意味を失うため）。生ログツールとの最大の違いはここ。
+
+ただし**コントローラ側の 35日上限は効く**（`timestamp_end - timestamp_start` が
+35日を超えるとエラー。開始が終了より後の場合もエラー）。
 
 ---
 
@@ -101,8 +107,18 @@ API アクセスログの**生ログ**（1行 = 1リクエスト）。
 | `cnt` / `pageID` | ページング。**`perPage` ではない** |
 | `columns` | 返す列を絞る（ログ行は横に広いので必ず使う） |
 
-**5秒に1回のレート制限**（BigQuery コストガード）。超えるとエラーになるので間隔を空ける。
-DELETE / CSV ダウンロードは MCP に公開されていない。
+**MCP 専用のコストガード**（管理画面には無い制限）が 2 段でかかる。`logs` モジュールの
+ツールは `api_analytics` を除いてすべて対象（`front_log-list` / `img_log-list` /
+`edge_log-list` 等も同じ）。
+
+1. **12時間の遡り上限**: 判定対象は `timestamp_start` のみ。12時間より前を指定すると
+   「指定可能な最古の時刻」を含むエラーが返る。`timestamp_start` は必須で、
+   欠落・不正形式もエラー
+2. **レート制限**: 5秒の固定スロットで**呼び出し元メンバー単位に1回**。
+   同一スロット内の2回目以降がエラーになるため、連続呼び出しは間隔を空ける
+
+35日上限（`timestamp_end - timestamp_start`）も効くが、12時間の方が先に効くため
+実務上は意識しなくてよい。DELETE / CSV ダウンロードは MCP に公開されていない。
 
 **主なカラム**
 
@@ -158,8 +174,15 @@ DELETE / CSV ダウンロードは MCP に公開されていない。
 
 - `api-upsert_api` は `security` / `cors`（`origins` / `methods` / `headers` /
   `exposeHeaders` / `maxAge` / `allowCredentials`）/ `ip_whitelist` を受け付ける
-- **`api-upsert_uri` は `cache_settings` を受け付けない**（スキーマ外の引数は拒否される）。
-  キャッシュ期間の変更は管理画面で行う
+- **`api-upsert_uri` は `cache_settings` を受け付けない。** UPSERT_URI の inputSchema に
+  そのプロパティが無く `additionalProperties: false` のため、渡すと
+  「undeclared top-level argument」またはスキーマ検証エラーで**拒否される**
+  （エラー文にも "must be changed in the Admin UI" と出る）。
+  DB／コントローラ側は `cache_settings` を保存できるので、これは MCP 層の制限であり、
+  **キャッシュ期間・`cache_by_group` の変更は管理画面で行う**
+- **更新時に省略したフィールドは既存値が保持される**（更新系は部分更新）。
+  他の目的で `api-upsert_uri` を呼んでも、既存の `cache_settings` / `rate_settings` が
+  消えることはない
 
 ---
 
