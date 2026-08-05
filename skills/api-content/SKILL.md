@@ -2,8 +2,8 @@
 name: kuroco-api-content
 metadata:
   author: Diverta inc.
-  version: "1.3.0"
-  lastUpdated: "2026-07-21"
+  version: "1.3.1"
+  lastUpdated: "2026-08-05"
 description: KurocoのAPI設計とコンテンツ管理のベストプラクティス。エンドポイント設計、認証（Cookie・動的トークン・静的アクセストークン）、CORS、流量制限、キャッシュ、エラーハンドリング（401/403/429）と、Topics APIによるコンテンツのCRUD操作（list / details / insert / update / delete / bulk_upsert）、フィルタークエリ、ページネーション、多言語対応（langs_open_flg）、拡張項目（ext_col）、ファイルアップロード・CSVインポート、ECポイントの操作（ECPoint）をカバー。KurocoのAPI呼び出し実装、ログインAPI・トークン認証の実装、認証・権限エラーの解決、コンテンツの取得・作成・更新・削除・絞り込みに関する質問で使用。
 ---
 
@@ -382,7 +382,7 @@ async function fetchNewsList(page = 1, perPage = 10) {
 // filter パラメータで検索
 const params = new URLSearchParams({
   filter: 'subject contains "重要"',
-  order_by: 'ymd desc'
+  order_query: 'ymd=DESC'
 })
 
 const response = await fetch(
@@ -647,13 +647,16 @@ await fetch(`/rcms-api/1/news/delete/${topicsId}`, {
 | 演算子 | 例 |
 |--------|-----|
 | `=`, `!=` | `filter=category_id = 1` |
-| `>`, `>=`, `<`, `<=` | `filter=ymd >= '2024-01-01'` |
-| `contains` | `filter=subject contains 'キーワード'` |
-| `in`, `not_in` | `filter=category_id in [1, 2, 3]` |
+| `>`, `>=`, `<`, `<=` | `filter=ymd >= "2024-01-01"` |
+| `contains`, `ncontains` | `filter=subject contains "キーワード"` |
+| `in`, `nin` | `filter=category_id in [1, 2, 3]` |
+
+**文字列の値は二重引用符で囲む。** シングルクォートは引用符ごと値の一部として扱われ、
+エラーにならず0件になる（値に空白を含む場合は構文エラー）。
 
 複合条件: `filter=(category_id = 1 or category_id = 2) and topics_flg = 1`
 
-ソート: `order_by=ymd desc`
+ソート: `order_query=ymd=DESC`（`{フィールド}={ASC|DESC}`。複数指定はカンマ区切り）
 
 **詳細な使い方**: [references/filter-query.md](references/filter-query.md) を参照
 

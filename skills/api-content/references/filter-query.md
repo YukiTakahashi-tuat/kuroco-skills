@@ -1,63 +1,113 @@
 # フィルタークエリ詳細
 
+公式リファレンス: [Filter検索のパラメータ](https://kuroco.app/ja/docs/reference/filter-query/)
+
 ## 基本構文
 
 ```
 filter={field} {operator} {value}
 ```
 
+## 値の書き方（重要）
+
+- **文字列の値は二重引用符で囲む。** `subject contains "キーワード"`
+- **シングルクォートは使えない。** `subject contains 'キーワード'` は引用符が値の一部として
+  扱われ、**エラーにならないまま0件**になる（値に空白を含む場合は構文エラー）
+- 空白・記号を含まない値は引用符なしでも通る（`topics_flg = 1`、`slug = news`）
+- 演算子の前後には半角スペースを入れる。`contains` などの語形演算子ではスペースが必須
+- `and` / `or` は大文字小文字どちらでもよい
+
 ## 演算子一覧
 
-| 演算子 | 説明 | 例 |
-|--------|------|-----|
-| `=` | 等しい | `filter=category_id = 1` |
-| `!=` | 等しくない | `filter=topics_flg != 0` |
-| `>` | より大きい | `filter=topics_id > 100` |
-| `>=` | 以上 | `filter=ymd >= '2024-01-01'` |
-| `<` | より小さい | `filter=topics_id < 100` |
-| `<=` | 以下 | `filter=ymd <= '2024-12-31'` |
-| `contains` | 部分一致 | `filter=subject contains 'キーワード'` |
-| `not_contains` | 部分一致しない | `filter=subject not_contains '除外'` |
-| `in` | いずれかに一致 | `filter=category_id in [1, 2, 3]` |
-| `not_in` | いずれにも一致しない | `filter=category_id not_in [1, 2]` |
+| 演算子 | 説明 | 例 | 別名 |
+|--------|------|-----|------|
+| `=` | 等しい | `filter=category_id = 1` | `eq` |
+| `!=` | 等しくない | `filter=topics_flg != 0` | `ne` |
+| `>` | より大きい | `filter=topics_id > 100` | `gt` |
+| `>=` | 以上 | `filter=ymd >= "2024-01-01"` | `gte` |
+| `<` | より小さい | `filter=topics_id < 100` | `lt` |
+| `<=` | 以下 | `filter=ymd <= "2024-12-31"` | `lte` |
+| `contains` | 部分一致（大文字小文字を区別） | `filter=subject contains "キーワード"` | — |
+| `icontains` | 部分一致（区別しない） | `filter=subject icontains "keyword"` | — |
+| `ncontains` | 部分一致しない（区別する） | `filter=subject ncontains "除外"` | — |
+| `nicontains` | 部分一致しない（区別しない） | `filter=subject nicontains "exclude"` | — |
+| `startswith` / `endswith` | 前方／後方一致 | `filter=subject startswith "【重要】"` | `i` / `n` / `ni` 派生あり |
+| `in` | いずれかに一致 | `filter=category_id in [1, 2, 3]` | — |
+| `nin` | いずれにも一致しない | `filter=category_id nin [1, 2]` | — |
+| `all` | すべて含む（複数値カラム向け） | `filter=secure_level all [1, 2]` | — |
+| `nall` | すべて含まない（複数値カラム向け） | `filter=secure_level nall [1, 2]` | — |
+| `= null` | NULL である | `filter=ext_col_01 = null` | `!= null` で NOT NULL |
+
+**`not_contains` / `not_in` という演算子は存在しない**（`Invalid operator` になる）。
+否定形は `n` 接頭辞（`ncontains` / `nin`）。
+
+- `null` は**小文字**で書く。`= null` → `IS NULL`、`!= null` → `IS NOT NULL`。
+  大文字の `NULL` は `"NULL"` という文字列との比較になる
+- `= ""`（空文字）は NULL も一致対象に含む
+- `all` / `nall` は複数値を持つカラム向け。単一値のカラムに使うと
+  `Invalid operator for the specified column` になる
+- 配列の末尾にカンマを残すと構文エラーになる（`in [1, 2, ]` は不可）
+- **値に `"` 自体を含めることはできない**（`""` / `\"` のどちらのエスケープも構文エラー）。
+  検索語に二重引用符が入りうる場合は、事前に除去する
 
 ## 複合条件
 
 ```javascript
 // AND条件
 const params = new URLSearchParams({
-  filter: "category_id = 1 and ymd >= '2024-01-01'"
+  filter: 'category_id = 1 and ymd >= "2024-01-01"'
 })
 
 // OR条件
 const params = new URLSearchParams({
-  filter: "category_id = 1 or category_id = 2"
+  filter: 'category_id = 1 or category_id = 2'
 })
 
 // 複合条件
 const params = new URLSearchParams({
-  filter: "(category_id = 1 or category_id = 2) and topics_flg = 1"
+  filter: '(category_id = 1 or category_id = 2) and topics_flg = 1'
 })
 ```
 
-## ソート
+JavaScript では、フィルタ式の外側をシングルクォート（またはバッククォート）にして、
+**値の二重引用符をそのまま式の中に残す**のが安全。
+
+## 相対日付モード
+
+`{field} {operator}:relatively {value}` の形式で、今日・昨日などの相対指定ができる。
+
+```javascript
+const params = new URLSearchParams({
+  filter: 'ymd >=:relatively "today"'
+})
+```
+
+指定できる値は公式リファレンスの
+[相対日付モードで指定できるオペレータと値](https://kuroco.app/ja/docs/reference/filter-query/) を参照。
+
+## ソート（order_query）
+
+パラメータ名は **`order_query`**（`order_by` ではない）。
+値は `{フィールド}={ASC|DESC}` の形式で、複数指定はカンマ区切り。
 
 ```javascript
 // 降順（新しい順）
 const params = new URLSearchParams({
-  order_by: 'ymd desc'
+  order_query: 'ymd=DESC'
 })
 
 // 昇順
 const params = new URLSearchParams({
-  order_by: 'topics_id asc'
+  order_query: 'topics_id=ASC'
 })
 
 // 複数条件
 const params = new URLSearchParams({
-  order_by: 'category_id asc, ymd desc'
+  order_query: 'category_id=ASC, ymd=DESC'
 })
 ```
+
+`ymd desc` のようなスペース区切りの書き方は形式チェックで拒否される。
 
 ## ページネーション
 
@@ -98,7 +148,8 @@ async function searchNews(keyword, categoryId) {
   const filters = []
 
   if (keyword) {
-    filters.push(`subject contains '${keyword}'`)
+    // 値は二重引用符で囲む。値の中の " はエスケープできないため除去する
+    filters.push(`subject contains "${keyword.replace(/"/g, '')}"`)
   }
   if (categoryId) {
     filters.push(`category_id = ${categoryId}`)
@@ -106,7 +157,7 @@ async function searchNews(keyword, categoryId) {
 
   const params = new URLSearchParams({
     filter: filters.join(' and '),
-    order_by: 'ymd desc'
+    order_query: 'ymd=DESC'
   })
 
   const response = await fetch(`/rcms-api/1/news?${params}`)
