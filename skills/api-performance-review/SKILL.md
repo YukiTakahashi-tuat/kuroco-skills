@@ -96,9 +96,12 @@ HIT 行の実行時間は `" - "`）である点に注意。フィルタ・ソ�
 
 ### ステップ2: 単価を逆算する
 
-同一月の `cost_site`（費目別金額）と `usage_list` 合計行（費目別カウント）から
+同一月の費目別金額と `usage_list` 合計行（費目別カウント）から
 円/リクエスト・円/GB を割り出す。**キャッシュ有無の単価比を必ず出す**
 （この比が、以降のすべての優先順位を決める）。
+
+`cost_site` は `disp_nm` / `value` だけで機械可読なキーを持たないため、
+費目とカウントを機械的に対応づけるなら**キー付きの `cost_monthly`**（該当月の要素）を使う。
 
 得た単価は「この契約での実効単価」であり、公式価格表の転記ではない旨をレポートに書く。
 
@@ -155,7 +158,7 @@ HIT 行の実行時間は `" - "`）である点に注意。フィルタ・ソ�
 ```json
 // tool: api_log-list
 { "timestamp_start": "<直近12時間内 YYYY-MM-DD HH:MM>", "timestamp_end": "<同上>",
-  "filter": "cache_status = 'MISS'",
+  "filter": "cache_status = \"MISS\"",
   "columns": ["timestamp", "uri", "cache_status", "status", "body_size", "execution_time",
               "request_user_agent", "geo_country_code", "request_referer", "api_access_token"],
   "cnt": 200 }

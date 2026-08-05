@@ -53,11 +53,11 @@ API アクセスログを**エンドポイント単位に集計**して返す。
 | 引数 | 説明 |
 |------|------|
 | `timestamp_start` / `timestamp_end` | **必須**。`YYYY-MM-DD HH:MM`（秒は内部で補完）。**1回の範囲は最大35日** |
-| `filter` | フィルタ式。単なるキーワードは URL 部分一致として扱われる |
+| `filter` | フィルタ式（→ [フィルタ式の書き方](#フィルタ式の書き方)）。仮想カラム `keyword` が URL 検索にマッピングされている（`keyword contains "..."`） |
 | `filters` | `{"filter": "...", "order": "..."}` を JSON 文字列にしたもの（`filter` + `sort` の代替） |
 | `sort` | `hit` / `execution_time` / `execution_time_additional` / `body_size` |
 | `desc` | `true` で降順 |
-| `perPage`（既定100） / `pageID` | ページング。**`cnt` ではない** |
+| `perPage`（既定100） / `pageID` | ページング。**`cnt` は宣言されておらず拒否される**（api_log-list とは非対称） |
 
 `columns` は**無い**（列の絞り込みはできない）。
 logs モジュールでは CSV ダウンロードとログ削除が MCP に公開されていないため、
@@ -67,10 +67,10 @@ logs モジュールでは CSV ダウンロードとログ削除が MCP に公�
 
 | フィールド | 内容・フォーマット |
 |-----------|------------------|
-| `api_id` | **API タイトルに解決済み**（`/direct/` 系はリクエスト種別名） |
+| `api_id` | **API タイトルに解決済み**（`/direct/` 系は `admin_mcp` / `admin_api` / `system`。Admin MCP 自身のリクエストも分離して見える） |
 | `api_uri_id` | **`/rcms-api/{api_id}/{api_uri}` に解決済み**（`/direct/` 系はパス接頭辞） |
 | `request` | HTTP メソッド |
-| `cache_status` | `HIT` / `MISS` / `PASS` / `ERROR` |
+| `cache_status` | `HIT` / `MISS` / `PASS`（生ログでは `ERROR` も記録される） |
 | `status` | HTTP ステータス |
 | `hit` | 件数 |
 | `execution_time` | 平均実行時間。`"426 ms"` の文字列。**`cache_status = HIT` の行は `" - "`** |
@@ -102,9 +102,9 @@ API アクセスログの**生ログ**（1行 = 1リクエスト）。
 | 引数 | 説明 |
 |------|------|
 | `timestamp_start` / `timestamp_end` | **必須**。`YYYY-MM-DD HH:MM`。**直近12時間以内の範囲のみ** |
-| `filter` / `filters` | api_analytics と同じ形式。キーワードは URL に対する部分一致 |
-| `sort` / `desc` | ソート可能: `timestamp`（既定 desc）・`execution_time`・`body_size` |
-| `cnt` / `pageID` | ページング。**`perPage` ではない** |
+| `filter` / `filters` | api_analytics と同じ形式（→ [フィルタ式の書き方](#フィルタ式の書き方)）。仮想カラム `keyword` は URL 検索にマッピングされている |
+| `sort` / `desc` | ソート可能: `timestamp`（既定 desc）・`execution_time`・`body_size`。`desc` は boolean / 文字列いずれも可 |
+| `cnt`（既定100） / `perPage` / `pageID` | ページング。`perPage` は `cnt` の別名で、**どちらも使える** |
 | `columns` | 返す列を絞る（ログ行は横に広いので必ず使う） |
 
 **MCP 専用のコストガード**（管理画面には無い制限）が 2 段でかかる。`logs` モジュールの
@@ -130,7 +130,8 @@ API アクセスログの**生ログ**（1行 = 1リクエスト）。
 
 同系のログツール（同じ制約・同じ引数）:
 `front_log-list`（KurocoFront アクセス）、`img_log-list`（画像配信）、
-`edge_log-list`（KurocoEdge）、`api_request_log-list`、`batch_log-list`、
+`edge_log-list`（KurocoEdge。Edge サービスを使っていないサイトでは参照先データセットが
+空のため実質使えない）、`api_request_log-list`、`batch_log-list`、
 `custom_log-list`、`rcms_log-list`、`admin_log-list`。
 
 ---
@@ -188,17 +189,28 @@ API アクセスログの**生ログ**（1行 = 1リクエスト）。
 
 ## フィルタ式の書き方
 
-Kuroco のフィルタ DSL と同じ（`/kuroco-api-content` の `references/filter-query.md` が詳しい）。
+ログ系ツールの `filter` は Kuroco DSL（SQL の WHERE 相当）で、
+コンテンツ API の filter と同じパーサを使う。
 
 ```
-cache_status = 'MISS'
-status = 400 and cache_status = 'PASS'
+cache_status = "MISS"
+status = 400 AND cache_status = "PASS"
 body_size > 100000
-uri contains '/rcms-api/2/'
-request_user_agent contains 'bot'
-geo_country_code != 'JP'
+uri contains "/rcms-api/2/"
+request_user_agent contains "bot"
+geo_country_code != "JP"
+status IN [400,404,500]
 ```
 
-- 文字列はシングルクォート、`and` / `or` / 括弧が使える
+- **文字列リテラルは二重引用符。シングルクォートは使えない**（パーサは二重引用符のみを
+  文字列として扱い、`'MISS'` は引用符ごと1つの値として比較されるためヒットしない）。
+  空白・記号を含まない値は無引用符でも通る
+- **演算子の前後に半角スペースを置く**（`status = 400`。`status=400` は不可）
+- 演算子: `=` `!=` `>` `>=` `<` `<=` / `contains` `ncontains` `icontains` `nicontains` /
+  `startswith` `endswith`（各 `n` / `i` 派生あり）/ `IN [v1,v2]` `nin [v1,v2]` /
+  `= NULL` `!= NULL`。`AND` / `OR` / 括弧で連結できる（小文字 `and` / `or` も可）
 - カラム名は**短縮名**（`url` ではなく `uri`）
-- 値は生の値（バイト数・ミリ秒・数値 ID）
+- **値は表示値ではなく生の値**（`status` は `200`。`"200 OK"` ではない。
+  サイズはバイト数、時間はミリ秒、`api_id` は数値 ID）
+- `filters` に JSON で渡す場合のキーは `filter` と `order`（`"timestamp DESC"` の形）。
+  `{"列名": "値"}` 形式のオブジェクトは**サポートされない**

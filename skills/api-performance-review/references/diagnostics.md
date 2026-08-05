@@ -11,7 +11,7 @@
 
 ```json
 // tool: api-list_uri
-{ "MODE": "LIST_URI", "api_id": <対象APIのID> }
+{ "api_id": <対象APIのID> }
 ```
 
 `uri_data` の `cached_api_count ÷ (api_count + cached_api_count)` を直近8日間の比率として出す。
@@ -48,7 +48,7 @@
 ```json
 // tool: api_analytics-list
 { "timestamp_start": "<開始 YYYY-MM-DD HH:MM>", "timestamp_end": "<終了 YYYY-MM-DD HH:MM>",
-  "filter": "cache_status = 'MISS'", "sort": "hit", "desc": true, "perPage": 50 }
+  "filter": "cache_status = \"MISS\"", "sort": "hit", "desc": true, "perPage": 50 }
 ```
 
 続けて、MISS の多い URI について直近12時間の生ログを見る。
@@ -56,7 +56,7 @@
 ```json
 // tool: api_log-list
 { "timestamp_start": "<直近12時間内>", "timestamp_end": "<同上>",
-  "filter": "cache_status = 'MISS'",
+  "filter": "cache_status = \"MISS\"",
   "columns": ["timestamp", "uri", "request_user_agent", "geo_country_code", "status"],
   "cnt": 200 }
 ```
@@ -111,7 +111,7 @@
 ```json
 // tool: api_log-list
 { "timestamp_start": "<直近12時間内>", "timestamp_end": "<同上>",
-  "filter": "request_referer contains '<対象ページのURL>'",
+  "filter": "request_referer contains \"<対象ページのURL>\"",
   "columns": ["timestamp", "uri", "client_ip", "request_referer"],
   "cnt": 300 }
 ```
