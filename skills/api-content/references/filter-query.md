@@ -47,8 +47,8 @@ filter={field} {operator} {value}
 - `all` / `nall` は複数値を持つカラム向け。単一値のカラムに使うと
   `Invalid operator for the specified column` になる
 - 配列の末尾にカンマを残すと構文エラーになる（`in [1, 2, ]` は不可）
-- **値に `"` 自体を含めることはできない**（`""` / `\"` のどちらのエスケープも構文エラー）。
-  検索語に二重引用符が入りうる場合は、事前に除去する
+- 値の中で `"` を使う場合は `\"` とエスケープする（`subject = "He said \"Hello\""`）。
+  バックスラッシュ自体は `\\`。**引用符を2つ重ねる書き方（`""`）はエスケープにならず構文エラー**
 
 ## 複合条件
 
@@ -148,8 +148,9 @@ async function searchNews(keyword, categoryId) {
   const filters = []
 
   if (keyword) {
-    // 値は二重引用符で囲む。値の中の " はエスケープできないため除去する
-    filters.push(`subject contains "${keyword.replace(/"/g, '')}"`)
+    // 値は二重引用符で囲み、値の中の " と \ はエスケープする
+    const escaped = keyword.replace(/\\/g, '\\\\').replace(/"/g, '\\"')
+    filters.push(`subject contains "${escaped}"`)
   }
   if (categoryId) {
     filters.push(`category_id = ${categoryId}`)
