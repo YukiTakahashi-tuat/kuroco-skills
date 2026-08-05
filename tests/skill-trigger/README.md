@@ -20,7 +20,7 @@ Claude Code はセッション開始時に各スキルの `name` と `descriptio
 ## 実行方法
 
 ```bash
-# 全100ケース（8並列、所要10〜15分。100回のclaude呼び出しが発生する点に注意）
+# 全108ケース（8並列、所要10〜15分。108回のclaude呼び出しが発生する点に注意）
 python3 tests/skill-trigger/run_tests.py
 
 # 特定ケースのみ（description調整後の確認に）
@@ -32,7 +32,7 @@ python3 tests/skill-trigger/run_tests.py --resume
 
 終了コード: 全ケース成功で `0`、失敗ありで `1`。
 
-## ケース構成（cases.json・全100問）
+## ケース構成（cases.json・全108問）
 
 | IDプレフィックス | 対象スキル | 件数 |
 |------------------|-----------|------|
@@ -43,6 +43,7 @@ python3 tests/skill-trigger/run_tests.py --resume
 | `c*` | admin-api | 8 |
 | `m*` | admin-mcp | 10 |
 | `t*` | content-structure-creation | 9 |
+| `p*` | api-performance-review | 8 |
 | `n*` | 対照（Kuroco無関係の質問。**発動しないこと**が正解） | 10 |
 
 各ケースの形式:
@@ -56,7 +57,7 @@ python3 tests/skill-trigger/run_tests.py --resume
 
 ## 合否基準と調整方針
 
-- **90問（スキルあり）**: 期待スキルが最初に発動すること
+- **98問（スキルあり）**: 期待スキルが最初に発動すること
 - **対照10問**: いずれのスキルも発動しないこと（過剰発動の検出）
 - 失敗した場合は、質問に含まれる固有語が該当スキルの description に含まれているかを確認し、**固有名詞を description に追加**して該当ケースを `--only` で3回程度再実行して安定性を確認する
 - 同義語の羅列を復活させるのではなく、失敗の原因になった固有語だけをピンポイントで追加すること

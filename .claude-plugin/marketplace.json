@@ -34,7 +34,12 @@
         "smarty",
         "cms",
         "rcms",
-        "diverta"
+        "diverta",
+        "performance",
+        "cost-optimization",
+        "cache",
+        "api-analytics",
+        "usage"
       ],
       "license": "MIT"
     }

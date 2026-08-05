@@ -23,6 +23,7 @@ A Claude Code skill package for Kuroco HeadlessCMS development
 | **kuroco-admin-api** | 管理API（admin_api）のCLI経由操作（kuroco-admin CLI） |
 | **kuroco-admin-mcp** | Admin MCP（管理MCPサーバー、AIエージェントからの管理操作の推奨手段）の接続設定、OAuth/CIMD認証、スコープ、ツール利用 |
 | **kuroco-content-structure-creation** | MCPツールによるコンテンツ定義（TopicsGroup）の作成、フィールドタイプリファレンス |
+| **kuroco-api-performance-review** | Admin MCPによるAPIパフォーマンス／利用料の調査（API解析・キャッシュ設定レビュー・改善提案） |
 
 ### インストール方法
 
@@ -70,6 +71,7 @@ Claude Code でKurocoに関する質問をすると、関連するスキルが�
 - 「サイトを自動デプロイしたい」→ frontend-integration スキル
 - 「管理画面からコンテンツを作成したい」→ admin-api スキル
 - 「Claude Desktop からKurocoを操作したい」「Admin MCPに接続したい」→ admin-mcp スキル
+- 「Kurocoの利用料が増えた原因を調べたい」「キャッシュヒット率を上げたい」→ api-performance-review スキル
 
 ### 更新方法
 
@@ -103,6 +105,7 @@ This repository provides Claude Code skills for [Kuroco HeadlessCMS](https://kur
 | **kuroco-admin-api** | Management API (admin_api) CLI operations (kuroco-admin CLI) |
 | **kuroco-admin-mcp** | Admin MCP server (recommended way for AI agents to perform admin operations): connection setup, OAuth/CIMD authentication, scopes, tool usage |
 | **kuroco-content-structure-creation** | Content Structure (TopicsGroup) creation via MCP tool, field type reference |
+| **kuroco-api-performance-review** | API performance & usage-cost review via Admin MCP (API analytics, cache configuration review, improvement proposals) |
 
 ### Installation
 
@@ -150,6 +153,7 @@ When you ask Claude Code questions about Kuroco, the relevant skills will be aut
 - "I want to auto-deploy a site" → frontend-integration skill
 - "I want to create content from the admin panel" → admin-api skill
 - "I want to operate Kuroco from Claude Desktop" / "I want to connect to Admin MCP" → admin-mcp skill
+- "Why did my Kuroco usage cost increase?" / "I want to improve the cache hit ratio" → api-performance-review skill
 
 ### Update
 
@@ -179,7 +183,8 @@ kuroco-skills/
 │   ├── server-processing/       # Smarty plugin reference + Batch & webhook
 │   ├── admin-api/               # Management API CLI operations
 │   ├── admin-mcp/               # Admin MCP connection, OAuth/CIMD, scopes
-│   └── content-structure-creation/  # Content Structure creation via MCP
+│   ├── content-structure-creation/  # Content Structure creation via MCP
+│   └── api-performance-review/  # API performance & cost review via Admin MCP
 └── README.md
 ```
 

@@ -30,6 +30,11 @@
     "admin-mcp",
     "mcp",
     "model-context-protocol",
-    "oauth"
+    "oauth",
+    "performance",
+    "cost-optimization",
+    "cache",
+    "api-analytics",
+    "usage"
   ]
 }
