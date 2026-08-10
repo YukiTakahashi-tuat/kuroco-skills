@@ -354,6 +354,7 @@ MCP エンドポイントを入力。CIMD 有効時はそのまま接続、手�
 | スキル | 使い分け |
 |--------|----------|
 | `/kuroco-admin-api` | 同じ管理操作を **CLI（kuroco-admin）** で行う場合の代替手段 |
+| `/kuroco-security-audit` | Admin MCP の読み取り系ツールでセキュリティ設定を点検・診断する（読み取り専用） |
 | `/kuroco-content-structure-creation` | MCP ツールでコンテンツ定義（TopicsGroup）を作成する場合のフィールド定義リファレンス |
 | `/kuroco-api-content` | エンドユーザー向けフロント API の設計・認証 |
 | `/kuroco-docs` | 公式ドキュメントの横断検索 |

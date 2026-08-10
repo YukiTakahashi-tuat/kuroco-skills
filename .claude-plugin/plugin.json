@@ -30,6 +30,8 @@
     "admin-mcp",
     "mcp",
     "model-context-protocol",
-    "oauth"
+    "oauth",
+    "security",
+    "security-audit"
   ]
 }
