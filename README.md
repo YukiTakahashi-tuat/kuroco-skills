@@ -23,6 +23,7 @@ A Claude Code skill package for Kuroco HeadlessCMS development
 | **kuroco-admin-api** | 管理API（admin_api）のCLI経由操作（kuroco-admin CLI） |
 | **kuroco-admin-mcp** | Admin MCP（管理MCPサーバー、AIエージェントからの管理操作の推奨手段）の接続設定、OAuth/CIMD認証、スコープ、ツール利用 |
 | **kuroco-content-structure-creation** | MCPツールによるコンテンツ定義（TopicsGroup）の作成、フィールドタイプリファレンス |
+| **kuroco-security-audit** | Admin MCP経由でのセキュリティ設定チェック（読み取り専用・設定変更なし）、チェックリストとレポート形式 |
 | **kuroco-api-performance-review** | Admin MCPによるAPIパフォーマンス／利用料の調査（API解析・キャッシュ設定レビュー・改善提案） |
 
 ### インストール方法
@@ -105,6 +106,7 @@ This repository provides Claude Code skills for [Kuroco HeadlessCMS](https://kur
 | **kuroco-admin-api** | Management API (admin_api) CLI operations (kuroco-admin CLI) |
 | **kuroco-admin-mcp** | Admin MCP server (recommended way for AI agents to perform admin operations): connection setup, OAuth/CIMD authentication, scopes, tool usage |
 | **kuroco-content-structure-creation** | Content Structure (TopicsGroup) creation via MCP tool, field type reference |
+| **kuroco-security-audit** | Security settings audit via Admin MCP (read-only, never modifies settings), checklist and report format |
 | **kuroco-api-performance-review** | API performance & usage-cost review via Admin MCP (API analytics, cache configuration review, improvement proposals) |
 
 ### Installation
@@ -184,6 +186,7 @@ kuroco-skills/
 │   ├── admin-api/               # Management API CLI operations
 │   ├── admin-mcp/               # Admin MCP connection, OAuth/CIMD, scopes
 │   ├── content-structure-creation/  # Content Structure creation via MCP
+│   ├── security-audit/          # Read-only security settings audit via Admin MCP
 │   └── api-performance-review/  # API performance & cost review via Admin MCP
 └── README.md
 ```

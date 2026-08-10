@@ -69,7 +69,7 @@ POST https://<site_key>.g.kuroco.app/direct/rcms_api/admin_mcp/x/<module>[,<modu
   カンマ区切りの順序に機能上の意味はないが、URL 表記は audience として扱われるため
   一度登録した表記を固定すること。
 - `topics` 単独指定は**発見専用**で、コンテンツの実操作には `topics_group_<N>` の指定が必要。
-  発見専用スコープではグループ定義系ツール（`topics-group-list` 等）のみが公開され、
+  発見専用スコープではグループ定義系ツール（`topics_group-list` 等）のみが公開され、
   レコード操作ツール・`topics-describe`・`files-create-upload` は現れない。
 
 ---
@@ -212,12 +212,17 @@ MCP エンドポイントを入力。CIMD 有効時はそのまま接続、手�
 ## ツールの命名規則と使い方
 
 `tools/list` が返すツール名は動的に生成される。コントローラー名の語尾と MODE が
-**動詞に畳み込まれた** `{module}-{action}` 形式（1 コントローラーアクション = 1 ツール）:
+**動詞に畳み込まれた** `{resource}-{verb}` 形式（1 コントローラーアクション = 1 ツール）:
+
+**ハイフンは resource と verb を区切る1つだけ。** `{resource}` はコントローラー名から
+`_api` と末尾1語（`_list` / `_edit` / `_upload`）を除いたもので、**モジュールディレクトリ名ではない**
+（`topics_group_edit_api` → `topics_group`）。リソース名に含まれるアンダースコアは
+ハイフンに置き換わらない。
 
 | パターン | 例 | 意味 |
 |---------|-----|------|
-| `{mt}-{verb}` | `topics-list`, `topics-create`, `topics-update`, `topics-delete` | コントローラー操作（INSERT→create 等、MODE ごとに別ツール） |
-| `{mt}-{sub}-{verb}` | `topics-group-list`, `topics-group-create` | サブエンティティ（グループ定義等） |
+| `{resource}-{verb}` | `topics-list`, `topics-create`, `topics-update`, `topics-delete` | コントローラー操作（INSERT→create 等、MODE ごとに別ツール） |
+| `{resource}-{verb}`（複合リソース） | `topics_group-list`, `topics_group-create` | サブエンティティ（グループ定義等）。**ハイフンは1つで、リソース名側のアンダースコアはそのまま残る** |
 | `{mt}-bulk_{mode}` | `topics-bulk_delete` | 一括処理（list コントローラの MODE には `bulk_` プレフィックス） |
 | `{mt}-get` | `topics-get` | 単一レコードの ID 指定取得 |
 | `{Service}-{method}` | `Email-send` | サービスモデル |
@@ -240,7 +245,7 @@ MCP エンドポイントを入力。CIMD 有効時はそのまま接続、手�
 
 1. `tools/list` で利用可能ツールを確認（または REST の `?MODE=tools` でモジュール一覧）
 2. 読み取りツールで現状確認（親子関係: Topics には `topics_group_id`、Member には `group_id` が必要。
-   親の ID は `topics-group-list` 等で先に解決する）
+   親の ID は `topics_group-list` 等で先に解決する）
    - list 系ツールはデフォルトで全カラムを返す。**`columns` 引数で必要なカラムだけに絞る**
 3. 書き込みツールの inputSchema を確認してから実行
    - **topics の拡張項目（ext_col）は inputSchema に列挙されない。** `topics-describe` で
@@ -349,6 +354,7 @@ MCP エンドポイントを入力。CIMD 有効時はそのまま接続、手�
 | スキル | 使い分け |
 |--------|----------|
 | `/kuroco-admin-api` | 同じ管理操作を **CLI（kuroco-admin）** で行う場合の代替手段 |
+| `/kuroco-security-audit` | Admin MCP の読み取り系ツールでセキュリティ設定を点検・診断する（読み取り専用） |
 | `/kuroco-content-structure-creation` | MCP ツールでコンテンツ定義（TopicsGroup）を作成する場合のフィールド定義リファレンス |
 | `/kuroco-api-content` | エンドユーザー向けフロント API の設計・認証 |
 | `/kuroco-docs` | 公式ドキュメントの横断検索 |
