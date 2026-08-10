@@ -132,7 +132,7 @@ topics_group_id: {グループID}
 
 ```javascript
 const params = new URLSearchParams({
-  filter: "tag contains 'タグ1'"
+  filter: 'tag contains "タグ1"'
 })
 ```
 
