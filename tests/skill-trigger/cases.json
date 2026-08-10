@@ -632,6 +632,62 @@
   ]
  },
  {
+  "id": "p01",
+  "prompt": "Kurocoの月額利用料が急に増えた。原因を調べたい",
+  "expect": [
+   "api-performance-review"
+  ]
+ },
+ {
+  "id": "p02",
+  "prompt": "KurocoのAPIリクエスト課金が高いので内訳を分析して",
+  "expect": [
+   "api-performance-review"
+  ]
+ },
+ {
+  "id": "p03",
+  "prompt": "Kurocoのキャッシュヒット率が低いエンドポイントを洗い出したい",
+  "expect": [
+   "api-performance-review"
+  ]
+ },
+ {
+  "id": "p04",
+  "prompt": "Kuroco の API解析でリクエストが急増したエンドポイントを特定して",
+  "expect": [
+   "api-performance-review"
+  ]
+ },
+ {
+  "id": "p05",
+  "prompt": "KurocoのAPIでキャッシュMISSが多い原因を調査したい",
+  "expect": [
+   "api-performance-review"
+  ]
+ },
+ {
+  "id": "p06",
+  "prompt": "Kurocoの利用料を下げるためにキャッシュ設定をレビューしてほしい",
+  "expect": [
+   "api-performance-review"
+  ]
+ },
+ {
+  "id": "p07",
+  "prompt": "KurocoのAPIパフォーマンスとコストのレビューをして",
+  "expect": [
+   "api-performance-review"
+  ]
+ },
+ {
+  "id": "p08",
+  "prompt": "KurocoのCDN転送量が増えている。どこが原因か調べて",
+  "expect": [
+   "api-performance-review"
+  ]
+ },
+ {
   "id": "n01",
   "prompt": "ReactのuseEffectの依存配列について教えて",
   "expect": []

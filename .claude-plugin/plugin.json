@@ -32,6 +32,11 @@
     "model-context-protocol",
     "oauth",
     "security",
-    "security-audit"
+    "security-audit",
+    "performance",
+    "cost-optimization",
+    "cache",
+    "api-analytics",
+    "usage"
   ]
 }
