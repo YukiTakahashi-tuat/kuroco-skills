@@ -31,6 +31,7 @@ MAX_TURNS = "2"
 
 GROUP_NAMES = {
     "a": "api-content",
+    "b": "app-builder",
     "s": "server-processing",
     "f": "frontend-integration",
     "d": "kuroco-docs",

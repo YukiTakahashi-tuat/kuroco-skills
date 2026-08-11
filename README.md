@@ -17,6 +17,7 @@ A Claude Code skill package for Kuroco HeadlessCMS development
 | スキル | 説明 |
 |--------|------|
 | **kuroco-docs** | Kuroco公式ドキュメントの検索・参照 |
+| **kuroco-app-builder** | アプリ・サイトをゼロから丸ごと構築するワークフロー（フロントエンド先行のモックファースト → コンテンツ定義 → API → 実データ接続 → デプロイ） |
 | **kuroco-api-content** | API設計・認証（Cookie/Token/StaticToken）、CORS、コンテンツCRUD、フィルタークエリ |
 | **kuroco-frontend-integration** | Nuxt.js/Next.js統合、SSG/SSR、認証実装、AI自動デプロイ |
 | **kuroco-server-processing** | Smartyプラグイン・構文リファレンス（206プラグイン）、バッチ処理、Webhook、トリガー |
@@ -64,6 +65,7 @@ git clone https://github.com/diverta/kuroco-skills.git .claude/skills/kuroco-ski
 Claude Code でKurocoに関する質問をすると、関連するスキルが自動的に呼び出されます。
 
 **例：**
+- 「Kurocoでアプリを丸ごと作りたい」「まず動く画面を見せて」→ app-builder スキル
 - 「KurocoのAPIでログインを実装したい」→ api-content スキル
 - 「Nuxt3でKurocoのコンテンツを表示したい」→ frontend-integration スキル
 - 「バッチ処理でSlack通知を送りたい」→ server-processing スキル
@@ -99,6 +101,7 @@ This repository provides Claude Code skills for [Kuroco HeadlessCMS](https://kur
 | Skill | Description |
 |-------|-------------|
 | **kuroco-docs** | Search and reference Kuroco official documentation |
+| **kuroco-app-builder** | End-to-end app/site building workflow (frontend-first mock prototyping → content structures → API → live data → deploy) |
 | **kuroco-api-content** | API design, authentication (Cookie/Token/StaticToken), CORS, content CRUD, filter queries |
 | **kuroco-frontend-integration** | Nuxt.js/Next.js integration, SSG/SSR, authentication, AI automated deployment |
 | **kuroco-server-processing** | Smarty plugin & syntax reference (206 plugins), batch processing, webhooks, triggers |
@@ -146,6 +149,7 @@ Documentation is bundled with the plugin, so it's ready to use immediately after
 When you ask Claude Code questions about Kuroco, the relevant skills will be automatically invoked.
 
 **Examples:**
+- "I want to build a whole app on Kuroco" / "Show me a working prototype first" → app-builder skill
 - "I want to implement login with Kuroco API" → api-content skill
 - "I want to display Kuroco content with Nuxt3" → frontend-integration skill
 - "I want to send Slack notifications from batch processing" → server-processing skill
@@ -178,6 +182,7 @@ kuroco-skills/
 │   └── plugin.json              # Plugin metadata
 ├── skills/
 │   ├── kuroco-docs/             # Documentation search + official docs (bundled)
+│   ├── app-builder/             # End-to-end app building workflow (frontend-first)
 │   ├── api-content/             # API patterns + Content CRUD
 │   ├── frontend-integration/    # Nuxt/Next.js integration + AI deployment
 │   ├── server-processing/       # Smarty plugin reference + Batch & webhook
