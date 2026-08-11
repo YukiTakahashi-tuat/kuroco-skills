@@ -2,7 +2,7 @@
 name: kuroco-app-builder
 metadata:
   author: Diverta inc.
-  version: "1.0.0"
+  version: "1.1.0"
   lastUpdated: "2026-08-11"
 description: KurocoでWebアプリ・サイトをゼロから丸ごと構築するワークフロー。フロントエンド先行（モックファースト）で画面を先に作って見せ、確定した画面からコンテンツ定義（TopicsGroup）→API→実データ接続→デプロイの順に進める。「Kurocoでアプリを作りたい」「サイトを丸ごと構築して」「ブログ／会員サイト／レシピアプリを新規で作って」「まずプロトタイプを見せて」など、新規アプリ・サイト全体の構築依頼で使用。個別機能の実装・設定だけの質問には各専門スキルを使う。
 ---
@@ -51,7 +51,7 @@ Kurocoの標準的な構築順序は「コンテンツ定義 → API → フロ�
 - [ ] 3-2. セキュリティ設定（認証方式・CORS）と動作確認（Swagger UI）
 - [ ] 4-1. モック→実APIへの切り替え・表示確認
 - [ ] 4-2. 認証フロー・フォーム送信の接続（該当機能がある場合）
-- [ ] 4-3. デプロイ（KurocoFront）または起動手順の提示
+- [ ] 4-3. デプロイ（KurocoFront: Admin MCP直接デプロイ or GitHub連携）または起動手順の提示
 ```
 
 ## フェーズ0: 要件ヒアリングと設計
@@ -132,7 +132,10 @@ Kurocoの標準的な構築順序は「コンテンツ定義 → API → フロ�
 1. **切り替え**: `.env` にKurocoのAPIベースURL（`https://{site_key}.g.kuroco.app`）を設定し、APIクライアント層をモックから実装に切り替える。UIコンポーネントは変更しないのが理想
 2. **表示確認**: モック時と同じ画面が実データで表示されることを確認。差分が出たらレスポンス形の想定違いなので、クライアント層のマッパーで吸収する
 3. **認証・フォーム接続**: ログイン／会員登録は `/kuroco-frontend-integration` の実装パターンに従う（サードパーティCookie問題に注意）
-4. **デプロイ**: KurocoFrontへはGitHub連携でデプロイする（管理画面 [KurocoFront] → GitHubリポジトリ連携。`kuroco_front.json` の設定は `/kuroco-frontend-integration` 参照）。ローカル確認のみならその旨と起動手順を提示する
+4. **デプロイ**: KurocoFrontへのデプロイは2通り（詳細手順・`kuroco_front.json` の設定は `/kuroco-frontend-integration` 参照）
+   - **Admin MCP直接デプロイ**: ビルド出力をzip化 → `Files-create_temp_upload_url` でアップロード → `KurocoFront-deploy`。GitHubリポジトリ不要でエージェントが完結できる。まず `is_preview: true` でプレビューデプロイし、`stage_url` をユーザーに確認してもらってから本番デプロイする。デプロイは非同期（キュー投入）なので `KurocoFront-history` で反映を確認する
+   - **GitHub連携**: 管理画面 [KurocoFront] → GitHubリポジトリ連携（push時にGitHub Actionsでビルド・デプロイ）。継続的な運用に入る場合はこちらを案内する
+   - ローカル確認のみならその旨と起動手順を提示する
 
 ## 順序の柔軟性
 

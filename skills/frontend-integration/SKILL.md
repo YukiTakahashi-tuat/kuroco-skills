@@ -2,9 +2,9 @@
 name: kuroco-frontend-integration
 metadata:
   author: Diverta inc.
-  version: "2.0.0"
+  version: "2.1.0"
   lastUpdated: "2026-08-11"
-description: KurocoとVite / Nuxt.js / Next.jsなどフロントエンドフレームワークの統合パターン。SPA / SSG / SSRでのコンテンツ表示、ログイン画面・会員登録・認証状態管理の実装（Cookie認証・動的アクセストークン）、サードパーティCookie問題の回避、XSS対策、KurocoFrontへのデプロイ（kuroco_front.json、GitHub連携）をカバー。フロントエンドからのKuroco連携、認証状態の管理、静的生成・動的ルート、デプロイに関する質問で使用。
+description: KurocoとVite / Nuxt.js / Next.jsなどフロントエンドフレームワークの統合パターン。SPA / SSG / SSRでのコンテンツ表示、ログイン画面・会員登録・認証状態管理の実装（Cookie認証・動的アクセストークン）、サードパーティCookie問題の回避、XSS対策、KurocoFrontへのデプロイ（kuroco_front.json、GitHub連携、Admin MCP直接デプロイ）をカバー。フロントエンドからのKuroco連携、認証状態の管理、静的生成・動的ルート、デプロイに関する質問で使用。
 ---
 
 # Kuroco フロントエンド統合パターン
@@ -238,8 +238,50 @@ KurocoFrontはKurocoが提供するフロントエンドホスティングサー
 
 `rewrites` のほかBasic認証・IPアドレス制限も設定可能（Basic認証のパスワードはプレーンテキストのため、公開リポジトリでは注意）。
 
-デプロイは **GitHub連携** で行う: 管理画面 [KurocoFront] → GitHubリポジトリ連携（push時にGitHub Actionsでビルド・デプロイ）。
+### デプロイ方法
+
+KurocoFrontへのデプロイは2通りある:
+
+#### 方法1: GitHub連携（継続的な運用向け）
+
+管理画面 [KurocoFront] → GitHubリポジトリ連携。push時にGitHub Actionsでビルドされ、成果物（zip）がKurocoFrontへデプロイされる。
 手順の詳細は `/kuroco-docs` の `connect-to-github-with-kuroco-front` を参照。
+
+#### 方法2: Admin MCPからの直接デプロイ（AIエージェント・ワンショット向け）
+
+GitHubリポジトリなしで、ビルド成果物のzipを直接デプロイできる。Admin MCPの `services` バンドル
+（`/x/services` を含むスコープ、または `/x/all`）に以下のツールがある（正確な名前・スキーマは必ず `tools/list` で確認）:
+
+| ツール | 用途 |
+|--------|------|
+| `Files-create_temp_upload_url` | zipのアップロード先（プリサインドPUT URL）を発行 |
+| `KurocoFront-deploy` | アップロード済みzipをデプロイ（非同期・キュー投入） |
+| `KurocoFront-history` | デプロイ履歴の取得・完了確認 |
+| `KurocoFront-generate_deploy_token` | CI用の短命Bearerトークン発行（デフォルト30分、最長1時間。`mcp:admin` スコープ必須） |
+
+**手順**:
+
+1. **ビルド**: `nuxt generate` / `vite build` 等。ビルド出力のルートに `kuroco_front.json` があることを確認
+2. **zip化**: ビルド出力ディレクトリの**中身**をzipのルートにする（`cd dist && zip -r ../dist.zip .`）
+3. **アップロード先の発行**: `Files-create_temp_upload_url` を呼ぶ。`file_size`（バイト数）と `ext: "zip"` の宣言が必須。返却された `presigned_url` にzipの生バイトをPUTする
+4. **デプロイ実行**: `KurocoFront-deploy` を呼ぶ。`artifact_url` に手順3のレスポンスの `url`（または `short_url`）を渡す
+   - `artifact_url` は **Kuroco Filesストレージ上のURLのみ**受け付ける（第三者ホストのURLや `kuroco-file:` 参照は不可）
+   - `domain` 省略時はサイト設定から自動解決（`site_url` → `site_url2` → `{site_key}.g.kuroco-front.app` の順）。指定する場合もこのいずれかに一致する必要がある
+   - `is_preview: true` を渡すとステージ環境へのプレビューデプロイになり、レスポンスに `stage_url` が返る。**本番反映前にプレビューで確認するのを推奨**
+   - `hash` は任意（7文字以上の英数字。省略時は自動生成）
+5. **完了確認**: レスポンスは `status: "accepted"`（キュー投入・非同期）。`KurocoFront-history`（`current_flg: "1"` で現行デプロイに絞り込み）で反映を確認する
+
+**必要権限**: `KurocoFront-*` は管理メンバーの `kuroco_front/update` 権限、`Files-*` は `files/update` 権限が必要。
+
+**関連ツール**（`site` モジュールスコープ側）:
+
+- `kuroco_front_history-list` — デプロイ履歴の一覧（読み取り）
+- `kuroco_front-clear_cache` — KurocoFront CDNキャッシュのクリア
+- `kuroco_front_token-list` / `kuroco_front_token-create` / `kuroco_front_token-delete` — KurocoFront APIトークン管理
+
+同じ機能はREST APIとしても利用できる（`KurocoFront::deploy` / `KurocoFront::history` モデルをエンドポイント登録）。
+CIから定常的にデプロイする場合は GitHub連携、または `client_credentials` クライアント（`/kuroco-admin-mcp` 参照）を使い、
+`KurocoFront-generate_deploy_token` の都度発行は単発のデプロイに限る。
 
 ## 注意事項
 
