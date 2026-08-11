@@ -264,7 +264,6 @@ Bash ツールからコマンド一発で API 実行・探索・スキーマ取�
 | `whoami` | GET | セッション情報の取得（`member_id`、`name1`、`name2`、`group_ids`、`expiresAt`） | 認証確認 |
 | `discover` | GET | 利用可能な管理コントローラ・サービスの一覧 | API 構造の把握 |
 | `schema` | GET | 特定コントローラ／サービスのリクエスト・レスポンススキーマ取得 | パラメータ仕様の確認（`MODE=<title>` で `oneOf` を絞り込み可能） |
-| `zod_schema` | GET | 生の Zod スキーマ JavaScript を取得 | 外部のフロントエンド・管理ツールでスキーマを再利用 |
 | `advise` | POST | 自然言語のリクエストから AI が API 呼び出しを推奨 | やりたいことを伝えると API 手順とパラメータを回答 |
 | _(指定なし)_ | GET / POST | `module` + `controller`（書き込み時は `MODE` も）へディスパッチ | 実際の管理 API を実行 |
 
