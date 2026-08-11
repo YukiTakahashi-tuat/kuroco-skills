@@ -132,7 +132,7 @@ Kurocoの標準的な構築順序は「コンテンツ定義 → API → フロ�
 1. **切り替え**: `.env` にKurocoのAPIベースURL（`https://{site_key}.g.kuroco.app`）を設定し、APIクライアント層をモックから実装に切り替える。UIコンポーネントは変更しないのが理想
 2. **表示確認**: モック時と同じ画面が実データで表示されることを確認。差分が出たらレスポンス形の想定違いなので、クライアント層のマッパーで吸収する
 3. **認証・フォーム接続**: ログイン／会員登録は `/kuroco-frontend-integration` の実装パターンに従う（サードパーティCookie問題に注意）
-4. **デプロイ**: KurocoFrontへのデプロイは `/kuroco-frontend-integration` のAI自動デプロイ（サイト登録→ビルド→アップロード→デプロイ）を利用。ローカル確認のみならその旨と起動手順を提示する
+4. **デプロイ**: KurocoFrontへはGitHub連携でデプロイする（管理画面 [KurocoFront] → GitHubリポジトリ連携。`kuroco_front.json` の設定は `/kuroco-frontend-integration` 参照）。ローカル確認のみならその旨と起動手順を提示する
 
 ## 順序の柔軟性
 
@@ -162,7 +162,7 @@ Kurocoの標準的な構築順序は「コンテンツ定義 → API → フロ�
 | `/kuroco-admin-mcp` | 2, 3 | Admin MCP接続・認証・ツール命名・トラブルシューティング |
 | `/kuroco-content-structure-creation` | 2 | コンテンツ定義（TopicsGroup）作成、フィールド型リファレンス |
 | `/kuroco-api-content` | 3, 4 | エンドポイント設計、認証方式、CORS、フィルタークエリ、CRUD |
-| `/kuroco-frontend-integration` | 1, 4 | Nuxt/Next実装パターン、認証実装、AI自動デプロイ |
+| `/kuroco-frontend-integration` | 1, 4 | Vite/Nuxt/Next実装パターン、認証実装、KurocoFrontデプロイ |
 | `/kuroco-server-processing` | 必要時 | バッチ・Webhook・トリガー（通知等のカスタム処理） |
 | `/kuroco-docs` | 全フェーズ | 公式ドキュメントの横断検索（チュートリアル・仕様の根拠） |
 

@@ -2,14 +2,14 @@
 name: kuroco-frontend-integration
 metadata:
   author: Diverta inc.
-  version: "1.2.0"
+  version: "2.0.0"
   lastUpdated: "2026-08-11"
-description: KurocoとNuxt.js / Next.jsなどフロントエンドフレームワークの統合パターン。SSG / SSRでのコンテンツ表示、Nuxt / Next.jsアプリでのログイン画面・会員登録・認証状態管理の実装、XSS対策、KurocoFrontとサイト登録APIによるAI自動デプロイ（temp-upload、presigned URL、kuroco_front/deploy）をカバー。フロントエンドからのKuroco連携、認証状態の管理、静的生成・動的ルート、ビルドとデプロイの自動化に関する質問で使用。
+description: KurocoとVite / Nuxt.js / Next.jsなどフロントエンドフレームワークの統合パターン。SPA / SSG / SSRでのコンテンツ表示、ログイン画面・会員登録・認証状態管理の実装（Cookie認証・動的アクセストークン）、サードパーティCookie問題の回避、XSS対策、KurocoFrontへのデプロイ（kuroco_front.json、GitHub連携）をカバー。フロントエンドからのKuroco連携、認証状態の管理、静的生成・動的ルート、デプロイに関する質問で使用。
 ---
 
 # Kuroco フロントエンド統合パターン
 
-Kuroco HeadlessCMSとNuxt.js/Next.jsなどのフロントエンドフレームワークの統合パターン、およびAI自動デプロイメント。
+Kuroco HeadlessCMSとVite/Nuxt.js/Next.jsなどのフロントエンドフレームワークの統合パターン、およびKurocoFrontへのデプロイ。
 
 **ドキュメント参照**: `/kuroco-docs` スキルを使用してKuroco公式ドキュメントを検索・参照できます。
 
@@ -23,7 +23,7 @@ Kuroco HeadlessCMSとNuxt.js/Next.jsなどのフロントエンドフレーム�
 - [認証実装](#認証実装)
 - [Nuxt.js統合](#nuxtjs統合) → 詳細は [references/nuxt.md](references/nuxt.md)
 - [Next.js統合](#nextjs統合) → 詳細は [references/nextjs.md](references/nextjs.md)
-- [AI自動デプロイ](#ai自動デプロイ) → 詳細は [references/ai-deployment.md](references/ai-deployment.md)
+- [KurocoFront統合](#kurocofront統合)
 
 ## サポートフレームワーク
 
@@ -238,9 +238,8 @@ KurocoFrontはKurocoが提供するフロントエンドホスティングサー
 
 `rewrites` のほかBasic認証・IPアドレス制限も設定可能（Basic認証のパスワードはプレーンテキストのため、公開リポジトリでは注意）。
 
-デプロイ方法は2通り:
-- **GitHub連携**: 管理画面 [KurocoFront] → GitHubリポジトリ連携（push時にGitHub Actionsでビルド・デプロイ）
-- **AI自動デプロイ**: [references/ai-deployment.md](references/ai-deployment.md)（サイト登録→ビルド→アップロード→デプロイ）
+デプロイは **GitHub連携** で行う: 管理画面 [KurocoFront] → GitHubリポジトリ連携（push時にGitHub Actionsでビルド・デプロイ）。
+手順の詳細は `/kuroco-docs` の `connect-to-github-with-kuroco-front` を参照。
 
 ## 注意事項
 
@@ -280,31 +279,6 @@ ITP・サードパーティCookie制限の対象外です。長期ログイン�
 import DOMPurify from 'dompurify'
 const sanitizedHtml = DOMPurify.sanitize(htmlContent)
 ```
-
-## AI自動デプロイ
-
-AIがKurocoサイトの登録からフロントエンドのビルド・デプロイまでを自動実行します。
-
-**詳細なワークフロー**: [references/ai-deployment.md](references/ai-deployment.md) を参照
-
-### デプロイの流れ
-
-1. 認証確認（whoami）
-2. ユーザー確認（デプロイ先、モード）
-3. サイト登録（新規の場合）
-4. フロントエンドビルド（nuxt generate / next build / vite build）
-5. アーティファクトアップロード（署名付きURL → S3）
-6. デプロイ実行（KurocoFront）
-
-### 関連リファレンス
-
-- [references/ai-deployment.md](references/ai-deployment.md) - デプロイワークフロー全体
-- [references/schemas.md](references/schemas.md) - パラメータリファレンス
-- [references/site-registration.md](references/site-registration.md) - サイト登録API詳細
-- [references/temp-upload.md](references/temp-upload.md) - 一時アップロードAPI詳細
-- [references/deploy.md](references/deploy.md) - デプロイAPI詳細
-
----
 
 ## 関連スキル
 

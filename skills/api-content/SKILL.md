@@ -32,7 +32,7 @@ Kuroco HeadlessCMSのAPI設計・実装およびコンテンツ管理に関す�
 - [コンテンツCRUD操作](#コンテンツcrud操作)
 - [フィルタークエリ](#フィルタークエリ) → 詳細は [references/filter-query.md](references/filter-query.md)
 - [ファイル・CSV操作](#ファイルcsv操作) → 詳細は [references/file-operations.md](references/file-operations.md)
-- [管理API（admin_api）によるコンテンツ操作](#管理apiadmin_apiによるコンテンツ操作)
+- [Admin MCPによる管理操作（コンテンツ）](#admin-mcpによる管理操作コンテンツ)
 
 ---
 
@@ -289,9 +289,9 @@ Kurocoプラットフォームが提供するインフラレベルのセキュ�
 - **認定**: ISMS (ISO 27001)、ISMSクラウド (ISO 27017)、プライバシーマーク
 - **診断**: 毎日のコンテナ脆弱性スキャン、VADDY連携自動診断
 
-### 管理API（admin_api）による設定変更
+### Admin MCPによる設定変更
 
-APIのセキュリティ設定は管理画面だけでなく、**管理API経由**でも操作可能です。`/kuroco-admin-mcp` スキル（Admin MCP）を使用してAIエージェントから管理APIを実行できます。
+APIのセキュリティ設定は管理画面だけでなく、**Admin MCP経由**でも操作可能です。接続・認証は `/kuroco-admin-mcp` スキルを参照してください。
 
 ## キャッシュ戦略
 
@@ -689,16 +689,16 @@ await fetch('/rcms-api/1/news/insert', {
 
 **詳細（一括更新、カテゴリ、タグ、閲覧制限）**: [references/file-operations.md](references/file-operations.md) を参照
 
-## 管理API（admin_api）によるコンテンツ操作
+## Admin MCPによる管理操作（コンテンツ）
 
 AIエージェント（Claude Desktop / claude.ai / Claude Code 等のMCPクライアント）から管理画面と同等のコンテンツ操作を行うには **Admin MCP（`/kuroco-admin-mcp` スキル）** を使用します。フロントエンドAPI（rcms-api）との違いに注意してください。
 
-### フロントエンドAPI vs 管理API
+### フロントエンドAPI vs 管理操作（Admin MCP）
 
-| 項目 | フロントエンドAPI（rcms-api） | 管理API（admin_api） |
+| 項目 | フロントエンドAPI（rcms-api） | 管理操作（Admin MCP） |
 |------|---------------------------|-------------------|
 | 対象 | エンドユーザー | 管理者・運用者 |
-| 認証 | StaticToken / DynamicToken / Cookie | 管理画面セッション / OAuth（Admin MCP） |
+| 認証 | StaticToken / DynamicToken / Cookie | OAuth（Admin MCP） |
 | エンドポイント | `/rcms-api/{api_id}/{path}` | Admin MCP ツール経由 |
 | 利用場面 | フロントエンド実装 | データ一括操作、構造確認、設定変更 |
 
@@ -719,7 +719,7 @@ AIエージェント（Claude Desktop / claude.ai / Claude Code 等のMCPクラ�
 
 ## 関連スキル
 
-- `/kuroco-frontend-integration` - Nuxt.js/Next.jsでのAPI呼び出しパターン、AI自動デプロイ
+- `/kuroco-frontend-integration` - Vite/Nuxt.js/Next.jsでのAPI呼び出しパターン、KurocoFrontデプロイ
 - `/kuroco-server-processing` - Smartyプラグイン・構文リファレンス、Webhook・バッチ処理
 - `/kuroco-admin-mcp` - Admin MCP経由の管理操作
 

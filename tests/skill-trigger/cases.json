@@ -379,7 +379,7 @@
  },
  {
   "id": "f09",
-  "prompt": "KurocoのAI自動デプロイのやり方を教えて",
+  "prompt": "KurocoFrontのGitHub連携でデプロイを自動化したい",
   "expect": [
    "frontend-integration"
   ]
