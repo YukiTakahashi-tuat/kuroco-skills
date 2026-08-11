@@ -19,9 +19,6 @@ Kuroco公式ドキュメントから抽出・整理した情報に基づいて�
 | Cookie | ログイン必須Webサイト | セッションベース。サードパーティCookie規制への対応が必要 |
 | 特権付き静的アクセストークン（PrivilegedStaticToken） | 管理ツール・サーバ間の書き込み | 固定トークンだが**発行元メンバーの権限をリクエスト毎に持つ**ため、実質「無期限のログイン済み資格情報」になる。ブラウザや公開リポジトリに置かない |
 
-> 公式ドキュメント `management/api-security` は前4種のみを説明しているが、実際の選択肢は
-> `none` / `static_token` / `dynamic_token` / `cookie` / `privileged_static_token` の5種類（既定は `static_token`）。
-
 ### 動的アクセストークンの前提条件
 
 - ユーザーが1人以上登録されていること
