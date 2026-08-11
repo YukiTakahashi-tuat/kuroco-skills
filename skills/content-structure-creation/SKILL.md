@@ -30,7 +30,7 @@ Content Structures are managed through the **Kuroco Admin MCP server** (`/direct
 **How to find the correct tool:**
 
 1. Verify the connection with the **`whoami` tool** (present on every scoped endpoint, including `readonly` ones), then run `tools/list`.
-   - Group definitions live under the `topics` permission module, so **`mcp:tools.write` (the "read+write" level) is enough** to create them.
+   - Group definitions live under the `topics` permission module, so **`mcp:tools.write` is enough** to create them.
    - **But that level cannot create API endpoints** (`rcms_api` is outside its ceiling). If the user's goal includes exposing this content through an API, tell them up front that the endpoint step needs `mcp:tools.all` or higher — otherwise they get a content definition they cannot serve. See `/kuroco-admin-mcp`.
    - Check `permissions.approval_required` too: if `topics` is listed, writes enter the approval workflow instead of taking effect directly.
 2. Look for the group-definition tools — with the standard naming convention this is **`topics_group-create`** (list/update/delete follow the same `topics_group-{verb}` pattern). Tool names are generated dynamically, so **always confirm the exact name and `inputSchema` via `tools/list` — never guess**.
