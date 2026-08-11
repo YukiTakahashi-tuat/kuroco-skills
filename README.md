@@ -20,7 +20,6 @@ A Claude Code skill package for Kuroco HeadlessCMS development
 | **kuroco-api-content** | API設計・認証（Cookie/Token/StaticToken）、CORS、コンテンツCRUD、フィルタークエリ |
 | **kuroco-frontend-integration** | Nuxt.js/Next.js統合、SSG/SSR、認証実装、AI自動デプロイ |
 | **kuroco-server-processing** | Smartyプラグイン・構文リファレンス（206プラグイン）、バッチ処理、Webhook、トリガー |
-| **kuroco-admin-api** | 管理API（admin_api）のCLI経由操作（kuroco-admin CLI） |
 | **kuroco-admin-mcp** | Admin MCP（管理MCPサーバー、AIエージェントからの管理操作の推奨手段）の接続設定、OAuth/CIMD認証、スコープ、ツール利用 |
 | **kuroco-content-structure-creation** | MCPツールによるコンテンツ定義（TopicsGroup）の作成、フィールドタイプリファレンス |
 | **kuroco-security-audit** | Admin MCP経由でのセキュリティ設定チェック（読み取り専用・設定変更なし）、チェックリストとレポート形式 |
@@ -70,7 +69,7 @@ Claude Code でKurocoに関する質問をすると、関連するスキルが�
 - 「バッチ処理でSlack通知を送りたい」→ server-processing スキル
 - 「Smartyのプラグインの使い方を知りたい」→ server-processing スキル
 - 「サイトを自動デプロイしたい」→ frontend-integration スキル
-- 「管理画面からコンテンツを作成したい」→ admin-api スキル
+- 「管理画面からコンテンツを作成したい」→ admin-mcp スキル
 - 「Claude Desktop からKurocoを操作したい」「Admin MCPに接続したい」→ admin-mcp スキル
 - 「Kurocoの利用料が増えた原因を調べたい」「キャッシュヒット率を上げたい」→ api-performance-review スキル
 
@@ -103,7 +102,6 @@ This repository provides Claude Code skills for [Kuroco HeadlessCMS](https://kur
 | **kuroco-api-content** | API design, authentication (Cookie/Token/StaticToken), CORS, content CRUD, filter queries |
 | **kuroco-frontend-integration** | Nuxt.js/Next.js integration, SSG/SSR, authentication, AI automated deployment |
 | **kuroco-server-processing** | Smarty plugin & syntax reference (206 plugins), batch processing, webhooks, triggers |
-| **kuroco-admin-api** | Management API (admin_api) CLI operations (kuroco-admin CLI) |
 | **kuroco-admin-mcp** | Admin MCP server (recommended way for AI agents to perform admin operations): connection setup, OAuth/CIMD authentication, scopes, tool usage |
 | **kuroco-content-structure-creation** | Content Structure (TopicsGroup) creation via MCP tool, field type reference |
 | **kuroco-security-audit** | Security settings audit via Admin MCP (read-only, never modifies settings), checklist and report format |
@@ -153,7 +151,7 @@ When you ask Claude Code questions about Kuroco, the relevant skills will be aut
 - "I want to send Slack notifications from batch processing" → server-processing skill
 - "I want to know how to use Smarty plugins" → server-processing skill
 - "I want to auto-deploy a site" → frontend-integration skill
-- "I want to create content from the admin panel" → admin-api skill
+- "I want to create content from the admin panel" → admin-mcp skill
 - "I want to operate Kuroco from Claude Desktop" / "I want to connect to Admin MCP" → admin-mcp skill
 - "Why did my Kuroco usage cost increase?" / "I want to improve the cache hit ratio" → api-performance-review skill
 
@@ -183,11 +181,12 @@ kuroco-skills/
 │   ├── api-content/             # API patterns + Content CRUD
 │   ├── frontend-integration/    # Nuxt/Next.js integration + AI deployment
 │   ├── server-processing/       # Smarty plugin reference + Batch & webhook
-│   ├── admin-api/               # Management API CLI operations
 │   ├── admin-mcp/               # Admin MCP connection, OAuth/CIMD, scopes
 │   ├── content-structure-creation/  # Content Structure creation via MCP
 │   ├── security-audit/          # Read-only security settings audit via Admin MCP
 │   └── api-performance-review/  # API performance & cost review via Admin MCP
+├── scripts/
+│   └── consolidate_docs.py      # Rebuilds kuroco-docs/docs from per-page sources
 └── README.md
 ```
 

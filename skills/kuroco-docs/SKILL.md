@@ -2,16 +2,16 @@
 name: kuroco-docs
 metadata:
   author: Diverta inc.
-  version: "1.0.2"
-  lastUpdated: "2026-07-27"
-description: Kuroco公式ドキュメント（チュートリアル・リファレンス・管理画面ガイド・FAQ・リリースノート）をスキル同梱のファイルから検索・参照する。Kurocoの機能の使い方、設定方法、仕様、トラブルシューティングなど、公式ドキュメントに基づく正確な情報が必要なときに使用。
+  version: "2.0.0"
+  lastUpdated: "2026-08-11"
+description: Kuroco公式ドキュメント（チュートリアル・リファレンス・管理画面ガイド・FAQ）をスキル同梱のファイルから検索・参照する。Kurocoの機能の使い方、設定方法、仕様、トラブルシューティングなど、公式ドキュメントに基づく正確な情報が必要なときに使用。
 ---
 
 # Kurocoドキュメント検索ガイド
 
 このSkillはKuroco公式ドキュメントの検索・参照を支援します。
 
-## ドキュメントの場所
+## ドキュメントの場所と形式
 
 ドキュメントはプラグインに同梱されています。最新のドキュメントを取得するには、適宜プラグインを更新してください。
 
@@ -23,118 +23,79 @@ description: Kuroco公式ドキュメント（チュートリアル・リファ�
 ${CLAUDE_PLUGIN_ROOT}/skills/kuroco-docs/docs/
 ```
 
-## ディレクトリ構造
+公式ドキュメントの各ページは**カテゴリ単位の統合ファイル**として収録されています。
 
-| ディレクトリ | 内容 | 主な用途 |
-|-------------|------|---------|
-| `tutorials/` | チュートリアル | 機能の使い方、実装手順、サンプルコード |
-| `reference/` | リファレンス | API設定項目、Smartyプラグイン、フィルタークエリ、エラーコード |
-| `management/` | 管理画面 | 管理画面の各機能（コンテンツ、メンバー、API、フォーム）の詳細説明 |
-| `faq/` | FAQ | よくある質問と回答、トラブル解決のヒント |
-| `about/` | Kurocoについて | 概要、料金プラン、制限事項、用語集 |
-| `troubleshooting/` | トラブルシューティング | エラー解決、問題診断ガイド |
-| `update/` | アップデート | リリースノート、新機能、ロードマップ |
-| `information/` | お知らせ | 公式からのお知らせ、メンテナンス情報 |
+- 1つの統合ファイルに複数の公式ページが入っており、各ページは `# タイトル` 見出しで始まる
+- ページ見出しの直下に元ページのslugと公式サイトURL（`https://kuroco.app/ja/docs/...`）がある
+- 各ファイルの冒頭に「収録ページ」の目次がある
+- サイズの大きい分類は `-1.md`, `-2.md` のように分割されている（Globで `tutorials-auth-member*.md` のように検索）
+
+## ファイル構成
+
+| ファイル | 内容 |
+|---------|------|
+| `INDEX.md` | 全ファイルの一覧と収録ページ数 |
+| `tutorials-*.md` | チュートリアル（auth-member / frontend / content / api-custom / ai-mcp / ec / form-mail / integration / admin-customize / misc） |
+| `reference-*.md` | リファレンス（api / content / smarty-trigger / mcp-ai / file / misc） |
+| `management-*.md` | 管理画面ガイド（account / api / campaign / content / ec / integration / member / operation / misc） |
+| `faq-*.md` | FAQ（content / frontend / api / api-error / admin / email-form / domain / file / login-session / password / smarty / tls / infrastructure / deploy / member / email / assessment / contracts / other） |
+| `about.md` | Kurocoの概要・料金・制限事項・セキュリティ |
+| `troubleshooting.md` | トラブルシューティング |
+
+お知らせ・リリースノートは鮮度が重要なため同梱していません。必要な場合は公式サイト（https://kuroco.app/ja/docs/ ）を参照してください。
 
 ## 検索方法
 
-### 方法1: INDEX.mdを最初に確認（推奨）
+### 方法1: Grepでキーワード検索（推奨）
+
+Claude CodeのGrepツールで docs/ 全体を横断検索し、ヒットしたファイルの該当行付近を Read（offset指定）で読んでください。
+
+```
+# キーワードで検索（ファイル特定）
+Grep: pattern="エンドポイント" path="${CLAUDE_PLUGIN_ROOT}/skills/kuroco-docs/docs/"
+
+# 行番号付きで内容を確認 → その行から Read で該当セクションを読む
+Grep: pattern="フィルタークエリ" path="${CLAUDE_PLUGIN_ROOT}/skills/kuroco-docs/docs/" output_mode="content" -n=true
+
+# 元ページのslugがわかっている場合（各ページ見出し直下に slug が記載されている）
+Grep: pattern="how-to-use-batch" path="${CLAUDE_PLUGIN_ROOT}/skills/kuroco-docs/docs/"
+
+# ファイル名で分類を絞る
+Grep: pattern="ログイン" path="${CLAUDE_PLUGIN_ROOT}/skills/kuroco-docs/docs/" glob="tutorials-*.md"
+```
+
+統合ファイルは大きいため、**全文Readせず、Grepの行番号 → Read（offset/limit指定）**で必要なセクションのみ読むのが効率的です。ページの区切りは `# ` 見出しです。
+
+### 方法2: INDEX.mdでファイル一覧を確認
 
 ```bash
 cat ${CLAUDE_PLUGIN_ROOT}/skills/kuroco-docs/docs/INDEX.md
 ```
 
-INDEX.mdには以下が含まれています：
-- **クイックリファレンス**: 目的別の重要ドキュメント一覧
-- **ディレクトリ構造**: 各フォルダの説明
-- **ファイル一覧**: 全ファイルのタイトルと説明
-
-### 方法2: Grepツールでキーワード検索
-
-Claude CodeのGrepツールを使用してください（Bashのgrepより高速・正確）：
-
-```
-# キーワードで検索（ファイルパスのみ）
-Grep: pattern="エンドポイント" path="${CLAUDE_PLUGIN_ROOT}/skills/kuroco-docs/docs/"
-
-# 内容も確認したい場合
-Grep: pattern="エンドポイント" path="${CLAUDE_PLUGIN_ROOT}/skills/kuroco-docs/docs/" output_mode="content"
-
-# 特定ディレクトリ内を検索
-Grep: pattern="ログイン" path="${CLAUDE_PLUGIN_ROOT}/skills/kuroco-docs/docs/tutorials/"
-
-# 正規表現で検索
-Grep: pattern="filter.*query" path="${CLAUDE_PLUGIN_ROOT}/skills/kuroco-docs/docs/reference/"
-```
-
-### 方法3: Globツールでファイル検索
-
-```
-# 全マークダウンファイル一覧
-Glob: pattern="**/*.md" path="${CLAUDE_PLUGIN_ROOT}/skills/kuroco-docs/docs/"
-
-# tutorialsのファイル一覧
-Glob: pattern="*.md" path="${CLAUDE_PLUGIN_ROOT}/skills/kuroco-docs/docs/tutorials/"
-```
+どの統合ファイルに何ページ収録されているかの一覧が確認できます。各統合ファイルの冒頭には収録ページの目次（タイトルとslug）があります。
 
 ## 目的別クイックリファレンス
 
-### API・エンドポイント設定
-| ファイル | 内容 |
-|----------|------|
-| `tutorials/configure-endpoint.md` | エンドポイントの作成・設定方法 |
-| `reference/endpoint-settings.md` | エンドポイント設定項目の詳細 |
-| `reference/filter-query.md` | フィルタークエリの書き方 |
-| `reference/api-cache.md` | APIキャッシュの設定 |
-| `management/api-security.md` | APIセキュリティ（認証、CORS） |
-
-### 認証・ログイン
-| ファイル | 内容 |
-|----------|------|
-| `tutorials/login.md` | ログイン機能の実装 |
-| `tutorials/signup.md` | 会員登録の実装 |
-| `tutorials/how-to-use-password-reminder.md` | パスワードリマインダー |
-| `tutorials/implementing-two-step-verification-on-login-form.md` | 二段階認証 |
-
-### フロントエンド統合
-| ファイル | 内容 |
-|----------|------|
-| `tutorials/beginners-guide.md` | ビギナーズガイド |
-| `tutorials/integrate-kuroco-with-nuxt.md` | Nuxt.js/Next.jsでのコンテンツ表示 |
-| `tutorials/integrate-login.md` | フロントエンドでのログイン実装 |
-| `tutorials/corporate-sample-site-to-ssg.md` | SSG対応 |
-
-### コンテンツ管理
-| ファイル | 内容 |
-|----------|------|
-| `tutorials/adding-a-topics.md` | コンテンツ定義の作成 |
-| `management/content-structure-topics.md` | コンテンツ構造の説明 |
-| `tutorials/bulk-upload-in-csv.md` | CSVでの一括アップロード |
-| `reference/uploading-files-using-the-api.md` | APIでのファイルアップロード |
-
-### バッチ処理・自動化
-| ファイル | 内容 |
-|----------|------|
-| `tutorials/how-to-use-batch.md` | バッチ処理の使い方 |
-| `reference/smarty-plugin.md` | Smartyプラグイン一覧 |
-| `reference/trigger-variables.md` | トリガー変数 |
-| `tutorials/auto-run-github-with-contents-update.md` | GitHub Actions連携 |
-
-### 外部サービス連携
-| ファイル | 内容 |
-|----------|------|
-| `tutorials/send-slack-notification-after-a-form-has-been-submitted.md` | Slack通知 |
-| `tutorials/how-to-link-sendgrid.md` | SendGrid連携 |
-| `tutorials/firebase.md` | Firebase連携 |
-| `management/stripe.md` | Stripe決済 |
+| 目的 | 参照先 |
+|------|--------|
+| API・エンドポイント設定 | `reference-api*.md`（endpoint-settings, filter-query, api-cache）、`tutorials-api-custom*.md`（configure-endpoint） |
+| 認証・ログイン・会員登録 | `tutorials-auth-member*.md`（login, signup, 二段階認証, SSO/SAML） |
+| フロントエンド統合（Nuxt/Next, SSG） | `tutorials-frontend*.md`（integrate-kuroco-with-nuxt, beginners-guide, corporate-sample-site-to-ssg） |
+| コンテンツ管理・CSV一括登録 | `tutorials-content*.md`（adding-a-topics, bulk-upload-in-csv）、`management-content*.md` |
+| バッチ処理・トリガー・Smarty | `reference-smarty-trigger*.md`（smarty-plugin, trigger-variables）、`tutorials-api-custom*.md`（how-to-use-batch） |
+| 外部サービス連携（Slack/SendGrid/Firebase等） | `tutorials-integration*.md`、`tutorials-form-mail*.md`、`management-integration*.md` |
+| EC・決済（Stripe/Paygent） | `tutorials-ec*.md`、`management-ec*.md` |
+| MCP・AI機能（Kuroco RAG等） | `tutorials-ai-mcp*.md`、`reference-mcp-ai*.md` |
+| エラー・トラブル解決 | `faq-*.md`、`troubleshooting.md`、`reference-api*.md`（error） |
+| 料金・制限事項・インフラ | `about.md`、`faq-contracts.md`、`faq-infrastructure.md` |
 
 ## 検索のコツ
 
-1. **まずINDEX.mdを確認**: 目的に合ったファイルが見つかりやすい
-2. **日本語キーワード**: `エンドポイント`, `ログイン`, `コンテンツ`
-3. **英語キーワード**: `Topics`, `Member`, `API`, `CORS`
-4. **機能名**: `batch`, `webhook`, `trigger`, `smarty`
-5. **ディレクトリを絞る**: `tutorials/`（実装方法）、`reference/`（仕様）、`management/`（管理画面）
+1. **日本語キーワード**: `エンドポイント`, `ログイン`, `コンテンツ`
+2. **英語キーワード**: `Topics`, `Member`, `API`, `CORS`
+3. **機能名・slug**: `batch`, `webhook`, `trigger`, `smarty`, `filter-query`
+4. **分類を絞る**: `tutorials-*`（実装方法）、`reference-*`（仕様）、`management-*`（管理画面）、`faq-*`（Q&A）
+5. **回答に公式URLを添える**: 各ページ見出し直下の「公式ページ」URLを引用する
 
 ## ドキュメント更新
 
@@ -143,3 +104,5 @@ Glob: pattern="*.md" path="${CLAUDE_PLUGIN_ROOT}/skills/kuroco-docs/docs/tutoria
 ```
 /plugin marketplace update kuroco-skills
 ```
+
+統合ファイルの再生成手順（メンテナ向け）は `scripts/consolidate_docs.py` のdocstringを参照してください。

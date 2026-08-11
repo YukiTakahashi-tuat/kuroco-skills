@@ -25,7 +25,7 @@ OAuth 2.0 に準拠しており、追加ツールのインストール不要で�
 
 > **公式リファレンス:** [MCP クライアント設定リファレンス](https://kuroco.app/ja/docs/reference/mcp-client-configuration/)
 > 仕様は活発に更新されているため、接続手順の最終確認は公式ドキュメントを参照すること。
-> 同梱の kuroco-docs スキルからも参照できる: `../kuroco-docs/docs/reference/mcp-server.md`（MCP サーバ）
+> 同梱の kuroco-docs スキルからも参照できる: `../kuroco-docs/docs/reference-mcp-ai.md`（`mcp-server`）（MCP サーバ）
 > / `reference/mcp-client-configuration.md`（クライアント設定）
 
 **類似機能との区別（混同注意）:**
@@ -353,7 +353,6 @@ MCP エンドポイントを入力。CIMD 有効時はそのまま接続、手�
 
 | スキル | 使い分け |
 |--------|----------|
-| `/kuroco-admin-api` | 同じ管理操作を **CLI（kuroco-admin）** で行う場合の代替手段 |
 | `/kuroco-security-audit` | Admin MCP の読み取り系ツールでセキュリティ設定を点検・診断する（読み取り専用） |
 | `/kuroco-content-structure-creation` | MCP ツールでコンテンツ定義（TopicsGroup）を作成する場合のフィールド定義リファレンス |
 | `/kuroco-api-content` | エンドユーザー向けフロント API の設計・認証 |
@@ -361,5 +360,3 @@ MCP エンドポイントを入力。CIMD 有効時はそのまま接続、手�
 
 **使い分けの目安:** AI エージェントからの管理操作は **Admin MCP（本スキル）が推奨**。
 Claude Desktop / claude.ai / ChatGPT / Claude Code いずれからも標準の MCP 接続で利用できる。
-`kuroco-admin-api`（CLI）は、MCP 接続を構成できない環境や、Bash スクリプトに
-組み込みたい場合の代替手段。

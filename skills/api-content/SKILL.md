@@ -110,7 +110,7 @@ https://example.g.kuroco.app/rcms-api/1/member/login
 
 > **詳細リファレンス**: セキュリティ設定の詳細は [references/security-settings.md](references/security-settings.md) を参照してください。
 >
-> **公式ドキュメント**: 詳細な公式情報は `../kuroco-docs/docs/management/api-security.md` 等を参照してください。
+> **公式ドキュメント**: 詳細な公式情報は `../kuroco-docs/docs/management-api.md`（`api-security`） 等を参照してください。
 
 ### 認証方式
 
@@ -228,7 +228,7 @@ const response = await fetch('https://example.g.kuroco.app/rcms-api/1/internal-a
 | CIDR | `192.0.2.0/24` | サブネット単位 |
 | 範囲指定 | `192.0.2.1-192.0.2.2` | ハイフンによるIP範囲 |
 
-**IPアドレスグループ**: 定数機能で `IPSETS_*` を定義し、`[[IPSETS_*]]` で参照可能（`../kuroco-docs/docs/faq/is-it-possible-to-set-multiple-ip-addresses-at-once.mdx` 参照）。
+**IPアドレスグループ**: 定数機能で `IPSETS_*` を定義し、`[[IPSETS_*]]` で参照可能（`../kuroco-docs/docs/faq-domain.md`（`is-it-possible-to-set-multiple-ip-addresses-at-once`） 参照）。
 
 ### CORS設定
 
@@ -291,7 +291,7 @@ Kurocoプラットフォームが提供するインフラレベルのセキュ�
 
 ### 管理API（admin_api）による設定変更
 
-APIのセキュリティ設定は管理画面だけでなく、**管理API経由**でも操作可能です。`/kuroco-admin-api` スキルを使用してCLI経由で管理APIを実行できます。
+APIのセキュリティ設定は管理画面だけでなく、**管理API経由**でも操作可能です。`/kuroco-admin-mcp` スキル（Admin MCP）を使用してAIエージェントから管理APIを実行できます。
 
 ## キャッシュ戦略
 
@@ -691,47 +691,24 @@ await fetch('/rcms-api/1/news/insert', {
 
 ## 管理API（admin_api）によるコンテンツ操作
 
-`/kuroco-admin-api` スキルを使うと、管理画面と同等のコンテンツ操作をCLI経由で実行できます。フロントエンドAPI（rcms-api）との違いに注意してください。
-
-> **推奨**: AIエージェント（Claude Desktop / claude.ai / Claude Code 等のMCPクライアント）からの管理操作には **Admin MCP（`/kuroco-admin-mcp` スキル）が推奨**です。CLI（admin_api）はMCP接続を構成できない環境やBashスクリプトへの組み込み向けの代替手段です。
+AIエージェント（Claude Desktop / claude.ai / Claude Code 等のMCPクライアント）から管理画面と同等のコンテンツ操作を行うには **Admin MCP（`/kuroco-admin-mcp` スキル）** を使用します。フロントエンドAPI（rcms-api）との違いに注意してください。
 
 ### フロントエンドAPI vs 管理API
 
 | 項目 | フロントエンドAPI（rcms-api） | 管理API（admin_api） |
 |------|---------------------------|-------------------|
 | 対象 | エンドユーザー | 管理者・運用者 |
-| 認証 | StaticToken / DynamicToken / Cookie | 管理画面セッションCookie |
-| エンドポイント | `/rcms-api/{api_id}/{path}` | `/direct/rcms_api/admin_api/` |
+| 認証 | StaticToken / DynamicToken / Cookie | 管理画面セッション / OAuth（Admin MCP） |
+| エンドポイント | `/rcms-api/{api_id}/{path}` | Admin MCP ツール経由 |
 | 利用場面 | フロントエンド実装 | データ一括操作、構造確認、設定変更 |
-
-### コンテンツ定義一覧の取得
-
-```bash
-# admin_api: コンテンツ定義（TopicsGroup）一覧（columnsで必要カラムのみ取得）
-kuroco-admin exec topics/topics_group_list --columns topics_group_id,group_nm --json
-```
-
-### コンテンツ一覧の取得
-
-```bash
-# admin_api: 特定コンテンツ定義のコンテンツ一覧（columnsで必要カラムのみ取得）
-kuroco-admin exec topics/topics_list --param "topics_group_id[]=1" --param cnt=10 --columns topics_id,subject,ymd --json
-```
-
-### コンテンツの作成
-
-```bash
-# admin_api: コンテンツ作成（※実行前にユーザー確認必須）
-kuroco-admin exec topics/topics_edit --MODE INSERT --data '{"subject":"タイトル","contents":"本文","topics_group_id":1,"topics_flg":1}' --json
-```
 
 ### 活用シーン
 
 - **サイト構造の把握**: コンテンツ定義一覧・拡張項目の確認
 - **データの一括確認・修正**: 管理画面GUIを経由せず効率的にデータ操作
-- **スキーマ確認**: `kuroco-admin help topics/topics_edit --json` でフィールド定義を取得
+- **スキーマ確認**: Admin MCP のスキーマ取得ツールでフィールド定義を取得
 
-> **注意**: insert/update/deleteは必ずユーザーに確認してから実行すること。詳細は `/kuroco-admin-api` スキル参照。
+> **注意**: insert/update/deleteは必ずユーザーに確認してから実行すること。接続設定・ツールの詳細は `/kuroco-admin-mcp` スキル参照。
 
 ## ベストプラクティス
 
@@ -744,7 +721,7 @@ kuroco-admin exec topics/topics_edit --MODE INSERT --data '{"subject":"タイト
 
 - `/kuroco-frontend-integration` - Nuxt.js/Next.jsでのAPI呼び出しパターン、AI自動デプロイ
 - `/kuroco-server-processing` - Smartyプラグイン・構文リファレンス、Webhook・バッチ処理
-- `/kuroco-admin-api` - 管理API（admin_api）の操作
+- `/kuroco-admin-mcp` - Admin MCP経由の管理操作
 
 ## 関連ドキュメント
 
@@ -754,20 +731,20 @@ kuroco-admin exec topics/topics_edit --MODE INSERT --data '{"subject":"タイト
 - [references/file-operations.md](references/file-operations.md) - ファイル・CSV操作詳細
 
 ### Kuroco公式ドキュメント
-- `../kuroco-docs/docs/management/api-security.md` - APIセキュリティ設定（認証方式、IP制限）
-- `../kuroco-docs/docs/management/api-list.md` - API一覧・CORS設定
-- `../kuroco-docs/docs/management/api-postprocessing.md` - API後処理の設定
-- `../kuroco-docs/docs/reference/endpoint-settings.md` - エンドポイント設定項目一覧
-- `../kuroco-docs/docs/reference/post-processing.md` - 後処理の詳細リファレンス
-- `../kuroco-docs/docs/tutorials/configure-endpoint.md` - エンドポイント設定方法
-- `../kuroco-docs/docs/tutorials/login.md` - ログイン実装
-- `../kuroco-docs/docs/tutorials/restricting-api-access-with-statictoken.md` - StaticToken認証
-- `../kuroco-docs/docs/reference/api-cache.md` - APIキャッシュ
-- `../kuroco-docs/docs/reference/filter-query.md` - フィルタークエリ
-- `../kuroco-docs/docs/about/security.md` - プラットフォームセキュリティ概要
-- `../kuroco-docs/docs/faq/in-what-order-are-viewing-restrictions-applied.mdx` - 閲覧制限の優先順序
-- `../kuroco-docs/docs/faq/cors-and-content-type-prevent-csrf-attacks.mdx` - CSRF対策
-- `../kuroco-docs/docs/faq/the-api-returns-403-forbidden-even-though-no-restrictions-are-applied.mdx` - 403エラーの解決
-- `../kuroco-docs/docs/tutorials/adding-a-topics.md` - コンテンツ定義作成
-- `../kuroco-docs/docs/tutorials/bulk-upload-in-csv.md` - CSVアップロード
-- `../kuroco-docs/docs/management/content-structure-topics.md` - コンテンツ構造
+- `../kuroco-docs/docs/management-api.md`（`api-security`） - APIセキュリティ設定（認証方式、IP制限）
+- `../kuroco-docs/docs/management-api.md`（`api-list`） - API一覧・CORS設定
+- `../kuroco-docs/docs/management-api.md`（`api-postprocessing`） - API後処理の設定
+- `../kuroco-docs/docs/reference-api-2.md`（`endpoint-settings`） - エンドポイント設定項目一覧
+- `../kuroco-docs/docs/reference-smarty-trigger-1.md`（`post-processing`） - 後処理の詳細リファレンス
+- `../kuroco-docs/docs/tutorials-api-custom-1.md`（`configure-endpoint`） - エンドポイント設定方法
+- `../kuroco-docs/docs/tutorials-auth-member-3.md`（`login`） - ログイン実装
+- `../kuroco-docs/docs/tutorials-api-custom-1.md`（`restricting-api-access-with-statictoken`） - StaticToken認証
+- `../kuroco-docs/docs/reference-api-1.md`（`api-cache`） - APIキャッシュ
+- `../kuroco-docs/docs/reference-api-3.md`（`filter-query`） - フィルタークエリ
+- `../kuroco-docs/docs/about.md`（`security`） - プラットフォームセキュリティ概要
+- `../kuroco-docs/docs/faq-member.md`（`in-what-order-are-viewing-restrictions-applied`） - 閲覧制限の優先順序
+- https://kuroco.app/ja/docs/faq/cors-and-content-type-prevent-csrf-attacks/ - CSRF対策
+- `../kuroco-docs/docs/faq-api-error.md`（`the-api-returns-403-forbidden-even-though-no-restrictions-are-applied`） - 403エラーの解決
+- `../kuroco-docs/docs/tutorials-content-1.md`（`adding-a-topics`） - コンテンツ定義作成
+- `../kuroco-docs/docs/tutorials-content-1.md`（`bulk-upload-in-csv`） - CSVアップロード
+- `../kuroco-docs/docs/management-content.md`（`content-structure-topics`） - コンテンツ構造

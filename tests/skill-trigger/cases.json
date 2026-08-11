@@ -443,62 +443,6 @@
   ]
  },
  {
-  "id": "c01",
-  "prompt": "kuroco-adminコマンドの使い方",
-  "expect": [
-   "admin-api"
-  ]
- },
- {
-  "id": "c02",
-  "prompt": "CLIからKurocoの管理APIを実行したい",
-  "expect": [
-   "admin-api"
-  ]
- },
- {
-  "id": "c03",
-  "prompt": "Kurocoのadmin_apiのスキーマを取得するには？",
-  "expect": [
-   "admin-api"
-  ]
- },
- {
-  "id": "c04",
-  "prompt": "KurocoのCLIでメンバーを一括登録したい",
-  "expect": [
-   "admin-api"
-  ]
- },
- {
-  "id": "c05",
-  "prompt": "kuroco-adminのdiscoverでAPIモデルを探索したい",
-  "expect": [
-   "admin-api"
-  ]
- },
- {
-  "id": "c06",
-  "prompt": "シェルスクリプトからKurocoの管理操作をしたい",
-  "expect": [
-   "admin-api"
-  ]
- },
- {
-  "id": "c07",
-  "prompt": "Kurocoのllms.txtを取得するには？",
-  "expect": [
-   "admin-api"
-  ]
- },
- {
-  "id": "c08",
-  "prompt": "KurocoのCLIでコンテンツ定義の一覧を見たい",
-  "expect": [
-   "admin-api"
-  ]
- },
- {
   "id": "m01",
   "prompt": "Claude DesktopからKurocoを操作したい",
   "expect": [

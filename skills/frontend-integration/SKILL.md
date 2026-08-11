@@ -278,13 +278,13 @@ AIがKurocoサイトの登録からフロントエンドのビルド・デプロ
 ## 関連スキル
 
 - `/kuroco-api-content` - API設計・認証パターン、コンテンツCRUD操作
-- `/kuroco-admin-api` - 管理API（admin_api）の操作
+- `/kuroco-admin-mcp` - Admin MCP経由の管理操作
 
 ## 関連ドキュメント
 
-- `../kuroco-docs/docs/tutorials/integrate-kuroco-with-nuxt.md` - Nuxt.js統合
-- `../kuroco-docs/docs/tutorials/integrate-login.md` - ログイン実装
-- `../kuroco-docs/docs/tutorials/signup.md` - 会員登録
-- `../kuroco-docs/docs/tutorials/beginners-guide.md` - ビギナーズガイド
-- `../kuroco-docs/docs/tutorials/corporate-sample-site-to-ssg.md` - SSG対応
+- `../kuroco-docs/docs/tutorials-frontend-1.md`（`integrate-kuroco-with-nuxt`） - Nuxt.js統合
+- `../kuroco-docs/docs/tutorials-auth-member-2.md`（`integrate-login`） - ログイン実装
+- `../kuroco-docs/docs/tutorials-auth-member-4.md`（`signup`） - 会員登録
+- `../kuroco-docs/docs/tutorials-misc.md`（`beginners-guide`） - ビギナーズガイド
+- `../kuroco-docs/docs/tutorials-frontend-1.md`（`corporate-sample-site-to-ssg`） - SSG対応
 - [Kurocoサンプルサイトチュートリアル](https://kuroco.app/ja/docs/tutorials/kuroco-sample-site/) - サンプルサイトの構築・デプロイ手順

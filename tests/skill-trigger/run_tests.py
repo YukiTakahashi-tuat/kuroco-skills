@@ -34,7 +34,6 @@ GROUP_NAMES = {
     "s": "server-processing",
     "f": "frontend-integration",
     "d": "kuroco-docs",
-    "c": "admin-api",
     "m": "admin-mcp",
     "t": "content-structure-creation",
     "n": "対照（発動なし）",

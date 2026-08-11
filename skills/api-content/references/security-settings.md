@@ -73,8 +73,8 @@ X-RCMS-API-ACCESS-TOKEN: {トークン値}
 ```
 
 ### 参考ドキュメント
-- `../../kuroco-docs/docs/management/api-security.md` - IPアドレス制限の設定画面
-- `../../kuroco-docs/docs/faq/is-it-possible-to-set-multiple-ip-addresses-at-once.mdx` - IPSETS機能
+- `../../kuroco-docs/docs/management-api.md`（`api-security`） - IPアドレス制限の設定画面
+- `../../kuroco-docs/docs/faq-domain.md`（`is-it-possible-to-set-multiple-ip-addresses-at-once`） - IPSETS機能
 
 ---
 
@@ -99,8 +99,8 @@ X-RCMS-API-ACCESS-TOKEN: {トークン値}
 - フィルターの「権限設定への利用」を有効にする必要がある
 
 ### 参考ドキュメント
-- `../../kuroco-docs/docs/reference/endpoint-settings.md` - APIリクエスト制限の項目説明
-- `../../kuroco-docs/docs/tutorials/using-custom-member-filters.md` - カスタムメンバーフィルターの使い方
+- `../../kuroco-docs/docs/reference-api-2.md`（`endpoint-settings`） - APIリクエスト制限の項目説明
+- `../../kuroco-docs/docs/tutorials-auth-member-4.md`（`using-custom-member-filters`） - カスタムメンバーフィルターの使い方
 
 ---
 
@@ -117,7 +117,7 @@ X-RCMS-API-ACCESS-TOKEN: {トークン値}
 上位レベルで拒否されると、下位レベルの設定に関わらずアクセスは拒否されます。
 
 ### 参考ドキュメント
-- `../../kuroco-docs/docs/faq/in-what-order-are-viewing-restrictions-applied.mdx`
+- `../../kuroco-docs/docs/faq-member.md`（`in-what-order-are-viewing-restrictions-applied`）
 
 ---
 
@@ -148,9 +148,9 @@ KurocoではCORS + `Content-Type: application/json` の組み合わせにより�
 3. HTMLフォームでは `application/json` を送信できないため、攻撃者はバイパス不可
 
 ### 参考ドキュメント
-- `../../kuroco-docs/docs/management/api-list.md` - CORS設定テーブル
-- `../../kuroco-docs/docs/faq/cors-and-content-type-prevent-csrf-attacks.mdx` - CSRF対策の詳細
-- `../../kuroco-docs/docs/faq/i-changed-cors-but-it-is-not-reflected.mdx` - CORS変更の反映遅延
+- `../../kuroco-docs/docs/management-api.md`（`api-list`） - CORS設定テーブル
+- https://kuroco.app/ja/docs/faq/cors-and-content-type-prevent-csrf-attacks/ - CSRF対策の詳細
+- `../../kuroco-docs/docs/faq-api-error.md`（`i-changed-cors-but-it-is-not-reflected`） - CORS変更の反映遅延
 
 ---
 
@@ -185,8 +185,8 @@ pageInfo
 Smartyテンプレートでのカスタムロジック適用（`$json` → `$processed_json`）
 
 ### 参考ドキュメント
-- `../../kuroco-docs/docs/management/api-postprocessing.md` - 後処理の設定画面
-- `../../kuroco-docs/docs/reference/post-processing.md` - 後処理の詳細リファレンス
+- `../../kuroco-docs/docs/management-api.md`（`api-postprocessing`） - 後処理の設定画面
+- `../../kuroco-docs/docs/reference-smarty-trigger-1.md`（`post-processing`） - 後処理の詳細リファレンス
 
 ---
 
@@ -222,7 +222,7 @@ Kurocoプラットフォーム自体が提供するセキュリティ機能:
 - VADDY連携による自動脆弱性診断（管理画面から申込可）
 
 ### 参考ドキュメント
-- `../../kuroco-docs/docs/about/security.md` - セキュリティ概要
+- `../../kuroco-docs/docs/about.md`（`security`） - セキュリティ概要
 
 ---
 
@@ -243,7 +243,7 @@ APIから403エラーが返される場合のチェックリスト:
 - **前処理でのログイン注入**: `{login member_id=1 overwrite=false}` をエンドポイントの前処理に設定
 
 ### 参考ドキュメント
-- `../../kuroco-docs/docs/faq/the-api-returns-403-forbidden-even-though-no-restrictions-are-applied.mdx`
+- `../../kuroco-docs/docs/faq-api-error.md`（`the-api-returns-403-forbidden-even-though-no-restrictions-are-applied`）
 
 ---
 
@@ -251,6 +251,6 @@ APIから403エラーが返される場合のチェックリスト:
 
 APIのセキュリティ設定（CORS、IP制限、認証方式など）は管理画面だけでなく、**管理API（admin_api）**経由でも操作可能です。
 
-- `/kuroco-admin-api` スキルで管理APIをCLI経由で実行できます
-- `discover` モードでAPIセキュリティ関連のモデル・メソッドを探索可能
-- CI/CDパイプラインでの環境構築自動化などに活用できます
+- `/kuroco-admin-mcp` スキル（Admin MCP）でAIエージェントから管理APIを実行できます
+- ツール探索でAPIセキュリティ関連のモデル・メソッドを確認可能
+- 設定値の一括確認・診断（`/kuroco-security-audit` スキル）などに活用できます

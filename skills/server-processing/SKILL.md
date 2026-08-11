@@ -496,11 +496,11 @@ Kuroco HeadlessCMSでのWebhook、バッチ処理、外部連携に関するベ�
 ## 関連スキル
 
 - `/kuroco-api-content` - API設計・認証パターン、コンテンツCRUD操作
-- `/kuroco-admin-api` - 管理API（admin_api）の操作
+- `/kuroco-admin-mcp` - Admin MCP経由の管理操作
 
 ## 関連ドキュメント
 
-- `../kuroco-docs/docs/tutorials/how-to-use-batch.md` - バッチ処理の使い方
-- `../kuroco-docs/docs/tutorials/auto-run-github-with-contents-update.md` - GitHub Actions連携
-- `../kuroco-docs/docs/tutorials/send-slack-notification-after-a-form-has-been-submitted.md` - Slack通知
-- `../kuroco-docs/docs/reference/trigger-variables.md` - トリガー変数
+- `../kuroco-docs/docs/tutorials-api-custom-1.md`（`how-to-use-batch`） - バッチ処理の使い方
+- `../kuroco-docs/docs/tutorials-content-1.md`（`auto-run-github-with-contents-update`） - GitHub Actions連携
+- `../kuroco-docs/docs/tutorials-form-mail-1.md`（`send-slack-notification-after-a-form-has-been-submitted`） - Slack通知
+- `../kuroco-docs/docs/reference-smarty-trigger-3.md`（`trigger-variables`） - トリガー変数

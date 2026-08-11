@@ -163,7 +163,6 @@ MCPクライアントが接続時に取得済みのツール一覧を確認す�
 | スキル | 用途 | 使い分け |
 |--------|------|----------|
 | `/kuroco-admin-mcp` | Admin MCP の接続・認証・ツール探索、および**設定の修正** | 本スキルの前提。指摘事項を実際に直すときはこちら |
-| `/kuroco-admin-api` | 同じ管理操作を CLI（`kuroco-admin`）で行う | MCP接続を構成できない環境で設定値を収集する場合 |
 | `/kuroco-api-content` | API認証方式（Cookie/Token/StaticToken）・CORSの設計 | 「どう直すべきか」の設計判断 |
 | `/kuroco-docs` | 各設定項目の公式ドキュメント | 指摘の根拠URLを添えるとき |
 | `/kuroco-frontend-integration` | KurocoFront の Basic認証・デプロイ設定 | フロントエンド側の指摘の対処 |

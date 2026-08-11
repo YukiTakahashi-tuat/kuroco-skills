@@ -2,8 +2,8 @@
 
 出典: [利用状況](https://kuroco.app/ja/docs/management/usage/) /
 [Kuroco利用料の最適化](https://kuroco.app/ja/docs/tutorials/how-to-optimize-kuroco-usage-costs/)。
-同梱の kuroco-docs スキルからも参照できる（`../kuroco-docs/docs/management/usage.md`,
-`../kuroco-docs/docs/tutorials/how-to-optimize-kuroco-usage-costs.md`）。
+同梱の kuroco-docs スキルからも参照できる（`../kuroco-docs/docs/management-misc.md`（`usage`）,
+`../kuroco-docs/docs/tutorials-misc.md`（`how-to-optimize-kuroco-usage-costs`））。
 
 ---
 
