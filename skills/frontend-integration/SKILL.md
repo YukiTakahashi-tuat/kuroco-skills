@@ -2,14 +2,14 @@
 name: kuroco-frontend-integration
 metadata:
   author: Diverta inc.
-  version: "1.1.1"
-  lastUpdated: "2026-07-21"
-description: KurocoとNuxt.js / Next.jsなどフロントエンドフレームワークの統合パターン。SSG / SSRでのコンテンツ表示、Nuxt / Next.jsアプリでのログイン画面・会員登録・認証状態管理の実装、XSS対策、KurocoFrontとサイト登録APIによるAI自動デプロイ（temp-upload、presigned URL、kuroco_front/deploy）をカバー。フロントエンドからのKuroco連携、認証状態の管理、静的生成・動的ルート、ビルドとデプロイの自動化に関する質問で使用。
+  version: "2.0.0"
+  lastUpdated: "2026-08-11"
+description: KurocoとVite / Nuxt.js / Next.jsなどフロントエンドフレームワークの統合パターン。SPA / SSG / SSRでのコンテンツ表示、ログイン画面・会員登録・認証状態管理の実装（Cookie認証・動的アクセストークン）、サードパーティCookie問題の回避、XSS対策、KurocoFrontへのデプロイ（kuroco_front.json、GitHub連携）をカバー。フロントエンドからのKuroco連携、認証状態の管理、静的生成・動的ルート、デプロイに関する質問で使用。
 ---
 
 # Kuroco フロントエンド統合パターン
 
-Kuroco HeadlessCMSとNuxt.js/Next.jsなどのフロントエンドフレームワークの統合パターン、およびAI自動デプロイメント。
+Kuroco HeadlessCMSとVite/Nuxt.js/Next.jsなどのフロントエンドフレームワークの統合パターン、およびKurocoFrontへのデプロイ。
 
 **ドキュメント参照**: `/kuroco-docs` スキルを使用してKuroco公式ドキュメントを検索・参照できます。
 
@@ -23,13 +23,14 @@ Kuroco HeadlessCMSとNuxt.js/Next.jsなどのフロントエンドフレーム�
 - [認証実装](#認証実装)
 - [Nuxt.js統合](#nuxtjs統合) → 詳細は [references/nuxt.md](references/nuxt.md)
 - [Next.js統合](#nextjs統合) → 詳細は [references/nextjs.md](references/nextjs.md)
-- [AI自動デプロイ](#ai自動デプロイ) → 詳細は [references/ai-deployment.md](references/ai-deployment.md)
+- [KurocoFront統合](#kurocofront統合)
 
 ## サポートフレームワーク
 
 | フレームワーク | バージョン | 推奨ユースケース |
 |--------------|-----------|----------------|
-| Nuxt.js 3.x | Vue 3系 | 新規プロジェクト（推奨） |
+| Vite + Vue 3 | Vue 3系 | シンプルなSPA（SEO不要のアプリ・ツール類）。最小構成で認証が素直 |
+| Nuxt.js 3.x | Vue 3系 | SEOが必要なコンテンツサイト（SSGで静的HTML生成、推奨） |
 | Nuxt.js 2.x | Vue 2系 | 既存プロジェクト |
 | Next.js 13+ | React (App Router) | 新規Reactプロジェクト |
 | Next.js (Pages) | React (Pages Router) | 既存Reactプロジェクト |
@@ -218,28 +219,57 @@ export async function apiGet<T>(endpoint: string): Promise<T> {
 }
 ```
 
-## KurocoPages統合
+## KurocoFront統合
 
-KurocoPagesはKurocoが提供するフロントエンドホスティングサービス。
+KurocoFrontはKurocoが提供するフロントエンドホスティングサービス（静的ホスティング + CDN）。
+利用するには `kuroco_front.json` をビルド出力のルートに配置する（Nuxt 3は `public/`、Nuxt 2は `static/`、Viteは `public/` 配下に置くとビルド時にルートへコピーされる）。
 
 ```json
-// kuroco_front.json
+// kuroco_front.json（SPA配信の例）
 {
   "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
-  ]
+    { "source": ".*", "destination": "/index.html" }
+  ],
+  "redirects": [],
+  "basic": [],
+  "ip_restrictions": []
 }
 ```
 
-デプロイ: 管理画面 → フロントエンド → KurocoPages → GitHubリポジトリ連携
+`rewrites` のほかBasic認証・IPアドレス制限も設定可能（Basic認証のパスワードはプレーンテキストのため、公開リポジトリでは注意）。
+
+デプロイは **GitHub連携** で行う: 管理画面 [KurocoFront] → GitHubリポジトリ連携（push時にGitHub Actionsでビルド・デプロイ）。
+手順の詳細は `/kuroco-docs` の `connect-to-github-with-kuroco-front` を参照。
 
 ## 注意事項
 
-### サードパーティCookie問題
+### サードパーティCookie問題（SPAのCookie認証）
 
-SafariなどではサードパーティCookieがブロックされます。
+フロントエンドとAPIが別ドメイン（例: `www.example.com` と `{site_key}.g.kuroco.app`）の場合、
+SafariのITP等によりクロスサイトCookieがブロックされ、Cookie認証が動作しません。回避策は2つ:
 
-**解決策**: APIドメインとフロントエンドドメインを同一ドメイン（サブドメイン違い）に設定
+**回避策1: 同一親ドメインに揃える（Cookie認証を続ける場合）**
+
+APIに独自ドメイン（例: `api.example.com`）を設定し、フロント（`www.example.com`）と親ドメインを揃えるとCookieがファーストパーティ扱いになります。
+設定: 管理画面 [独自ドメイン/TLS証明書] でAPIドメインを登録 → [アカウント設定] でAPIベースURLを更新。
+
+> **Safariの7日間Cookie上限に注意**: 親ドメインを揃えても、SafariはCNAMEクローキング対策により
+> この構成のCookie有効期限を7日に制限します。毎日使うツールでは実質問題ありませんが、
+> ログイン頻度が低いサイトではSafariユーザーが7日で再ログインになります。
+
+**回避策2: 動的アクセストークン認証に切り替える（SPAで確実な方法）**
+
+アクセストークンはCookieではなく `X-RCMS-API-ACCESS-TOKEN` リクエストヘッダーで送るため、
+ITP・サードパーティCookie制限の対象外です。長期ログイン保持が必要なSPA・クロスドメイン構成ではこちらを推奨。
+
+1. APIセキュリティを「動的アクセストークン」に設定し、`token` エンドポイント（`Login::token`）を作成
+2. ログイン: `login` → `grant_token` 取得 → `token` にPOSTして `access_token`（+ `refresh_token`）取得
+3. 以降のリクエストに `X-RCMS-API-ACCESS-TOKEN: {access_token}` ヘッダーを付与
+4. 期限切れ時は `refresh_token` を `token` エンドポイントに送って再発行（`access_token_lifespan` / `refresh_token_lifespan` で期間設定）
+
+> トークンをlocalStorageに保存する場合はXSS対策（後述のHTMLサニタイズ等）を徹底すること。
+
+**開発時（localhost）**: 開発サーバーのプロキシ（Viteの `server.proxy` 等）でAPIを同一オリジンに見せると、ブラウザのCookie制限を受けずに開発できます。
 
 ### HTMLサニタイズ
 
@@ -249,31 +279,6 @@ SafariなどではサードパーティCookieがブロックされます。
 import DOMPurify from 'dompurify'
 const sanitizedHtml = DOMPurify.sanitize(htmlContent)
 ```
-
-## AI自動デプロイ
-
-AIがKurocoサイトの登録からフロントエンドのビルド・デプロイまでを自動実行します。
-
-**詳細なワークフロー**: [references/ai-deployment.md](references/ai-deployment.md) を参照
-
-### デプロイの流れ
-
-1. 認証確認（whoami）
-2. ユーザー確認（デプロイ先、モード）
-3. サイト登録（新規の場合）
-4. フロントエンドビルド（nuxt generate / next build / vite build）
-5. アーティファクトアップロード（署名付きURL → S3）
-6. デプロイ実行（KurocoFront）
-
-### 関連リファレンス
-
-- [references/ai-deployment.md](references/ai-deployment.md) - デプロイワークフロー全体
-- [references/schemas.md](references/schemas.md) - パラメータリファレンス
-- [references/site-registration.md](references/site-registration.md) - サイト登録API詳細
-- [references/temp-upload.md](references/temp-upload.md) - 一時アップロードAPI詳細
-- [references/deploy.md](references/deploy.md) - デプロイAPI詳細
-
----
 
 ## 関連スキル
 

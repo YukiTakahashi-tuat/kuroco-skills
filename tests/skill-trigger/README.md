@@ -20,7 +20,7 @@ Claude Code はセッション開始時に各スキルの `name` と `descriptio
 ## 実行方法
 
 ```bash
-# 全100ケース（8並列、所要10〜15分。100回のclaude呼び出しが発生する点に注意）
+# 全108ケース（8並列、所要10〜15分。108回のclaude呼び出しが発生する点に注意）
 python3 tests/skill-trigger/run_tests.py
 
 # 特定ケースのみ（description調整後の確認に）
@@ -32,11 +32,12 @@ python3 tests/skill-trigger/run_tests.py --resume
 
 終了コード: 全ケース成功で `0`、失敗ありで `1`。
 
-## ケース構成（cases.json・全100問）
+## ケース構成（cases.json・全108問）
 
 | IDプレフィックス | 対象スキル | 件数 |
 |------------------|-----------|------|
 | `a*` | api-content | 20 |
+| `b*` | app-builder | 8 |
 | `s*` | server-processing | 18 |
 | `f*` | frontend-integration | 15 |
 | `d*` | kuroco-docs | 10 |

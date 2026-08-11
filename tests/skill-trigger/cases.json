@@ -140,6 +140,62 @@
   ]
  },
  {
+  "id": "b01",
+  "prompt": "Kurocoでブログサイトを丸ごと作りたい",
+  "expect": [
+   "app-builder"
+  ]
+ },
+ {
+  "id": "b02",
+  "prompt": "Kurocoで会員制のレシピアプリをゼロから構築して",
+  "expect": [
+   "app-builder"
+  ]
+ },
+ {
+  "id": "b03",
+  "prompt": "Kurocoを使ってWebアプリを最初から作ってほしい",
+  "expect": [
+   "app-builder"
+  ]
+ },
+ {
+  "id": "b04",
+  "prompt": "Kurocoでポートフォリオサイトを作りたい。まず動く画面を見せて",
+  "expect": [
+   "app-builder"
+  ]
+ },
+ {
+  "id": "b05",
+  "prompt": "Kurocoでお気に入り機能付きのイベントアプリを新規で作成して",
+  "expect": [
+   "app-builder"
+  ]
+ },
+ {
+  "id": "b06",
+  "prompt": "Kurocoでコーポレートサイトを丸ごと構築する手順で進めて",
+  "expect": [
+   "app-builder"
+  ]
+ },
+ {
+  "id": "b07",
+  "prompt": "Kurocoでアプリのプロトタイプをモックデータで先に作って",
+  "expect": [
+   "app-builder"
+  ]
+ },
+ {
+  "id": "b08",
+  "prompt": "Kurocoでメディアサイトを新しく立ち上げたい。設計から公開までお願い",
+  "expect": [
+   "app-builder"
+  ]
+ },
+ {
   "id": "s01",
   "prompt": "KurocoのSmartyでforeachループを書く方法",
   "expect": [
@@ -323,7 +379,7 @@
  },
  {
   "id": "f09",
-  "prompt": "KurocoのAI自動デプロイのやり方を教えて",
+  "prompt": "KurocoFrontのGitHub連携でデプロイを自動化したい",
   "expect": [
    "frontend-integration"
   ]
@@ -570,7 +626,7 @@
  },
  {
   "id": "t09",
-  "prompt": "add_content_structureのスキーマを確認したい",
+  "prompt": "topics_group-createでコンテンツ定義を作るときの入力スキーマを確認したい",
   "expect": [
    "content-structure-creation"
   ]

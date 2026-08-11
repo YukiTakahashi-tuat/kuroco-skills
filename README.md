@@ -17,8 +17,9 @@ A Claude Code skill package for Kuroco HeadlessCMS development
 | スキル | 説明 |
 |--------|------|
 | **kuroco-docs** | Kuroco公式ドキュメントの検索・参照 |
+| **kuroco-app-builder** | アプリ・サイトをゼロから丸ごと構築するワークフロー（フロントエンド先行のモックファースト → コンテンツ定義 → API → 実データ接続 → デプロイ） |
 | **kuroco-api-content** | API設計・認証（Cookie/Token/StaticToken）、CORS、コンテンツCRUD、フィルタークエリ |
-| **kuroco-frontend-integration** | Nuxt.js/Next.js統合、SSG/SSR、認証実装、AI自動デプロイ |
+| **kuroco-frontend-integration** | Vite/Nuxt.js/Next.js統合、SPA/SSG/SSR、認証実装、KurocoFrontデプロイ |
 | **kuroco-server-processing** | Smartyプラグイン・構文リファレンス（206プラグイン）、バッチ処理、Webhook、トリガー |
 | **kuroco-admin-mcp** | Admin MCP（管理MCPサーバー、AIエージェントからの管理操作の推奨手段）の接続設定、OAuth/CIMD認証、スコープ、ツール利用 |
 | **kuroco-content-structure-creation** | MCPツールによるコンテンツ定義（TopicsGroup）の作成、フィールドタイプリファレンス |
@@ -64,11 +65,12 @@ git clone https://github.com/diverta/kuroco-skills.git .claude/skills/kuroco-ski
 Claude Code でKurocoに関する質問をすると、関連するスキルが自動的に呼び出されます。
 
 **例：**
+- 「Kurocoでアプリを丸ごと作りたい」「まず動く画面を見せて」→ app-builder スキル
 - 「KurocoのAPIでログインを実装したい」→ api-content スキル
 - 「Nuxt3でKurocoのコンテンツを表示したい」→ frontend-integration スキル
 - 「バッチ処理でSlack通知を送りたい」→ server-processing スキル
 - 「Smartyのプラグインの使い方を知りたい」→ server-processing スキル
-- 「サイトを自動デプロイしたい」→ frontend-integration スキル
+- 「KurocoFrontにサイトをデプロイしたい」→ frontend-integration スキル
 - 「管理画面からコンテンツを作成したい」→ admin-mcp スキル
 - 「Claude Desktop からKurocoを操作したい」「Admin MCPに接続したい」→ admin-mcp スキル
 - 「Kurocoの利用料が増えた原因を調べたい」「キャッシュヒット率を上げたい」→ api-performance-review スキル
@@ -99,8 +101,9 @@ This repository provides Claude Code skills for [Kuroco HeadlessCMS](https://kur
 | Skill | Description |
 |-------|-------------|
 | **kuroco-docs** | Search and reference Kuroco official documentation |
+| **kuroco-app-builder** | End-to-end app/site building workflow (frontend-first mock prototyping → content structures → API → live data → deploy) |
 | **kuroco-api-content** | API design, authentication (Cookie/Token/StaticToken), CORS, content CRUD, filter queries |
-| **kuroco-frontend-integration** | Nuxt.js/Next.js integration, SSG/SSR, authentication, AI automated deployment |
+| **kuroco-frontend-integration** | Vite/Nuxt.js/Next.js integration, SPA/SSG/SSR, authentication, KurocoFront deployment |
 | **kuroco-server-processing** | Smarty plugin & syntax reference (206 plugins), batch processing, webhooks, triggers |
 | **kuroco-admin-mcp** | Admin MCP server (recommended way for AI agents to perform admin operations): connection setup, OAuth/CIMD authentication, scopes, tool usage |
 | **kuroco-content-structure-creation** | Content Structure (TopicsGroup) creation via MCP tool, field type reference |
@@ -146,11 +149,12 @@ Documentation is bundled with the plugin, so it's ready to use immediately after
 When you ask Claude Code questions about Kuroco, the relevant skills will be automatically invoked.
 
 **Examples:**
+- "I want to build a whole app on Kuroco" / "Show me a working prototype first" → app-builder skill
 - "I want to implement login with Kuroco API" → api-content skill
 - "I want to display Kuroco content with Nuxt3" → frontend-integration skill
 - "I want to send Slack notifications from batch processing" → server-processing skill
 - "I want to know how to use Smarty plugins" → server-processing skill
-- "I want to auto-deploy a site" → frontend-integration skill
+- "I want to deploy my site to KurocoFront" → frontend-integration skill
 - "I want to create content from the admin panel" → admin-mcp skill
 - "I want to operate Kuroco from Claude Desktop" / "I want to connect to Admin MCP" → admin-mcp skill
 - "Why did my Kuroco usage cost increase?" / "I want to improve the cache hit ratio" → api-performance-review skill
@@ -178,8 +182,9 @@ kuroco-skills/
 │   └── plugin.json              # Plugin metadata
 ├── skills/
 │   ├── kuroco-docs/             # Documentation search + official docs (bundled)
+│   ├── app-builder/             # End-to-end app building workflow (frontend-first)
 │   ├── api-content/             # API patterns + Content CRUD
-│   ├── frontend-integration/    # Nuxt/Next.js integration + AI deployment
+│   ├── frontend-integration/    # Vite/Nuxt/Next.js integration + KurocoFront deployment
 │   ├── server-processing/       # Smarty plugin reference + Batch & webhook
 │   ├── admin-mcp/               # Admin MCP connection, OAuth/CIMD, scopes
 │   ├── content-structure-creation/  # Content Structure creation via MCP
