@@ -133,7 +133,7 @@ Admin MCP 用認可サーバーの権限は個別スコープ選択ではなく*
 | 権限レベル | 付与されるスコープ | 書き込みの上限 |
 |-----------|------------------|--------------|
 | 読み取り | `mcp:tools.read` | 書き込み不可（全モジュールの `select` のみ） |
-| 読み書き | `mcp:tools.read` + `mcp:tools.write` | `topics` / `csvtable` / `tag` / `zipfile` / `gitfile` / `comment` の `insert`・`update` のみ。**`delete` はどのモジュールでも不可** |
+| 読み書き | `mcp:tools.read` + `mcp:tools.write` | `topics` / `csvtable` / `tag` / `comment` 等の `insert`・`update` のみ。**`delete` はどのモジュールでも不可**。`rcms_api` `member` `group` `batch` は含まれない |
 | すべて | `mcp:tools.all` | 全モジュール・全操作。ただし **`group` と `batch` は読み取りのみ** |
 | 全権限 | `mcp:admin` | 上限なし。**スーパーユーザーにしか付与できない** |
 

@@ -372,7 +372,7 @@ HTML containing action buttons appropriate for the current context with permissi
 - Confirmation messages use translation keys by default
 - Custom handlers should return false to prevent submission
 - Block content is appended to the button container
-- Draft button appears for topics, csvtable, zipfile, and tag modules
+- Draft button appears for topics, csvtable, and tag modules
 
 
 ---
