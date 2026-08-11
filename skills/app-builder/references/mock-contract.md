@@ -77,6 +77,11 @@
 { "member_id": 123, "email": "user@example.com", "name1": "姓", "name2": "名" }
 ```
 
+**動的アクセストークン認証の場合**（クロスドメインSPAで推奨）: `login` で取得した `grant_token` を
+`token` エンドポイントにPOSTして `access_token`（+ `refresh_token`）を取得し、以降のリクエストに
+`X-RCMS-API-ACCESS-TOKEN: {access_token}` ヘッダーを付与する（`credentials: 'include'` は不要）。
+モック時は認証ヘッダーの有無を無視してよいが、クライアント層にはヘッダー付与の分岐を最初から入れておく。
+
 ### お気に入り（Favorite）・コメント（Comment）・フォーム（InquiryMessage）
 
 ```json
@@ -96,6 +101,43 @@
 
 主要コード: 401（未認証）/ 403（権限・CORS）/ 404 / 429（流量制限）。
 モックにも「0件」「エラー」のフィクスチャを1つずつ用意すると、実接続前に空状態・エラー表示を確認できる。
+
+## 実装パターン: Vite + Vue 3（SPA・シンプルなアプリの既定）
+
+```
+src/lib/kuroco/types.ts      # アプリ用の型（Article等）
+src/lib/kuroco/mappers.ts    # 生レスポンス → アプリ用の型
+src/lib/kuroco/client.ts     # 切り替えの入口（これだけをUIから使う）
+src/lib/kuroco/mock/articles.ts  # Kurocoレスポンス形のフィクスチャ
+```
+
+```typescript
+// src/lib/kuroco/client.ts — モック/実APIの切り替え
+const USE_MOCK = import.meta.env.VITE_USE_MOCK === 'true'
+const API_BASE = import.meta.env.VITE_KUROCO_API_BASE ?? ''
+
+export async function fetchArticles(page = 1) {
+  const raw = USE_MOCK
+    ? (await import('./mock/articles')).articleList
+    : await fetch(
+        `${API_BASE}/rcms-api/1/articles?pageID=${page}&cnt=10`,
+        { credentials: 'include' }  // トークン認証なら headers: { 'X-RCMS-API-ACCESS-TOKEN': token } に置き換え
+      ).then(r => r.json())
+  return { articles: raw.list.map(toArticle), pageInfo: raw.pageInfo }
+}
+```
+
+```bash
+# .env — フェーズ1
+VITE_USE_MOCK=true
+# .env — フェーズ4（切り替えはこの2行の変更のみ）
+VITE_USE_MOCK=false
+VITE_KUROCO_API_BASE=https://{site_key}.g.kuroco.app
+```
+
+開発時にCookie認証を使う場合は `vite.config.ts` の `server.proxy` でAPIを同一オリジンに見せると
+ブラウザのCookie制限を受けない。デプロイは `vite build` → `dist/` を KurocoFront へ
+（SPA用 `kuroco_front.json` の rewrites 設定は `/kuroco-frontend-integration` 参照）。
 
 ## 実装パターン: Nuxt 3
 

@@ -2,27 +2,20 @@
 name: kuroco-content-structure-creation
 metadata:
   author: Diverta inc.
-  version: "1.0.2"
-  lastUpdated: "2026-07-27"
-description: Creates Kuroco content structures (TopicsGroup) via the MCP add_content_structure tool. Covers field type definitions (text, WYSIWYG, select, checkbox, image, file, relation, date, JSON, block editor, etc.), field groups, repeatable fields, and retrieving the authoritative Zod schema via the admin API. Use when creating or designing content definitions and custom fields through MCP.
+  version: "1.1.0"
+  lastUpdated: "2026-08-11"
+description: Creates Kuroco content structures (TopicsGroup) via Admin MCP tools (topics_group-create). Covers field type definitions (text, WYSIWYG, select, checkbox, image, file, relation, date, JSON, block editor, etc.), field groups, and repeatable fields. Use when creating or designing content definitions and custom fields through MCP.
 ---
 
 # Kuroco Content Structure Creation (with MCP)
 
 Guide for creating Kuroco Content Structures (TopicsGroup) using an MCP tool.
 
-**Source of Truth**: The Zod schema is the **authoritative source** for field types, parameter names, and validation rules. The description in this skill is a convenience snapshot and **may be outdated**. Always retrieve the live schema via the admin API before constructing your JSON:
-
-```
-GET /direct/rcms_api/admin_api/?action=zod_schema&schema=TopicsGroupSchema
-```
-
-This returns a JSON response with the full Zod schema source in the `content` field. See [Retrieving the Schema via API](#retrieving-the-schema-via-api) for details.
+**Source of Truth**: The **`inputSchema` returned by `tools/list`** for the tool you are about to call is the authoritative contract — it is what the server validates your call against. The field type tables in this skill are a convenience snapshot and **may be outdated**. Always check the tool's live `inputSchema` before constructing your JSON, and prefer it over this document whenever they disagree.
 
 ## Table of Contents
 
 - [Finding the MCP Tool](#finding-the-mcp-tool)
-- [Retrieving the Schema via API](#retrieving-the-schema-via-api)
 - [Basic Structure](#basic-structure)
 - [Common Field Properties](#common-field-properties)
 - [Field Type Reference](#field-type-reference)
@@ -32,46 +25,22 @@ This returns a JSON response with the full Zod schema source in the `content` fi
 
 ## Finding the MCP Tool
 
-To create a Content Structure, you need to locate the appropriate MCP tool for adding content structures. The MCP server name and tool name are configured by each user, so they are **not fixed**.
+Content Structures are managed through the **Kuroco Admin MCP server** (`/direct/rcms_api/admin_mcp/`). Group-definition CRUD requires the `topics_group` scope in the connection URL (e.g., `/x/topics_group` or `/x/all`). See `/kuroco-admin-mcp` for connection setup, OAuth authentication, and scopes.
 
 **How to find the correct tool:**
 
-1. Look through your available MCP tools for one related to adding/creating content structures (e.g., a tool whose name contains `add_content_structure` or similar).
-2. If you cannot find a matching tool, **ask the user** which MCP server and tool they have configured for managing Kuroco content structures.
-3. Once identified, use that tool with the JSON structure described below.
+1. Verify the connection with the **`whoami` tool** (available as an MCP tool), then run `tools/list`.
+2. Look for the group-definition tools — with the standard naming convention this is **`topics_group-create`** (list/update/delete follow the same `topics_group-{verb}` pattern). Tool names are generated dynamically, so **always confirm the exact name and `inputSchema` via `tools/list` — never guess**.
+3. If no matching tool appears, check the connection scope (`topics_group` missing, or a `readonly` URL hides write tools — see the `/kuroco-admin-mcp` checklist), or **ask the user** which MCP server they have configured.
+4. Build your JSON against the tool's `inputSchema` and call the tool. **Creating a content structure is a write operation — confirm with the user before executing.**
 
 A Content Structure (TopicsGroup) defines the data schema for content items (Topics), including custom fields (extension columns).
 
-## Retrieving the Schema via API
-
-The Zod schema is the **single source of truth** for all field types, accepted `type` values, required parameters, and validation rules. **Always retrieve it via the admin API before constructing your JSON.**
-
-```
-GET /direct/rcms_api/admin_api/?action=zod_schema&schema=TopicsGroupSchema
-```
-
-Response:
-
-```json
-{
-  "schema_name": "TopicsGroupSchema",
-  "format": "zod",
-  "content": "/* eslint-disable prettier/prettier */\nconst z = require('zod');\n..."
-}
-```
-
-The `content` field contains the full Zod schema JavaScript source. Use it to determine:
-- Which `ext_type` / `type` pairs are valid
-- Which parameters each field type accepts
-- Which parameters are required vs optional
-
-**Note**: This endpoint requires management session authentication (same as all admin_api calls).
-
 ### Recommended workflow
 
-1. **Retrieve the live schema** via the API to get current field types and their exact `type` string values.
-2. **Build your JSON** using the schema's field definitions.
-3. **Send** the JSON to the MCP tool.
+1. **Check the tool's live `inputSchema`** (`tools/list`) to get current field types and their exact `type` string values.
+2. **Build your JSON** using that schema's field definitions (the tables below are a quick-reference snapshot).
+3. **Confirm with the user**, then send the JSON to the tool.
 
 ## Basic Structure
 
@@ -111,7 +80,7 @@ Properties shared by all field types:
 
 ## Field Type Reference
 
-> **Note**: This table is a static snapshot. Always verify `ext_type`/`type` pairs against the live Zod schema (run the `schema` command above) — values may have changed.
+> **Note**: This table is a static snapshot. Always verify `ext_type`/`type` pairs against the tool's live `inputSchema` (`tools/list`) — values may have changed.
 
 | ext_type | type | Description |
 |----------|------|-------------|
@@ -144,7 +113,7 @@ Properties shared by all field types:
 
 ## Field Type Details
 
-> **Note**: The details below are a static snapshot for quick reference. If any value conflicts with what the live Zod schema defines, **the Zod schema takes precedence**. Read the schema first to confirm accepted values.
+> **Note**: The details below are a static snapshot for quick reference. If any value conflicts with the tool's live `inputSchema`, **the `inputSchema` takes precedence**. Check it first to confirm accepted values.
 
 ### Text (ext_type: 0, type: "text")
 
@@ -780,7 +749,7 @@ Field groups allow you to bundle multiple fields into a repeatable section.
 
 ## Practical Examples
 
-> **Reminder**: These examples use `type` values that were correct at the time of writing. Always validate against the live Zod schema before sending to the MCP tool.
+> **Reminder**: These examples use `type` values that were correct at the time of writing. Always validate against the tool's live `inputSchema` before sending to the MCP tool.
 
 ### Example 1: News Articles
 
@@ -971,5 +940,6 @@ Field groups allow you to bundle multiple fields into a repeatable section.
 
 ## Related Skills
 
-- `/kuroco-content-management` - Content CRUD operations
-- `/kuroco-api-integration` - API integration patterns
+- `/kuroco-admin-mcp` - Admin MCP connection setup, OAuth authentication, scopes, tool naming
+- `/kuroco-api-content` - API design, authentication, and content CRUD operations
+- `/kuroco-app-builder` - End-to-end app building workflow that uses this skill in its backend phase

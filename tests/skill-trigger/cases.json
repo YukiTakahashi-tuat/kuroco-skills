@@ -626,7 +626,7 @@
  },
  {
   "id": "t09",
-  "prompt": "add_content_structureのスキーマを確認したい",
+  "prompt": "topics_group-createでコンテンツ定義を作るときの入力スキーマを確認したい",
   "expect": [
    "content-structure-creation"
   ]

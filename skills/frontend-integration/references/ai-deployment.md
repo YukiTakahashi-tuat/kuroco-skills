@@ -83,7 +83,7 @@ AIがKurocoサイトの登録からフロントエンドのビルド・デプロ
 
 ```javascript
 (async () => {
-  const r = await fetch('/direct/rcms_api/admin_api/?MODE=whoami', {credentials:'include'});
+  const r = await fetch('/direct/rcms_api/admin_api/?action=whoami', {credentials:'include'});
   const d = await r.json();
   return JSON.stringify({status: r.status, ok: r.ok, member_id: d.member_id, name: (d.name2 || '') + ' ' + (d.name1 || ''), group_ids: d.group_ids});
 })();
