@@ -2,7 +2,7 @@
 name: kuroco-content-structure-creation
 metadata:
   author: Diverta inc.
-  version: "1.1.0"
+  version: "1.1.1"
   lastUpdated: "2026-08-11"
 description: Creates Kuroco content structures (TopicsGroup) via Admin MCP tools (topics_group-create). Covers field type definitions (text, WYSIWYG, select, checkbox, image, file, relation, date, JSON, block editor, etc.), field groups, and repeatable fields. Use when creating or designing content definitions and custom fields through MCP.
 ---
@@ -29,7 +29,10 @@ Content Structures are managed through the **Kuroco Admin MCP server** (`/direct
 
 **How to find the correct tool:**
 
-1. Verify the connection with the **`whoami` tool** (available as an MCP tool), then run `tools/list`.
+1. Verify the connection with the **`whoami` tool** (present on every scoped endpoint, including `readonly` ones), then run `tools/list`.
+   - Group definitions live under the `topics` permission module, so **`mcp:tools.write` is enough** to create them.
+   - **But that level cannot create API endpoints** (`rcms_api` is outside its ceiling). If the user's goal includes exposing this content through an API, tell them up front that the endpoint step needs `mcp:tools.all` or higher — otherwise they get a content definition they cannot serve. See `/kuroco-admin-mcp`.
+   - Check `permissions.approval_required` too: if `topics` is listed, writes enter the approval workflow instead of taking effect directly.
 2. Look for the group-definition tools — with the standard naming convention this is **`topics_group-create`** (list/update/delete follow the same `topics_group-{verb}` pattern). Tool names are generated dynamically, so **always confirm the exact name and `inputSchema` via `tools/list` — never guess**.
 3. If no matching tool appears, check the connection scope (`topics_group` missing, or a `readonly` URL hides write tools — see the `/kuroco-admin-mcp` checklist), or **ask the user** which MCP server they have configured.
 4. Build your JSON against the tool's `inputSchema` and call the tool. **Creating a content structure is a write operation — confirm with the user before executing.**

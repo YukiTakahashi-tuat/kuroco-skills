@@ -2,7 +2,7 @@
 name: kuroco-server-processing
 metadata:
   author: Diverta inc.
-  version: "1.3.0"
+  version: "1.3.1"
   lastUpdated: "2026-07-21"
 description: Kurocoのサーバーサイド処理リファレンス。Smartyテンプレートの構文と206プラグイン（api_internal、sendmail、slack_send、ai_completionなど）、バッチ処理による定期実行、Webhook、コンテンツ・フォーム更新時のトリガー処理、トリガーメールアドレス、Slack・Chatwork・SendGrid・GitHub Actionsなどの外部連携をカバー。Smartyの構文やプラグインの使い方、定期実行・自動化・外部通知・カスタム処理の実装に関する質問で使用。
 ---

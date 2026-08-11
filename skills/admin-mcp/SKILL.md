@@ -2,9 +2,9 @@
 name: kuroco-admin-mcp
 metadata:
   author: Diverta inc.
-  version: "1.2.0"
-  lastUpdated: "2026-07-27"
-description: Kuroco Admin MCP（管理MCPサーバー）の接続設定・認証・ツール利用を支援する。AIエージェントからKurocoの管理操作を行う際の推奨手段で、OAuth 2.0 / CIMDによる認証、スコープ設計（mcp:admin、mcp:tools.read等）、Claude Desktop・claude.ai・Claude Codeからの接続設定、ツールの使い方をカバー。MCP経由での管理画面操作、Issuer URLやprotected resource metadataの設定、MCPツールが見えない等のトラブルシュートに使用。
+  version: "1.3.0"
+  lastUpdated: "2026-08-11"
+description: Kuroco Admin MCP（管理MCPサーバー）の接続設定・認証・ツール利用を支援する。AIエージェントからKurocoの管理操作を行う際の推奨手段で、OAuth 2.0 / CIMDによる認証、スコープ設計（mcp:admin / mcp:tools.all / mcp:tools.write / mcp:tools.read の4レベルと、作業ごとに必要なレベル）、whoamiによる実効権限の確認、Claude Desktop・claude.ai・Claude Codeからの接続設定、ツールの使い方をカバー。MCP経由での管理画面操作、Issuer URLやprotected resource metadataの設定、MCPツールが見えない・権限不足で書き込めない等のトラブルシュートに使用。
 ---
 
 # Kuroco Admin MCP Skill
@@ -128,13 +128,48 @@ Admin MCP エンドポイントは**管理画面の IP アドレス制限の対�
 
 ## OAuth スコープ（権限レベル）
 
-Admin MCP 用認可サーバーの権限は個別スコープ選択ではなく**単一レベル選択**:
+Admin MCP 用認可サーバーの権限は個別スコープ選択ではなく**単一レベル選択**（4段階）。
+**レベルはスコープ文字列で識別すること**（管理画面の日本語ラベルは似た語が並び紛らわしいため）。
+`whoami` の `permissions.connection.scope` が返すのもこのスコープ文字列:
 
-| 権限レベル | 付与されるスコープ |
-|-----------|------------------|
-| 読み取り専用 | `mcp:tools.list` + `mcp:tools.read` |
-| 読み書き | `mcp:tools.list` + `mcp:tools.read` + `mcp:tools.write` |
-| 全権限 | `mcp:tools.list` + `mcp:admin` |
+| スコープ（弱い順） | 書き込みの上限 |
+|------------------|--------------|
+| `mcp:tools.read` | 書き込み不可（全モジュールの `select` のみ） |
+| `mcp:tools.write` | `topics` / `csvtable` / `tag` / `comment` 等の `insert`・`update` のみ。**`delete` はどのモジュールでも不可**。`rcms_api` `member` `group` `batch` は含まれない |
+| `mcp:tools.all` | 全モジュール・全操作。ただし下記の例外あり |
+| `mcp:admin` | 上限なし |
+
+- `mcp:tools.write` は単独では選べず、`mcp:tools.read` と**セットで付与される**（読み取りは全モジュールに効く）
+- `mcp:tools.all` の例外 — **グループ（権限）と汎用Smartyバッチの作成・変更・削除／メンバーへのスーパーユーザーグループ付与／特権付き静的トークンの発行**はできない（遅延実行や特権付き静的トークンには上限を安全に引き継げないため）
+- `mcp:admin` は**スーパーユーザーしか承認できない**。それ以外のメンバーには同意画面で承認可能な最大レベルが提示され、そのレベルで発行される。スコープとして直接要求した場合は「`mcp:tools.all` を要求せよ」というメッセージで**拒否される**
+
+管理画面のラベルで確認できるのは `mcp:tools.all` = **「全操作（委譲先メンバーの権限の範囲）」**。
+
+**スコープは「上限（ceiling）」であって権限の付与ではない。** 実効権限は
+**メンバー自身の権限 ∩ スコープの上限**。上限に含まれないモジュールは全操作が拒否される。
+逆に、上限が広くてもメンバーに権限がなければ何もできない。
+
+### 構築作業に必要なスコープ
+
+サイト構築で必要なスコープは、**どのモジュールに書き込むか**で決まる:
+
+| 作業 | 権限モジュール | 必要なスコープ |
+|------|--------------|--------------|
+| コンテンツ定義（TopicsGroup）の作成・更新 | `topics` | `mcp:tools.write` |
+| コンテンツの投入・更新 | `topics` | `mcp:tools.write` |
+| **API定義・エンドポイントの作成** | `rcms_api` | **`mcp:tools.all`** |
+| 静的アクセストークンの発行 | `rcms_api` | **`mcp:tools.all`** |
+| レコードの削除全般 | — | **`mcp:tools.all`** |
+| 会員グループ・汎用Smartyバッチの作成・変更・削除 | `group` / `batch` | **`mcp:admin`** |
+| メンバーへのスーパーユーザーグループ付与 | `member` | **`mcp:admin`** |
+| 特権付き静的トークンの発行、`KurocoFront-generate_deploy_token` | — | **`mcp:admin`** |
+
+**API エンドポイントを作る時点で `mcp:tools.write` では足りない**（`rcms_api` が
+`mcp:tools.write` の上限に含まれないため、全操作が拒否される）。コンテンツ定義の作成までは
+`mcp:tools.write` で進めるので、**エンドポイント作成の手前で初めて失敗する**。着手前に確認すること。
+
+一連の構築を通しで行うなら **`mcp:tools.all`**、上表の `mcp:admin` 行に該当する作業を
+含めるなら **`mcp:admin`** が必要。
 
 リソース単位のスコープも存在する:
 
@@ -145,8 +180,13 @@ Admin MCP 用認可サーバーの権限は個別スコープ選択ではなく*
 強制される。スコープなしのトークン（旧来の管理エージェントトークン・特権静的トークン）は
 制限されない。「スコープを設定しない＝制限なし」である点をユーザーに必ず伝えること。
 
-**特権メタツール:** トークン発行系ツール（`generate_token` / `generate_deploy_token`）は
-`mcp:admin` スコープ必須。読み書きレベルのトークンからは呼べない。
+**特権メタツール:**
+
+- `KurocoFront-generate_deploy_token` は `mcp:admin` スコープ必須
+- `rcms_api-generate_token` は `rcms_api/update` 権限が必要（＝`mcp:tools.all` 以上）。
+  さらに `token_type: "privileged_static"` は**厳密な `mcp:admin` が必須**で、
+  `mcp:tools.all` でも発行できない（発行されるトークンが接続側の上限を持たない
+  常設の資格情報になるため）。`token_type: "static"` にはこの追加制約はない
 
 **設定箇所:** 権限レベル・リソーススコープは **OAuth Authorization Server 編集画面**
 （`/management/external/memberregist_sso_oauth_idp_edit/`）で設定する。設定値と Issuer URL は
@@ -226,7 +266,7 @@ MCP エンドポイントを入力。CIMD 有効時はそのまま接続、手�
 | `{mt}-bulk_{mode}` | `topics-bulk_delete` | 一括処理（list コントローラの MODE には `bulk_` プレフィックス） |
 | `{mt}-get` | `topics-get` | 単一レコードの ID 指定取得 |
 | `{Service}-{method}` | `Email-send` | サービスモデル |
-| メタツール | `topics-describe`, `files-create-upload` | topics のフィールド定義確認／ファイルアップロード |
+| メタツール | `whoami`, `topics-describe`, `files-create-upload` | 実効権限の確認／topics のフィールド定義確認／ファイルアップロード |
 
 **正確なツール名と入力スキーマは必ず `tools/list` で確認する（名前を推測して呼ばない）。**
 
@@ -243,6 +283,7 @@ MCP エンドポイントを入力。CIMD 有効時はそのまま接続、手�
 
 **利用フロー:**
 
+0. **`whoami` で実効権限を確認する**（下記）。特に構築作業の着手前と、破壊的操作の前
 1. `tools/list` で利用可能ツールを確認（または REST の `?MODE=tools` でモジュール一覧）
 2. 読み取りツールで現状確認（親子関係: Topics には `topics_group_id`、Member には `group_id` が必要。
    親の ID は `topics_group-list` 等で先に解決する）
@@ -278,6 +319,37 @@ MCP エンドポイントを入力。CIMD 有効時はそのまま接続、手�
 - コンテンツ操作は `topics` ではなく `topics_group_<N>` を指定しているか
 
 ---
+
+## whoami による事前確認
+
+`whoami` は**すべてのスコープ付きエンドポイントに常設される**メタツール（`readonly` バンドルにも出る）。
+引数なしで呼べ、接続の実効コンテキストを返す。
+
+| 返却フィールド | 内容 |
+|--------------|------|
+| `member` | 接続しているメンバーと所属グループ |
+| `auth.method` / `auth.scopes` / `auth.expires_at` | 認証方式・付与スコープ・トークン失効時刻 |
+| `permissions.granted` / `denied` | アカウント自身のモジュール権限 |
+| `permissions.approval_required` | 書き込みが**承認ワークフローに回る**モジュール（直接反映されない） |
+| `permissions.connection.scope` | この接続で有効な**実効スコープ**（`mcp:tools.write` / `mcp:tools.all` / `mcp:admin` 等） |
+| `permissions.connection.available_scopes` | **再認可すれば取得できるスコープ**の一覧（強い順） |
+| `permissions.connection.readonly` / `modules` | readonly バンドルか／エンドポイントのモジュール制限 |
+| `request.client_ip` | 接続元 IP（IP 制限の切り分けに使う） |
+| `site` | 接続先サイトの識別情報（**サイトの取り違え検出**） |
+| `security.ip_restrictions` | IP 制限の状態（設定内容はサイト設定を更新できる接続のみ） |
+
+**実際に呼べるのは `permissions.granted` ∩ `permissions.connection`。** 片方だけを見て判断しない。
+
+**呼ぶべきタイミング:**
+
+1. **セッション開始時** — 接続先サイトが意図したものか、どのメンバーとして操作するかを確認
+2. **構築作業の着手前** — `connection.scope` が `mcp:tools.all` または `mcp:admin` かを確認する。
+   「読み書き」で始めると**コンテンツ定義までは成功し、エンドポイント作成で初めて失敗する**ため、
+   途中まで作られた状態が残る。不足していれば `available_scopes` を提示して再認可を依頼する
+3. **破壊的操作の前** — 対象サイトと権限を再確認
+
+> スコープが不足している場合、**推測でツールを呼んで失敗を確かめない。**
+> `available_scopes` を添えて、必要なレベルでの再認可をユーザーに依頼する。
 
 ## ファイルアップロード
 
@@ -330,8 +402,11 @@ MCP エンドポイントを入力。CIMD 有効時はそのまま接続、手�
 | 401 + `WWW-Authenticate` | トークン無効/期限切れ。`resource_metadata` の URL から再認証。Bearer 提示時はセッションにフォールバックしないことに注意 |
 | 403 `Access from this IP address is not allowed.` | Admin MCP の IP アドレス制限。[環境設定]→[管理画面]の「Admin MCPのアクセス制限(IPアドレス)」に接続元 IP を追加 |
 | 接続はできるがツールが空/少ない | 上記「ツールが見えない場合のチェックリスト」を確認 |
+| エンドポイント作成だけ権限エラー | `rcms_api` は `mcp:tools.write` の上限外。`whoami` で `connection.scope` を確認し、`mcp:tools.all` 以上で再認可する |
+| `privileged_static` トークンが発行できない | 厳密な `mcp:admin` が必要（`mcp:tools.all` では不可）。スーパーユーザーでの再認可が要る |
+| 書き込みは成功するが反映されない | `whoami` の `permissions.approval_required` に該当モジュールがないか確認。承認ワークフロー待ちの可能性 |
 | audience 不一致でトークン拒否 | エンドポイント URL の末尾スラッシュ・パス表記がトークン発行時と厳密一致しているか確認 |
-| `generate_token` が権限エラー | `mcp:admin` スコープが必要。権限レベル「全権限」の認可サーバーで接続し直す |
+| `rcms_api-generate_token` が権限エラー | `rcms_api/update` が要るため `mcp:tools.all` 以上。`privileged_static` はさらに `mcp:admin` が必要 |
 | `kuroco-file:` 参照が解決できない | 15 分の TTL 切れ、または発行者と消費者のユーザー不一致。参照を再発行する |
 | 認可サーバーが情報ページに出ない | 管理者が削除した認可サーバーは自動再作成されない。手動で再作成する |
 
