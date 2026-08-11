@@ -1,0 +1,9 @@
+.DS_Store
+*.zip
+__pycache__/
+
+# 個人のローカル設定（共有しない）
+.claude/settings.local.json
+
+# zip ビルド成果物
+skills/*/dist/
