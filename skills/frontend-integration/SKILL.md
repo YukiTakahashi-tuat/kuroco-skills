@@ -2,7 +2,7 @@
 name: kuroco-frontend-integration
 metadata:
   author: Diverta inc.
-  version: "2.1.0"
+  version: "2.1.1"
   lastUpdated: "2026-08-11"
 description: KurocoとVite / Nuxt.js / Next.jsなどフロントエンドフレームワークの統合パターン。SPA / SSG / SSRでのコンテンツ表示、ログイン画面・会員登録・認証状態管理の実装（Cookie認証・動的アクセストークン）、サードパーティCookie問題の回避、XSS対策、KurocoFrontへのデプロイ（kuroco_front.json、GitHub連携、Admin MCP直接デプロイ）をカバー。フロントエンドからのKuroco連携、認証状態の管理、静的生成・動的ルート、デプロイに関する質問で使用。
 ---
@@ -258,6 +258,11 @@ GitHubリポジトリなしで、ビルド成果物のzipを直接デプロイ�
 | `KurocoFront-deploy` | アップロード済みzipをデプロイ（非同期・キュー投入） |
 | `KurocoFront-history` | デプロイ履歴の取得・完了確認 |
 | `KurocoFront-generate_deploy_token` | CI用の短命Bearerトークン発行（デフォルト30分、最長1時間。`mcp:admin` スコープ必須） |
+
+**デプロイ前の確認（上書き注意）**: 1つのドメインで公開されるのは**現行デプロイ1つだけ**で、
+新しいデプロイは既存の公開内容を置き換える。デプロイ前に `KurocoFront-history`（`current_flg: "1"`）で
+既存デプロイの有無を確認し、上書きになる場合はユーザーに確認を取る。
+確認が取れない場合は `is_preview: true` のプレビューデプロイに留めること。
 
 **手順**:
 
