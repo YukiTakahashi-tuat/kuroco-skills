@@ -25,7 +25,11 @@
 AIエージェントでは、Kuroco 上で動作する AI エージェントの一覧の確認・追加・更新ができます。エージェントには、利用できるツール・スキル・MCP サーバーなどの「許可する行動」を設定します。
 
 :::caution β提供中
-現在、この機能はβ提供中です。利用しても課金対象にはなりません。エージェントの動作は各セッションにおいて隔離された環境で動作しており学習されたり外部に漏れることはありません。エージェントが実際に動作するロケーションはUSとなっております。データは東京リージョンにあります。β提供期間中はサービス向上や性能向上のために株式会社ディバータのシステム管理者が内容の確認をする場合がございます。
+現在、この機能はβ提供中です。エージェントの動作は各セッションにおいて隔離された環境で動作しており学習されたり外部に漏れることはありません。エージェントが実際に動作するロケーションはUSとなっております。データは東京リージョンにあります。β提供期間中はサービス向上や性能向上のために株式会社ディバータのシステム管理者が内容の確認をする場合がございます。
+:::
+
+:::note 課金について
+AIエージェントの実行は従量課金の対象です。エージェントの実行時間は「AIエージェント処理時間」（コンピューティング）として集計されます。また、Amazon Bedrock 経由で実行するモデルの場合、トークン使用量が「AI処理ユニット」に加算されます。実際の利用量は[利用状況](/ja/docs/management/usage/)画面の日別利用量で確認できます。
 :::
 
 ## エージェント一覧
@@ -34,9 +38,11 @@ AIエージェントでは、Kuroco 上で動作する AI エージェントの�
 
 [AI] -> [AIエージェント]をクリックします。
 
-![Image from Gyazo](https://i.gyazo.com/9992518d6091203fc5e7e4705e3f0f3a.png)
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/ed140e8d8e08836012e897a21dbf0dac.png)
 
 ### 項目説明
+
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/efaa2fd342a3476d1223b1c086fb1855.png)
 
 |項目|説明|
 |:--|:--|
@@ -44,6 +50,7 @@ AIエージェントでは、Kuroco 上で動作する AI エージェントの�
 |名前|エージェントの名前を表示します。クリックするとエージェント編集画面に移動します。|
 |モデル|エージェントが使用するモデルを表示します。|
 |セッション|クリックするとエージェントのセッション一覧に移動します。|
+|トリガーメールアドレス|自律実行が有効なエージェントに、起動用のトリガーメールアドレスを表示します。Slugが設定されている場合はSlug、未設定の場合はエージェントIDがローカル部（@より前）に表示されます。|
 |更新日時|エージェントが最後に更新された日時を表示します。|
 
 [追加]をクリックすると、新しいエージェントを作成できます。
@@ -54,9 +61,11 @@ AIエージェントでは、Kuroco 上で動作する AI エージェントの�
 
 [AI] -> [AIエージェント]をクリックし、一覧から対象エージェントの名前をクリックします。
 
-![Image from Gyazo](https://i.gyazo.com/ad86aacf2109db2fba84404231735716.png)
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/8776ad3c7cd6ea2c94d6bc1b67308947.png)
 
 ### 基本情報
+
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/6cb923a6a7174f3f72cb1ae25094f9a8.png)
 
 |項目|説明|
 |:--|:--|
@@ -66,17 +75,25 @@ AIエージェントでは、Kuroco 上で動作する AI エージェントの�
 
 ### 実行環境・ステータス
 
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/c4258d94c07626029489db048faf15c9.png)
+
 |項目|説明|
 |:--|:--|
 |環境|エージェントの実行環境を選択します。ネットワークやパッケージの設定を管理できます。[設定]をクリックすると[実行環境](/ja/docs/management/ai-environment/)の編集画面に移動します。|
 |ステータス|無効にするとエージェントは利用できなくなります。|
 |自律実行|有効にすると、人手の確認なしにエージェントを起動できます。連携メンバー（MCP連携メンバー）のメールアドレスが空の場合、自動的にトリガーメールアドレスに設定され、そのアドレス宛の通知メールがエージェントを起動します。実行時のツール操作はエージェントの権限ポリシー（Admin MCPの読み取り専用設定など）に従います。|
-|トリガーメールアドレス|自律実行が有効な場合に表示されます。このアドレス宛の通知メールがエージェントを起動します。|
+|Slug|自律実行が有効な場合に表示されます。トリガーメールアドレスのローカル部（@より前）に使用する識別子です。半角英数字・ハイフン・アンダースコアが使用できます（数字のみは不可）。大文字・小文字は区別されず、他のエージェントと重複する値は設定できません。未設定の場合はエージェントIDが使用されます。設定した場合も、エージェントID宛のアドレスは引き続き利用できます。|
+|トリガーメールアドレス|自律実行が有効な場合に表示されます。このアドレス宛の通知メールがエージェントを起動します。Slugの入力内容に応じて表示が更新されます。|
 |メモ|管理用のメモを入力します。|
+|Anthropic Agent ID|エージェント保存後、ハーネス側のエージェントが作成されている場合に表示されます。クリックすると、このエージェントに割り当てられたIDを確認できます。|
 
 ### エージェントに許可する行動
 
 エージェントが利用できるツールや接続先を、タブごとに設定します。
+
+:::note
+[エージェントツール]と[スキル]のタブは、[環境]に Bedrock Managed Harness の実行環境を選択している場合は表示されません。これらは Anthropic Managed Agents の機能で、Bedrock Managed Harness にはモデル・システムプロンプト・MCPツールのみが適用されるためです。
+:::
 
 ツールの実行には権限ポリシーを設定できます。
 
@@ -151,8 +168,12 @@ Admin MCP サーバーの仕様は [MCP サーバ リファレンス](/ja/docs/r
 
 |項目|説明|
 |:--|:--|
-|MCP認証メンバーID|MCPサーバーへのアクセス時に使用するメンバーIDを設定します。|
+|MCP認証メンバーID|MCPサーバーへのアクセス時に使用するメンバーIDを設定します。メンバーの閲覧権限がある場合は検索付きの選択欄が表示され、名前・メールアドレス・ログインID・メンバーIDで検索して選択できます。権限がない場合はメンバーIDの直接入力欄が表示されます。|
 |MCP Credentialを再生成|MCP Credential のトークンを再生成します。|
+
+:::caution
+MCP認証メンバーは、そのエージェント専用のメンバーとして扱われます。他のエージェントで設定済みのメンバーは指定できません。
+:::
 
 設定後、[更新する]をクリックして保存します。
 
@@ -162,9 +183,13 @@ Admin MCP サーバーの仕様は [MCP サーバ リファレンス](/ja/docs/r
 
 エージェント一覧の[セッション]、またはエージェント編集画面右上の[セッション]をクリックします。
 
-![Image from Gyazo](https://i.gyazo.com/d681608f61e1762f47caec6e4182d0c8.png)
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/c8dce491bc631ac478e58b76f70f7fce.png)
+
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/3f4650ae45745a1e28f4bc3eab3b9742.png)
 
 ### セッション一覧の項目説明
+
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/24a723ac5df5e701640c5024fee00d8d.png)
 
 |項目|説明|
 |:--|:--|
@@ -212,11 +237,17 @@ Admin MCP サーバーの仕様は [MCP サーバ リファレンス](/ja/docs/r
 
 ### 確認方法
 
-[AI] -> [AIエージェント]をクリックし、画面上部のナビゲーションから[環境一覧]をクリックします。
+[AI] -> [AIエージェント]をクリックします。
 
-![Image from Gyazo](https://i.gyazo.com/281fc815e09c6c94d10fd5657f7f8a04.png)
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/ed140e8d8e08836012e897a21dbf0dac.png)
+
+画面上部のナビゲーションから[環境一覧]をクリックします。
+
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/deb491ae0e536442f2a4bd03beb16e0e.png)
 
 ### 項目説明
+
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/be4493f9ee4ba24eb3906aa03104bb96.png)
 
 |項目|説明|
 |:--|:--|
@@ -235,9 +266,11 @@ Admin MCP サーバーの仕様は [MCP サーバ リファレンス](/ja/docs/r
 
 環境一覧から対象環境の名前をクリックします。
 
-![Image from Gyazo](https://i.gyazo.com/32ada7e5332719e0745012777bb38c15.png)
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/308380e39fd3835283236ed70214cb5a.png)
 
 ### 基本項目
+
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/3988584a3d475050ad87b01d17679c4d.png)
 
 |項目|説明|
 |:--|:--|
@@ -254,6 +287,8 @@ Admin MCP サーバーの仕様は [MCP サーバ リファレンス](/ja/docs/r
 
 ### AWS Bedrock AgentCore Managed Harness の設定
 
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/a910aa1a166fa62da58dc645ff4fcc81.png)
+
 ハーネス種別で[AWS Bedrock AgentCore Managed Harness]を選択した場合に表示されます。
 
 |項目|説明|
@@ -267,6 +302,8 @@ Admin MCP サーバーの仕様は [MCP サーバ リファレンス](/ja/docs/r
 
 ### Anthropic Managed Agents の設定
 
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/5eac622115935a57eb39957d99d18d91.png)
+
 ハーネス種別で[Anthropic Managed Agents]を選択した場合に表示されます。
 
 |項目|説明|
@@ -276,6 +313,8 @@ Admin MCP サーバーの仕様は [MCP サーバ リファレンス](/ja/docs/r
 |パッケージ|エージェント環境にインストールするパッケージを、パッケージマネージャーごとに1行で入力します。形式: `manager:pkg1,pkg2`（例: `pip:pandas,numpy` / `npm:express` / `apt:ffmpeg`）|
 
 ネットワークで「制限あり」を選択した場合は、制限ネットワーク設定を行います。
+
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/d212ab7cdf18ccefb9d5379105d90a22.png)
 
 |項目|説明|
 |:--|:--|
@@ -494,7 +533,7 @@ SlackではSlackアプリと連携するためのBot User OAuth Tokenの入力�
 |項目  |説明  |
 | :--- | :--- |
 |Slack|「有効にする」にチェックを入れて更新すると、Slackとの連携が有効になります。|
-|Bot User OAuth Token|SlackAPIで取得した「Bot User OAuth Token」を入力します。|
+|Bot User OAuth Token|SlackAPIで取得した「Bot User OAuth Token」を入力します。取得手順は[SlackアプリのBot User OAuth Tokenを取得してKurocoに設定する](/ja/docs/tutorials/create-slack-app-and-get-bot-token/)を参照してください。|
 |更新する|クリックすると入力した内容を反映します。|
 
 ## テスト送信
@@ -514,6 +553,7 @@ Slack連携が有効で、かつBot User OAuth Tokenが設定されている場�
 | テストする | [テストする]をクリックすると、入力したメッセージをSlackに送信します。送信に成功すると「送信しました。」、失敗すると「メッセージの送信に失敗しました。」と表示されます。 |
 
 ## 関連ドキュメント
+- [SlackアプリのBot User OAuth Tokenを取得してKurocoに設定する](/ja/docs/tutorials/create-slack-app-and-get-bot-token/)
 - [Slackで定期的に確認をサポートするbotアプリ「KurocoWorkflow」のインストールと利用方法](/ja/docs/tutorials/workflow-bot/)
 - [お問い合わせの受信通知をSlackで送信する](/ja/docs/tutorials/send-slack-notification-after-a-form-has-been-submitted/)
 

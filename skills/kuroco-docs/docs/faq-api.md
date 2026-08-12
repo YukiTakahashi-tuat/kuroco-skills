@@ -1694,6 +1694,7 @@ Promise、awaitの詳細は下記ドキュメントをご参照ください。
 # 選択肢毎に紐付くコンテンツの件数を取得する方法はありますか？
 
 > 元ページ: `faq/how-to-get-the-number-of-contents-linked-to-each-option` ｜ 公式ページ: https://kuroco.app/ja/docs/faq/how-to-get-the-number-of-contents-linked-to-each-option/
+> 概要: 可能です。TopicsGroup::details のエンドポイントにext_config_flg trueを設定し、ext_no_for_countにカウントしたい選択形式の拡張番号を入力してください。
 
 はい、`TopicsGroup::details` のエンドポイントに`ext_config_flg true` を設定し、`ext_no_for_count`にカウントしたい単一選択などの選択形式の拡張項目番号を入力してください。
 

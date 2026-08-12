@@ -2,8 +2,8 @@
 name: kuroco-docs
 metadata:
   author: Diverta inc.
-  version: "2.0.0"
-  lastUpdated: "2026-08-11"
+  version: "2.1.0"
+  lastUpdated: "2026-08-12"
 description: Kuroco公式ドキュメント（チュートリアル・リファレンス・管理画面ガイド・FAQ）をスキル同梱のファイルから検索・参照する。Kurocoの機能の使い方、設定方法、仕様、トラブルシューティングなど、公式ドキュメントに基づく正確な情報が必要なときに使用。
 ---
 
@@ -13,15 +13,15 @@ description: Kuroco公式ドキュメント（チュートリアル・リファ�
 
 ## ドキュメントの場所と形式
 
-ドキュメントはプラグインに同梱されています。最新のドキュメントを取得するには、適宜プラグインを更新してください。
+ドキュメントはこのスキルに同梱されています。場所は次のとおり:
 
 ```
-/plugin marketplace update kuroco-skills
+${CLAUDE_SKILL_DIR}/docs/
 ```
 
-```
-${CLAUDE_PLUGIN_ROOT}/skills/kuroco-docs/docs/
-```
+`${CLAUDE_SKILL_DIR}` が展開されない環境では、この SKILL.md と同じディレクトリにある `docs/` を指します。
+
+同梱ドキュメントは配布時点のスナップショットです。**記載が古い可能性がある場合や、同梱ドキュメントに該当項目が見つからない場合は、公式サイト（https://kuroco.app/ja/docs/ ）を確認してください。** スキルパッケージを更新すると同梱ドキュメントも最新になります（更新手順は導入方法によって異なるため、リポジトリの README を参照）。
 
 公式ドキュメントの各ページは**カテゴリ単位の統合ファイル**として収録されています。
 
@@ -48,20 +48,20 @@ ${CLAUDE_PLUGIN_ROOT}/skills/kuroco-docs/docs/
 
 ### 方法1: Grepでキーワード検索（推奨）
 
-Claude CodeのGrepツールで docs/ 全体を横断検索し、ヒットしたファイルの該当行付近を Read（offset指定）で読んでください。
+全文検索ツール（Grep 相当）で docs/ 全体を横断検索し、ヒットしたファイルの該当行付近をファイル読み取りツール（Read 相当。開始行を指定できるもの）で読んでください。検索ツールが無い環境では `grep -rn` をシェルで実行しても同じことができます。
 
 ```
 # キーワードで検索（ファイル特定）
-Grep: pattern="エンドポイント" path="${CLAUDE_PLUGIN_ROOT}/skills/kuroco-docs/docs/"
+Grep: pattern="エンドポイント" path="${CLAUDE_SKILL_DIR}/docs/"
 
 # 行番号付きで内容を確認 → その行から Read で該当セクションを読む
-Grep: pattern="フィルタークエリ" path="${CLAUDE_PLUGIN_ROOT}/skills/kuroco-docs/docs/" output_mode="content" -n=true
+Grep: pattern="フィルタークエリ" path="${CLAUDE_SKILL_DIR}/docs/" output_mode="content" -n=true
 
 # 元ページのslugがわかっている場合（各ページ見出し直下に slug が記載されている）
-Grep: pattern="how-to-use-batch" path="${CLAUDE_PLUGIN_ROOT}/skills/kuroco-docs/docs/"
+Grep: pattern="how-to-use-batch" path="${CLAUDE_SKILL_DIR}/docs/"
 
 # ファイル名で分類を絞る
-Grep: pattern="ログイン" path="${CLAUDE_PLUGIN_ROOT}/skills/kuroco-docs/docs/" glob="tutorials-*.md"
+Grep: pattern="ログイン" path="${CLAUDE_SKILL_DIR}/docs/" glob="tutorials-*.md"
 ```
 
 統合ファイルは大きいため、**全文Readせず、Grepの行番号 → Read（offset/limit指定）**で必要なセクションのみ読むのが効率的です。ページの区切りは `# ` 見出しです。
@@ -69,7 +69,7 @@ Grep: pattern="ログイン" path="${CLAUDE_PLUGIN_ROOT}/skills/kuroco-docs/docs
 ### 方法2: INDEX.mdでファイル一覧を確認
 
 ```bash
-cat ${CLAUDE_PLUGIN_ROOT}/skills/kuroco-docs/docs/INDEX.md
+cat ${CLAUDE_SKILL_DIR}/docs/INDEX.md
 ```
 
 どの統合ファイルに何ページ収録されているかの一覧が確認できます。各統合ファイルの冒頭には収録ページの目次（タイトルとslug）があります。

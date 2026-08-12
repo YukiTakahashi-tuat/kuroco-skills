@@ -171,6 +171,7 @@ WYSIWYGエディタに戻り、ソースモードで先ほどと同じHTMLを入
 # 管理画面プラグインを利用して、コンテンツ編集画面に任意のVueコンポーネントを適用する
 
 > 元ページ: `tutorials/apply-vue-to-a-kuroco-management-screen-with-the-plugin` ｜ 公式ページ: https://kuroco.app/ja/docs/tutorials/apply-vue-to-a-kuroco-management-screen-with-the-plugin/
+> 概要: 管理画面プラグインを利用して、任意のVueコンポーネントをコンテンツ編集画面に適用する設定と開発の方法を説明します。
 
 ## 概要
 

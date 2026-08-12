@@ -929,13 +929,13 @@ OAuth Authorization Serverでは、Kuroco自身をOAuth 2.0 / OpenID Connectの�
 
 ### 確認方法
 
-[外部システム連携] -> [OAuth Authorization Server]をクリックします。
+[外部システム連携] -> [ID連携] -> [OAuth Authorization Server]をクリックします。
 
-![Image from Gyazo](https://i.gyazo.com/185f744c6a27fc7a679fe3f40cf2d512.png)
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/f5570901df2a8daf4c5d69c66e89718f.png)
 
 ### 項目説明
 
-![Image from Gyazo](https://i.gyazo.com/88a693ed5964cc677fd95b9e09a63e93.png)
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/cc6e8d7a86a70125ea23af526cd3e54c.png)
 
 | 項目 | 説明 |
 | :--- | :--- |
@@ -963,7 +963,7 @@ OAuth Authorization Serverでは、Kuroco自身をOAuth 2.0 / OpenID Connectの�
 | :--- | :--- |
 | 名前 | OAuth Authorization Serverの名前を入力します。（必須） |
 | 用途 | この認可サーバーの用途を選択します。<br/>`API`：メンバー向けの認可サーバーです。<br/>`Management`：管理者向けの認可サーバーです。<br/>`AdminMCP`：Admin MCPリソース専用の管理者向け認可サーバーです。<br/>（必須）<br/>※用途は作成後には変更できません。編集画面では[変更不可]と表示されます。用途を変更すると、保存済みの許可スコープ・グラントタイプ・リソースの紐づけと不整合になるためです。 |
-| Client ID Metadata Documents（URL形式クライアントID） | 有効にすると、HTTPSのURLをclient_idとして受け付け、そのURLからクライアントメタデータを取得します。メタデータ（アプリ名等）はクライアント側の自己申告であり検証されません。同意画面ではURLが信頼の基準として表示されます。 |
+| Client ID Metadata Documents（CIMD） | 有効にすると、HTTPSのURLをclient_idとして受け付け、そのURLからクライアントメタデータを取得します。メタデータ（アプリ名等）はクライアント側の自己申告であり検証されません。同意画面ではURLが信頼の基準として表示されます。詳細は[Client ID Metadata Documents（CIMD）](#cimd)を参照してください。 |
 | 対応するグラントタイプ | この認可サーバーが対応するOAuthグラントタイプをチェックで選択します（1つ以上必須）。<br/>`authorization_code`：認可コードフロー。<br/>`refresh_token`：リフレッシュトークンによる再発行。<br/>`client_credentials`：クライアント認証情報によるトークン発行。<br/>初期状態では`authorization_code`と`refresh_token`が選択されています。 |
 | 許可するスコープ | この認可サーバーが発行を許可するスコープ（上限）をチェックで選択します。選択したスコープだけをクライアントに割り当て・トークンに付与できます。利用するスコープを必ず選択してください（未選択のままだとクライアントにスコープを割り当てられません）。選択できるスコープは用途によって異なります（[スコープ一覧](#スコープ一覧)を参照）。 |
 | OAuth Authorization Server クライアント | [クライアントを管理]をクリックすると、この認可サーバーに紐づくクライアントの一覧画面に移動します。（保存済みの認可サーバーでのみ表示されます） |
@@ -1044,7 +1044,7 @@ OAuth Authorization Server一覧画面、またはOAuth Authorization Server編�
 
 クライアント一覧画面右上の[追加]をクリックすると、新しいクライアントを作成できます。既存のクライアントを編集する場合は、一覧画面から[クライアント名]をクリックします。
 
-![Image from Gyazo](https://i.gyazo.com/86232aa45e0c30c8be34976aa349f68d.png)
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/bf1a961e864192d165de8b03d2d9f3c0.jpg)
 
 #### 項目説明
 
@@ -1056,8 +1056,28 @@ OAuth Authorization Server一覧画面、またはOAuth Authorization Server編�
 | トークンエンドポイント認証方式 | クライアントの認証方式を選択します。（必須）<br/>`none`：パブリッククライアント（PKCEのみ）。<br/>`client_secret_basic`：Basic認証ヘッダーでクライアントシークレットを送信します。<br/>`client_secret_post`：リクエストボディでクライアントシークレットを送信します。 |
 | クライアントシークレット | [保存時にクライアントシークレットを再生成する]にチェックを入れると、保存時に新しいシークレットを生成し、画面に1度だけ表示します。以前のシークレットは無効化されます。（既存クライアントの編集時のみ表示されます） |
 | リダイレクトURI | 認可後にリダイレクトを許可するURIを、1行に1つ入力します。（必須）<br/>MCPクライアントの代表的なコールバックURLは次のとおりです。<br/>`https://claude.ai/api/mcp/auth_callback`<br/>`https://chatgpt.com/connector_platform_oauth_redirect` |
+| 信頼済みクライアント <VersionLabel version="BETA" /> | 同一組織で管理するクライアントに対して、管理者による事前同意を設定します。有効にすると、ログイン済みユーザーには同意画面を表示せず、認可コードを発行します。クライアントの[対応するグラントタイプ]で`authorization_code`を選択した場合のみ設定できます。<br/>パブリッククライアント（トークンエンドポイント認証方式が`none`）の場合は、すべてのリダイレクトURIが`https`かつループバックアドレス以外のホストである必要があります。 |
 | サービスメンバーID | `client_credentials`でアクセストークンを発行するときに、トークンの主体として使用するメンバーIDです。保存時にトークン生成と同じ権限チェックを行います。（親の認可サーバーが`client_credentials`を許可している場合のみ表示されます） |
 | 許可するスコープ | 左のタブで[対応するグラントタイプ]と各スコープグループを切り替えて設定します。<br/>[対応するグラントタイプ]では、このクライアントが利用するグラントタイプをチェックで選択します（1つ以上必須）。親の認可サーバーで無効化されているグラントタイプは、[認可サーバーレベルで無効化されています]と表示され選択できません。<br/>各スコープグループでは、このクライアントに割り当てるスコープを選択します。選択できるスコープは、親の認可サーバーの[許可するスコープ]で許可された範囲に限られます。 |
+
+#### 信頼済みクライアントを設定する <VersionLabel version="BETA" /> {#信頼済みクライアントを設定する}
+
+自社サービスなど、同一組織で管理するクライアントでSSOを利用する場合は、次のように設定します。
+
+1. OAuth Authorization Server クライアントの編集画面を開きます。
+2. [許可するスコープ]の[対応するグラントタイプ]で`authorization_code`を選択します。
+3. [信頼済みクライアント]を有効にします。
+4. [更新する]をクリックします。
+
+この設定は、ユーザーごとの同意内容を保存するものではありません。管理者がクライアント単位で事前同意する設定です。認可リクエストと`prompt`による挙動は[SSOで利用する認可リクエスト](/ja/docs/reference/oauth-authorization-server-openid-connect/#ssoで利用する認可リクエスト)を参照してください。
+
+:::caution
+[信頼済みクライアント]は、自社・同一組織で管理するクライアントにのみ使用してください。第三者が管理するクライアントでは有効にしないでください。
+
+この設定で省略されるのは同意画面です。リダイレクトURI、スコープ、リソース、PKCEなどの検証は通常どおり行われます。
+
+同意画面を省略するため、認可サーバーは検証できる資格情報でクライアントを識別します。コンフィデンシャルクライアントはトークンエンドポイントでのクライアントシークレットにより識別されます。パブリッククライアントは登録済みのリダイレクトURIだけが識別材料になるため、ループバックURI（`http://localhost:3000/callback`など）や独自スキームのURIは利用できません。ユーザーの端末上の任意のアプリが認可コードを受け取れてしまうためです。管理下のホストの`https`リダイレクトURIを登録してください。
+:::
 
 保存後に新しいクライアントシークレットが生成された場合は、画面上部に次のメッセージとともにシークレットが表示されます。
 
@@ -1071,6 +1091,56 @@ OAuth Authorization Server一覧画面、またはOAuth Authorization Server編�
 
 :::caution
 API/MCP用のクライアントには、アクセス権を持つスコープを1つ以上指定してください。サインイン用スコープ（`openid` など）のみではAPI/MCPを利用できません。
+:::
+
+## Client ID Metadata Documents（CIMD） {#cimd}
+
+OAuth Authorization Serverの編集画面で[Client ID Metadata Documents（CIMD）]を有効にすると、クライアントを事前に登録していないアプリケーションでも、HTTPSのURLをclient_idとして提示して認可を要求できるようになります。KurocoはそのURLからクライアントメタデータ（アプリケーション名・リダイレクトURI・スコープなど）を取得し、その内容を一時的なクライアントとして扱います。取得した内容はクライアントとして保存されません。
+
+接続先ごとにクライアント登録を行わないMCPクライアント（Claude Codeなど）は、この方式で接続します。
+
+### CIMDで接続できる条件 {#cimd-requirements}
+
+| 項目 | 条件 |
+| :--- | :--- |
+| client_id | パスを含むHTTPSのURLです（例: `https://example.com/oauth/client-metadata`）。オリジンのみのURL、`.`・`..`を含むパス、Kuroco自身のホストは受け付けません。 |
+| トークンエンドポイント認証方式 | `none`（パブリッククライアント）のみです。クライアントシークレットを用いる方式を宣言したメタデータは受け付けません。 |
+| グラントタイプ | `authorization_code`と`refresh_token`のみです。`client_credentials`は利用できません。 |
+| リダイレクトURI | メタデータに1件以上必要です（最大10件、1件あたり最大512文字）。認可リクエストのリダイレクトURIは、登録済みクライアントと同様に完全一致で照合されます。 |
+| スコープ | メタデータが宣言したスコープのうち、認可サーバーの[許可するスコープ]で許可されている範囲だけが有効です。 |
+
+取得したメタデータは、メタデータ側のCache-Controlに従って5分〜24時間キャッシュされます（指定がない場合は1時間）。メタデータの内容を変更しても、キャッシュが切れるまでは反映されません。取得に失敗した場合や上記の条件を満たさない場合は、認可リクエストはエラーになります。
+
+### 同意画面に表示される「このサイトに未登録のアプリケーション」 {#cimd-unregistered-application}
+
+CIMDで接続したアプリケーションの同意画面には、[このサイトに未登録のアプリケーション]という警告が表示されます。これはアプリケーションが危険であることを示すものではなく、次の状態を示しています。
+
+- このサイトの管理者が、このアプリケーションをOAuth Authorization Server クライアントとして登録していない
+- 同意画面に表示されているアプリケーション名は、client_idのURLから取得したメタデータに書かれている自己申告の名前であり、サイト側での確認は行われていない
+
+許可してよいかどうかは、アプリケーション名ではなく[提供元ドメイン]で判断してください。
+
+| 同意画面の表示 | 説明 |
+| :--- | :--- |
+| 提供元ドメイン | client_idのURLのホストです。このアプリケーションについて確認できる唯一の情報であり、信頼の基準になります。 |
+| クライアント情報の取得元URL（client_id） | アプリケーションが提示したclient_id（メタデータの取得元URL）です。 |
+
+心当たりのないドメインが表示されている場合は、[拒否する]をクリックしてください。
+
+### 警告を表示させないようにするには {#cimd-register-client}
+
+アプリケーションを事前に登録したクライアントとして接続させると、この警告は表示されません。
+
+1. [OAuth Authorization Server クライアント](#oauth-authorization-server-クライアント)の一覧画面から[追加]をクリックし、アプリケーション用のクライアントを作成します。パブリッククライアント（Claude Codeなど）の場合は、[トークンエンドポイント認証方式]に`none`を選択し、[リダイレクトURI]にアプリケーションのコールバックURLを入力します。
+2. 保存すると[クライアントID]が発行されます。
+3. 発行されたクライアントIDをアプリケーション側に設定して接続します（設定方法はアプリケーションによって異なります）。
+
+登録済みのクライアントIDで接続した場合は、登録した内容が使用されるため、client_idのURLからのメタデータ取得は行われません。
+
+未登録のアプリケーションからの接続自体を禁止する場合は、OAuth Authorization Serverの編集画面で[Client ID Metadata Documents（CIMD）]を無効にします。無効にすると、URLをclient_idとして提示したリクエストは受け付けられません。
+
+:::caution
+CIMDを有効にしている間は、事前登録なしにどのアプリケーションでも認可を要求できます。トークンが発行されるのは同意画面で[許可する]をクリックした場合のみですが、そのトークンに付与されうるスコープの上限は認可サーバーの[許可するスコープ]で決まります。必要なスコープだけを許可してください。
 :::
 
 ## 注意点
@@ -1376,7 +1446,7 @@ SCIM SP一覧ページから編集をしたいSCIM SP設定のIDもしくは名�
 #### SSO SCIM SP編集
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/a05a2b9aae60b6d44879c5aaec7c249a.png)
 
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/99e252096696b9e609df62e2d84aabbb.png)
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/ee3a5b77c3e1da58ca2dcb1f025bbb6f.png)
 
 |項目   |説明  |
 | :--- | :--- |
@@ -1391,14 +1461,37 @@ SCIM SP一覧ページから編集をしたいSCIM SP設定のIDもしくは名�
 |更新する|入力した内容を反映します。|
 |削除する|SCIM SPの設定を削除します。|
 
-Member attribute mappingでは、最大20個のメンバー属性を外部システムにマッピングできます。
+#### Member attribute mapping
 
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/aaf95341abfb6271b2fea86256ff14d4.png)
+最大20個のメンバー属性を外部システムにマッピングできます。各行では、外部APIを通じて外部システムから渡されるデータを含む外部属性キーと、その値をKurocoに保存する列を指定する内部属性キー（現在はテキストフィールドのみ使用可能で、特別なユースケースとしてメールアドレスやname1/name2/ニックネームを含むことができます）を設定します。
 
-|項目   |説明  |
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/ff8aa74371e8fa355e8bcdd2d1f8d895.png)
+
+##### 外部属性キー
+
+外部属性キーは、テキストボックスに直接入力するほか、右側のプルダウン[-- スキーマから選択 --]から選択できます。プルダウンで属性を選択すると、左のテキストボックスにその属性キーが入力されます。
+
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/630eb36b87e619b03a4c7f97bdc12918.png)
+
+プルダウンには以下のグループが表示されます。
+
+| グループ | 説明 |
 | :-- | :-- |
-| 外部属性キー | 外部APIを通じて外部システムから渡されるデータを含むキーです。（この値は外部システムのドキュメントを参照する必要があります） |
-| 内部属性キー | この値をKurocoに保存する列のキーです。（現在はテキストフィールドのみ使用可能で、特別なユースケースとしてメールアドレスやname1/name2/ニックネームを含むことができます） |
+| 共通属性 | [タイプ]で選択したサービスのSCIMスキーマ定義に含まれる基本的な属性を表示します。（`userName`、`displayName`、`active`、`externalId`、`name.givenName`、`name.familyName`など）<br/>メールアドレスは`emails[work].value`として表示され、選択すると`emails[type eq "work"].value`が入力されます。 |
+| Microsoft EntraID 拡張属性 | enterprise拡張スキーマの属性を表示します。選択すると`urn:ietf:params:scim:schemas:extension:enterprise:2.0:User:<属性名>`の形式で入力されます。 |
+| 受信済みの属性 | IdPから実際に受信したプロビジョニングリクエストに含まれていた外部属性キーを表示します。 |
+
+:::note
+[共通属性]と[Microsoft EntraID 拡張属性]は[タイプ]で選択したスキーマ定義から生成されるため、[タイプ]が未選択の場合は表示されません。[受信済みの属性]は[タイプ]の選択状態に関わらず表示され、[共通属性]や[Microsoft EntraID 拡張属性]に同じ属性キーが表示されている場合は重複して表示されません。
+:::
+
+##### 受信済みの属性について
+
+IdPが送信する属性は、IdP側の属性マッピング設定によって変わります。`onPremisesExtensionAttributes`（extensionAttribute1〜15）のようにIdP側で独自の拡張スキーマURNとして送信される属性は、[共通属性]や[Microsoft EntraID 拡張属性]には表示されません。[受信済みの属性]では、実際に受信した属性キー（外部属性キーと同じ表記。例：`userName`、`name.givenName`、拡張スキーマの場合は`urn:ietf:params:scim:schemas:extension:CustomExtensionName:2.0:User:tag`）をそのまま選択できます。
+
+- 属性キーは、KurocoがIdPからプロビジョニングリクエスト（メンバーの作成・更新）を受信した時点で記録されます。そのため、初回のプロビジョニングが実行される前は表示されません。
+- マッピングの対象外となる`schemas`、`meta`、`id`、`externalId`、`active`、`password`は記録されません。
+- 記録される属性キーは、1つのSCIM SP設定につき最大100件です。上限を超えた分は記録されません。
 
 ## 関連ドキュメント
 - [Microsoft Entra IDを使用してSCIMプロビジョニングを実装する](/ja/docs/tutorials/implementing-scim-provisioning-with-microsoft-entra-id/)

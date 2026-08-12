@@ -266,7 +266,11 @@ SCIM SP編集ページで以下の項目を入力します。この段階では[
 | `name.familyName` | 姓 | 姓（Family Name） |
 | `userName` | メールアドレス | メールアドレス |
 
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/add5d2143d832afdad53e99ce395c83d.png)
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/400144cc39cac2502e80ae4ce8b25a38.png)
+
+:::tip
+[外部属性キー]は、テキストボックスに直接入力するほか、右側のプルダウン[-- スキーマから選択 --]から選択できます。[タイプ]でMicrosoft Entra IDを選択している場合、プルダウンの[共通属性]に`userName`や`name.givenName`などの属性が表示されます。詳細は[SCIM SP](/ja/docs/management/sso-scim-sp/#外部属性キー)を参照してください。
+:::
 
 :::caution
 Member attribute mappingを設定しないと、名前やメールアドレスなどの基本情報がKurocoに同期されません。少なくとも上記のマッピングは設定してください。
@@ -404,6 +408,32 @@ Kuroco管理画面で[メンバー管理] -> [メンバー]をクリックし、
 - Microsoft Entra IDのプロビジョニングが開始されていること
 - テナントURLとシークレットトークンが正しいこと
 - 対象のユーザーまたはグループがエンタープライズアプリケーションに割り当てられていること
+:::
+
+## （任意）Microsoft Entra IDのカスタム属性をマッピングする
+
+:::info
+この節の手順は任意です。名前やメールアドレスなどの基本情報を同期するだけの場合は、対応は不要です。Microsoft Entra IDのカスタム属性をKurocoのメンバー拡張項目に同期したい場合にのみ実施します。
+:::
+
+Microsoft Entra IDの`onPremisesExtensionAttributes`（extensionAttribute1〜15）などをKurocoのメンバー拡張項目に同期する場合、これらはエンタープライズアプリケーションの属性マッピング設定で定義した拡張スキーマURNとしてKurocoに送信されます。このような属性は、KurocoのSCIM SP編集画面のプルダウン[-- スキーマから選択 --]の[共通属性]や[Microsoft EntraID 拡張属性]には表示されません。
+
+プロビジョニングを一度実行すると、Kurocoが受信したリクエストに含まれていた外部属性キーが記録され、プルダウンの[受信済みの属性]に表示されます。以下の手順でマッピングを設定します。
+
+**1. Microsoft Entra ID側でカスタム属性のマッピングを追加する**  
+エンタープライズアプリケーションの[プロビジョニング] -> [マッピング] -> [Provision Microsoft Entra ID Users]で、対象の属性のマッピングを追加して保存します。
+
+**2. プロビジョニングを実行する**  
+プロビジョニングサイクルが実行され、Kurocoがリクエストを受信するのを待ちます。
+
+**3. Kurocoで[受信済みの属性]から選択する**  
+[外部システム連携] -> [ID連携] -> [SCIM SP]で対象のSCIM SP設定を開き、[Member attribute mapping]のプルダウン[-- スキーマから選択 --]を開きます。[受信済みの属性]に表示されている属性キーを選択し、[内部属性キー]に保存先のメンバー拡張項目を指定して[更新する]をクリックします。
+
+**4. 同期を確認する**  
+次回以降のプロビジョニングで、設定した属性がKurocoのメンバー拡張項目に保存されていることを確認します。
+
+:::info
+[受信済みの属性]に表示される属性キーの仕様（記録のタイミング、記録されない属性、上限件数）については、[SCIM SP](/ja/docs/management/sso-scim-sp/#受信済みの属性について)を参照してください。
 :::
 
 ## 運用時の役割分担

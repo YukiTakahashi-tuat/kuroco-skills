@@ -4,9 +4,123 @@
 
 ## 収録ページ
 
+- APIエラーレスポンス（`error`）
 - Filter検索のパラメータ（`filter-query`）
 - 関連しているデータを条件にしたfilter機能（`r-filter`）
 - APIを使ったファイルのアップロードについて（`uploading-files-using-the-api`）
+
+
+---
+
+# APIエラーレスポンス
+
+> 元ページ: `reference/error` ｜ 公式ページ: https://kuroco.app/ja/docs/reference/error/
+> 概要: コンテンツ定義に設定できるバリデーションのエラー一覧です。レスポンスに含まれる code、message、field の内容についても説明します。
+
+## 概要
+
+コンテンツ定義に設定できるバリデーションのエラーの一覧をまとめます。
+各レスポンスには `code`、`message`、`field`の項目が含まれています。
+- code: エラー種別コードを意味する文字列（例：リクエストパラメータが無効な場合は`invalid`が入ります）
+- message: Kuroco標準のエラーメッセージ
+- field: エラーが発生したリクエストパラメータ、総合的なエラーの場合は出力されません
+
+:::note
+本リファレンスには、コンテンツ定義に設定されたバリデーションのエラーを記載しています。リクエストに問題がある場合は、別のエラーが発生します。
+:::
+
+## バリデーションエラー一覧
+
+### 共通
+
+|Condition|HTTP Status|Code|Message(ja)|Message(en)|
+|----|----|----|----|----|
+|必須チェック|400|required|[項目名]は必須項目です。|[item name] is required|
+
+### タイトル
+
+|Condition|HTTP Status|Code|Field|Message(ja)|Message(en)|
+|----|----|----|----|----|----|
+|入力制限（E-mail）|400|invalid|subject|タイトルが不正です。 メールアドレス形式で入力してください。|*Invalid Title. Please enter in a E-mail format.*|
+|入力制限（電話番号）|400|invalid|subject|タイトルが不正です。 電話番号形式で入力してください。|*Invalid Title Please enter in a Contact number format.*|
+|入力制限（郵便番号）|400|invalid|subject|タイトルが不正です。 郵便番号形式で入力してください。|*Invalid Title. Please enter in a ZIP code format.*|
+|入力制限（URL）|400|invalid|subject|タイトルが不正です。 URL形式で入力してください。|*Invalid Title. Please enter in a URL format.*|
+|入力制限（数値）|400|invalid|subject|タイトルが不正です。 数値形式で入力してください。|*Invalid Title. Please enter in a Numeric value format.*|
+|入力制限（正規表現）|400|invalid|subject|タイトルが不正です。 |*Invalid Title*|
+|入力制限（最小文字数）|400|invalid|subject|タイトルはx文字以上で入力してください。|*Title should be X characters or more.*|
+|入力制限（最大文字数）|400|invalid|subject|タイトルはx文字以内で入力してください。|*Please input Title within X characters.*|
+
+### テキスト
+
+|Condition|HTTP Status|Code|Field|Message(ja)|Message(en)|
+|----|----|----|----|----|----|
+|入力制限（E-mail）|400|invalid|ext_x|[項目名]が不正です。 メールアドレス形式で入力してください。|*Invalid [item name] Please enter in a E-mail format.*|
+|入力制限（電話番号）|400|invalid|ext_x|[項目名]が不正です。 電話番号形式で入力してください。|*Invalid [item name] Please enter in a Contact number format.*|
+|入力制限（郵便番号）|400|invalid|ext_x|[項目名]が不正です。 郵便番号形式で入力してください。|*Invalid [item name]. Please enter in a ZIP code format.*|
+|入力制限（URL）|400|invalid|ext_x|[項目名]が不正です。 URL形式で入力してください。|*Invalid [item name]. Please enter in a URL format.*|
+|入力制限（数値）|400|invalid|ext_x|[項目名]が不正です。 数値形式で入力してください。|*Invalid [item name]. Please enter in a Numeric value format.*|
+|入力制限（正規表現）|400|invalid|ext_x|[項目名]が不正です。 |*Invalid [item name]*|
+|入力制限（最小文字数）|400|invalid|ext_x|[項目名]の文字数が不正です。|*Invalid The Number of characters of [item name]*|
+|入力制限（最大文字数）|400|invalid|ext_x|[項目名]の文字数が不正です。|*Invalid The Number of characters of [item name]*|
+
+### テキストエリア
+
+|Condition|HTTP Status|Code|Field|Message(ja)|Message(en)|
+|----|----|----|----|----|----|
+|入力制限（最小文字数）|400|invalid|ext_x|[項目名]の文字数が不正です。|*Invalid The Number of characters of [item name]*|
+|入力制限（最大文字数）|400|invalid|ext_x|[項目名]の文字数が不正です。|*Invalid The Number of characters of [item name]*|
+
+### 画像(KurocoFilesにアップロード)
+
+|Condition|HTTP Status|Code|Field|Message(ja)|Message(en)|
+|----|----|----|----|----|----|
+|入力制限（拡張子）|400|invalid|ext_x|[項目名][ファイル名]が不正です。|Invalid [item name] [File name]|
+|入力制限（ファイル容量制限）|400|invalid|ext_x|[項目名]容量オーバーのためファイルはアップロードできませんでした。|[item name] Could not upload: the file size is too big|
+
+### ファイル(KurocoFilesにアップロード)
+
+|Condition|HTTP Status|Code|Field|Message(ja)|Message(en)|
+|----|----|----|----|----|----|
+|入力制限（拡張子）|400|invalid|ext_x|[項目名][ファイル名]が不正です。|Invalid [item name] [File name]|
+|入力制限（ファイル容量制限）|400|invalid|ext_x|[項目名]容量オーバーのためファイルはアップロードできませんでした。|[item name] Could not upload: the file size is too big|
+
+### ファイル(GSCにアップロード)
+
+|Condition|HTTP Status|Code|Field|Message(ja)|Message(en)|
+|----|----|----|----|----|----|
+|入力制限（拡張子）|400|invalid|ext_x|[項目名][ファイル名]が不正です。|Invalid [item name] [File name]|
+
+### ファイル(S3にアップロード)
+
+|Condition|HTTP Status|Code|Field|Message(ja)|Message(en)|
+|----|----|----|----|----|----|
+|入力制限（拡張子）|400|invalid|ext_x|[項目名][ファイル名]が不正です。|Invalid [item name] [File name]|
+
+## エラーレンスポンスサンプル
+
+コンテンツ追加APIでsubjectが空文字、もしくは未指定だった場合のエラーのレスポンスサンプルは下記になります。
+
+```json
+{
+  "errors": [
+    {
+      "code": "invalid",
+      "message": "タイトルは必須項目です。",
+      "field": "subject"
+    }
+  ],
+  "x-rcms-request-id": "280496b2-8b45-4a9a-8a21-678feb77e2ff"
+}
+```
+
+- 特定の項目に対するエラーの場合は `field` に対象項目が含まれています。
+
+## 関連ドキュメント
+- [コンテンツ定義](/ja/docs/management/content-structure-topics-group/)
+- [コンテンツ定義で利用できる項目設定一覧](/ja/docs/reference/list-of-extra-column-available-on-content/)
+- [APIのエラーメッセージ一覧はありますか？](/ja/docs/faq/where-can-i-find-a-list-of-api-error-messages/)
+- [APIが動かないです。どうしたらよいですか？](/ja/docs/faq/what-should-i-do-if-the-api-is-not-working/)
+- [エラー発生時の確認方法を教えてください](/ja/docs/faq/what-should-i-do-in-case-of-errors/)
 
 
 ---
@@ -42,6 +156,28 @@ filterパラメータは基本的に次のような形で構成されます。
 - カラムはデータで定義したものを指定します。上記例では `timestamp` になります。
 - オペレータはカラムと値をつなぐものです。たとえば `=` や `>=` などになります（[後述](#オペレータについて)）。
 - 値は検索条件値になります。文字列や数字が利用できます。
+
+### 値の書き方
+
+:::caution 文字列は二重引用符で囲みます
+シングルクォートは文字列の囲み文字として扱われません。`subject contains 'キーワード'` と書くと
+引用符も値の一部として比較されるため、**エラーにならないまま検索結果が0件**になります
+（値に半角スペースを含む場合は構文エラーになります）。
+:::
+
+```text
+subject contains "キーワード"     ← 正しい
+subject contains 'キーワード'     ← 誤り（0件になります）
+```
+
+- 半角スペースや特殊文字を含まず、日付や数値など他の型として解釈されない値は、引用符なしでも文字列として指定できます（`slug = news`）。詳細は[値について](#値について)の文字列の行を参照してください。
+- 値の中で二重引用符そのものを使う場合は `\"`、バックスラッシュ自体を使う場合は `\\` とエスケープします（[エスケープについて](#エスケープについて)を参照）。引用符を2つ重ねる書き方（`""`）はエスケープとして扱われません。
+- `contains` のような単語のオペレータは、前後に半角スペースが必要です。`=` などの記号のオペレータはスペースなしでも指定できます（`topics_flg=1`）。
+- NULL の判定は**小文字**の `null` を使います（`ext_col_01 = null` / `ext_col_01 != null`）。
+  大文字の `NULL` は `"NULL"` という文字列との比較になります。
+- 空文字の判定（`ext_col_01 = ""`）は、値が NULL の場合も一致対象に含みます。反対に `ext_col_01 != ""` は、値が NULL の場合を一致対象に含みません。
+- 配列の末尾にカンマを残すと構文エラーになります（`in [1, 2, ]` は不可）。
+- 値の型ごとのフォーマットは[値について](#値について)を参照してください。
 
 ### 相対日付モードについて
 
@@ -83,6 +219,11 @@ Filter queryで利用できるオペレータは次の通りです。
 | iendswith   | `カラム` が `値` で終わる       | subject iendswith "foo"      | 大文字小文字を区別しません |
 | nendswith    | `カラム` が `値` で終わらない   | subject nendswith "foo"      | 大文字小文字を区別します |
 | niendswith   | `カラム` が `値` で終わらない   | subject niendswith "foo"      | 大文字小文字を区別しません |
+
+:::caution 否定形のオペレータ名
+否定形は `n` を先頭に付けた名前です（`ncontains` / `nin` / `nstartswith` など）。
+`not_contains` や `not_in` というオペレータは存在せず、指定するとエラーになります。
+:::
 
 ### オペレータの連結について
 

@@ -326,10 +326,10 @@ AIエージェント(β) がこのリポジトリにアクセスするための 
 ## Google Analyticsの確認方法
 [外部システム連携] -> [Google Analytics]をクリックします。
 
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/eac2ad6271789ce533d1f9402b435ae0.png)
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/e2e7e230256f3f1e3ca50fa996cd2d0d.png)
 
 ## アカウント情報
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/baafa56f61a59383fa6bc2dcc264cf61.png)
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/c33e2ad46421a1a5d60bbb7c0ab9d394.png)
 
 |項目   |説明  |
 | :--- | :--- |
@@ -340,20 +340,38 @@ AIエージェント(β) がこのリポジトリにアクセスするための 
 
 ## 接続ステータス
 
-![Image (fetched from Gyazo)](https://t.gyazo.com/teams/diverta/4a11229586214b058ee08cc60123cf30.png)
+![Image (fetched from Gyazo)](https://t.gyazo.com/teams/diverta/cc2905263640457fcd2fa85937c3abe2.png)
 
 接続が完了すると「OAuth2.0認証で接続しています」の表示になります。
 
 ## プロファイル情報
 
-![Image (fetched from Gyazo)](https://t.gyazo.com/teams/diverta/9ddfe01f8a4afd21a3e14eaed8f36ae7.png)
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/89e29283f4c109c14aecc4f67a9e66b6.png)
 
-接続が完了すると、WebPropertyIdを選択できるようになります。
+接続が完了すると、[プロパティID / 測定ID]を入力できるようになります。
+
+|項目   |説明  |
+| :--- | :--- |
+|プロパティID / 測定ID|GA4のプロパティID（数字）または測定ID（`G-`で始まるID）を入力します。更新時にプロパティの存在とアクセス権限を確認します。測定IDを入力した場合はアクセス可能なプロパティを検索するため、更新に時間がかかることがあります。|
+
+プロパティIDは`123456789`のほか、`properties/123456789`の形式でも入力できます。測定IDは大文字・小文字を区別しません。
+保存後は、入力欄の下に測定IDが表示されます。
+
+:::info
+Googleの認証が完了していない場合は、「Googleの認証が通ると、プロパティID／測定IDを設定できるようになります。先に認証情報を入力して接続してください。」と表示されます。
+:::
+
+:::caution
+設定に失敗した場合は、次のメッセージが表示され、設定は保存されません。
+
+- 「指定されたプロパティID／測定IDが見つからないか、アクセス権限がありません。入力内容と接続中のGoogleアカウントの権限を確認してください。」<br/>入力値に該当するプロパティが無い、または接続中のGoogleアカウントにアクセス権限がない場合に表示されます。
+- 「Google Analyticsのプロパティ情報を取得できませんでした。接続ステータスを確認して、しばらくしてから再度お試しください。」<br/>プロパティ情報の取得自体に失敗した場合に表示されます。
+:::
 
 
 ## 更新するボタン
 
-![Image (fetched from Gyazo)](https://t.gyazo.com/teams/diverta/70e36c689cc2fd2ffbe80ccefec7bb47.png)
+![Image (fetched from Gyazo)](https://t.gyazo.com/teams/diverta/aa7741beafd84790ab8e5d001f276afb.png)
 
 [更新する]のボタンをクリックすると、Google Analyticsの変更を反映します。
 
@@ -448,12 +466,13 @@ AIエージェント(β) がこのリポジトリにアクセスするための 
 
 ### 追加方法
 
-[追加する]をクリックすると、プラグインを追加できます。  
+[追加]をクリックすると、プラグインを追加できます。  
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/a4601234a2806e007d113ba0e3eb8b12.png)
 
 内容を入力後[追加する]をクリックすることで入力内容が反映します。
 
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/23d43d5f41725d7eb2fbc1bd41763528.png)
+<a><img src="https://t.gyazo.com/teams/diverta/cde864490a64de22c6fd06bfe1e23b5b.png" style="width:400px; max-height:none;" /></a>
+<a><img src="https://t.gyazo.com/teams/diverta/284f7bdeb35e9c386ae32d32afafad75.png" style="width:400px; max-height:none;" /></a>
 
 ### 編集方法
 
@@ -463,7 +482,8 @@ AIエージェント(β) がこのリポジトリにアクセスするための 
 
 内容を更新後[更新する]をクリックすることで入力内容が反映します。
 
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/73b6511ff555f813d6ee99dcb78212ef.png)
+<a><img src="https://t.gyazo.com/teams/diverta/e93343527a51f4b4a29456a003a508dd.png" style="width:400px; max-height:none;" /></a>
+<a><img src="https://t.gyazo.com/teams/diverta/dbde8791201812eab29ad03246c2c49d.png" style="width:400px; max-height:none;" /></a>
 
 ### 項目説明
 
@@ -485,10 +505,10 @@ AIエージェント(β) がこのリポジトリにアクセスするための 
 ### 更新履歴の確認
 編集画面の[更新履歴]をクリックすると、編集履歴が一覧で確認できます。
 
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/3ce3b7bcd256aed991ed33cf20d97b18.png)
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/a25c26736ed1043758a9c8da0ed24482.png)
 
 #### 更新履歴
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/d3fe493e6ed9fd37dc5201aaca24e6a7.png)
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/c106b32be0275c2df665f978b3da02e2.png)
 
 |項目 |説明 |
 | :--- | :--- |
@@ -678,8 +698,7 @@ SendGridと契約・接続していてもKurocoのメール送信の料金は引
 |メンバー登録ドメイン拒否リスト|登録を拒否するメールアドレスのドメインを改行区切りで入力します。<br/>`#コメント`の形式でメモを追加できます。実装例: `diverta.co.jp #ディバータ`|
 
 ### メンバー
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/913637964a4915585b08cd14c4ce6e1e.png)
-<!-- TODO: スクリーンショット: メンバーセクション（「ECポイント機能」追加後の画面）に差し替え -->
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/2eb6149de82d7403521d530bd0c2605c.png)
 
 |項目名|説明|
 |:---|:---|
@@ -687,26 +706,27 @@ SendGridと契約・接続していてもKurocoのメール送信の料金は引
 |ECポイント機能|チェックを入れると、ECを利用していない場合でも、ポイント機能（メンバー編集画面のポイント情報タブなど）を利用できるようにします。ECを利用している場合、ポイント機能は本設定に関わらず利用できます。|
 
 ### ログイン
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/26e4b30d9edc0e119d60aaf73cc6fec7.png)
-
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/21d4bbb4735b3211a39c6e038e24d1cc.png)
+<a><img src="https://t.gyazo.com/teams/diverta/6acb76b394f83f8a3cbff09f28b1ab5b.png" style={{ width: 600, maxHeight: 'none' }} /></a>
+<a><img src="https://t.gyazo.com/teams/diverta/f0237fb216de552adc14ed01dd603f9d.png" style={{ width: 600, maxHeight: 'none' }} /></a>
 
 |項目名|説明|
 |:---|:---|
+|ワンタイムパスワード|管理画面ログイン時のワンタイムパスワードの利用有無を選択します。設定可能な値は以下の通りです（利用しない、利用する、必須）。<br />この設定は管理画面へのログインでのみ有効です。API側はAPI毎に設定をしてください。|
+|ワンタイムパスワードの方式|ワンタイムパスワードの送信方式を選択します。設定可能な値は以下の通りです（Authenticator(TOTP)、Email、SMS）。<br />この設定は管理画面へのログインでのみ有効です。API側はAPI毎に設定をしてください。|
 |ログインロック機能を使う|5回ログインに失敗したら、アカウントをロックします。|
-|初回ログイン時にパスワード変更をさせる|チェックを入れると、初回ログイン時、管理者がパスワードを変更した後にユーザーがログインしたタイミングで、パスワードの変更を強制します。|
+|初回ログイン時にパスワード変更をさせる|初回ログイン時、管理者がパスワードを変更した後にユーザーがログインしたタイミングで、パスワードの変更をさせる。|
 |過去のパスワードは利用できない|設定された世代分の過去のパスワードの利用を禁止します。|
-|パスワードは記号が必須|ログインパスワードに記号を必ず1文字入れるようにします。|
+|パスワードは数字または記号が必須|ログインパスワードには数字または記号を1文字以上含める必要があります。|
+|パスワードは数字と記号が必須|ログインパスワードには数字と記号をそれぞれ1文字以上含める必要があります。|
 |パスワードの有効期限日数設定|パスワードの有効期限日数を入力します。|
 |パスワード最大文字数|設定するパスワードの最大文字数を入力します。|
 |パスワード最小文字数|設定するパスワードの最小文字数を入力します。|
-|パスワード変更完了通知メールを送信する|有効にすると Login::reminder のエンドポイントでパスワードを更新した際に通知メールが送信されるようになります。|
-|パスワードリマインダメール有効期間|パスワードリマインダメール有効期間(分)|
+|パスワード変更完了通知メールを送信する|パスワード変更完了時にメンバーにメールで通知をします。|
+|パスワードリマインダメール有効期間|パスワードリマインダメール有効期間(分)を入力します。|
 |パスワードのブラックリスト|[=login_id] ログインIDと同じものは禁止<br/>[=email] メールアドレスと同じものは禁止<br/>12345など改行区切りで入力してください。|
-|ワンタイムパスワード|ワンタイムパスワードを利用するか否かを選択します。|
-| Enable Passkey Use without LoginID-Password | メールアドレスやユーザー名を入力せずに、パスキーのみでメンバーがログインできるようになります。 |
-| Enable Passkey Use | パスキーを2要素認証に使用するための設定です。設定可能な値は以下の通りです（利用しない、利用する、必須）。<br />利用しない: パスキーを第二要素として使用しないようにします。<br />利用する: メンバーが2要素認証としてパスキーを設定できるようにしますが、ログイン時に必須にはなりません。<br />必須: メンバーアカウントにパスキーの設定が必須になります。パスキーが設定されていない場合、次回ログイン時に自己登録を促す画面が表示されます。 |
-| Force all 2FA methods to be used | デフォルト(無効)では、必須設定された2要素認証のいずれか一つの登録が必須です。有効にすると必須設定された全ての2要素認証の登録が必須となり、未登録の認証方法は、次回ログイン時に自己登録を促す画面が表示されます。 |
+|パスキー|パスキーを2要素認証に使用するための設定です。設定可能な値は以下の通りです（利用しない、利用する、必須）。<br />利用しない: パスキーを第二要素として使用しないようにします。<br />利用する: メンバーが2要素認証としてパスキーを設定できるようにしますが、ログイン時に必須にはなりません。<br />必須: メンバーアカウントにパスキーの設定が必須になります。パスキーが設定されていない場合、次回ログイン時に自己登録を促す画面が表示されます。<br />この設定は管理画面へのログインでのみ有効です。API側はAPI毎に設定をしてください。|
+|パスキーによるパスワードレスログイン|メールアドレスやユーザー名を入力せずに、パスキーのみでログインできるようになります。<br />この設定は管理画面へのログインでのみ有効です。API側はAPI毎に設定をしてください。<br />この設定は「パスキー」が「利用する」または「必須」の場合のみ有効です。|
+|すべての2FA方式を強制的に使用する|必須に設定された二要素認証の方式が複数ある場合、通常はいずれか1つの方式で認証すればログインできます（どの方式を使うかはユーザーが選択できます）。<br />この設定を有効にすると、必須に設定されたすべての方式での認証が要求されます。|
 
 ### EC
 ![Image from Gyazo](https://t.gyazo.com/teams/diverta/00ea6a2e8604e920cb20b5cacc696792.png)

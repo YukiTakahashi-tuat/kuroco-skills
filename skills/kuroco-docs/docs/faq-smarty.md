@@ -142,11 +142,11 @@ Kurocoでは`<oembed>`のタグをIframelyで自動変換して、iframeのコ�
 ## 利用方法
 ### Kurocoの設定
 設定したい[コンテンツ定義](/ja/docs/management/content-structure-topics-group/)の編集画面にて、WYSIWYGの項目設定を開きます。  
-下記、「設定」ボタンをクリックしてください。  
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/7352c0a2a2a1ab978cde2c8fc76479b8.png)
+下記、「編集」ボタンをクリックしてください。  
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/ddfd5317b0f91c54e320d5cf4d277642.png)
 
 項目設定が開きますので、「API出力時にiframelyを利用するコードに自動変換」にチェックをいれて、保存・更新ください。  
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/79d96012485cb4dd512f5053519928b8.png)
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/082a36bc371411217c4881fb66c98531.png)
 
 :::tip
 コンテンツ定義編集画面への遷移方法、WYSIWYGの項目設定方法については、以下のドキュメントを参照ください。  

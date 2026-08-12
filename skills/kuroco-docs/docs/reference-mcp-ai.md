@@ -16,9 +16,9 @@
 # Kuroco Skills リファレンス
 
 > 元ページ: `reference/kuroco-skills-detail` ｜ 公式ページ: https://kuroco.app/ja/docs/reference/kuroco-skills-detail/
-> 概要: Kuroco Skills に含まれる 5 つのスキルそれぞれの機能、対応するキーワード、提供される情報について詳しく説明します。
+> 概要: Kuroco Skills に含まれる 8 つのスキルそれぞれの機能、対応するキーワード、提供される情報について詳しく説明します。
 
-このページでは、[Kuroco Skills](/ja/docs/tutorials/kuroco-skills-overview/) に含まれる 5 つのスキルについて詳しく説明します。
+このページでは、[Kuroco Skills](/ja/docs/tutorials/kuroco-skills-overview/) に含まれる 8 つのスキルについて詳しく説明します。
 
 ## kuroco-docs - ドキュメント検索
 
@@ -85,7 +85,7 @@ Kuroco API の設計・実装およびコンテンツ管理（CRUD 操作）に�
 
 ### 対応するキーワード
 
-`Kuroco API` `エンドポイント設定` `認証` `CORS` `Cookie認証` `トークン認証` `StaticToken` `JWT` `流量制限` `credentials include` `401エラー` `403エラー` `429エラー` `pageInfo` `ページネーション` `コンテンツ定義` `Topics` `カテゴリ` `WYSIWYG` `ファイルアップロード` `CSVインポート` `ext_col` `filter` `order_by` `bulk_upsert` `topics_flg` `拡張項目`
+`Kuroco API` `エンドポイント設定` `認証` `CORS` `Cookie認証` `トークン認証` `StaticToken` `JWT` `流量制限` `credentials include` `401エラー` `403エラー` `429エラー` `pageInfo` `ページネーション` `コンテンツ定義` `Topics` `カテゴリ` `WYSIWYG` `ファイルアップロード` `CSVインポート` `ext_col` `filter` `order_query` `bulk_upsert` `topics_flg` `拡張項目`
 
 ### 主な認証方式の比較
 
@@ -224,67 +224,127 @@ Kuroco の Smarty テンプレートの完全リファレンスおよびバッ�
 
 ---
 
-## kuroco-admin-api - 管理 API 操作
+## kuroco-admin-mcp - Admin MCP 接続 & 管理操作
 
-Kuroco の管理 API（admin_api）を CLI（`kuroco-admin`）で操作するスキルです。
-Bash ツールからコマンド一発で API 実行・探索・スキーマ取得が可能です。
+Admin MCP（管理 MCP サーバ）への接続設定と、MCP ツールによる管理操作を支援するスキルです。
+AI エージェントから Kuroco の管理操作を行う場合の推奨手段です。
 
 ### 機能
 
-- admin_api の 5 つのメタアクション（`whoami` / `discover` / `schema` / `advise` / execute）
-- `kuroco-admin login` によるセッション Cookie 認証（`~/.kuroco-admin/cookies.txt`、mode `0o600`）
-- API 探索（`discover` アクション / `advise` アクション）
-- CLI 経由の API 実行（`--columns` でレスポンスカラム選択可能）
+- モジュールスコープ付きエンドポイント URL の組み立て方（`/x/all`、`/x/all/readonly`、`/x/topics_group_5` など）
+- 3 つの認証方式（OAuth 2.0 認可コードフロー / 特権静的トークン / 管理セッション）と CIMD の利用
+- OAuth スコープの権限レベル設計（読み取り専用 / 読み書き / 全権限、リソース単位スコープ）
+- Claude Code・Claude（Web / Desktop）・ChatGPT からの接続設定
+- ツールの命名規則（`{リソース}-{動詞}`）と利用フロー、ファイルアップロード（ステージング → 参照渡し）
+- 「ツールが見えない」「audience 不一致」などのトラブルシューティング
 
 ### 使用例
 
 ```
-「管理 API でコンテンツを作成して」
-「このサイトのコンテンツ定義一覧を確認したい」
-「管理 API でメンバー情報を取得したい」
-「ターミナルから API 操作を実行したい」
+「Claude Desktop から Kuroco を操作したい」
+「Admin MCP に接続したい」
+「MCP のツールが表示されない原因を知りたい」
+「読み取り専用で MCP を使いたい」
 ```
 
 ### 対応するキーワード
 
-`admin_api` `管理API` `kuroco-admin` `admin CLI` `管理API CLI` `discover` `advise` `Topics作成` `Member登録`
+`Admin MCP` `MCP サーバ` `MCP 接続` `OAuth` `CIMD` `Issuer URL` `mcp:admin` `mcp:tools.read` `スコープ` `tools/list` `特権静的トークン`
 
 ### 前提条件
 
-- [Bun](https://bun.sh/) ランタイムがインストール済みであること
-- `kuroco-admin` CLI がビルド済みまたは PATH に追加済みであること
-- `kuroco-admin login --url <管理画面URL>` でログイン済み、または `KUROCO_ADMIN_URL` / `KUROCO_ADMIN_COOKIE` 環境変数が設定済みであること
+- 対象サイトの管理メンバーアカウント（OAuth 認可フローで管理画面のログイン・同意を経由するため）
+- 接続元 IP を限定する場合は、[環境設定] → [管理画面] の「Admin MCP のアクセス制限(IP アドレス)」の設定
 
-### admin_api のリクエスト構造
-
-ゲートウェイはトップレベルの `action` パラメータでメタエンドポイントを選択します。`action` を省略すると、リクエストは module/controller（またはサービス）の実行に振り分けられます。コントローラ側の `MODE=INSERT/UPDATE/DELETE` は `action` とは無関係に併存します。
-
-| `action` | メソッド | 説明 | 用途 |
-|----------|---------|------|------|
-| `whoami` | GET | セッション情報の取得（`member_id`、`name1`、`name2`、`group_ids`、`expiresAt`） | 認証確認 |
-| `discover` | GET | 利用可能な管理コントローラ・サービスの一覧 | API 構造の把握 |
-| `schema` | GET | 特定コントローラ／サービスのリクエスト・レスポンススキーマ取得 | パラメータ仕様の確認（`MODE=<title>` で `oneOf` を絞り込み可能） |
-| `advise` | POST | 自然言語のリクエストから AI が API 呼び出しを推奨 | やりたいことを伝えると API 手順とパラメータを回答 |
-| _(指定なし)_ | GET / POST | `module` + `controller`（書き込み時は `MODE` も）へディスパッチ | 実際の管理 API を実行 |
-
-### セキュリティ上の注意事項
-
-- Cookie 値を表示・ログ出力しない（`~/.kuroco-admin/cookies.txt` は mode `0o600` で保護）
-- `--verbose` の出力をユーザーに見せない（HTTP ヘッダーに Cookie 値が含まれる）
-- 変更操作（INSERT / UPDATE / DELETE）は実行前にユーザーに確認
-- `--dry-run` を活用して書き込み前にリクエスト内容をプレビュー
-- API レスポンスのファイル保存はユーザー同意が必要（個人情報を含む可能性）
+:::caution 課金対象
+Admin MCP（`/direct/rcms_api/admin_mcp/`）へのリクエストは、通常の API リクエストと同様に**リクエストごとの課金対象**です。
+:::
 
 ---
 
-## Admin MCP サーバ
+## kuroco-content-structure-creation - コンテンツ定義の作成
 
-CLI と同等の管理操作は、JSON-RPC 2.0 ベースの **MCP サーバ** として `/direct/rcms_api/admin_mcp/` からも提供されています。MCP 対応クライアントは、モジュールスコープ付き URL（例: `/direct/rcms_api/admin_mcp/x/all`）を登録するだけで利用でき、CLI のビルドは不要です。
+MCP ツールによるコンテンツ定義（TopicsGroup）の作成を支援するスキルです。
 
-認証方式、モジュールスコープ付き URL、ツール名の規則、Admin CLI との使い分けの詳細は [MCP サーバ リファレンス](/ja/docs/reference/mcp-server/#admin-mcp-サーバ) を参照してください。
+### 機能
 
-:::caution どちらの経路も課金対象
-Admin API（`/direct/rcms_api/admin_api/`）と Admin MCP（`/direct/rcms_api/admin_mcp/`）へのリクエストは、通常の API リクエストと同様に**リクエストごとの課金対象**です。
+- コンテンツ定義の作成手順（MCP ツール経由）
+- フィールドタイプのリファレンス（テキスト、WYSIWYG、選択、チェックボックス、画像、ファイル、関連、日付、JSON、ブロックエディタなど）
+- フィールドグループ、繰り返し項目の定義方法
+
+### 使用例
+
+```
+「コンテンツ定義を新しく作りたい」
+「拡張項目に選択式のフィールドを追加したい」
+「繰り返し項目を持つコンテンツ定義を設計して」
+```
+
+### 対応するキーワード
+
+`コンテンツ定義` `TopicsGroup` `拡張項目` `ext_col` `フィールドタイプ` `フィールドグループ` `繰り返し項目`
+
+---
+
+## kuroco-api-performance-review - API パフォーマンス & コストレビュー
+
+Admin MCP の読み取り系ツールで API のパフォーマンスと利用料を調査し、キャッシュ設定を中心とした改善提案をまとめるスキルです。
+
+### 機能
+
+- 費目別のコスト内訳と推移の把握（利用状況）
+- エンドポイント別の集計分析（リクエスト数、キャッシュヒット / ミス、平均実行時間、平均レスポンスサイズ）
+- キャッシュ設定と直近実績の突き合わせ（キャッシュ期間が未設定なのか、設定済みでも当たっていないのかの切り分け）
+- 生ログによる裏取り（クローラー比率、リファラー別のリクエスト数、エラーの常態化）
+- 症状別の調査レシピと、費用対効果順の対策整理
+
+### 使用例
+
+```
+「Kuroco の利用料が増えた原因を調べたい」
+「キャッシュヒット率が低いエンドポイントを洗い出したい」
+「API リクエスト課金の内訳を分析して」
+「レスポンスが遅いエンドポイントを特定して」
+```
+
+### 対応するキーワード
+
+`利用料` `コスト` `従量課金` `API リクエスト` `キャッシュされた API リクエスト` `キャッシュヒット率` `MISS` `PASS` `API 解析` `キャッシュ設定` `maxage` `CDN 転送量` `実行時間` `クローラー`
+
+### 前提条件
+
+- Admin MCP への接続（調査のみであれば読み取り専用の権限レベルで足ります）
+- 費用の分析には利用状況を参照できる権限
+
+---
+
+## kuroco-security-audit - セキュリティ設定チェック
+
+Admin MCP の読み取り系ツールのみでセキュリティ設定を収集し、チェックリストに照らしてリスクを診断・報告する**読み取り専用**のスキルです。設定の変更は行いません。
+
+### 機能
+
+- API のセキュリティ方式・CORS・IP アドレス制限の点検
+- ログイン / パスワードポリシー、2 要素認証（ワンタイムパスワード）の設定確認
+- 権限グループとスーパーユーザーの棚卸し
+- 静的アクセストークン・シークレットの棚卸し
+- 監査ログの有効性確認と、MCP で取得できない項目の手動確認リスト化
+
+### 使用例
+
+```
+「セキュリティ設定に問題がないか確認したい」
+「CORS と IP 制限の設定を点検して」
+「権限グループとスーパーユーザーを棚卸ししたい」
+「静的アクセストークンの棚卸しをして」
+```
+
+### 対応するキーワード
+
+`セキュリティチェック` `セキュリティ監査` `セキュリティ診断` `CORS` `IP 制限` `アクセス制限` `権限` `スーパーユーザー` `2 要素認証` `ワンタイムパスワード` `パスワードポリシー` `静的アクセストークン` `監査ログ`
+
+:::info 脆弱性スキャンとの違い
+本スキルは管理画面で設定できる項目の**設定値レビュー**を行うもので、脆弱性スキャンやペネトレーションテストは対象外です。
 :::
 
 ---
@@ -1089,7 +1149,7 @@ OAuth 認証を利用した Claude.ai コネクタの登録手順は [Claude.ai 
 
 ## Admin MCP サーバ
 
-Admin API と同等の管理操作を、JSON-RPC 2.0 ベースの **MCP サーバ** として `/direct/rcms_api/admin_mcp/` から提供しています。MCP 対応クライアントは、後述するモジュールスコープ付き URL（例: `/direct/rcms_api/admin_mcp/x/all`）を登録するだけで利用でき、CLI のビルドは不要です。
+Admin API と同等の管理操作を、JSON-RPC 2.0 ベースの **MCP サーバ** として `/direct/rcms_api/admin_mcp/` から提供しています。MCP 対応クライアントは、後述するモジュールスコープ付き URL（例: `/direct/rcms_api/admin_mcp/x/all`）を登録するだけで利用できます。
 
 ### 認証
 
@@ -1107,6 +1167,22 @@ Admin API と同等の管理操作を、JSON-RPC 2.0 ベースの **MCP サー�
 ```
 
 メタデータ文書はスコープ付き URL ごとに配信されます（上記は `/x/all` の例）。認証不要の公開エンドポイントで、MCP クライアントは事前認証なしで Authorization Server を発見できます。`?MODE=protected_resource_metadata` 経由でも到達可能です。
+
+#### OAuth スコープ
+
+アクセストークンには、実行できる操作の種別を表すスコープを付与します。「どのモジュールを操作できるか」はスコープではなく、トークンの audience（`/x/...` のバンドル URL）で決まります。
+
+| スコープ | 実行できる操作 |
+|---------|--------------|
+| `mcp:tools.read` | 参照系ツールの実行と `tools/list` |
+| `mcp:tools.write` | 更新系ツールの実行と `tools/list`（参照系も実行できます） |
+| `mcp:admin` | すべてのツールの実行。トークンを発行するツールはこのスコープでのみ利用できます。 |
+| `mcp:tools.list` | `tools/list` のみ（ツールは実行できません） |
+
+- `401` の `WWW-Authenticate` チャレンジには、アクセス先のバンドルに必要なスコープが含まれます。`/readonly` のバンドルでは更新系のスコープを要求しません。
+- スコープが不足している場合は `403`、`WWW-Authenticate` の `error="insufficient_scope"`、および JSON-RPC のエラーを返します。
+- `mcp:admin` を持たないトークンは、上記のいずれかのスコープが少なくとも 1 つ必要です。`openid` のみのトークンはどのツールにも到達しません。
+- 管理セッション Cookie での接続は、スコープによる制限を受けません（管理者の権限に従います）。
 
 ### IP アドレスによるアクセス制限
 
@@ -1160,16 +1236,18 @@ POST /direct/rcms_api/admin_mcp/x/topics_group                       # グルー
 | `topics_group` | グループ定義の管理（`t_topics_group` の CRUD）。 |
 | `services` | サービスモデル（Email、Slack など）。 |
 | `<mt>` | その他任意の管理モジュール（`member`、`ec`、`batch` など）。 |
+| サブモジュール | 1 つのモジュールの一部のコントローラだけを公開する識別子（`site_management_plugin`）。アクセス範囲だけが変わり、ツール名は `<mt>` 指定時と同じです。 |
 
 モジュール指定時の挙動:
 
-- 書き込み系コントローラは MODE 単位（INSERT / UPDATE / DELETE）にツール分割
-- レコード数がゼロのモジュールは読み取り系ツールが除外される
-- 空モジュールでは INSERT のみが表示される
+- 更新系の操作は、操作ごとに個別のツールになります（追加 / 更新 / 削除など）
+- レコードが 1 件も無いモジュールでは、参照系のツールが表示されません（追加のツールのみが表示されます）
 
 パスに `/readonly` を付与すると、書き込み系ツールはリストから除外されます。
 
 ### モジュール一覧（REST）
+
+スコープ指定（`/x/...`）なしのベース URL で利用できます（認証は必要です）。
 
 ```
 GET /direct/rcms_api/admin_mcp/?MODE=tools
@@ -1191,7 +1269,9 @@ GET /direct/rcms_api/admin_mcp/?MODE=tools
 
 ### MCP プロトコル
 
-HTTP POST + JSON-RPC 2.0。サポートメソッド:
+HTTP POST + JSON-RPC 2.0。`initialize` で交渉するプロトコルバージョンは `2025-11-25` / `2025-06-18` / `2025-03-26` に対応しています。
+
+サポートメソッド:
 
 | メソッド | 説明 |
 |---------|------|
@@ -1203,22 +1283,24 @@ HTTP POST + JSON-RPC 2.0。サポートメソッド:
 | `prompts/list` | 空の一覧を返します（プロンプトは提供していません） |
 | `resources/list` | 空の一覧を返します（リソースは提供していません） |
 
-ツール名は `{mt}-{verb}` の畳まれた形式で生成されます。コントローラ名の語尾と MODE が動詞にマッピングされます（例: `INSERT` → `create`、`_list_api` → `list`）。
+ツール名は `{resource}-{verb}` の形式です。リソースは操作対象のレコード種別を表し、モジュール名とは一致しないことがあります（例: `site` モジュールには `kuroco_front`、`usage`、`const` などのリソースが含まれます）。ハイフンはリソースと動詞の区切りとして 1 つだけ使われ、リソース名の中の区切りはアンダースコアのままです（`topics_group-create`）。
 
-| 種別 | パターン | 例 |
-|------|---------|-----|
-| List コントローラ（`{mt}_list_api`、MODE なし） | `{mt}-list` | `topics-list` |
-| List コントローラ + MODE | `{mt}-{mode}` | `topics-accept` |
-| List コントローラの一括処理 MODE（DELETE 等） | `{mt}-bulk_{mode}` | `topics-bulk_delete` |
-| 用途特化型の list（`{mt}_{spec}_list_api`） | `{mt}-{spec}_list` | `topics-waiting_for_approval_list` |
-| Edit コントローラ INSERT | `{mt}-create` | `topics-create` |
-| Edit コントローラ UPDATE | `{mt}-update` | `topics-update` |
-| Edit コントローラ DELETE | `{mt}-delete` | `topics-delete` |
-| Edit コントローラ VALIDATE | `{mt}-validate` | `topics-validate` |
-| サブエンティティのコントローラ（`topics_group_edit_api` など） | `{mt}-{sub}-{verb}` | `topics-group-create` |
-| Fetch ヘルパー | `{mt}-fetch` | `topics-fetch` |
-| topics 専用の describe ツール（ハードコード） | — | `topics-describe` |
-| サービスメソッド | `{mt}-{method}` | `Email-send` |
+| 動詞 | 操作 | 例 |
+|------|------|-----|
+| `-list` | 一覧・検索 | `topics-list` |
+| `-get` | ID 指定で 1 件取得 | `topics-get` |
+| `-create` | 追加 | `topics-create` |
+| `-update` | 更新（1 件、または `ids` / `filter` で複数件） | `topics-update` |
+| `-delete` | 削除（同上） | `topics-delete` |
+| `-validate` | 保存せず入力チェックのみ実行 | `topics-validate` |
+| `-import` | CSV や行データの取り込み | `topics-import` |
+| `-export` | ダウンロード | `topics-export` |
+| その他の管理操作 | 管理操作の名称がそのまま動詞になります | `topics-accept` |
+| サービスメソッド | `{Service}-{method}` | `Email-send` |
+
+固定名のツールが 2 つあります。`topics-describe`（コンテンツ定義の構造を返します）と `files-create-upload`（[ファイルのアップロード](#ファイルのアップロード)を参照）です。
+
+対象件数（1 件 / 複数）や実行方法（同期 / ジョブ）はツール名ではなく引数で指定します。このため一括処理は専用のツール名（`bulk_delete` など）を持ちません。`{resource}-delete` / `{resource}-update` では引数で対象（`ids` または `filter`）を選択し、ガードとして `dry_run` / `expected_cnt` を指定できます。ジョブ実行に対応するツールでは `async` 引数で同期実行とジョブ実行を切り替えます（`{resource}-import` など）。
 
 実際のツール一覧はモジュールが公開するコントローラに依存します。スコープ URL に対して JSON-RPC の `tools/list` を発行して列挙してください。
 
@@ -1235,20 +1317,106 @@ Content-Type: application/json
  "id":3}
 ```
 
-### Admin CLI と Admin MCP の使い分け
+### ファイルのアップロード
 
-| 用途 | 推奨 |
+コンテンツの画像・ファイル項目に大きなファイルを設定する場合は、`files-create-upload` ツールでアップロード先を発行し、本文とは別にアップロードします。小さなファイルは `data:` URI としてそのまま値に渡すこともできます。
+
+1. `files-create-upload` を呼び出すと、不透明な参照（`file_ref`、`kuroco-file:` で始まる文字列）とアップロード先（`upload.method` = `PUT`、`upload.url`）が返ります。
+2. `upload.url` にファイルのバイト列を `PUT` します。`upload.url` が `307` を返す場合は、`GET` でリダイレクト先（`Location`）を解決してから、その URL に `PUT` してください。リダイレクトする URL 自体への `PUT` はエッジで `405` になります。
+3. `topics-create` / `topics-update` の画像・ファイル項目の値に `file_ref` を渡します（`{"file_id": "kuroco-file:...", "desc": "キャプション"}` の形式も利用できます）。
+
+アップロード先は環境によって異なります。S3 の一時バケットが構成されている場合は S3 の presigned URL（短縮 URL の場合は上記の `307` 解決が必要）、構成されていない場合は Kuroco の以下のエンドポイントです。参照はアカウントに紐づき、有効期限があります。
+
+```
+PUT /direct/rcms_api/mcp_upload/<token>
+```
+
+:::note
+`files-create-upload` は、コンテンツのレコード操作ツールを含むバンドルにのみ表示されます。`/readonly` のバンドルでは表示されません。
+:::
+
+### OpenAPI 定義の取得
+
+`api-openapi_data` ツールで、エンドポイント定義を OpenAPI 形式（OpenAPI 3.1.0）で取得できます。管理画面の [OpenAPIエクスポート](/ja/docs/management/api-list/#openapiエクスポートする)と同じ内容を、Swagger UI やブラウザを経由せずに取得できます。
+
+読み取り系のツールのため、`mcp:tools.read` スコープと `/readonly` のバンドルでも実行できます。`rcms_api` モジュールを含むバンドルで公開されます。
+
+| パラメータ | 型 | 必須 | 内容 |
+|---------|-----|-----|------|
+| `api_id` | integer | 必須 | 対象 API の ID |
+| `format` | string | 任意 | 出力形式。`json`（既定）または `yaml`。 |
+
+戻り値は `format` と `openapi_data` を含みます。`format` が `json` の場合、`openapi_data` は構造化されたオブジェクトです。`yaml` の場合は文字列です。存在しない `api_id` を指定した場合はエラーを返します。
+
+呼び出し例:
+
+```http
+POST /direct/rcms_api/admin_mcp/x/rcms_api/readonly
+Authorization: Bearer <token>
+Content-Type: application/json
+
+{"jsonrpc":"2.0","method":"tools/call",
+ "params":{"name":"api-openapi_data",
+           "arguments":{"api_id":1,"format":"json"}},
+ "id":4}
+```
+
+### 制限事項
+
+MCP クライアントは 1 つの指示を複数のツール呼び出しに展開し、それらを並列で送信することがあります。管理操作 1 件はレコード保存に加えて検索インデックス更新・キャッシュパージ・トリガー処理を伴うため、並列送信をそのまま受け付けると同一インスタンスで配信している公開サイトまで遅くなります。これを防ぐために、以下の上限が設けられています。
+
+いずれの上限も認証方式（OAuth アクセストークン／管理画面のセッションクッキー）にかかわらず適用されるため、[AIエージェントアシスト](/ja/docs/management/ai-agent-assist/) など管理画面内から Admin MCP を利用する機能も対象です。
+
+#### 書き込みリクエストのレート制限
+
+| 項目 | 内容 |
 |------|------|
-| 管理ログインを使ったローカル対話開発 | Admin CLI（`kuroco-admin`） |
-| MCP ネイティブ対応クライアント（Claude Code / Claude Desktop など） | Admin MCP サーバ |
-| トークンローテーションを伴う CI／無人エージェント | Admin MCP サーバ（OAuth Authorization Server、`client_credentials` グラント） |
-| エンドユーザー認可フロー（委任アクセス） | Admin MCP サーバ（OAuth Authorization Server、用途 = AdminMCP） |
-| シェルスクリプトや CLI パイプとの混在 | Admin CLI（`kuroco-admin`） |
+| 上限 | 2 秒あたり 8 リクエスト（サイト単位） |
+| 対象 | 書き込み系ツールの `tools/call`。Admin API（`/direct/rcms_api/admin_api/`）の書き込みリクエストと共通の枠で数えます。 |
+| 対象外 | 読み取り系ツールの `tools/call`、および `initialize` / `tools/list` / `ping` などのメソッド。接続直後のツール一覧取得や参照系の呼び出しは、この書き込みレート制限では数えません（Kuroco 全体の[同時接続数の制限](/ja/docs/reference/limitations-in-kuroco/#同時接続数)は別途適用されます）。 |
+| 超過時の応答 | HTTP `429` と `Retry-After` ヘッダ、および JSON-RPC エラー。エラーメッセージにも再試行可能になるまでの秒数が含まれます。 |
+| 対処 | 書き込みを並列化せず 1 件ずつ送信します。同種の更新をまとめる場合は、`{mt}-delete` / `{mt}-update` に `ids` または `filter` を指定して 1 回の呼び出しで処理します。 |
 
-Admin CLI（`kuroco-admin`）の詳細は [Kuroco Skills リファレンス](/ja/docs/reference/kuroco-skills-detail/) を参照してください。
+:::caution
+判定は「その 2 秒間に受け付けた書き込みリクエスト数」で行われます。数件の書き込みを並列で送る程度であれば通りますが、9 件目以降は `429` になります（平均すると 1 秒あたり 4 リクエストが上限です）。`429` を受け取ったクライアントは `Retry-After` に従って再試行してください（待ち時間は最大 2 秒です）。
+:::
 
-:::caution どちらの経路も課金対象
-Admin API（`/direct/rcms_api/admin_api/`）と Admin MCP（`/direct/rcms_api/admin_mcp/`）へのリクエストは、通常の API リクエストと同様に**リクエストごとの課金対象**です。意図しない書き込みトラフィックを抑えるには、モジュールスコープ付き URL と `/readonly` の活用を推奨します。
+#### 一括操作の 1 リクエスト上限
+
+| 項目 | 内容 |
+|------|------|
+| 同期実行 | 1 回の呼び出しで 200 件まで |
+| 非同期実行（`async=true` でジョブとして登録） | 1 ジョブで 100,000 件まで |
+| 超過時 | エラーを返します。同期実行で 200 件を超える場合は `async=true` の指定、または呼び出しの分割が必要です。 |
+
+CSV ファイルの取り込みも同じ件数で判定され、上限を超えるファイルは 1 行も取り込まずにエラーになります。
+
+#### 処理時間の通知
+
+1 回のツール呼び出しに 1,000ms を超える時間がかかった場合、ツール実行結果に処理時間と対処の指針が追記されます。エラーではありませんが、書き込みの並列送信を控える、取得する項目や件数を絞るなどの対処を検討してください。
+
+#### ログ参照ツールの上限
+
+| 項目 | 内容 |
+|------|------|
+| 参照可能な期間 | 直近 12 時間（`timestamp_start` は必須で、12 時間より前を指定するとエラー） |
+| 呼び出し間隔 | 管理ユーザー単位で 5 秒に 1 回 |
+
+**API 解析（`api_analytics-list`）はこの上限の対象外です。** エンドポイント単位に集計した結果を返すため、
+期間を延ばしても応答の行数が増えないためです。代わりに 1 回の指定範囲は最大 35 日で、
+`timestamp_end` と `timestamp_start` の差が 35 日を超えるとエラーになります。
+
+長期間の傾向を調べる場合は、生ログのツール（`api_log-list` など）ではなく API 解析を利用してください。
+生ログのツールは、集計では説明できない挙動を個別のリクエスト単位で確認する用途に向いています。
+
+#### MCP から変更できない設定
+
+エンドポイントのキャッシュ設定（キャッシュ期間など）は Admin MCP のツールでは変更できません。
+`api-upsert_uri` のスキーマに該当のパラメータが含まれていないため、指定するとエラーになります。
+キャッシュ期間の変更は[管理画面のエンドポイント設定](/ja/docs/reference/api-cache/#キャッシュ期間の設定方法)から行ってください。
+
+:::caution 課金対象
+Admin MCP（`/direct/rcms_api/admin_mcp/`）へのリクエストは、通常の API リクエストと同様に**リクエストごとの課金対象**です。意図しない書き込みトラフィックを抑えるには、モジュールスコープ付き URL と `/readonly` の活用を推奨します。
 :::
 
 :::note Client CLI
@@ -1256,12 +1424,42 @@ Client API に CLI ベースでアクセスする場合は、別途 Client CLI�
 詳細は [Kuroco AI アーキテクチャ](/ja/docs/tutorials/kuroco-skills-overview/#kuroco-ai-アーキテクチャ) を参照してください。
 :::
 
+## MCP 動作改善フィードバック
+
+クライアント API MCP サーバと Admin MCP サーバの initialize レスポンス（instructions）には、AI クライアントが MCP ツール自体の不具合・改善要望を Kuroco 開発チームへ報告するための送信手順が含まれます。ツールの説明が分かりにくい、入力スキーマが実際の挙動と一致しない、想定外のエラーが発生した、といった問題を AI クライアントが作業中に検知した場合、Kuroco が用意した専用のフィードバック API へ報告します。報告は Kuroco 開発チームに届き、MCP の改善に利用されます。
+
+報告に含まれる項目は次のとおりです。
+
+| 項目 | 内容 |
+|------|------|
+| 件名（必須） | 問題・要望の要約 |
+| 詳細（必須） | 現在の挙動、期待する挙動、再現手順 |
+| 対象 MCP ツール名 | 例: `topics-list` |
+| 利用クライアント | 例: Claude Code |
+| 利用モデル | 例: claude-fable-5 |
+| メールアドレス | 返信を希望する場合のみ |
+
+instructions には、AI クライアントに対する次の制約が明記されています。
+
+- 報告を送信する前に、必ず報告内容をユーザーに提示して承認を得ること。サイレントに送信してはならない
+- メールアドレスは、ユーザーが返信を希望して共有に同意した場合のみ送信すること
+- それ以外のユーザーのデータや秘密情報を報告に含めないこと
+
+### 有効/無効の切り替え
+
+デフォルトは有効です。次のいずれかの画面で切り替えられます。
+
+- [環境設定] -> [サイト管理]（`/management/site/site_edit/`）の「MCP動作改善フィードバック」チェックボックス
+- Admin MCP 設定画面（`/management/rcms_api/admin_mcp_info/`）の「MCP動作改善フィードバック」カードの切り替えボタン
+
+無効にすると、両 MCP サーバの instructions からフィードバック送信手順が除外されます。
+
 ## 関連ドキュメント
 
 - [Model Context Protocol (MCP) と Kuroco の連携](/ja/docs/tutorials/expose-a-kuroco-api-with-mcp/) - クライアント API MCP サーバの設定手順
 - [MCP クライアント設定リファレンス](/ja/docs/reference/mcp-client-configuration/) - クライアント別の接続設定
 - [Claude.ai での MCP コネクタの登録方法](/ja/docs/tutorials/claude-ai-mcp-connector-setup/) - OAuth 認証での接続手順
-- [Kuroco Skills リファレンス](/ja/docs/reference/kuroco-skills-detail/) - Admin CLI と Kuroco Skills の詳細
+- [Kuroco Skills リファレンス](/ja/docs/reference/kuroco-skills-detail/) - Kuroco Skills 各スキルの詳細
 
 
 ---
@@ -1294,11 +1492,39 @@ OAuth Authorization Serverの編集画面の[メタデータURL]にアクセス�
 
 以降のJWKS・userinfoの各エンドポイントのURLは、このレスポンスから確認できます。
 
+## SSOで利用する認可リクエスト <VersionLabel version="BETA" /> {#ssoで利用する認可リクエスト}
+
+同一組織で管理するサービス間のSSOでは、OAuth Authorization Server クライアントで[信頼済みクライアント]を有効にすると、Kurocoのログインセッションを利用して同意画面を省略できます。[信頼済みクライアント]の設定方法は[OAuth Authorization Server クライアントの編集](/ja/docs/management/sso-oauth-idp/#oauth-authorization-server-クライアントの編集)を参照してください。
+
+認可エンドポイントのURLは、メタデータの`authorization_endpoint`で確認できます。ログイン画面や同意画面を表示せずに認可できるか確認する場合は、`prompt=none`を指定します。挙動が変わる`prompt`の値は、メタデータの`prompt_values_supported`で確認できます。
+
+```http
+GET {authorization_endpoint}?response_type=code&client_id={client_id}&redirect_uri=https%3A%2F%2Fclient.example%2Fcallback&scope=openid+profile+email&state={state}&nonce={nonce}&code_challenge={code_challenge}&code_challenge_method=S256&prompt=none
+```
+
+`scope`内のスコープは空白または`+`で区切り、`prompt`など別のパラメータとは`&`で区切ります。
+
+### `prompt`による挙動
+
+| `prompt` | ログインセッションなし | ログイン済み・信頼済みクライアント | ログイン済み・その他のクライアント |
+| :--- | :--- | :--- | :--- |
+| 指定なし | ログイン画面を表示します。 | 同意画面を表示せず、認可コードを発行します。 | 同意画面を表示します。 |
+| `none` | 画面を表示せず、`login_required`を返します。 | 同意画面を表示せず、認可コードを発行します。 | 画面を表示せず、`consent_required`を返します。 |
+| `consent` / `login` / `select_account` / その他の値 | ログイン後に同意画面を表示します。 | 同意画面を表示します。 | 同意画面を表示します。 |
+
+`none`以外の値は、ユーザーの操作を要求するものとして扱われるため、信頼済みクライアントでも同意画面を表示します。メタデータの`prompt_values_supported`で公開しているのは`none`と`consent`のみで、`prompt=login`でログイン済みユーザーの再認証は行わず、`prompt=select_account`でアカウント選択画面は表示しません。
+
+`prompt=none`は他の値と同時に指定できません。`none consent`のように組み合わせた場合は`invalid_request`を返します。また、ログイン済みのアカウントが認可の対象外の場合は`access_denied`を返します。
+
+:::caution
+[信頼済みクライアント]は、自社・同一組織で管理するクライアントにのみ使用してください。同意画面は省略されますが、リダイレクトURI、スコープ、リソース、PKCEなどの検証は通常どおり行われます。
+:::
+
 ## id_token
 
 トークンエンドポイントは、認可コード・リフレッシュトークン・クライアント認証情報などをアクセストークンに交換するためのエンドポイントです（URLはメタデータの`token_endpoint`で確認できます）。付与されたスコープに`openid`が含まれる場合、このエンドポイントのレスポンスに、アクセストークンに加えてRS256で署名されたid_token（JWT）が含まれます。
 
-id_tokenには、常に`iss`（発行元）・`sub`（メンバーID）・`aud`（クライアントID）・`iat`・`exp`・`auth_time`が含まれ、認可リクエストで`nonce`が指定された場合は`nonce`も含まれます。`profile`・`email`スコープに応じて追加されるclaimは、[スコープとclaimの対応](#スコープとclaimの対応)を参照してください。
+id_tokenには、常に`iss`（発行元）・`sub`（メンバーID）・`aud`（クライアントID）・`iat`・`exp`が含まれ、認可リクエストで`nonce`が指定された場合は`nonce`も含まれます。認証時刻を特定できる場合は`auth_time`も含まれます。[信頼済みクライアント]が既存のログインセッションを利用して同意画面を省略した場合、`auth_time`は含まれません。`profile`・`email`スコープに応じて追加されるclaimは、[スコープとclaimの対応](#スコープとclaimの対応)を参照してください。
 
 ## JWKSエンドポイント
 
