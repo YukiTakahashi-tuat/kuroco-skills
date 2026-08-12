@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "Kuroco Headless CMS integration patterns, best practices, and development guidelines / Kuroco HeadlessCMSの統合パターン、ベストプラクティス、開発ガイドライン",
-    "version": "2.1.0"
+    "version": "2.2.0"
   },
   "plugins": [
     {
@@ -15,7 +15,7 @@
         "repo": "diverta/kuroco-skills"
       },
       "description": "Kuroco Headless CMS integration patterns, best practices, and development guidelines / Kuroco HeadlessCMSの統合パターン、ベストプラクティス、開発ガイドライン",
-      "version": "2.1.0",
+      "version": "2.2.0",
       "author": {
         "name": "Diverta inc."
       },
