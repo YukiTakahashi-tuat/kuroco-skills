@@ -2,8 +2,8 @@
 name: kuroco-api-performance-review
 metadata:
   author: Diverta inc.
-  version: "1.0.0"
-  lastUpdated: "2026-08-01"
+  version: "1.1.0"
+  lastUpdated: "2026-08-12"
 description: Kuroco の API パフォーマンスとコストを Admin MCP の読み取りツール（usage-get / api_analytics-list / api_log-list / api-list_uri）で調査し、キャッシュ設定を中心とした改善提案をまとめる。利用料が急に増えた、APIリクエスト課金が高い、キャッシュヒット率が低い、MISS/PASS が多い、特定エンドポイントのリクエストが急増した、レスポンスが遅い・実行時間が長い、CDN転送量が増えた、クローラーの負荷を調べたい、といったコスト・パフォーマンスの原因調査とレポート作成に使用する。
 ---
 
@@ -27,7 +27,7 @@ Admin MCP の**読み取り専用ツールだけ**で、Kuroco サイトの
 ## 前提
 
 - **Admin MCP に接続済みであること。** 接続方法・認証・スコープは `/kuroco-admin-mcp` を参照。
-  調査だけなら `x/all/readonly` または読み取り専用の権限レベルで足りる
+  調査だけなら `x/all/readonly` または `mcp:tools.read` スコープで足りる
 - **ツール名と引数は `tools/list` の inputSchema が正。** 本スキルに記載の引数は
   実装から確認済みだが、呼ぶ前に `tools/list` で存在を確認する。
   必要なモジュール: `site`（usage）、`logs`（api_analytics / api_log）、`rcms_api`（api）
@@ -59,7 +59,7 @@ Admin MCP の**読み取り専用ツールだけ**で、Kuroco サイトの
 | `api_analytics-list` | エンドポイント別の集計（件数・平均実行時間・平均レスポンスサイズ） | 1回の範囲は最大35日。**12時間制限・レート制限の対象外**（実装で明示的に除外） |
 | `api_log-list` | 生ログ1行=1リクエスト（UA・国・referer・トークン・IP等） | **直近12時間**のみ（`timestamp_start` で判定）。**5秒スロットにメンバー単位で1回**のレート制限 |
 | `api-list_api` | API 定義の一覧（api_id・タイトル・セキュリティ） | — |
-| `api-list_uri` | エンドポイント定義＋**直近8日間の利用集計**とキャッシュ設定 | `api_id` 必須（API ごとに呼ぶ） |
+| `api-list_uri` | エンドポイント定義＋**直近8日間の利用集計**とキャッシュ設定 | `api_id` 必須（API ごとに呼ぶ）。返却は `uri_list[]`。見るのは `uri_data`（→ `references/mcp-tools.md`） |
 | `front_log-list` / `img_log-list` / `edge_log-list` | 転送量の内訳切り分け（フロント／画像／Edge） | api_log と同じ12時間・レート制限 |
 
 **集計は `api_analytics-list` を優先する。** 生ログは「集計では説明のつかない挙動」を
@@ -112,7 +112,7 @@ HIT 行の実行時間は `" - "`）である点に注意。フィルタ・ソ�
 ```json
 // tool: api_analytics-list
 { "timestamp_start": "<YYYY-MM-DD HH:MM>", "timestamp_end": "<YYYY-MM-DD HH:MM>",
-  "sort": "hit", "desc": true, "perPage": 100 }
+  "sort": "hit", "desc": true, "cnt": 100 }
 ```
 
 - 返るのは `api_id`（**API タイトルに解決済み**）・`api_uri_id`（**`/rcms-api/{id}/{uri}` に解決済み**）・
