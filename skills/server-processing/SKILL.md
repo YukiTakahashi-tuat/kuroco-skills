@@ -2,9 +2,9 @@
 name: kuroco-server-processing
 metadata:
   author: Diverta inc.
-  version: "1.4.0"
+  version: "1.4.1"
   lastUpdated: "2026-08-14"
-description: Kurocoのサーバーサイド処理リファレンス。Smartyテンプレートの構文と206プラグイン（api_internal、sendmail、slack_send、ai_completionなど）、バッチ処理による定期実行、Webhook、コンテンツ・フォーム更新時のトリガー処理、トリガーメールアドレス、Slack・Chatwork・SendGrid・GitHub Actionsなどの外部連携をカバー。Smartyの構文やプラグインの使い方、定期実行・自動化・外部通知・カスタム処理の実装に関する質問で使用。
+description: Kurocoのサーバーサイド処理リファレンス。Smartyテンプレートの構文と205プラグイン（api_internal、sendmail、slack_post_message、ai_completionなど）、バッチ処理による定期実行、Webhook、コンテンツ・フォーム更新時のトリガー処理、トリガーメールアドレス、Slack・Chatwork・SendGrid・GitHub Actionsなどの外部連携をカバー。Smartyの構文やプラグインの使い方、定期実行・自動化・外部通知・カスタム処理の実装に関する質問で使用。
 ---
 
 # Kuroco サーバーサイド処理
@@ -52,8 +52,8 @@ KurocoのSmartyテンプレートで使用可能な全プラグインの完全�
 | プラグイン | 説明 | 例 |
 |-----------|------|-----|
 | `api_internal` | 内部API呼び出し | `{api_internal endpoint='/rcms-api/1/news' var='result'}` |
-| `assign_topics_list` | 記事一覧取得 | `{assign_topics_list var='list' topics_group_id=1}` |
-| `assign_topics_detail` | 記事詳細取得 | `{assign_topics_detail var='detail' topics_id=$id}` |
+| `api_method` | エンドポイントを作らずモデルのオペレーションを直接実行（GETのみ） | `{api_method var='result' model='Topics' method='list' ...}` |
+| `assign_topics_ext` | topicsの拡張項目データ取得 | `{assign_topics_ext ...}` |
 | `assign_tag_list` | タグ一覧取得 | `{assign_tag_list var='tags'}` |
 
 → 詳細: [references/api-plugins.md](references/api-plugins.md)
@@ -76,9 +76,9 @@ KurocoのSmartyテンプレートで使用可能な全プラグインの完全�
 
 | プラグイン | 説明 | 例 |
 |-----------|------|-----|
-| `fileupload` | ファイルアップロード | `{fileupload name="file" ...}` |
+| `fileupload` | ファイルアップロード | `{fileupload id="photo" hidden_nm="photo_url" url=$upload_url}{/fileupload}` |
 | `inquiry_input` | フォーム入力 | `{inquiry_input col="name" ...}` |
-| `pager` | ページネーション | `{pager ...}` |
+| `pager` | ページネーション | `{pager info=$pageInfo}` |
 | `editActionBox` | 編集ボタン | `{editActionBox ...}` |
 | `html_options` | selectオプション | `{html_options options=$opts}` |
 
@@ -88,7 +88,7 @@ KurocoのSmartyテンプレートで使用可能な全プラグインの完全�
 
 | プラグイン | 説明 | 例 |
 |-----------|------|-----|
-| `rcms_auth` | 権限制御ブロック | `{rcms_auth target="read:news"}...{/rcms_auth}` |
+| `rcms_auth` | 権限制御ブロック | `{rcms_auth target="read:/topics/"}...{/rcms_auth}` |
 | `login` | ログイン処理 | `{login ...}` |
 | `logout` | ログアウト処理 | `{logout ...}` |
 
@@ -98,9 +98,9 @@ KurocoのSmartyテンプレートで使用可能な全プラグインの完全�
 
 | プラグイン | 説明 | 例 |
 |-----------|------|-----|
-| `sendmail` | メール送信 | `{sendmail to=$email subject="件名" ...}` |
-| `slack_post_message` | Slack通知 | `{slack_post_message webhook_url=$url ...}` |
-| `ai_completion` | AI呼び出し | `{ai_completion prompt=$prompt var='result'}` |
+| `sendmail` | メール送信 | `{sendmail to=$email subject="件名" contents="本文"}` |
+| `slack_post_message` | Slack通知 | `{slack_post_message channel="#general" text="..."}` |
+| `ai_completion` | AI呼び出し | `{ai_completion var='result' message=$prompt model='gpt-4'}` |
 | `github_deploy` | GitHubデプロイ | `{github_deploy ...}` |
 
 → 詳細: [references/integration-plugins.md](references/integration-plugins.md)
@@ -111,8 +111,8 @@ KurocoのSmartyテンプレートで使用可能な全プラグインの完全�
 |-----------|------|-----|
 | `write_file` | ファイル書き込み | `{write_file var="path" value="内容"}` |
 | `put_file` | ストレージアップロード | `{put_file path="/files/..." tmp_path=$tmp}` |
-| `read_file` | ファイル読み込み | `{read_file path="/files/..." var='content'}` |
-| `read_dir` | ディレクトリ読み込み | `{read_dir path="/files/..." file_var='file'}...{/read_dir}` |
+| `read_file` | ファイルを1行ずつ読み込み（ブロック） | `{read_file name="log" path="/files/user/..." row="line"}{$line}{/read_file}` |
+| `read_dir` | ディレクトリ読み込み | `{read_dir name="files" path="/files/user/..." file_var='file'}...{/read_dir}` |
 
 → 詳細: [references/file-plugins.md](references/file-plugins.md)
 
@@ -159,7 +159,7 @@ KurocoのSmartyテンプレートで使用可能な全プラグインの完全�
 | カテゴリ | ファイル | 主なプラグイン |
 |---------|---------|---------------|
 | **構文リファレンス** | [syntax.md](references/syntax.md) | **基本構文、制御構造、組み込み変数、ベストプラクティス** |
-| API・データ取得 | [api-plugins.md](references/api-plugins.md) | api_internal, assign_topics_list, assign_tag_list |
+| API・データ取得 | [api-plugins.md](references/api-plugins.md) | api_internal, api_method, assign_tag_list |
 | 文字列処理 | [string-plugins.md](references/string-plugins.md) | escape, truncate, date_format, translate |
 | 配列操作 | [array-plugins.md](references/array-plugins.md) | count, in_array, implode, explode, sort系 |
 | フォーム・UI | [form-plugins.md](references/form-plugins.md) | fileupload, inquiry_input, pager, html_* |
@@ -167,7 +167,7 @@ KurocoのSmartyテンプレートで使用可能な全プラグインの完全�
 | 外部連携 | [integration-plugins.md](references/integration-plugins.md) | sendmail, slack_*, ai_completion |
 | ファイル操作 | [file-plugins.md](references/file-plugins.md) | write_file, put_file, read_file, read_dir |
 | Vue.js連携 | [vue-plugins.md](references/vue-plugins.md) | rcms_vue_component, head_include |
-| 全プラグイン | [all-plugins.md](references/all-plugins.md) | 全206プラグイン一覧 |
+| 全プラグイン | [all-plugins.md](references/all-plugins.md) | 全205プラグイン一覧 |
 
 ## 使用例
 
@@ -192,7 +192,7 @@ KurocoのSmartyテンプレートで使用可能な全プラグインの完全�
   <time>{$news.ymd|date_format:"%Y年%m月%d日"}</time>
 {/foreach}
 
-{pager data=$result.pageInfo}
+{pager info=$result.pageInfo}
 ```
 
 ### フォーム送信後にSlack通知
@@ -205,20 +205,23 @@ KurocoのSmartyテンプレートで使用可能な全プラグインの完全�
   mail_template="inquiry_thanks"
 }
 
+{* サイト設定でSlack連携を有効化し slack_bot_token を設定しておく（webhook URLは使わない） *}
 {slack_post_message
-  webhook_url=$smarty.const.SLACK_WEBHOOK_URL
+  channel="#inquiry"
   text="新規問い合わせ: {$inquiry.name}様 - {$inquiry.subject}"
 }
 ```
 
 ### 権限に応じた表示制御
 
+`target` は `"アクション:リソースパス"` 形式（アクションは `read` / `insert` / `update` / `delete`、`|` でOR指定）。
+
 ```smarty
-{rcms_auth target="write:news"}
+{rcms_auth target="insert|update:/topics/"}
   <a href="/management/news/edit/">編集</a>
 {/rcms_auth}
 
-{rcms_auth target="delete:news"}
+{rcms_auth target="delete:/topics/"}
   <button class="delete-btn">削除</button>
 {/rcms_auth}
 ```
@@ -302,17 +305,19 @@ Kuroco HeadlessCMSでのWebhook、バッチ処理、外部連携に関するベ�
 
 ### コンテンツ作成
 
+POSTのリクエストボディも `queries` で渡す（`body` というパラメータは存在しない）。
+
 ```smarty
 {assign var="body" value=$dataSet.emptyArray}
 {append var="body" index="subject" value="タイトル"}
 {append var="body" index="contents" value="本文"}
-{append var="body" index="topics_flg" value=1}
+{append var="body" index="open_flg" value=1}
 
 {api_internal
   endpoint='/rcms-api/1/news/insert'
   method='POST'
   member_id=1
-  body=$body
+  queries=$body
   var='result'
 }
 ```
@@ -456,23 +461,24 @@ Kuroco HeadlessCMSでのWebhook、バッチ処理、外部連携に関するベ�
 
 ### Slack通知
 
-```smarty
-{assign var="message" value=$dataSet.emptyArray}
-{append var="message" index="text" value="通知メッセージ"}
+プラグイン名は `slack_post_message`（`slack_send` というプラグインは存在しない）。webhook URLではなく、サイト設定のSlack連携（`slack_bot_token`）を使う。
 
-{slack_send
-  webhook_url="https://hooks.slack.com/services/xxx/yyy/zzz"
-  body=$message|@json_encode
+```smarty
+{slack_post_message
+  channel="#general"
+  text="通知メッセージ"
 }
 ```
 
 ### メール通知
 
+本文のパラメータ名は `contents`（`body` ではない）。
+
 ```smarty
 {sendmail
   to="recipient@example.com"
   subject="件名"
-  body="本文"
+  contents="本文"
 }
 ```
 
@@ -515,11 +521,12 @@ Kuroco HeadlessCMSでのWebhook、バッチ処理、外部連携に関するベ�
   var='response'
 }
 
-{if $response.errors}
-  {slack_send webhook_url="..." text="エラー: {$response.errors|@json_encode}"}
-  {log message="エラー: {$response.errors|@json_encode}"}
+{* エラー配列は空でも truthy にならないよう件数で判定。ログは {logger}（msg1〜msg4、各1KB以内） *}
+{if $response.errors|@count > 0}
+  {slack_post_message channel="#alerts" text="エラー: {$response.errors|@json_encode}"}
+  {logger msg1="batch-error" msg2=$response.errors|@json_encode}
 {else}
-  {log message="処理完了: {$response.pageInfo.totalCnt}件"}
+  {logger msg1="batch-done" msg2="処理完了: {$response.pageInfo.totalCnt}件"}
 {/if}
 ```
 

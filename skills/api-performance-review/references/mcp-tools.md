@@ -220,7 +220,7 @@ status IN [400,404,500]
 - **演算子の前後に半角スペースを置く**（`status = 400`。`status=400` は不可）
 - 演算子: `=` `!=` `>` `>=` `<` `<=` / `contains` `ncontains` `icontains` `nicontains` /
   `startswith` `endswith`（各 `n` / `i` 派生あり）/ `IN [v1,v2]` `nin [v1,v2]` /
-  `= NULL` `!= NULL`。`AND` / `OR` / 括弧で連結できる（小文字 `and` / `or` も可）
+  `= null` `!= null`（**null は小文字**。大文字 `NULL` は文字列 `"NULL"` との比較になる）。`AND` / `OR` / 括弧で連結できる（小文字 `and` / `or` も可）
 - カラム名は**短縮名**（`url` ではなく `uri`）
 - **値は表示値ではなく生の値**（`status` は `200`。`"200 OK"` ではない。
   サイズはバイト数、時間はミリ秒、`api_id` は数値 ID）

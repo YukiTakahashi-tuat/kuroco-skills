@@ -2,7 +2,7 @@
 name: kuroco-api-content
 metadata:
   author: Diverta inc.
-  version: "1.4.5"
+  version: "1.4.6"
   lastUpdated: "2026-08-14"
 description: KurocoのAPI設計とコンテンツ管理のベストプラクティス。エンドポイント設計、認証（Cookie・動的トークン・静的アクセストークン）、CORS、流量制限、キャッシュ、エラーハンドリング（401/403/429）と、Topics APIによるコンテンツのCRUD操作（list / details / insert / update / delete / bulk_upsert）、フィルタークエリ、ページネーション、多言語対応（langs_open_flg）、拡張項目（ext_col）、ファイルアップロード・CSVインポート、ECポイントの操作（ECPoint）をカバー。KurocoのAPI呼び出し実装、ログインAPI・トークン認証の実装、認証・権限エラーの解決、コンテンツの取得・作成・更新・削除・絞り込みに関する質問で使用。
 ---
@@ -118,7 +118,7 @@ https://example.g.kuroco.app/rcms-api/1/member/login
 
 | 認証方式 | 用途 | ヘッダー |
 |---------|------|---------|
-| なし | 開発・テスト用（本番非推奨） | 不要 |
+| なし | 公開データ専用API（キャッシュと併用）。非公開データ・書き込み系には使わない | 不要 |
 | 静的アクセストークン | サーバー間通信、公開API | `X-RCMS-API-ACCESS-TOKEN: {固定トークン}` |
 | 動的アクセストークン | ログイン必須サイト（JWT） | `X-RCMS-API-ACCESS-TOKEN: {動的トークン}` |
 | Cookie | ログイン必須Webサイト | `credentials: 'include'`（フロントエンド側） |
@@ -163,17 +163,25 @@ const response = await fetch('https://example.g.kuroco.app/rcms-api/1/login', {
 
 JWTベースの認証。ヘッダーにトークンを付与。
 
+**取得フローは2段階**: まず `login`（`Login::login_challenge`）に email/password をPOSTして `grant_token` を取得し、次に `token`（`Login::token`）エンドポイントへ `grant_token` をPOSTして `access_token` / `refresh_token` に交換する。**`token` エンドポイントに email/password を直接送ることはできない**（受け付けるボディは初回発行時 `{ "grant_token": "..." }`、再発行時 `{ "refresh_token": "..." }` のみ）。
+
 ```javascript
-// トークン取得
-const tokenResponse = await fetch('https://example.g.kuroco.app/rcms-api/1/token', {
+// 1. ログインして grant_token を取得
+const loginResponse = await fetch('https://example.g.kuroco.app/rcms-api/1/login', {
   method: 'POST',
-  headers: {
-    'Content-Type': 'application/json'
-  },
+  headers: { 'Content-Type': 'application/json' },
   body: JSON.stringify({
     email: 'user@example.com',
     password: 'password123'
   })
+})
+const { grant_token } = await loginResponse.json()
+
+// 2. grant_token をアクセストークンに交換
+const tokenResponse = await fetch('https://example.g.kuroco.app/rcms-api/1/token', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ grant_token })
 })
 
 const { access_token, refresh_token } = await tokenResponse.json()
@@ -400,6 +408,8 @@ const params = new URLSearchParams({
   filter: 'subject contains "重要"',
   order_query: 'ymd=DESC'
 })
+// カテゴリでの絞り込みは contents_type を使う（category_id というフィールドは無い）
+// 例: filter: 'contents_type = 1'
 
 const response = await fetch(
   `https://example.g.kuroco.app/rcms-api/1/news?${params}`,
@@ -467,7 +477,7 @@ async function createNews(newsData) {
         subject: newsData.title,
         contents: newsData.body,
         ymd: newsData.date,
-        topics_flg: 1  // 1: 公開, 0: 非公開
+        open_flg: 1  // 1: 公開, 0: 非公開（topics_flg は「一覧に載せる/載せない」の別フラグ）
       })
     }
   )
@@ -602,8 +612,9 @@ async function apiRequest(url, options = {}) {
       "subject": "タイトル",
       "contents": "本文（HTML）",
       "ymd": "2024-01-01",
-      "topics_flg": 1,
-      "category_id": 1,
+      "open_flg": 1,
+      "contents_type": 1,
+      "contents_type_nm": "カテゴリ名",
       "ext_col_01": "拡張項目値",
       "tag": ["タグ1", "タグ2"]
     }
@@ -628,10 +639,11 @@ const response = await fetch('/rcms-api/1/news/insert', {
     subject: 'タイトル',
     contents: '<p>本文</p>',
     ymd: '2024-01-01',
-    topics_flg: 1,           // 1: 公開, 0: 非公開
-    category_id: 1,
-    open_ymd: '2024-12-01',  // 予約公開開始日
-    close_ymd: '2024-12-31', // 公開終了日
+    open_flg: 1,                          // 1: 公開, 0: 非公開
+    contents_type: 1,                     // カテゴリID（category_idというフィールドは無い）
+    open_type: 'sitei',                   // 予約公開を使う場合は 'sitei' を明示（既定 'open' のままだと日時が保存されない）
+    open_sta_date: '2024-12-01 00:00:00', // 公開開始日時
+    open_end_date: '2024-12-31 23:59:59', // 公開終了日時
     tag: ['タグ1', 'タグ2'],
     ext_col_01: 'カスタム値'
   })
@@ -668,15 +680,17 @@ await fetch(`/rcms-api/1/news/delete/${topicsId}`, {
 
 | 演算子 | 例 |
 |--------|-----|
-| `=`, `!=` | `filter=category_id = 1` |
+| `=`, `!=` | `filter=contents_type = 1` |
 | `>`, `>=`, `<`, `<=` | `filter=ymd >= "2024-01-01"` |
 | `contains`, `ncontains` | `filter=subject contains "キーワード"` |
-| `in`, `nin` | `filter=category_id in [1, 2, 3]` |
+| `in`, `nin` | `filter=contents_type in [1, 2, 3]` |
 
 **文字列の値は二重引用符で囲む。** シングルクォートは引用符ごと値の一部として扱われ、
 エラーにならず0件になる（値に空白を含む場合は構文エラー）。
 
-複合条件: `filter=(category_id = 1 or category_id = 2) and topics_flg = 1`
+**カテゴリのフィールド名は `contents_type`**（`category_id` というフィールドは存在しない）。
+
+複合条件: `filter=(contents_type = 1 or contents_type = 2) and topics_flg = 1`
 
 ソート: `order_query=ymd=DESC`（`{フィールド}={ASC|DESC}`。複数指定はカンマ区切り）
 

@@ -382,8 +382,8 @@ S3/GCS上のファイルを移動（リネーム）します。
 
 ```smarty
 {* ファイルリストを作成 *}
-{assign var=entries value=[]}
-{assign var=entry value=['url' => '/files/user/doc1.pdf', 'name' => 'document1.pdf']}
+{assign_array var=entries values=""}
+{assign_array var=entry keys="url,name" values="/files/user/doc1.pdf,document1.pdf"}
 {append var=entries value=$entry}
 {* ZIPファイルを作成 *}
 {zip entries=$entries dest='/files/user/archive.zip'}

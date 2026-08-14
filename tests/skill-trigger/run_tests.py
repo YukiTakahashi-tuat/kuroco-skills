@@ -7,7 +7,7 @@ skills/ 配下の各スキルを一時プロジェクトにインストールし
 
 usage:
   python3 run_tests.py                 # 全ケース実行
-  python3 run_tests.py --only a19 c07  # 指定ケースのみ
+  python3 run_tests.py --only a19 c03  # 指定ケースのみ
   python3 run_tests.py --resume        # 前回の結果を残して未実行分のみ
 """
 import argparse
@@ -37,6 +37,11 @@ GROUP_NAMES = {
     "d": "kuroco-docs",
     "m": "admin-mcp",
     "t": "content-structure-creation",
+    "c": "content-structure-design",
+    "u": "auth-design",
+    "e": "external-integration-design",
+    "g": "security-audit",
+    "p": "api-performance-review",
     "n": "対照（発動なし）",
 }
 
@@ -114,9 +119,12 @@ def report(cases):
     total_ok = sum(v[0] for v in stats.values())
     total = sum(v[1] for v in stats.values())
     print(f"\n== 合計: {total_ok}/{total} ==")
-    for g in "asfdcmtn":
+    for g in GROUP_NAMES:
         if stats[g][1]:
             print(f"  {GROUP_NAMES[g]}: {stats[g][0]}/{stats[g][1]}")
+    for g in sorted(set(stats) - set(GROUP_NAMES)):
+        if stats[g][1]:
+            print(f"  {g}*: {stats[g][0]}/{stats[g][1]}")
     for cid, prompt, want, got in fails:
         print(f"\n❌ [{cid}]「{prompt}」")
         print(f"    期待: {' or '.join(want) if want else '発動なし'} / 実際: {got or '発動なし'}")

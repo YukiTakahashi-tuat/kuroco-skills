@@ -736,5 +736,178 @@
   "id": "n10",
   "prompt": "AWS S3バケットを公開設定にするリスクは？",
   "expect": []
+ },
+ {
+  "id": "c01",
+  "prompt": "Kurocoでコンテンツ定義を1つにまとめるか分けるか迷っている",
+  "expect": [
+   "content-structure-design"
+  ]
+ },
+ {
+  "id": "c02",
+  "prompt": "Kurocoで都道府県マスタはCSVテーブルとリレーションのどちらで持つべき？",
+  "expect": [
+   "content-structure-design"
+  ]
+ },
+ {
+  "id": "c03",
+  "prompt": "カテゴリとタグのどちらで記事を分類すべきか決めたい",
+  "expect": [
+   "content-structure-design"
+  ]
+ },
+ {
+  "id": "c04",
+  "prompt": "コンテンツ定義の項目数が多くなりそうなのでJSON項目にまとめるべきか知りたい",
+  "expect": [
+   "content-structure-design"
+  ]
+ },
+ {
+  "id": "c05",
+  "prompt": "ext_slugの命名方針を決めたい",
+  "expect": [
+   "content-structure-design",
+   "content-structure-creation"
+  ]
+ },
+ {
+  "id": "c06",
+  "prompt": "Kurocoのコンテンツのフィールド設計を相談したい",
+  "expect": [
+   "content-structure-design",
+   "content-structure-creation"
+  ]
+ },
+ {
+  "id": "u01",
+  "prompt": "Kurocoの会員グループをどう分ければいいか設計したい",
+  "expect": [
+   "auth-design"
+  ]
+ },
+ {
+  "id": "u02",
+  "prompt": "会員登録フローを即時登録と仮登録のどちらにするか迷っている",
+  "expect": [
+   "auth-design"
+  ]
+ },
+ {
+  "id": "u03",
+  "prompt": "Kurocoで自分の投稿だけ見せる設計にしたい",
+  "expect": [
+   "auth-design"
+  ]
+ },
+ {
+  "id": "u04",
+  "prompt": "Kurocoサイトのパスワードポリシーをどう決めるべきか",
+  "expect": [
+   "auth-design",
+   "security-audit"
+  ]
+ },
+ {
+  "id": "u05",
+  "prompt": "KurocoサイトにあとからSSOを追加できるように設計しておきたい",
+  "expect": [
+   "auth-design"
+  ]
+ },
+ {
+  "id": "u06",
+  "prompt": "サポート担当が会員になり代わる代理ログインは必要かどうか検討したい",
+  "expect": [
+   "auth-design"
+  ]
+ },
+ {
+  "id": "e01",
+  "prompt": "KurocoとLINEを連携したいが、どの方式で繋ぐのがいいか",
+  "expect": [
+   "external-integration-design"
+  ]
+ },
+ {
+  "id": "e02",
+  "prompt": "外部APIのキーをフロントに置きたくない。Kurocoでどう隠すべき？",
+  "expect": [
+   "external-integration-design"
+  ]
+ },
+ {
+  "id": "e03",
+  "prompt": "Instagramの投稿をKurocoに定期的に取り込みたい。設計を相談したい",
+  "expect": [
+   "external-integration-design",
+   "server-processing"
+  ]
+ },
+ {
+  "id": "e04",
+  "prompt": "外部システム連携でプロキシと直接呼び出しのどちらにすべきか",
+  "expect": [
+   "external-integration-design"
+  ]
+ },
+ {
+  "id": "e05",
+  "prompt": "外部連携のアクセストークンが60日で失効する場合、どう設計すればいい？",
+  "expect": [
+   "external-integration-design"
+  ]
+ },
+ {
+  "id": "e06",
+  "prompt": "Kurocoのスパイダーで外部APIを定期ポーリングしてもいい？",
+  "expect": [
+   "external-integration-design",
+   "server-processing"
+  ]
+ },
+ {
+  "id": "g01",
+  "prompt": "Kurocoサイトのセキュリティ設定を監査して",
+  "expect": [
+   "security-audit"
+  ]
+ },
+ {
+  "id": "g02",
+  "prompt": "KurocoのCORSやIP制限の設定が安全か確認してほしい",
+  "expect": [
+   "security-audit"
+  ]
+ },
+ {
+  "id": "g03",
+  "prompt": "Kurocoのスーパーユーザー一覧を棚卸ししたい",
+  "expect": [
+   "security-audit"
+  ]
+ },
+ {
+  "id": "g04",
+  "prompt": "静的アクセストークンの棚卸しをしたい",
+  "expect": [
+   "security-audit"
+  ]
+ },
+ {
+  "id": "g05",
+  "prompt": "Kurocoの設定がセキュアかセキュリティチェックして",
+  "expect": [
+   "security-audit"
+  ]
+ },
+ {
+  "id": "g06",
+  "prompt": "管理画面の2要素認証がちゃんと設定されているか確認したい",
+  "expect": [
+   "security-audit"
+  ]
  }
 ]

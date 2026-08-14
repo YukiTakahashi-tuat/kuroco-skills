@@ -21,7 +21,7 @@ filter={field} {operator} {value}
 
 | 演算子 | 説明 | 例 | 別名 |
 |--------|------|-----|------|
-| `=` | 等しい | `filter=category_id = 1` | `eq` |
+| `=` | 等しい | `filter=contents_type = 1` | `eq` |
 | `!=` | 等しくない | `filter=topics_flg != 0` | `ne` |
 | `>` | より大きい | `filter=topics_id > 100` | `gt` |
 | `>=` | 以上 | `filter=ymd >= "2024-01-01"` | `gte` |
@@ -32,8 +32,8 @@ filter={field} {operator} {value}
 | `ncontains` | 部分一致しない（区別する） | `filter=subject ncontains "除外"` | — |
 | `nicontains` | 部分一致しない（区別しない） | `filter=subject nicontains "exclude"` | — |
 | `startswith` / `endswith` | 前方／後方一致 | `filter=subject startswith "【重要】"` | `i` / `n` / `ni` 派生あり |
-| `in` | いずれかに一致 | `filter=category_id in [1, 2, 3]` | — |
-| `nin` | いずれにも一致しない | `filter=category_id nin [1, 2]` | — |
+| `in` | いずれかに一致 | `filter=contents_type in [1, 2, 3]` | — |
+| `nin` | いずれにも一致しない | `filter=contents_type nin [1, 2]` | — |
 | `all` | すべて含む（複数値カラム向け） | `filter=secure_level all [1, 2]` | — |
 | `nall` | すべて含まない（複数値カラム向け） | `filter=secure_level nall [1, 2]` | — |
 | `= null` | NULL である | `filter=ext_col_01 = null` | `!= null` で NOT NULL |
@@ -52,20 +52,22 @@ filter={field} {operator} {value}
 
 ## 複合条件
 
+カテゴリのフィールド名は **`contents_type`**（`category_id` というフィールドは存在しない）。
+
 ```javascript
 // AND条件
 const params = new URLSearchParams({
-  filter: 'category_id = 1 and ymd >= "2024-01-01"'
+  filter: 'contents_type = 1 and ymd >= "2024-01-01"'
 })
 
 // OR条件
 const params = new URLSearchParams({
-  filter: 'category_id = 1 or category_id = 2'
+  filter: 'contents_type = 1 or contents_type = 2'
 })
 
 // 複合条件
 const params = new URLSearchParams({
-  filter: '(category_id = 1 or category_id = 2) and topics_flg = 1'
+  filter: '(contents_type = 1 or contents_type = 2) and topics_flg = 1'
 })
 ```
 
@@ -103,7 +105,7 @@ const params = new URLSearchParams({
 
 // 複数条件
 const params = new URLSearchParams({
-  order_query: 'category_id=ASC, ymd=DESC'
+  order_query: 'contents_type=ASC, ymd=DESC'
 })
 ```
 
@@ -153,7 +155,7 @@ async function searchNews(keyword, categoryId) {
     filters.push(`subject contains "${escaped}"`)
   }
   if (categoryId) {
-    filters.push(`category_id = ${categoryId}`)
+    filters.push(`contents_type = ${categoryId}`)
   }
 
   const params = new URLSearchParams({

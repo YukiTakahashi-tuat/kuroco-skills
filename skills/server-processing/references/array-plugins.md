@@ -434,7 +434,9 @@ Returns an array of strings split by the delimiter. Returns an empty array `[]` 
 
 ```smarty
 {assign_array_unset var="foo" value=$arr key=0}
-{assign_array_unset var="foo" value=$arr key=['key1', 'key2']}
+{* 複数キーを削除する場合は配列変数を組み立ててから渡す *}
+{assign_array var="del_keys" values="key1,key2"}
+{assign_array_unset var="foo" value=$arr key=$del_keys}
 ```
 
 ### Notes
@@ -618,7 +620,7 @@ Array sorted by values in ascending order with original keys preserved.
 {* Sort array values ascending, keep keys *}
 {$scores|@rcms_asort}
 {* In a foreach loop *}
-{foreach $scores|@rcms_asort as $name => $score}
+{foreach from=$scores|@rcms_asort item=score key=name}
   {$name}: {$score}<br>
 {/foreach}
 ```
@@ -654,7 +656,7 @@ Array sorted by values in descending order with original keys preserved.
 {* Sort array values descending, keep keys *}
 {$scores|@rcms_arsort}
 {* In a foreach loop *}
-{foreach $scores|@rcms_arsort as $name => $score}
+{foreach from=$scores|@rcms_arsort item=score key=name}
   {$name}: {$score}<br>
 {/foreach}
 ```
@@ -850,7 +852,8 @@ var data = {$data|rcms_json_encode};
 
 ```smarty
 {* 配列をオブジェクトに変換 *}
-{assign var='obj' value=['name' => 'John', 'age' => 30]|@to_object}
+{assign_array var='person' keys='name,age' values='John,30'}
+{assign var='obj' value=$person|@to_object}
 {$obj->name}  {* 出力: John *}
 {* オブジェクトを期待するAPIに便利 *}
 {assign var='request_body' value=$params|@to_object}
@@ -883,7 +886,8 @@ var data = {$data|rcms_json_encode};
 
 ```smarty
 {* デフォルトでの基本的な使用例 *}
-{assign var='options' value=['a' => 'Apple', 'b' => 'Banana']|@to_form_options}
+{assign_array var='fruits' keys='a,b' values='Apple,Banana'}
+{assign var='options' value=$fruits|@to_form_options}
 {* 結果: [['key' => 'a', 'value' => 'Apple'], ['key' => 'b', 'value' => 'Banana']] *}
 {* カスタムプロパティ名 *}
 {assign var='options' value=$status_map|@to_form_options:'id':'label'}

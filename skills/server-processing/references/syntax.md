@@ -234,10 +234,8 @@ var data = {$json_data|@json_encode};
 ### パフォーマンス
 
 ```smarty
-{* キャッシュの活用 *}
-{cache key="sidebar" ttl=3600}
-    {* 重い処理 *}
-{/cache}
+{* キャッシュの活用: {cache}というプラグインは無い。API呼び出し系プラグインの cache_time 引数（分）を使う *}
+{api_internal endpoint='/rcms-api/1/sidebar' method='GET' cache_time=60 var='sidebar'}
 
 {* 不要な処理を避ける *}
 {if $show_detail}
@@ -284,13 +282,15 @@ var data = {$json_data|@json_encode};
 
 #### 権限による表示制御
 
+`target` は `"アクション:リソースパス"` の順（アクションが先）。アクションのORは `|`、条件全体のORは `||` で連結する。
+
 ```smarty
-{rcms_auth target="topics:read"}
+{rcms_auth target="read:/topics/"}
     {* 閲覧権限がある場合のみ表示 *}
     <a href="/topics/">記事一覧</a>
 {/rcms_auth}
 
-{rcms_auth target="topics:create||topics:update"}
+{rcms_auth target="insert|update:/topics/"}
     {* 作成または更新権限がある場合 *}
     <a href="/topics/edit/">編集</a>
 {/rcms_auth}
@@ -308,8 +308,9 @@ var data = {$json_data|@json_encode};
 
 #### ファイルアップロード
 
+`file_type` は拡張子のカンマ区切り、`max_file_size` はMB単位。`hidden_nm`（値を格納するhidden inputの名前）と `url`（アップロード先）は必須。
+
 ```smarty
-{fileupload id="image" file_type="image" max_file_size=5242880}
-    <input type="hidden" name="image" value="{$default}">
+{fileupload id="image" hidden_nm="image_url" url=$upload_url file_type="jpg,png,gif" max_file_size=5}
 {/fileupload}
 ```

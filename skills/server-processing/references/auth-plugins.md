@@ -241,7 +241,9 @@ valueを指定した場合は値がセッションに設定され、varを指定
 {secret var='api_key' key='EXTERNAL_API_KEY'}
 {* 取得した値を使用 *}
 {secret var='db_password' key='DB_PASSWORD'}
-{api endpoint='https://api.example.com' headers=['Authorization: Bearer '|cat:$api_key] var='response'}
+{assign_array var='headers' values=''}
+{append var='headers' value="Authorization: Bearer `$api_key`"}
+{api endpoint='https://api.example.com' headers=$headers var='response'}
 ```
 
 ### Notes

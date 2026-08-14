@@ -45,55 +45,63 @@ jobs:
 
 ## Slack通知
 
+プラグイン名は **`slack_post_message`**（`slack_send` というプラグインは存在しない）。
+事前にサイト設定でSlack連携を有効化し、`slack_bot_token` を設定しておく（Incoming Webhook URLは使わない）。
+
 ### 基本通知
 
 ```smarty
-{assign var="message" value=$dataSet.emptyArray}
-{append var="message" index="text" value="新しいコンテンツが公開されました"}
-
-{slack_send
-  webhook_url="https://hooks.slack.com/services/xxx/yyy/zzz"
-  body=$message|@json_encode
+{slack_post_message
+  channel="#general"
+  text="新しいコンテンツが公開されました"
 }
 ```
 
-### リッチ通知（アタッチメント）
+### 通知に情報を含める
+
+パラメータは `channel` / `users` / `text` / `thread_ts` / `var` のみ（アタッチメント形式は非対応）。
+必要な情報は `text` に組み立てて渡す。
 
 ```smarty
-{assign var="attachment" value=$dataSet.emptyArray}
-{append var="attachment" index="color" value="#36a64f"}
-{append var="attachment" index="title" value=$topics.subject}
-{append var="attachment" index="text" value=$topics.contents|strip_tags|truncate:100}
+{capture assign="slack_text"}新規公開: {$topics.subject}
+{$topics.contents|strip_tags|truncate:100}{/capture}
 
-{assign var="attachments" value=$dataSet.emptyArray}
-{append var="attachments" value=$attachment}
-
-{assign var="message" value=$dataSet.emptyArray}
-{append var="message" index="attachments" value=$attachments}
-
-{slack_send
-  webhook_url="https://hooks.slack.com/services/xxx/yyy/zzz"
-  body=$message|@json_encode
+{slack_post_message
+  channel="#notifications"
+  text=$slack_text
 }
 ```
 
 ## Chatwork通知
 
+Chatwork専用のプラグインは無い。公式チュートリアル（`send-chatwork-notification-after-a-form-has-been-submitted`）のとおり、
+`{api}` プラグインでChatwork APIを直接呼ぶ。APIトークンは `{secret}` に登録して読み出す。
+
 ```smarty
-{chatwork_send
-  room_id="ルームID"
-  api_token="APIトークン"
-  message="[info][title]お知らせ[/title]新しいコンテンツが公開されました[/info]"
+{secret var='chatwork_token' key='CHATWORK_API_TOKEN'}
+{assign_array var=headers values=""}
+{append var=headers value="X-ChatWorkToken: `$chatwork_token`"}
+{append var=headers value='Content-Type: application/x-www-form-urlencoded'}
+
+{api
+  endpoint='https://api.chatwork.com/v2/rooms/{ルームID}/messages'
+  method='POST'
+  headers=$headers
+  body="body=[info][title]お知らせ[/title]新しいコンテンツが公開されました[/info]"|@json_encode
+  var='response'
+  status_var='status'
 }
 ```
 
 ## メール通知
 
+プラグイン名は **`sendmail`**（`send_mail` ではない）。本文のパラメータ名は **`contents`**（`body` ではない）。
+
 ```smarty
-{send_mail
+{sendmail
   to="recipient@example.com"
   subject="【通知】新規コンテンツ公開"
-  body="新しいコンテンツが公開されました。
+  contents="新しいコンテンツが公開されました。
 
 タイトル: {$topics.subject}
 公開日: {$topics.ymd}
@@ -106,12 +114,17 @@ jobs:
 
 管理画面: [外部システム連携] → [SendGrid]
 
+`sendgrid_send` というプラグインは無い。SendGrid連携を有効にすると **`sendmail` がSendGrid経由で送信**される。
+SendGridの `custom_args` を渡す場合は `sg_custom_args`（連想配列・最大5件）を使う。
+
 ```smarty
-{sendgrid_send
+{assign_array var="args" keys="campaign_id" values="summer-2026"}
+{sendmail
   to="recipient@example.com"
   subject="件名"
-  body="本文"
+  contents="本文"
   from="sender@example.com"
+  sg_custom_args=$args
 }
 ```
 
@@ -172,35 +185,38 @@ jobs:
 | 後処理 | APIメイン処理の後 | レスポンス加工、通知送信 |
 | 独自API | 完全カスタム | 外部API連携、複雑なロジック |
 
+前処理・後処理の制御は**予約変数への代入**で行う（`set_request_param` / `set_error` / `set_response_param` というプラグインは存在しない）。
+
 ### 前処理の例
 
+参照用: `$meta`（エンドポイント情報）/ `$url` / `$body`（リクエストボディ）。
+制御用: `$request`（メイン処理に渡す値の追加・上書き）/ `$errors`（エラー応答）/ `$http_code`。
+
 ```smarty
-{* リクエストパラメータの取得 *}
-{assign var="request" value=$smarty.request}
+{* パラメータの加工: $request.キー名 への代入でメイン処理に渡す値を上書き *}
+{assign_array var='request' values=''}
+{assign var='request.param' value=$body.param|upper}
 
-{* パラメータの加工 *}
-{assign var="modified_value" value=$request.param|upper}
-{set_request_param key="param" value=$modified_value}
-
-{* バリデーション *}
-{if !$request.required_field}
-  {set_error code=400 message="必須項目が入力されていません"}
+{* バリデーション: $errors に代入するとエラー応答になり、$http_code で上書きできる *}
+{if !$body.required_field}
+  {assign var='errors' value="必須項目が入力されていません"}
+  {assign var='http_code' value=400}
 {/if}
 ```
 
 ### 後処理の例
 
-```smarty
-{* レスポンスの加工 *}
-{assign var="response" value=$api_response}
+参照用: `$json`（メイン処理のオリジナル出力）。制御用: `$processed_json`（**必須**。レスポンスになるJSONを代入）/ `$errors` / `$http_code`。
 
-{* カスタムフィールドを追加 *}
-{set_response_param key="custom_field" value="追加データ"}
+```smarty
+{* レスポンスの加工: $json を元に $processed_json を組み立てる *}
+{assign var="processed_json" value=$json}
+{assign var="processed_json.custom_field" value="追加データ"}
 
 {* 条件に応じた通知 *}
-{if $response.status == "success"}
-  {slack_send
-    webhook_url="..."
+{if $json.errors|@count == 0}
+  {slack_post_message
+    channel="#notifications"
     text="処理が完了しました"
   }
 {/if}
