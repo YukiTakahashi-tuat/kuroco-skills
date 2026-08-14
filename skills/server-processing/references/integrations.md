@@ -25,19 +25,21 @@ jobs:
 ### Kuroco側（トリガー）
 
 ```smarty
-{assign var="headers" value=$dataSet.emptyArray}
-{append var="headers" index="Authorization" value="token YOUR_GITHUB_TOKEN"}
-{append var="headers" index="Accept" value="application/vnd.github.v3+json"}
+{secret var='github_token' key='GITHUB_TOKEN'}
+{assign_array var=headers values=""}
+{append var=headers value="Authorization: token `$github_token`"}
+{append var=headers value='Accept: application/vnd.github.v3+json'}
 
-{assign var="body" value=$dataSet.emptyArray}
-{append var="body" index="event_type" value="kuroco-update"}
+{assign_array var=body values=""}
+{append var=body index='event_type' value='kuroco-update'}
 
-{api_request
-  url='https://api.github.com/repos/owner/repo/dispatches'
+{api
+  endpoint='https://api.github.com/repos/owner/repo/dispatches'
   method='POST'
   headers=$headers
-  body=$body|@json_encode
+  json_body=$body|@json_encode
   var='response'
+  status_var='status'
 }
 ```
 

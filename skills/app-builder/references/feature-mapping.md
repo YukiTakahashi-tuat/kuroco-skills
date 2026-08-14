@@ -25,6 +25,7 @@
 | 通知（Slack・メール） | Webhook / トリガー / バッチ | トリガー設定 | `/kuroco-server-processing` |
 | 決済・EC | EC機能（Stripe / Paygent） | EC設定一式 | `/kuroco-docs`（`subscription-billing-with-stripe`, `ec-*`） |
 | 画像・ファイル添付 | 画像/ファイルフィールド + KurocoFiles | `image` / `file` フィールド | `/kuroco-content-structure-creation` |
+| 他システムとのデータ連携 | 直接呼び出し／プロキシ（`{api}`プラグイン）／取り込み（バッチ・スパイダー・Webhook） | 連携先ごとに異なる。判断基準はSKILL.md 0-4、深掘りは`/kuroco-external-integration-design`を参照 | `/kuroco-server-processing` |
 
 ## ヒアリング項目
 
@@ -36,6 +37,7 @@
 4. **会員機能の有無**: 不要 / 閲覧のみ会員限定 / 投稿・お気に入り等の会員アクション
 5. **フレームワーク**: 指定がなければアプリの種類で選ぶ — シンプルなSPA（SEO不要）は Vite + Vue 3、SEOが必要なコンテンツサイトは Nuxt 3（SSG）、Reactなら Vite + React / Next.js
 6. **公開方法**: KurocoFrontへデプロイ / ローカル確認まで / 既存ホスティング
+7. **他システムとの連携予定**: 連携先とデータの向き（取得のみ／送信のみ／双方向）。連携がある場合はパターン（直接呼び出し／プロキシ／取り込み）をSKILL.md 0-4で決める
 
 ## 設計成果物テンプレート
 

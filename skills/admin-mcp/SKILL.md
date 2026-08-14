@@ -2,8 +2,8 @@
 name: kuroco-admin-mcp
 metadata:
   author: Diverta inc.
-  version: "1.4.0"
-  lastUpdated: "2026-08-12"
+  version: "1.5.0"
+  lastUpdated: "2026-08-14"
 description: Kuroco Admin MCP（管理MCPサーバー）の接続設定・認証・ツール利用を支援する。AIエージェントからKurocoの管理操作を行う際の推奨手段で、OAuth 2.0 / CIMDによる認証、スコープ設計（mcp:admin / mcp:tools.all / mcp:tools.write / mcp:tools.read の4レベルと、作業ごとに必要なレベル）、whoamiによる実効権限の確認、Claude Desktop・claude.ai・Claude Codeからの接続設定、ツールの使い方をカバー。MCP経由での管理画面操作、Issuer URLやprotected resource metadataの設定、MCPツールが見えない・権限不足で書き込めない等のトラブルシュートに使用。
 ---
 
@@ -338,7 +338,7 @@ MCP エンドポイントを入力。CIMD 有効時はそのまま接続、手�
 | `permissions.connection.available_scopes` | **再認可すれば取得できるスコープ**の一覧（強い順） |
 | `permissions.connection.readonly` / `modules` | readonly バンドルか／エンドポイントのモジュール制限 |
 | `request.client_ip` | 接続元 IP（IP 制限の切り分けに使う） |
-| `site` | 接続先サイトの識別情報（**サイトの取り違え検出**）。`topics_ext_key_format` で**このサイトの拡張項目のキー命名**が分かる（下記） |
+| `site` | 接続先サイトの識別情報（**サイトの取り違え検出**）。`topics_ext_key_format` で**このサイトの拡張項目のキー命名**、`limits` で**コンテンツ構造の上限**が分かる（下記） |
 | `security.ip_restrictions` | IP 制限の状態（設定内容はサイト設定を更新できる接続のみ） |
 
 **実際に呼べるのは `permissions.granted` ∩ `permissions.connection`。** 片方だけを見て判断しない。
@@ -358,13 +358,27 @@ topics の拡張項目のキー名は**サイト設定によって2通りに分�
 - `ext_slug` が設定されている項目は、フロントAPIではスラッグがキーになるためこの分岐の影響を受けない
 - **古いサイトでは `topics_ext_key_format` が返らないことがある。** その場合は `topics-describe` の結果を正として扱う
 
+### コンテンツ構造の上限（`site.limits`）
+
+`site.limits` は、コンテンツ構造に関わる4つの上限を `{current, max}` の形で返す。**`current` はこのサイトの現在の設定値、`max` はシステム上引き上げられる上限。** どちらも推測しない——設計・作成の前に必ずここで確認する。
+
+| キー | 内容 | `max` |
+|---|---|---|
+| `topics_max_extension` | TopicsGroupあたりの拡張項目数 | サイトが拡張項目をJSONB形式で持つ場合は`999`、レガシー形式の場合は`99` |
+| `topics_ext_group_loop` | フィールドグループ（繰り返し項目）の繰り返し回数 | `99` |
+| `topics_contents_type_cnt` | TopicsGroupあたりのカテゴリ（`contents_type`）数 | `99` |
+| `member_max_extension` | メンバーの拡張項目数 | `999` |
+
+**`current`が`max`未満なら、`admin_setting-update`ツールで引き上げられる**（`tools/list`に存在するか確認してから使う。まだ見えない場合は未対応のサーバーなので、管理画面での引き上げ手順を案内する）。「拡張項目が99個までしか作れない」といった相談を受けたら、まずこの`limits`を見て、レガシー形式（`max`=99）なのかJSONB形式（`max`=999）なのか、現在値が上限に達しているだけなのかを切り分ける。
+
 **呼ぶべきタイミング:**
 
 1. **セッション開始時** — 接続先サイトが意図したものか、どのメンバーとして操作するかを確認
 2. **構築作業の着手前** — `connection.scope` が `mcp:tools.all` または `mcp:admin` かを確認する。
    「読み書き」で始めると**コンテンツ定義までは成功し、エンドポイント作成で初めて失敗する**ため、
    途中まで作られた状態が残る。不足していれば `available_scopes` を提示して再認可を依頼する
-3. **破壊的操作の前** — 対象サイトと権限を再確認
+3. **コンテンツ構造の設計前** — `site.limits`（上記）で拡張項目・フィールドグループ・カテゴリ・会員拡張項目の上限を確認する。`/kuroco-content-structure-design` はこの値をもとに分割・圧縮を判断する
+4. **破壊的操作の前** — 対象サイトと権限を再確認
 
 > スコープが不足している場合、**推測でツールを呼んで失敗を確かめない。**
 > `available_scopes` を添えて、必要なレベルでの再認可をユーザーに依頼する。

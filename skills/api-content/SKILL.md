@@ -2,8 +2,8 @@
 name: kuroco-api-content
 metadata:
   author: Diverta inc.
-  version: "1.4.1"
-  lastUpdated: "2026-08-12"
+  version: "1.4.4"
+  lastUpdated: "2026-08-14"
 description: KurocoのAPI設計とコンテンツ管理のベストプラクティス。エンドポイント設計、認証（Cookie・動的トークン・静的アクセストークン）、CORS、流量制限、キャッシュ、エラーハンドリング（401/403/429）と、Topics APIによるコンテンツのCRUD操作（list / details / insert / update / delete / bulk_upsert）、フィルタークエリ、ページネーション、多言語対応（langs_open_flg）、拡張項目（ext_col）、ファイルアップロード・CSVインポート、ECポイントの操作（ECPoint）をカバー。KurocoのAPI呼び出し実装、ログインAPI・トークン認証の実装、認証・権限エラーの解決、コンテンツの取得・作成・更新・削除・絞り込みに関する質問で使用。
 ---
 
@@ -540,7 +540,7 @@ async function apiRequest(url, options = {}) {
 | 本文の入力方法 | WYSIWYG、マークダウン、HTML |
 | 閲覧制限 | 全員/グループ制限/カスタム検索 |
 | 編集制限 | 全員/グループ制限/カスタム検索 |
-| 拡張項目 | カスタムフィールド（最大99個） |
+| 拡張項目 | カスタムフィールド。上限は`whoami`の`site.limits.topics_max_extension`（`{current, max}`）で確認する。`max`はJSONB形式サイトで999、レガシー形式サイトで99。`current`が`max`未満なら`admin_setting-update`で引き上げ可能（詳細: `/kuroco-admin-mcp`） |
 
 ## 拡張項目（カスタムフィールド）
 

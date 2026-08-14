@@ -2,14 +2,16 @@
 name: kuroco-content-structure-creation
 metadata:
   author: Diverta inc.
-  version: "1.2.0"
-  lastUpdated: "2026-08-12"
+  version: "1.4.0"
+  lastUpdated: "2026-08-14"
 description: Creates Kuroco content structures (TopicsGroup) via Admin MCP tools (topics_group-create). Covers field type definitions (text, WYSIWYG, select, checkbox, image, file, relation, date, JSON, block editor, etc.), field groups, and repeatable fields. Use when creating or designing content definitions and custom fields through MCP.
 ---
 
 # Kuroco Content Structure Creation (with MCP)
 
 Guide for creating Kuroco Content Structures (TopicsGroup) using an MCP tool.
+
+**先に `/kuroco-content-structure-design` を呼ぶこと。** 本スキルは決まった設計をAdmin MCPで作成する構文・ツールの使い方だけを扱う。TopicsGroupの分割・マスタデータの表現方法（CSVテーブル vs `relation`）・カテゴリ/タグ/リレーションの使い分け・`ext_slug`命名方針といった設計判断はまだなら先に `/kuroco-content-structure-design` で確定させる。
 
 **Source of Truth**: Build each field with the property vocabulary documented in this skill (`options`, `required`, and the per-type properties below) — these are what the write handler consumes. Use the tool's live `inputSchema` for the **top-level parameters** (see [Content Definition Parameters](#content-definition-parameters)); that object sets `additionalProperties: false`, so an undeclared top-level key is rejected.
 
@@ -766,6 +768,8 @@ Field groups allow you to bundle multiple fields into a repeatable section.
 
 **Important**: Fields inside a group must have `repetitions: 1`.
 
+**Site-wide ceiling**: the maximum `group_repetitions` a site allows is reported by `whoami`'s `site.limits.topics_ext_group_loop` (`{current, max}`, `max` is 99). Don't assume a number — check `whoami` before setting a large `group_repetitions`. `current` is raisable up to `max` via `admin_setting-update` (see `/kuroco-admin-mcp`).
+
 ### Group Example
 
 ```json
@@ -1005,6 +1009,7 @@ Field groups allow you to bundle multiple fields into a repeatable section.
 
 ## Related Skills
 
+- `/kuroco-content-structure-design` - Design decisions to make **before** this skill (TopicsGroup splitting, master-data modeling, category/tag/relation choice, ext_slug policy)
 - `/kuroco-admin-mcp` - Admin MCP connection setup, OAuth authentication, scopes, tool naming
 - `/kuroco-api-content` - API design, authentication, and content CRUD operations
 - `/kuroco-app-builder` - End-to-end app building workflow that uses this skill in its backend phase
