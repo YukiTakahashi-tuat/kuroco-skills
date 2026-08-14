@@ -25,6 +25,9 @@ Agent Skills は `SKILL.md` を中心としたファイルベースの標準仕�
 | **kuroco-server-processing** | Smartyプラグイン・構文リファレンス（206プラグイン）、バッチ処理、Webhook、トリガー |
 | **kuroco-admin-mcp** | Admin MCP（管理MCPサーバー、AIエージェントからの管理操作の推奨手段）の接続設定、OAuth/CIMD認証、スコープ、ツール利用 |
 | **kuroco-content-structure-creation** | MCPツールによるコンテンツ定義（TopicsGroup）の作成、フィールドタイプリファレンス |
+| **kuroco-content-structure-design** | コンテンツ構造の設計判断（TopicsGroup分割、マスタデータ表現、分類、ext_slug方針、JSON項目によるフィールド圧縮）。creationより先に使う |
+| **kuroco-auth-design** | 会員認証・権限の設計判断（会員グループ、登録フロー、アクセス制限スコープ、パスワードポリシー、エンタープライズSSO/SCIM連携） |
+| **kuroco-external-integration-design** | 外部システム連携方式の設計判断（直接呼び出し／プロキシ／取り込み、シークレット・トークン管理） |
 | **kuroco-security-audit** | Admin MCP経由でのセキュリティ設定チェック（読み取り専用・設定変更なし）、チェックリストとレポート形式 |
 | **kuroco-api-performance-review** | Admin MCPによるAPIパフォーマンス／利用料の調査（API解析・キャッシュ設定レビュー・改善提案） |
 
@@ -86,7 +89,24 @@ git clone https://github.com/diverta/kuroco-skills.git .claude/skills/kuroco-ski
 
 **設定 → 機能（Settings → Features）** からスキルを zip でアップロードします。ファイル作成・コード実行が有効な Pro / Max / Team / Enterprise プランで利用できます。アップロードしたカスタムスキルはユーザー単位で、組織全体への配布や集中管理はできません。
 
-各スキルのディレクトリ（`skills/<スキル名>/`）を個別に zip 化してアップロードしてください。
+claude.ai はGitHubリポジトリを直接参照できず、**スキルごとに zip をアップロード**する必要があります。手元で zip 化する代わりに、[Releases](https://github.com/diverta/kuroco-skills/releases/latest) から使いたいスキルの zip を直接ダウンロードしてください（`SKILL.md` が zip のルートに入っています。常に最新版）:
+
+| スキル | ダウンロード |
+|--------|------------|
+| kuroco-app-builder | [zip](https://github.com/diverta/kuroco-skills/releases/latest/download/kuroco-app-builder.zip) |
+| kuroco-content-structure-design | [zip](https://github.com/diverta/kuroco-skills/releases/latest/download/kuroco-content-structure-design.zip) |
+| kuroco-content-structure-creation | [zip](https://github.com/diverta/kuroco-skills/releases/latest/download/kuroco-content-structure-creation.zip) |
+| kuroco-auth-design | [zip](https://github.com/diverta/kuroco-skills/releases/latest/download/kuroco-auth-design.zip) |
+| kuroco-external-integration-design | [zip](https://github.com/diverta/kuroco-skills/releases/latest/download/kuroco-external-integration-design.zip) |
+| kuroco-api-content | [zip](https://github.com/diverta/kuroco-skills/releases/latest/download/kuroco-api-content.zip) |
+| kuroco-frontend-integration | [zip](https://github.com/diverta/kuroco-skills/releases/latest/download/kuroco-frontend-integration.zip) |
+| kuroco-server-processing | [zip](https://github.com/diverta/kuroco-skills/releases/latest/download/kuroco-server-processing.zip) |
+| kuroco-admin-mcp | [zip](https://github.com/diverta/kuroco-skills/releases/latest/download/kuroco-admin-mcp.zip) |
+| kuroco-security-audit | [zip](https://github.com/diverta/kuroco-skills/releases/latest/download/kuroco-security-audit.zip) |
+| kuroco-api-performance-review | [zip](https://github.com/diverta/kuroco-skills/releases/latest/download/kuroco-api-performance-review.zip) |
+| kuroco-docs | [zip](https://github.com/diverta/kuroco-skills/releases/latest/download/kuroco-docs.zip) |
+
+複数のスキルを使う場合は必要な数だけダウンロード・アップロードしてください（zip 1つ = スキル1つ）。自分で最新のソースから zip を作りたい場合は `./scripts/build-skill-zips.sh` を実行すると `dist/` に全スキル分が生成されます。
 
 #### Claude API / Agent SDK
 
@@ -153,6 +173,9 @@ Agent Skills is a filesystem-based standard built around `SKILL.md`, supported b
 | **kuroco-server-processing** | Smarty plugin & syntax reference (206 plugins), batch processing, webhooks, triggers |
 | **kuroco-admin-mcp** | Admin MCP server (recommended way for AI agents to perform admin operations): connection setup, OAuth/CIMD authentication, scopes, tool usage |
 | **kuroco-content-structure-creation** | Content Structure (TopicsGroup) creation via MCP tool, field type reference |
+| **kuroco-content-structure-design** | Content structure design decisions (TopicsGroup splitting, master-data modeling, category/tag/relation choice, ext_slug policy, JSON-field compression). Use before content-structure-creation |
+| **kuroco-auth-design** | Member authentication & authorization design decisions (member groups, registration flow, access-restriction scope, password policy, enterprise SSO/SCIM) |
+| **kuroco-external-integration-design** | External-system integration design decisions (direct call / proxy / ingestion, secret & token management) |
 | **kuroco-security-audit** | Security settings audit via Admin MCP (read-only, never modifies settings), checklist and report format |
 | **kuroco-api-performance-review** | API performance & usage-cost review via Admin MCP (API analytics, cache configuration review, improvement proposals) |
 
@@ -214,7 +237,24 @@ git clone https://github.com/diverta/kuroco-skills.git .claude/skills/kuroco-ski
 
 Upload skills as zip files under **Settings → Features**. Available on Pro, Max, Team, and Enterprise plans with file creation / code execution enabled. Uploaded custom skills are per-user; they cannot be distributed or centrally managed organization-wide.
 
-Zip each skill directory (`skills/<skill-name>/`) individually and upload it.
+claude.ai can't reference a GitHub repo directly — it needs **one zip per skill**. Instead of zipping it yourself, download the skill you want directly from [Releases](https://github.com/diverta/kuroco-skills/releases/latest) (`SKILL.md` sits at the zip root; always the latest version):
+
+| Skill | Download |
+|-------|----------|
+| kuroco-app-builder | [zip](https://github.com/diverta/kuroco-skills/releases/latest/download/kuroco-app-builder.zip) |
+| kuroco-content-structure-design | [zip](https://github.com/diverta/kuroco-skills/releases/latest/download/kuroco-content-structure-design.zip) |
+| kuroco-content-structure-creation | [zip](https://github.com/diverta/kuroco-skills/releases/latest/download/kuroco-content-structure-creation.zip) |
+| kuroco-auth-design | [zip](https://github.com/diverta/kuroco-skills/releases/latest/download/kuroco-auth-design.zip) |
+| kuroco-external-integration-design | [zip](https://github.com/diverta/kuroco-skills/releases/latest/download/kuroco-external-integration-design.zip) |
+| kuroco-api-content | [zip](https://github.com/diverta/kuroco-skills/releases/latest/download/kuroco-api-content.zip) |
+| kuroco-frontend-integration | [zip](https://github.com/diverta/kuroco-skills/releases/latest/download/kuroco-frontend-integration.zip) |
+| kuroco-server-processing | [zip](https://github.com/diverta/kuroco-skills/releases/latest/download/kuroco-server-processing.zip) |
+| kuroco-admin-mcp | [zip](https://github.com/diverta/kuroco-skills/releases/latest/download/kuroco-admin-mcp.zip) |
+| kuroco-security-audit | [zip](https://github.com/diverta/kuroco-skills/releases/latest/download/kuroco-security-audit.zip) |
+| kuroco-api-performance-review | [zip](https://github.com/diverta/kuroco-skills/releases/latest/download/kuroco-api-performance-review.zip) |
+| kuroco-docs | [zip](https://github.com/diverta/kuroco-skills/releases/latest/download/kuroco-docs.zip) |
+
+Download and upload as many as you need (one zip = one skill). To build the zips yourself from source, run `./scripts/build-skill-zips.sh`, which writes all of them to `dist/`.
 
 #### Claude API / Agent SDK
 
