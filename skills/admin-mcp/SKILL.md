@@ -2,8 +2,8 @@
 name: kuroco-admin-mcp
 metadata:
   author: Diverta inc.
-  version: "1.3.0"
-  lastUpdated: "2026-08-11"
+  version: "1.5.0"
+  lastUpdated: "2026-08-14"
 description: Kuroco Admin MCP（管理MCPサーバー）の接続設定・認証・ツール利用を支援する。AIエージェントからKurocoの管理操作を行う際の推奨手段で、OAuth 2.0 / CIMDによる認証、スコープ設計（mcp:admin / mcp:tools.all / mcp:tools.write / mcp:tools.read の4レベルと、作業ごとに必要なレベル）、whoamiによる実効権限の確認、Claude Desktop・claude.ai・Claude Codeからの接続設定、ツールの使い方をカバー。MCP経由での管理画面操作、Issuer URLやprotected resource metadataの設定、MCPツールが見えない・権限不足で書き込めない等のトラブルシュートに使用。
 ---
 
@@ -140,6 +140,7 @@ Admin MCP 用認可サーバーの権限は個別スコープ選択ではなく*
 | `mcp:admin` | 上限なし |
 
 - `mcp:tools.write` は単独では選べず、`mcp:tools.read` と**セットで付与される**（読み取りは全モジュールに効く）
+- **`auth.scopes` には上表以外の値も混じる。** ツール一覧の取得に使われる `mcp:tools.list` が併せて付与されるため、`whoami` は例えば `["mcp:admin", "mcp:tools.list"]` を返す。これは権限レベルではない。**実効的な権限レベルの判定には `auth.scopes` ではなく `permissions.connection.scope` を見る**
 - `mcp:tools.all` の例外 — **グループ（権限）と汎用Smartyバッチの作成・変更・削除／メンバーへのスーパーユーザーグループ付与／特権付き静的トークンの発行**はできない（遅延実行や特権付き静的トークンには上限を安全に引き継げないため）
 - `mcp:admin` は**スーパーユーザーしか承認できない**。それ以外のメンバーには同意画面で承認可能な最大レベルが提示され、そのレベルで発行される。スコープとして直接要求した場合は「`mcp:tools.all` を要求せよ」というメッセージで**拒否される**
 
@@ -272,6 +273,8 @@ MCP エンドポイントを入力。CIMD 有効時はそのまま接続、手�
 
 - `topics_group_<N>` スコープで接続した場合も、ツール名は汎用の `topics-{verb}` のまま変わらない。
   許可グループは各ツールの `topics_group_id` 引数の enum として制約され、許可外グループの指定は拒否される
+- スコープ由来の拒否は実行時に判定される。`topics_group_id` の enum に載っていない ID を
+  指定して拒否された場合は、スコープ不足なのか ID が存在しないのかを読み取りツールで切り分ける
 
 **代表的な引数**（正確な仕様は各ツールの inputSchema が正）:
 
@@ -335,10 +338,38 @@ MCP エンドポイントを入力。CIMD 有効時はそのまま接続、手�
 | `permissions.connection.available_scopes` | **再認可すれば取得できるスコープ**の一覧（強い順） |
 | `permissions.connection.readonly` / `modules` | readonly バンドルか／エンドポイントのモジュール制限 |
 | `request.client_ip` | 接続元 IP（IP 制限の切り分けに使う） |
-| `site` | 接続先サイトの識別情報（**サイトの取り違え検出**） |
+| `site` | 接続先サイトの識別情報（**サイトの取り違え検出**）。`topics_ext_key_format` で**このサイトの拡張項目のキー命名**、`limits` で**コンテンツ構造の上限**が分かる（下記） |
 | `security.ip_restrictions` | IP 制限の状態（設定内容はサイト設定を更新できる接続のみ） |
 
 **実際に呼べるのは `permissions.granted` ∩ `permissions.connection`。** 片方だけを見て判断しない。
+
+### 拡張項目のキー命名（`site.topics_ext_key_format`）
+
+topics の拡張項目のキー名は**サイト設定によって2通りに分かれる**。`whoami` はそのまま使える命名文字列を返す:
+
+| `site.topics_ext_key_format` | 意味 |
+|-----------------------------|------|
+| `ext_<n>` | 連番形式（例: `ext_1`）。拡張項目を JSONB で保持するサイト |
+| `ext_col_<nn>` | ゼロ埋め2桁形式（例: `ext_col_01`）。レガシー形式のサイト |
+
+- **キー名を推測しない。** 命名はサイト単位で決まるので、topics の読み書きの前に `whoami` で確認する
+- 返却値は定数名ではなく命名そのものなので、`<n>` / `<nn>` を項目番号に置き換えてそのまま使える
+- **グループ単位の正は `topics-describe`。** 実際のフィールド定義（どの番号がどの項目か、`ext_slug` が設定されているか）はこちらで確認する。`topics_ext_key_format` はサイト全体の命名規則を先に知るためのもの
+- `ext_slug` が設定されている項目は、フロントAPIではスラッグがキーになるためこの分岐の影響を受けない
+- **古いサイトでは `topics_ext_key_format` が返らないことがある。** その場合は `topics-describe` の結果を正として扱う
+
+### コンテンツ構造の上限（`site.limits`）
+
+`site.limits` は、コンテンツ構造に関わる4つの上限を `{current, max}` の形で返す。**`current` はこのサイトの現在の設定値、`max` はシステム上引き上げられる上限。** どちらも推測しない——設計・作成の前に必ずここで確認する。
+
+| キー | 内容 | `max` |
+|---|---|---|
+| `topics_max_extension` | TopicsGroupあたりの拡張項目数 | サイトが拡張項目をJSONB形式で持つ場合は`999`、レガシー形式の場合は`99` |
+| `topics_ext_group_loop` | フィールドグループ（繰り返し項目）の繰り返し回数 | `99` |
+| `topics_contents_type_cnt` | TopicsGroupあたりのカテゴリ（`contents_type`）数 | `99` |
+| `member_max_extension` | メンバーの拡張項目数 | `999` |
+
+**`current`が`max`未満なら、`admin_setting-update`ツールで引き上げられる**（`tools/list`に存在するか確認してから使う。まだ見えない場合は未対応のサーバーなので、管理画面での引き上げ手順を案内する）。「拡張項目が99個までしか作れない」といった相談を受けたら、まずこの`limits`を見て、レガシー形式（`max`=99）なのかJSONB形式（`max`=999）なのか、現在値が上限に達しているだけなのかを切り分ける。
 
 **呼ぶべきタイミング:**
 
@@ -346,7 +377,8 @@ MCP エンドポイントを入力。CIMD 有効時はそのまま接続、手�
 2. **構築作業の着手前** — `connection.scope` が `mcp:tools.all` または `mcp:admin` かを確認する。
    「読み書き」で始めると**コンテンツ定義までは成功し、エンドポイント作成で初めて失敗する**ため、
    途中まで作られた状態が残る。不足していれば `available_scopes` を提示して再認可を依頼する
-3. **破壊的操作の前** — 対象サイトと権限を再確認
+3. **コンテンツ構造の設計前** — `site.limits`（上記）で拡張項目・フィールドグループ・カテゴリ・会員拡張項目の上限を確認する。`/kuroco-content-structure-design` はこの値をもとに分割・圧縮を判断する
+4. **破壊的操作の前** — 対象サイトと権限を再確認
 
 > スコープが不足している場合、**推測でツールを呼んで失敗を確かめない。**
 > `available_scopes` を添えて、必要なレベルでの再認可をユーザーに依頼する。
@@ -402,13 +434,37 @@ MCP エンドポイントを入力。CIMD 有効時はそのまま接続、手�
 | 401 + `WWW-Authenticate` | トークン無効/期限切れ。`resource_metadata` の URL から再認証。Bearer 提示時はセッションにフォールバックしないことに注意 |
 | 403 `Access from this IP address is not allowed.` | Admin MCP の IP アドレス制限。[環境設定]→[管理画面]の「Admin MCPのアクセス制限(IPアドレス)」に接続元 IP を追加 |
 | 接続はできるがツールが空/少ない | 上記「ツールが見えない場合のチェックリスト」を確認 |
-| エンドポイント作成だけ権限エラー | `rcms_api` は `mcp:tools.write` の上限外。`whoami` で `connection.scope` を確認し、`mcp:tools.all` 以上で再認可する |
+| エンドポイント作成だけ権限エラー | `rcms_api` は `mcp:tools.write` の上限外。`whoami` で `connection.scope` を確認し、`mcp:tools.all` 以上で再認可する。**`whoami` が既に `mcp:tools.all` / `mcp:admin` を返した場合はこの行は原因ではない** — 下の「権限エラーの切り分け」へ進む |
 | `privileged_static` トークンが発行できない | 厳密な `mcp:admin` が必要（`mcp:tools.all` では不可）。スーパーユーザーでの再認可が要る |
 | 書き込みは成功するが反映されない | `whoami` の `permissions.approval_required` に該当モジュールがないか確認。承認ワークフロー待ちの可能性 |
 | audience 不一致でトークン拒否 | エンドポイント URL の末尾スラッシュ・パス表記がトークン発行時と厳密一致しているか確認 |
 | `rcms_api-generate_token` が権限エラー | `rcms_api/update` が要るため `mcp:tools.all` 以上。`privileged_static` はさらに `mcp:admin` が必要 |
 | `kuroco-file:` 参照が解決できない | 15 分の TTL 切れ、または発行者と消費者のユーザー不一致。参照を再発行する |
 | 認可サーバーが情報ページに出ない | 管理者が削除した認可サーバーは自動再作成されない。手動で再作成する |
+
+### 権限エラーの切り分け
+
+**上表の症状マッチだけで原因を確定しない。** 「書き込みが権限エラーになった」という報告は、
+スコープ不足以外の原因でも同じように見える。ユーザーが「スコープ不足だと思う」と
+自己診断していても、**まず事実を確認する**。
+
+1. **HTTPステータスを確認する。** `401` は認証（トークン無効・失効）、`403` は認可
+   （スコープ・権限・IP制限）。ここを取り違えると以降の切り分けが全部ずれる
+2. **`whoami` を呼ぶ**（推測でツールを呼んで失敗を再現しない）
+3. 返ってきた事実で分岐する:
+
+| `whoami` の結果 | 判定 |
+|----------------|------|
+| `connection.scope` が `mcp:tools.write` 以下、かつ対象が `rcms_api` 等の上限外モジュール | **スコープ不足**。`available_scopes` を添えて再認可を依頼 |
+| `permissions.denied` に対象モジュールがある | **メンバー自身の権限不足**。スコープを上げても解決しない。管理画面で権限を付与する |
+| `permissions.approval_required` に対象モジュールがある | 権限エラーではなく**承認ワークフロー待ち**（書き込みは成功して反映されない） |
+| `connection.readonly` が `true`、または `connection.modules` に対象モジュールが無い | **エンドポイントURL側の制限**。スコープではなく接続URLを変える（再認可が必要） |
+| `security.ip_restrictions.admin_mcp.current_ip_allowed` が `false` | **IP制限**（403、認証より前に判定される） |
+| `auth.expires_at` が失敗時刻より前 | **トークン失効**（401）。再認証 |
+| 上記すべてに該当せず、スコープも権限も足りている | **スコープ問題ではない。** 入力値のバリデーションエラー（URI重複・命名規則違反等）、別の接続／別サイトでの操作、といった候補に移る。エラーメッセージ全文・使用した接続名・失敗時刻を確認する |
+
+**`whoami` が十分な権限を示したのに「再認可してください」と案内してはいけない。**
+確認した事実と矛盾する対処を提示すると、ユーザーは解決しない作業に時間を使う。
 
 ---
 

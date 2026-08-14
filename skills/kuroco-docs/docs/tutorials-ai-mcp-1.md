@@ -12,7 +12,7 @@
 - あいまい検索用のベクトルテンプレートを用意する（`how-to-implement-vector-search`）
 - Kuroco MCP サーバと Amazon Bedrock AgentCore Gateway の連携（`integrate-kuroco-mcp-with-amazon-bedrock-agentcore`）
 - Kuroco の AI 機能ガイド（`kuroco-ai-features-guide`）
-- Kuroco Skills for Claude Code の使い方（`kuroco-skills-overview`）
+- Kuroco Skills の使い方（`kuroco-skills-overview`）
 
 
 ---
@@ -1763,7 +1763,7 @@ Kuroco の AI 機能は、コンテンツの取り込みや AI による処理�
 | コンテンツの自動取り込み（AI への入力データ） | メール受信 / クローリング / Slack / LINE / Microsoft Teams | メール・Webページ・チャットメッセージをコンテンツとして自動登録し、AI 処理やベクトル検索の入力データにできます。 |
 | AIエージェント | AIエージェント（自律実行）/ トリガーメール | Kuroco 内のデータを利用してタスクを実行させます。メール受信を契機に自律実行することもできます。 |
 | MCP 連携 | Client API の MCP / Admin MCP | 公開 API や管理 API を MCP ツールとして LLM クライアントに公開し、AIから呼び出させます。 |
-| Kuroco Skills for Claude Code / 管理 API の操作 | Kuroco Skills / Admin CLI / Admin MCP | Claude Code から Kuroco の管理操作や開発を行えます。 |
+| Claude Code からの開発・管理操作 | Kuroco Skills / Admin MCP | Claude Code から Kuroco の管理操作や開発を行えます。 |
 | RAG・ベクトル検索・AIモデル | ベクトルデータ / RAG / OpenAI エンドポイント / AI辞書 / AIモデル一覧 | コンテンツをベクトル化して検索・RAG に利用したり、AI 系エンドポイントで応答を生成します。 |
 | チャネルへの返信 | Slack / LINE / テキスト メッセージ(SMS) / X | AI で処理した結果を、トリガーメールアドレス経由で各チャネルからユーザーに返せます。 |
 
@@ -1846,17 +1846,14 @@ Client API の MCP を有効にするには、セキュリティを特権付き�
 - クライアント別の設定方法は[MCP クライアント設定リファレンス](/ja/docs/reference/mcp-client-configuration/)を参照してください。OAuth を利用できないクライアントなどでリクエストヘッダーによる認証を使う場合は[認証ヘッダーによる MCP クライアント設定リファレンス](/ja/docs/reference/mcp-client-configuration-authentication-header/)を参照してください。
 :::
 
-## Kuroco Skills for Claude Code と管理 API の操作
+## Kuroco Skills と管理操作
 
 [Kuroco Skills](https://github.com/diverta/kuroco-skills) は、[Claude Code](https://code.claude.com/docs/ja/overview) 向けのスキルパッケージです。Kuroco の API 連携、コンテンツ管理、フロントエンド統合、バッチ処理などに関するベストプラクティスを Claude Code に学習させます。
 
-管理操作の AI 連携には次の 2 つの経路があります。
-
-- Kuroco Skills の `kuroco-admin-api` スキルは内部で Admin CLI（`kuroco-admin`）を呼び出します。管理画面と同じログインセッションを使うため、ローカル開発に適しています。
-- Admin MCP サーバは MCP 対応クライアントに直接登録でき、Bearer トークンで認証します。無人エージェント、OAuth ベースの認可、スコープ／読み取り専用のアクセス制御に適しています。
+AI エージェントから管理操作を行う場合は Admin MCP サーバを使用します。MCP 対応クライアントに直接登録でき、Bearer トークンで認証します。無人エージェント、OAuth ベースの認可、スコープ／読み取り専用のアクセス制御に対応しています。
 
 :::info
-- インストール方法と基本的な使い方は[Kuroco Skills for Claude Code の使い方](/ja/docs/tutorials/kuroco-skills-overview/)を参照してください。
+- インストール方法と基本的な使い方は[Kuroco Skills の使い方](/ja/docs/tutorials/kuroco-skills-overview/)を参照してください。
 - 各スキルの詳細と Admin MCP サーバのリファレンスは[Kuroco Skills リファレンス](/ja/docs/reference/kuroco-skills-detail/)を参照してください。
 :::
 
@@ -1923,7 +1920,7 @@ AI で処理した結果は、チャネルのメッセージング機能を通�
 ## 課金に関する注意
 
 :::caution
-Admin CLI や Admin MCP が利用する `/direct/rcms_api/admin_api/`・`/direct/rcms_api/admin_mcp/` へのリクエストは、`/direct/` 経由として Kuroco の課金対象となります。AI エージェントが自律的に操作を繰り返す場合、意図せず多数のリクエストが発生する可能性があります。読み取り中心のエージェントには `/readonly` を付与し、公開するモジュールの範囲を必要な分に絞ることを推奨します。
+Admin MCP が利用する `/direct/rcms_api/admin_mcp/` へのリクエストは、`/direct/` 経由として Kuroco の課金対象となります。AI エージェントが自律的に操作を繰り返す場合、意図せず多数のリクエストが発生する可能性があります。読み取り中心のエージェントには `/readonly` を付与し、公開するモジュールの範囲を必要な分に絞ることを推奨します。
 
 また、Kuroco の費用・利用状況（課金項目「AI処理ユニット」を含む）は[利用状況](/ja/docs/management/usage/)で確認できます。費用の最適化については[Kuroco利用料の最適化](/ja/docs/tutorials/how-to-optimize-kuroco-usage-costs/)を参照してください。
 :::
@@ -1946,7 +1943,7 @@ Admin CLI や Admin MCP が利用する `/direct/rcms_api/admin_api/`・`/direct
 - [MCP クライアント設定リファレンス](/ja/docs/reference/mcp-client-configuration/)
 - [認証ヘッダーによる MCP クライアント設定リファレンス](/ja/docs/reference/mcp-client-configuration-authentication-header/)
 - [Claude.ai での MCP コネクタの登録方法](/ja/docs/tutorials/claude-ai-mcp-connector-setup/)
-- [Kuroco Skills for Claude Code の使い方](/ja/docs/tutorials/kuroco-skills-overview/)
+- [Kuroco Skills の使い方](/ja/docs/tutorials/kuroco-skills-overview/)
 - [Kuroco Skills リファレンス](/ja/docs/reference/kuroco-skills-detail/)
 - [クイックスタート](/ja/docs/management/ai-quickstart/)
 - [ベクトルデータ](/ja/docs/management/openai/)
@@ -1960,7 +1957,7 @@ Admin CLI や Admin MCP が利用する `/direct/rcms_api/admin_api/`・`/direct
 
 ---
 
-# Kuroco Skills for Claude Code の使い方
+# Kuroco Skills の使い方
 
 > 元ページ: `tutorials/kuroco-skills-overview` ｜ 公式ページ: https://kuroco.app/ja/docs/tutorials/kuroco-skills-overview/
 > 概要: Claude Code を使った Kuroco 開発を効率化する Kuroco Skills のインストール方法と基本的な使い方を解説します。
@@ -1976,23 +1973,19 @@ Kuroco は AI 連携のために以下のインターフェースを提供して
 |--------------|------|------|
 | 管理画面 | Web UI | 管理者向けの Kuroco 管理画面 |
 | Admin API | REST API | API 経由の管理操作（`/direct/rcms_api/admin_api/`） |
-| Admin CLI | CLI ツール | Admin API のラッパー CLI（`kuroco-admin`） |
 | Admin MCP | MCP サーバ | Admin API の MCP サーバ（`/direct/rcms_api/admin_mcp/`）、Bearer トークン認証 |
 | Client API | REST API | フロントエンドアプリ向けの公開 API（`/rcms-api/{id}/`） |
 | Client API | MCP サーバ | Client API の MCP サーバ (`/rcms-api/{id}/mcp`) |
 | Client CLI | CLI ツール | Client API のラッパー CLI（`kuroco-client`） |
 
-管理操作の AI 連携には 2 つの経路があります。
-
-- Kuroco Skills の `kuroco-admin-api` スキルは内部で Admin CLI を呼び出します。管理画面と同じログインセッションを使うため、ローカル開発に適しています。
-- Admin MCP サーバは MCP 対応クライアント（Claude Code、Claude Desktop など）に直接登録でき、Bearer トークンで認証します。無人エージェント、OAuth ベースの認可、スコープ／読み取り専用のアクセス制御に適しています。
+AI エージェントから管理操作を行う場合は、**Admin MCP** を使用してください。MCP 対応クライアント（Claude Code、Claude Desktop など）に直接登録でき、OAuth によるスコープ／読み取り専用のアクセス制御を利用できます。
 
 Client CLI は、独立して使用可能なスタンドアロンのコマンドラインツールです。
 
 ## Kuroco Skills とは
 
 Kuroco Skills をインストールすると、Claude Code が Kuroco に関する質問に対して、正確で具体的なコード例やベストプラクティスを提示できるようになります。
-以下の 5 つのスキルが含まれています。
+以下の 8 つのスキルが含まれています。
 
 | スキル | 説明 |
 |--------|------|
@@ -2000,7 +1993,10 @@ Kuroco Skills をインストールすると、Claude Code が Kuroco に関す�
 | **kuroco-api-content** | API 設計・認証（Cookie/Token/StaticToken）、CORS、コンテンツ CRUD、フィルタークエリ |
 | **kuroco-frontend-integration** | Nuxt.js / Next.js 統合、SSG/SSR、認証実装、AI 自動デプロイ |
 | **kuroco-server-processing** | Smarty プラグイン・構文リファレンス（206 プラグイン）、バッチ処理、Webhook、トリガー |
-| **kuroco-admin-api** | 管理 API（admin_api）の CLI 経由操作（kuroco-admin CLI） |
+| **kuroco-admin-mcp** | Admin MCP（管理 MCP サーバ）への接続設定、OAuth / CIMD 認証、スコープ、ツール利用 |
+| **kuroco-content-structure-creation** | MCP ツールによるコンテンツ定義（TopicsGroup）の作成、フィールドタイプリファレンス |
+| **kuroco-api-performance-review** | API パフォーマンス・利用料の調査（API 解析、キャッシュ設定レビュー、改善提案） |
+| **kuroco-security-audit** | セキュリティ設定の読み取り専用診断（API セキュリティ、CORS、IP 制限、権限、トークン） |
 
 各スキルの詳細は「[Kuroco Skills リファレンス](/ja/docs/reference/kuroco-skills-detail/)」を参照してください。
 
@@ -2063,11 +2059,14 @@ npx skills add diverta/kuroco-skills
 
 ### 方法 2: Claude Code コマンドで追加
 
-Claude Code 内で以下のコマンドを実行します。
+Claude Code 内で以下の 2 つのコマンドを実行します。マーケットプレイスの登録とプラグインのインストールは別の操作です。
 
 ```
 /plugin marketplace add diverta/kuroco-skills
+/plugin install kuroco-skills@diverta-kuroco-skills
 ```
+
+インストール後、Claude Code を再起動するとスキルが有効になります。
 
 ### 方法 3: 手動でクローン（グローバル）
 
@@ -2110,97 +2109,22 @@ Kuroco Skills をインストールすると、Claude Code で Kuroco に関す�
 | 「バッチ処理で Slack 通知を送りたい」 | server-processing |
 | 「Smarty のプラグインの使い方を知りたい」 | server-processing |
 | 「サイトを自動デプロイしたい」 | frontend-integration |
-| 「管理画面からコンテンツを作成したい」 | admin-api |
+| 「管理画面からコンテンツを作成したい」 | admin-mcp |
+| 「Claude Desktop から Kuroco を操作したい」 | admin-mcp |
+| 「コンテンツ定義を新しく作りたい」 | content-structure-creation |
+| 「Kuroco の利用料が増えた原因を調べたい」 | api-performance-review |
+| 「セキュリティ設定に問題がないか確認したい」 | security-audit |
 | 「Kuroco のドキュメントでエンドポイント設定を調べたい」 | kuroco-docs |
 
-### Claude に Kuroco の管理 API を操作させる
+### Claude に Kuroco の管理操作をさせる（Admin MCP）
 
-`kuroco-admin-api` スキルを使うと、Claude Code から `kuroco-admin` CLI 経由で Kuroco の管理 API（admin_api）を操作できます。
-`kuroco-admin login` で保存されたセッション Cookie を利用するため、別途 API キーを設定する必要はありません。
-
-:::caution 課金について
-admin_api へのリクエストは `/direct/rcms_api/admin_api/` エンドポイントを通じて実行されます。
-`/direct/` 配下へのリクエストは Kuroco の **課金対象**となります。
-AI エージェントが自律的に操作を繰り返す場合、意図せず多数のリクエストが発生する可能性があるため、ご注意ください。
-:::
-
-#### セットアップ手順
-
-**ステップ 1: Bun ランタイムをインストールする**
-
-CLI のビルドに必要な [Bun](https://bun.sh/) をインストールします。
-
-```bash
-curl -fsSL https://bun.sh/install | bash
-```
-
-**ステップ 2: kuroco-admin CLI をビルド・インストールする**
-
-```bash
-cd /path/to/admin_cli
-bun build --compile kuroco-admin.ts --outfile kuroco-admin
-cp kuroco-admin /usr/local/bin/
-```
-
-:::caution action リネーム前のバイナリは再ビルドが必要
-admin_api ゲートウェイのメタエンドポイントは `MODE=...` から `action=...` に変更されています。それ以前にビルドしたバイナリは旧エンドポイントを呼ぶため動作しません。すでに `kuroco-admin` をビルド済みの場合は、最新ソースを取得して再ビルドしてください。
-
-```bash
-cd /path/to/admin_cli
-git pull
-bun build --compile kuroco-admin.ts --outfile kuroco-admin
-cp kuroco-admin /usr/local/bin/
-```
-:::
-
-**ステップ 3: Kuroco 管理画面にログインする**
-
-```bash
-kuroco-admin login --url https://example.g.kuroco-mng.app
-```
-
-メールアドレスとパスワードの入力を求められます。セッション Cookie は `~/.kuroco-admin/cookies.txt`（mode `0o600`）に保存されます。
-
-:::tip 非対話の認証
-CI/CD や無人エージェントでは、`login` の代わりに以下の環境変数を設定します。環境変数は保存済みの認証情報より優先されます。
-
-```bash
-export KUROCO_ADMIN_URL="https://example.g.kuroco-mng.app"
-export KUROCO_ADMIN_COOKIE="__Host-rcms_api_access_token=xxxxxxxx"
-```
-:::
-
-#### 使い方
-
-Claude Code に自然言語で指示するだけで、管理 API の操作を自動化できます。
+Model Context Protocol にネイティブ対応するクライアント（Claude Code、Claude Desktop、Codex CLI など）向けに、Kuroco は Admin API を **Admin MCP サーバ**として直接公開しています。接続すれば、Claude Code に自然言語で指示するだけで管理操作を実行できます。
 
 ```
 「ブログの記事を3件作成して」
 「コンテンツ定義の一覧を確認したい」
-「会員情報を API で取得してリストアップして」
-「管理 API でカテゴリを追加して」
+「会員情報を取得してリストアップして」
 ```
-
-#### 仕組み
-
-Claude は内部で以下の `kuroco-admin` CLI コマンドを使い分けて操作を実行します。
-
-| コマンド | 役割 |
-|---------|------|
-| `kuroco-admin whoami`   | セッション情報の確認（member_id、名前、権限） |
-| `kuroco-admin discover` | 利用可能なモジュール・コントローラの探索 |
-| `kuroco-admin advise`   | AI 支援：やりたいことを伝えると API 手順を回答 |
-| `kuroco-admin help`     | コントローラのリクエスト・レスポンススキーマ取得 |
-| `kuroco-admin exec`     | API 実行（GET/POST）、`--columns` でレスポンス絞り込み可能 |
-
-:::caution
-変更操作（作成・更新・削除）を実行する前に、Claude は必ずユーザーに確認を求めます。
-意図しない操作が実行されることはありませんが、指示は具体的に記述することを推奨します。
-:::
-
-### MCP 対応クライアントから Admin MCP に接続する
-
-Model Context Protocol にネイティブ対応するクライアント（Claude Code、Claude Desktop、Codex CLI など）向けに、Kuroco は Admin API を **Admin MCP サーバ**として直接公開しています。CLI のビルドは不要です。
 
 エンドポイントは `/direct/rcms_api/admin_mcp/` にマウントされ、HTTP POST + JSON-RPC 2.0 を受け付けます。ホストに応じて 2 種類の認証方式に対応します。
 
@@ -2231,19 +2155,26 @@ claude mcp add --transport http kuroco-admin \
 
 他クライアント別の設定方法や、ヘッダ受け渡しの詳細は [MCP クライアント設定](/ja/docs/reference/mcp-client-configuration/) を参照してください。
 
-:::caution 課金についての注意は同じ
-`/direct/rcms_api/admin_mcp/` 配下のリクエストも `/direct/` 経由として **Kuroco の課金対象**となります（Admin CLI と同様）。読み取り中心のエージェントには `/readonly`、CSV のモジュール指定は本当に必要な範囲に絞ることを推奨します。
+:::caution 課金について
+`/direct/rcms_api/admin_mcp/` 配下のリクエストは `/direct/` 経由として **Kuroco の課金対象**となります。AI エージェントが自律的に操作を繰り返すと意図せず多数のリクエストが発生する可能性があるため、読み取り中心のエージェントには `/readonly`、CSV のモジュール指定は本当に必要な範囲に絞ることを推奨します。
 :::
 
 ## 更新方法
 
-Kuroco Skills を最新の状態に保つには、以下のいずれかの方法でアップデートします。
+Claude Code コマンドで追加した場合は、マーケットプレイスとプラグインの両方を更新します。
 
 ```
-/plugin marketplace update kuroco-skills
+/plugin marketplace update diverta-kuroco-skills
+/plugin update kuroco-skills
 ```
 
-または手動で更新します。
+更新の反映には Claude Code の再起動が必要です。
+
+:::note
+`/plugin marketplace add` は登録のみを行うコマンドで、すでに登録済みのマーケットプレイスに対して実行しても最新版は取得されません（`already on disk` と表示されます）。更新には `/plugin marketplace update` を使用してください。
+:::
+
+手動でクローンした場合は、`git pull` で更新します。
 
 ```bash
 cd ~/.claude/skills/kuroco-skills
@@ -2261,7 +2192,10 @@ kuroco-skills/
 │   ├── api-content/             # API パターン + コンテンツ CRUD
 │   ├── frontend-integration/    # Nuxt/Next.js 統合 + AI 自動デプロイ
 │   ├── server-processing/       # Smarty プラグインリファレンス + バッチ & Webhook
-│   └── admin-api/               # 管理 API CLI 操作
+│   ├── admin-mcp/               # Admin MCP 接続、OAuth/CIMD、スコープ
+│   ├── content-structure-creation/  # MCP によるコンテンツ定義作成
+│   ├── api-performance-review/  # API パフォーマンス・コストレビュー
+│   └── security-audit/          # セキュリティ設定チェック
 └── README.md
 ```
 

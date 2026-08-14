@@ -1265,6 +1265,7 @@ URLをクリックすると、Microsoft Entra External IDログインページ�
 # reCAPTCHAを利用したパスワードリマインダーを作成する
 
 > 元ページ: `tutorials/using-recaptcha-for-password-reminders` ｜ 公式ページ: https://kuroco.app/ja/docs/tutorials/using-recaptcha-for-password-reminders/
+> 概要: パスワードリマインダーにreCAPTCHA v2を導入し、悪質なスパム投稿からWebサイトを守る手順を説明します。
 
 ## 概要
 reCAPTCHAとは、Googleが無償で提供している機能です。  

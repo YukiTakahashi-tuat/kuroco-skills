@@ -232,9 +232,9 @@ CSVアップロード時に`member_id`列を更新することで、コンテン
 - 名前：OPEN_TIME_OPTION_INTERVAL
 - 値：希望の時間選択単位[分]
 
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/a61e65954799b8d91bb9f2968579540a.png)
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/a9b269f6a1072cd1c7fcf8c37913fedb.png)
 定数を設定すると、公開時間の設定が5分単位に変更されます。  
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/ef855a5784175172872c5d7033c9a87a.png)
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/e210df1c576648e8d4f1e2f79042424c.png)
 
 :::caution
 公開は厳密には数十秒遅れる可能性があるため、1分単位の場合、狙いの時間とのずれが大きくなる場合もあります。<br/>また、UIの問題で、時間の選択ボックスのスクロールが長くなる点はご了承ください。
@@ -382,6 +382,7 @@ Kurocoでは主言語・副言語のセットで多言語のコンテンツの�
 # コンテンツ一覧の並び順を、任意の順序に変更できますか？
 
 > 元ページ: `faq/can-i-freely-modify-the-order-of-the-content-list` ｜ 公式ページ: https://kuroco.app/ja/docs/faq/can-i-freely-modify-the-order-of-the-content-list/
+> 概要: コンテンツの並び順は[API]メニューの「エンドポイントの設定」で調整できます。エンドポイント一覧画面より並び順を変更したいエンドポイントの[更新]をクリックし、並び順を変更してください。
 
 コンテンツの並び順は[API]メニューの「エンドポイントの設定」で調整できます。  
 エンドポイント一覧画面より並び順を変更したいエンドポイントの[更新]をクリックし、並び順を変更してください。

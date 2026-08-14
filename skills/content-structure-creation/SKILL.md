@@ -2,8 +2,8 @@
 name: kuroco-content-structure-creation
 metadata:
   author: Diverta inc.
-  version: "1.1.1"
-  lastUpdated: "2026-08-11"
+  version: "1.4.0"
+  lastUpdated: "2026-08-14"
 description: Creates Kuroco content structures (TopicsGroup) via Admin MCP tools (topics_group-create). Covers field type definitions (text, WYSIWYG, select, checkbox, image, file, relation, date, JSON, block editor, etc.), field groups, and repeatable fields. Use when creating or designing content definitions and custom fields through MCP.
 ---
 
@@ -11,12 +11,18 @@ description: Creates Kuroco content structures (TopicsGroup) via Admin MCP tools
 
 Guide for creating Kuroco Content Structures (TopicsGroup) using an MCP tool.
 
-**Source of Truth**: The **`inputSchema` returned by `tools/list`** for the tool you are about to call is the authoritative contract — it is what the server validates your call against. The field type tables in this skill are a convenience snapshot and **may be outdated**. Always check the tool's live `inputSchema` before constructing your JSON, and prefer it over this document whenever they disagree.
+**先に `/kuroco-content-structure-design` を呼ぶこと。** 本スキルは決まった設計をAdmin MCPで作成する構文・ツールの使い方だけを扱う。TopicsGroupの分割・マスタデータの表現方法（CSVテーブル vs `relation`）・カテゴリ/タグ/リレーションの使い分け・`ext_slug`命名方針といった設計判断はまだなら先に `/kuroco-content-structure-design` で確定させる。
+
+**Source of Truth**: Build each field with the property vocabulary documented in this skill (`options`, `required`, and the per-type properties below) — these are what the write handler consumes. Use the tool's live `inputSchema` for the **top-level parameters** (see [Content Definition Parameters](#content-definition-parameters)); that object sets `additionalProperties: false`, so an undeclared top-level key is rejected.
+
+**Verify by read-back after every write** (see [Verifying the result](#verifying-the-result)). A successful response means the call was accepted, not that every field landed as intended — check before reporting success to the user.
 
 ## Table of Contents
 
 - [Finding the MCP Tool](#finding-the-mcp-tool)
 - [Basic Structure](#basic-structure)
+- [Content Definition Parameters](#content-definition-parameters) — body field, publish scope, viewing/editing limits
+- [Verifying the result](#verifying-the-result) — mandatory read-back after every write
 - [Common Field Properties](#common-field-properties)
 - [Field Type Reference](#field-type-reference)
 - [Field Type Details](#field-type-details)
@@ -41,9 +47,11 @@ A Content Structure (TopicsGroup) defines the data schema for content items (Top
 
 ### Recommended workflow
 
-1. **Check the tool's live `inputSchema`** (`tools/list`) to get current field types and their exact `type` string values.
-2. **Build your JSON** using that schema's field definitions (the tables below are a quick-reference snapshot).
-3. **Confirm with the user**, then send the JSON to the tool.
+1. **Check the tool's live `inputSchema`** (`tools/list`) for the **top-level** parameters — that object rejects undeclared keys, so this is where the schema is authoritative.
+2. **Decide the container parameters** from the request: body field (`content_input_type`) and access rules (`non_public_flg` / `secure_level` / `writer_groups`). See [Content Definition Parameters](#content-definition-parameters). Resolve any group IDs with `group-list` — never guess them.
+3. **Build the `fields` array** using the property vocabulary in this document (`options`, `required`, per-type properties) — **not** the raw `ext_option` / `ext_limit_item` columns, which are silently ignored on write.
+4. **Confirm with the user**, then send the JSON to the tool.
+5. **Read the record back** with `topics_group-get` and verify the stored values. See [Verifying the result](#verifying-the-result).
 
 ## Basic Structure
 
@@ -65,6 +73,60 @@ Top-level JSON structure:
 | `description` | string | No | Description of the content structure |
 | `fields` | array | Yes | Array of field definitions or field groups (minimum 1) |
 
+## Content Definition Parameters
+
+`name` / `description` / `fields` are not the whole contract. The parameters below live at the **top level** of the same JSON and control the body field and the access rules for every record in this definition. **They cannot be expressed as fields, and omitting them silently accepts defaults that are often wrong for the request.**
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `content_input_type` | number | `0`=WYSIWYG body, `1`=Textarea body, `2`=Custom. **`2` is the recommended value and is the default on API/MCP INSERT — leave it as is.** `2` means the built-in `contents` field is not used and **every item is built as an extension field** in `fields`. When the content needs a main body, declare a WYSIWYG field (`ext_type: 6`) for it instead of switching to `0`/`1` |
+| `open_flg` | number | `0`=unpublished/disabled, `1`=published/enabled (default `1`). The UI label depends on `non_public_flg` |
+| `non_public_flg` | number | `0`=publish-oriented (default), `1`=internal use only. **`secure_level` is required when this is `1`** |
+| `secure_level` | integer[] | **Viewing limit**: group IDs allowed to view records. An empty array means publicly viewable |
+| `writer_groups` | integer[] | **Editing limit**: group IDs allowed to insert/update/delete records |
+
+> **Reading back the unset state**: when you omit `secure_level` / `writer_groups` / `need_application_groups` / `my_topics_only_limit_groups` / `can_save_draft_groups`, they are stored as the **string `"0"`**, not as an empty string or empty array. `"0"` means "no restriction configured" — do not read it as "group 0 is allowed".
+| `need_application_groups` | integer[] | Group IDs whose updates require approval (`data_waiting`) before going live |
+| `my_topics_only_limit_groups` | integer[] | Group IDs restricted to records they authored themselves |
+| `can_save_draft_groups` | integer[] | Group IDs allowed to save drafts instead of publishing immediately |
+
+**Mapping natural-language requests to these parameters** — a request phrased in terms of visibility is a request for these parameters, not for a field:
+
+| The user says | Set |
+|---|---|
+| 「外部には公開しない」「社内向け」「internal only」 | `non_public_flg: 1` + `secure_level: [<group ids>]` |
+| 「担当者だけが見られる」「会員限定」 | `secure_level: [<group ids>]` |
+| 「編集できるのは編集部だけ」 | `writer_groups: [<group ids>]` |
+| 「公開前に承認を通す」 | `need_application_groups: [<group ids>]` |
+| 「記事本文が必要」「blog / news article」 | Keep `content_input_type: 2` and declare a WYSIWYG field (`ext_type: 6`) in `fields` |
+
+**Do not switch to `content_input_type: 0`/`1` just because the content has a body.** `2` (Custom) is the recommended shape: every piece of content is an explicit, named field. The Practical Examples below follow this pattern — Example 1 declares its own `Article Body` WYSIWYG field while leaving `content_input_type` at its default.
+
+**Never guess group IDs.** Resolve them with `group-list` first — group names and IDs differ per site (e.g. a site may have `Administrator`=1, `Editor`=2, `User`=104 with no contiguous numbering).
+
+## Verifying the result
+
+A successful `topics_group-create` response does **not** prove your fields were stored as intended: the ignored properties above fail silently. After every create/update, read the record back and check the stored values.
+
+```json
+// tool: topics_group-get
+{ "topics_group_id": <returned id> }
+```
+
+Check `formData` in the response — it exposes the per-field stored state with a numeric suffix per field:
+
+| What you intended | Field to check | Expected when it worked |
+|---|---|---|
+| `select` / `checkbox` choices | `options_<n>` | `{"news":"お知らせ",...}` — the key→label map. (`ext_option_<n>` holds the same data serialized as `"key::val"` lines, `"key::default::val"` when an option carries `"default": true`) |
+| `required: true` | `ext_limit_item_<n>` / `limits_<n>` | `"required=1"` / `{"required":"1"}` |
+| Field type | `ext_type_<n>` | The `ext_type` you sent |
+| Repeatable group | `ext_group_loop_<n>`, `ext_group_parent_ext_col_<n>` | Repetition count on every member field; children point at the group's first field (e.g. `"ext_3"`) |
+| Access rules | `non_public_flg`, `secure_level`, `writer_groups` | `1`, `"1,2"`, `"1,2"` (stored as comma-separated strings) |
+
+`topics-describe` is the complementary check: it reports the resulting **API-facing** shape of each field (e.g. a 5-repetition group appears as `"type": "array", "maxItems": 5`).
+
+Report any discrepancy to the user rather than assuming the write took effect.
+
 ## Common Field Properties
 
 Properties shared by all field types:
@@ -73,8 +135,8 @@ Properties shared by all field types:
 |----------|------|----------|-------------|
 | `ext_title` | string | Yes | Display name of the field |
 | `ext_type` | number | Yes | Field type identifier (see reference table below) |
-| `type` | string | Yes | Field type name (see reference table below) |
-| `ext_slug` | string | No | Slug for API access |
+| `type` | string | No | Field type name (see reference table below). **Not required** — creation succeeds without it, since `ext_type` carries the type. Kept in the examples below because it is harmless and self-documenting |
+| `ext_slug` | string | No | Slug for API access. **Set this on every field.** With a slug, the front API returns the field under that name (`main_image`). Without one, the key is positional, and its form differs per site: either `ext_1` (plain counter) or `ext_col_01` (zero-padded). `whoami` reports which one this site uses in `site.topics_ext_key_format`, and `topics-describe` is authoritative for a specific group. Positional keys also break when fields are reordered, so a slug removes both problems |
 | `ext_help_msg` | string | No | Help text displayed to editors |
 | `repetitions` | number | No | Number of repetitions allowed |
 | `required` | boolean | No | Whether the field is required |
@@ -706,6 +768,8 @@ Field groups allow you to bundle multiple fields into a repeatable section.
 
 **Important**: Fields inside a group must have `repetitions: 1`.
 
+**Site-wide ceiling**: the maximum `group_repetitions` a site allows is reported by `whoami`'s `site.limits.topics_ext_group_loop` (`{current, max}`, `max` is 99). Don't assume a number — check `whoami` before setting a large `group_repetitions`. `current` is raisable up to `max` via `admin_setting-update` (see `/kuroco-admin-mcp`).
+
 ### Group Example
 
 ```json
@@ -752,7 +816,7 @@ Field groups allow you to bundle multiple fields into a repeatable section.
 
 ## Practical Examples
 
-> **Reminder**: These examples use `type` values that were correct at the time of writing. Always validate against the tool's live `inputSchema` before sending to the MCP tool.
+> **Reminder**: These examples set only `name` / `description` / `fields`, so they inherit the recommended `content_input_type: 2` — the body is an explicit field, as in Example 1's `Article Body`. Add the access-rule parameters from [Content Definition Parameters](#content-definition-parameters) whenever the request implies restricted visibility.
 
 ### Example 1: News Articles
 
@@ -934,8 +998,10 @@ Field groups allow you to bundle multiple fields into a repeatable section.
 
 ## Important Notes
 
-- `ext_type` and `type` must be specified as a correct pair (see the Field Type Reference table)
+- `ext_type` is what determines the field type. If you also send `type`, it must be the matching pair (see the Field Type Reference table); omitting `type` is fine
 - `select` and `checkbox` types **require** `options` (at least one option)
+- A request about **who can see or edit the content** is a container parameter, not a field → [Content Definition Parameters](#content-definition-parameters)
+- **Read the record back after every write** and confirm the fields were stored → [Verifying the result](#verifying-the-result)
 - `relation` type **requires** `module`
 - `api` type **requires** `api_settings`
 - Fields inside field groups must have `repetitions: 1`
@@ -943,6 +1009,7 @@ Field groups allow you to bundle multiple fields into a repeatable section.
 
 ## Related Skills
 
+- `/kuroco-content-structure-design` - Design decisions to make **before** this skill (TopicsGroup splitting, master-data modeling, category/tag/relation choice, ext_slug policy)
 - `/kuroco-admin-mcp` - Admin MCP connection setup, OAuth authentication, scopes, tool naming
 - `/kuroco-api-content` - API design, authentication, and content CRUD operations
 - `/kuroco-app-builder` - End-to-end app building workflow that uses this skill in its backend phase

@@ -4,7 +4,7 @@
 
 ## 背景
 
-Claude Code はセッション開始時に各スキルの `name` と `description` のみをコンテキストに読み込み、ユーザーの質問に応じてどのスキルを使うかを判断する。つまり **description の書き方がスキル選択の精度を直接決める**。
+AIエージェントはセッション開始時に各スキルの `name` と `description` のみをコンテキストに読み込み、ユーザーの質問に応じてどのスキルを使うかを判断する。つまり **description の書き方がスキル選択の精度を直接決める**。
 
 [Agent Skills公式ベストプラクティス](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)に従い、descriptionは「何をするか＋いつ使うか」を三人称の自然文で書き、そのスキル固有の識別子（ECPoint、llms.txt、CIMDなどの固有名詞）を文中に織り込む。同義語の羅列は不要。
 

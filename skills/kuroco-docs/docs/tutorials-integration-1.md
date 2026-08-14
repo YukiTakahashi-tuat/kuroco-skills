@@ -21,6 +21,7 @@
 # Amazon S3と連携して、Storageにファイルを保存する
 
 > 元ページ: `tutorials/amazon-s3` ｜ 公式ページ: https://kuroco.app/ja/docs/tutorials/amazon-s3/
+> 概要: Amazon S3と連携し、Kurocoからアップロードした画像や動画ファイルをAmazon S3に保存する方法を説明します。
 
 Amazon S3との連携方法を解説します。  
 Amazon S3と連携することで、Kurocoからアップロードした画像や動画ファイルを、Amazon S3のStorageに格納し利用できます。  
@@ -1997,12 +1998,19 @@ Google側の仕様の変更により、本チュートリアルと異なる箇�
 ## Google Analytics アカウントの作成
 まずは[Google Analytics](https://analytics.google.com/analytics/web/)にて、アカウントの作成、プロパティの作成をお願いいたします。
 
-KurocoとGoogle Analytics連携のためにトラッキングIDが必要となります。
+KurocoとGoogle Analytics連携のために、GA4のプロパティIDまたは測定IDが必要となります。
 
-### トラッキングIDの確認方法
+### 測定IDの確認方法
 Google Analyticsの管理画面より[管理] -> [プロパティ] -> [データストリーム]をクリックします。
-データストリームの詳細画面が確認できるので、トラッキングIDをコピーしてください。
+データストリームの詳細画面が確認できるので、測定ID（`G-`で始まるID。トラッキングID）をコピーしてください。
 ![Image (fetched from Gyazo)](https://t.gyazo.com/teams/diverta/26759765e3d416d7dd7842c8b5f8e433.png)
+
+測定IDは、フロントエンドに設置するタグでも使用します。
+
+### プロパティIDの確認方法
+Google Analyticsの管理画面より[管理] -> [プロパティの詳細]をクリックし、プロパティID（数字）をコピーします。
+
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/6ae600abf98fe0362a2330fd7499a1b3.png)
 
 ## Google OAuth 2.0 Client IDを発行する
 KurocoとGoogleアカウントを接続するのに必要なGoogle OAuth 2.0 Client IDの発行の流れについて説明します。  
@@ -2053,7 +2061,7 @@ OAuth クライアントIDの作成画面が表示されるので、内容を入
 - アプリケーションの種類はウェブアプリケーションを選択します。
 - 認証済みのリダイレクトURIはKuroco管理画面の[Google Analytics](/ja/docs/management/google-analytics/)のページで確認ができます。
 
-![Image (fetched from Gyazo)](https://t.gyazo.com/teams/diverta/3bb819af29ee3b930815b469cae4a989.png)
+![Image (fetched from Gyazo)](https://t.gyazo.com/teams/diverta/ede4c10d1c6ec41b2766a9d8ffe5a09a.png)
 **5. GoogleClientID, GoogleClientSecret を確認する**  
 認証情報に作成したクライアントIDが表示されるので鉛筆マークをクリックします。
 
@@ -2069,7 +2077,7 @@ Kuroco管理画面へアクセスし、[外部システム連携] -> [Google Ana
 **2. Googleアカウントに接続する**  
 GoogleクライアントIDとGoogleクライアントシークレットを入力して、[接続する]をクリックします。  
 
-　![Image from Gyazo](https://t.gyazo.com/teams/diverta/231fb5b3e67304d17d873a28b097fcb2.png)
+　![Image from Gyazo](https://t.gyazo.com/teams/diverta/a3e072f04fc87a3d8abb42012c685c37.png)
 
 Googleのサイトへ遷移しますので、Goolge Analyticsのアカウントと同じユーザーでログインします。
 
@@ -2080,15 +2088,19 @@ OAuth 同意画面が表示されるので、[許可]をクリックして認証
 認証が通るとKurocoの画面に戻るので再度ログインをします。
 
 ![Image (fetched from Gyazo)](https://t.gyazo.com/teams/diverta/ca7094c7fd7a4bf55a1dba883ab7a2cb.png)
-**3. ProfileIDを設定する**  
-Googleアカウントの認証が通るとProfileIDの選択ができるようになりますので、任意のProfileIDを選択して[更新する]をクリックします。
+**3. プロパティID / 測定IDを設定する**  
+Googleアカウントの認証が通ると[プロファイル情報]の[プロパティID / 測定ID]に入力できるようになりますので、GA4のプロパティID（数字）または測定ID（`G-`で始まるID）を入力して[更新する]をクリックします。
 
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/4108451d788dbb46a1487d68a4fb0b83.png)
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/d1f34e718ad80a6ffe2f5c723186385c.png)
+
+:::info
+- プロパティIDは`123456789`のほか、`properties/123456789`の形式でも入力できます。
+- 測定IDは大文字・小文字を区別しません。
+- 更新時に、入力値に対応するプロパティの存在とアクセス権限を確認します。測定IDを入力した場合はアクセス可能なプロパティを検索するため、更新に時間がかかることがあります。
+:::
 
 :::caution
-Kurocoで表示されるProfileIDについて  
-GoogleAnalytics、及びGoogle Clooud Platformの設定によってはGoogle Analytics 4のプロパティとUniversal Analyticsのプロパティが選択肢に表示されます。  
-Universal Analyticsは利用出来なくなっていますので、Google Analytics 4のプロパティを選択して下さい。
+指定したプロパティが見つからない場合や、接続中のGoogleアカウントにアクセス権限がない場合は、「指定されたプロパティID／測定IDが見つからないか、アクセス権限がありません。入力内容と接続中のGoogleアカウントの権限を確認してください。」と表示され、設定は保存されません。
 :::
 
 以上で、Google Analyticsとの連携は完了です。
@@ -2126,7 +2138,7 @@ nuxt.config.jsを開き、下記追記します。
 ```
 
 :::caution
-G-XXXXXXXには、ご自身のトラッキング IDを入力してください。
+G-XXXXXXXには、ご自身の測定IDを入力してください。
 :::
 
 ### GTMを利用する場合
@@ -2192,7 +2204,7 @@ Nuxtでpage_viewイベントだけを計測したいのであれば上記にチ�
 ### Kuroco管理画面にてアクセスを確認する
 Kuroco管理画面にアクセスし、[外部システム連携] -> [Google Analytics]をクリックします。
 
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/40049f9ef28cd01f63bdc6b1ed4dd7ba.png)
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/e2e7e230256f3f1e3ca50fa996cd2d0d.png)
 
 すると、アクセス情報が取得されています。
 

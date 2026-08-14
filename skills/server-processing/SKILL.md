@@ -2,8 +2,8 @@
 name: kuroco-server-processing
 metadata:
   author: Diverta inc.
-  version: "1.3.1"
-  lastUpdated: "2026-07-21"
+  version: "1.4.0"
+  lastUpdated: "2026-08-14"
 description: Kurocoのサーバーサイド処理リファレンス。Smartyテンプレートの構文と206プラグイン（api_internal、sendmail、slack_send、ai_completionなど）、バッチ処理による定期実行、Webhook、コンテンツ・フォーム更新時のトリガー処理、トリガーメールアドレス、Slack・Chatwork・SendGrid・GitHub Actionsなどの外部連携をカバー。Smartyの構文やプラグインの使い方、定期実行・自動化・外部通知・カスタム処理の実装に関する質問で使用。
 ---
 
@@ -319,33 +319,85 @@ Kuroco HeadlessCMSでのWebhook、バッチ処理、外部連携に関するベ�
 
 ## 外部API呼び出し
 
+外部APIの呼び出しには **`{api}`** プラグインを使う（`{api_internal}`はKuroco自身のAPIを呼ぶ別プラグインなので混同しない。`api_request`という名前のプラグインは存在しない）。
+
 ### 基本構文
 
 ```smarty
-{api_request
-  url='https://api.example.com/endpoint'
+{api
+  endpoint='https://api.example.com/endpoint'
   method='GET'
   headers=$headers
-  body=$body
   var='response'
+  status_var='status'
 }
 ```
 
-### POSTリクエスト例
+### POSTリクエスト例（JSON）
+
+`headers`は`'Key: value'`形式の文字列を並べた配列で指定する。JSONボディは`json_body`に渡す。
 
 ```smarty
-{assign var="headers" value=$dataSet.emptyArray}
-{append var="headers" index="Content-Type" value="application/json"}
-{append var="headers" index="Authorization" value="Bearer YOUR_API_KEY"}
+{assign_array var=headers values=""}
+{append var=headers value='Content-Type: application/json'}
+{append var=headers value='Authorization: Bearer YOUR_API_KEY'}
 
-{assign var="body" value=$dataSet.emptyArray}
-{append var="body" index="message" value="Hello"}
+{assign_array var=body values=""}
+{append var=body index='message' value='Hello'}
 
-{api_request
-  url='https://api.example.com/post'
+{api
+  endpoint='https://api.example.com/post'
   method='POST'
   headers=$headers
-  body=$body|@json_encode
+  json_body=$body|@json_encode
+  var='response'
+  status_var='status'
+}
+```
+
+### 非JSON（例: CSV）を送る場合
+
+`body`属性を使う。JSON以外の内容でも、マルチバイト文字をエスケープするため`|@json_encode`を通す必要がある。Content-Typeヘッダーは`text/***`形式で明示する。
+
+```smarty
+{assign_array var=headers values=""}
+{append var=headers value='Content-Type: text/csv'}
+{assign var=csv value="ID,NAME,PRICE\n1,apple,150\n2,orange,200"}
+
+{api
+  endpoint='https://api.example.com/upload'
+  method='PUT'
+  headers=$headers
+  body=$csv|@json_encode
+  var='response'
+  status_var='status'
+}
+```
+
+### 主なパラメータ
+
+| パラメータ | 内容 |
+|---|---|
+| `endpoint` | 呼び出し先URL（必須） |
+| `method` | `GET`/`POST`/`PUT`/`PATCH`/`DELETE`/`PURGE`/`HEAD` |
+| `headers` | `'Key: value'`形式の文字列配列 |
+| `json_body` / `body` | JSON / 非JSONのリクエストボディ |
+| `files` | 送信ファイル。**1回の呼び出しで送れるのは1ファイルのみ**（配列の2件目以降は無視される） |
+| `var` / `json_var` | レスポンス格納変数（`json_var`はJSONを自動デコード） |
+| `status_var` | 成否（0/1） |
+| `timeout` | タイムアウト秒数 |
+| `cache_time` | キャッシュ時間（分） |
+| `sslcert` / `sslkey` / `cainfo` | mTLS用の証明書・鍵・CA情報。値は**証明書そのものではなくシークレットのキー名** |
+
+外部APIキーなど秘匿すべき値は**`{secret}`プラグイン**（[環境設定]→[シークレット]で事前に登録）で読み出す。`$smarty.const.*`（サイト定数）は非秘匿の設定値向けで、APIキー等の秘匿情報には使わない。
+
+```smarty
+{secret var='api_key' key='EXAMPLE_API_KEY'}
+{assign_array var=headers values=""}
+{append var=headers value="Authorization: Bearer `$api_key`"}
+{api
+  endpoint='https://api.example.com/endpoint'
+  headers=$headers
   var='response'
 }
 ```
@@ -417,7 +469,7 @@ Kuroco HeadlessCMSでのWebhook、バッチ処理、外部連携に関するベ�
 ### メール通知
 
 ```smarty
-{send_mail
+{sendmail
   to="recipient@example.com"
   subject="件名"
   body="本文"
@@ -427,19 +479,21 @@ Kuroco HeadlessCMSでのWebhook、バッチ処理、外部連携に関するベ�
 ### GitHub Actions連携
 
 ```smarty
-{assign var="headers" value=$dataSet.emptyArray}
-{append var="headers" index="Authorization" value="token YOUR_GITHUB_TOKEN"}
-{append var="headers" index="Accept" value="application/vnd.github.v3+json"}
+{secret var='github_token' key='GITHUB_TOKEN'}
+{assign_array var=headers values=""}
+{append var=headers value="Authorization: token `$github_token`"}
+{append var=headers value='Accept: application/vnd.github.v3+json'}
 
-{assign var="body" value=$dataSet.emptyArray}
-{append var="body" index="event_type" value="kuroco-update"}
+{assign_array var=body values=""}
+{append var=body index='event_type' value='kuroco-update'}
 
-{api_request
-  url='https://api.github.com/repos/owner/repo/dispatches'
+{api
+  endpoint='https://api.github.com/repos/owner/repo/dispatches'
   method='POST'
   headers=$headers
-  body=$body|@json_encode
+  json_body=$body|@json_encode
   var='response'
+  status_var='status'
 }
 ```
 

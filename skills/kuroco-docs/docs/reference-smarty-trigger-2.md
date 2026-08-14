@@ -317,6 +317,37 @@ index | Integer | 追加が始まる場所の配列のインデックス (option
 {append var=options value='Option N' index='N'}
 ```
 
+{/*
+array_comma_match は実装中のため（Kuroco-opendev#12848）、リリース後に有効化してください。
+## array_comma_match
+
+値が、配列・カンマ区切り文字列・単一の値のいずれかの形式で指定された候補に含まれるかどうかを確認します。`topics_group_id`、`inquiry_id`、`group_id` のように複数の値を指定できるパラメータの判定に利用できます。
+
+**属性**
+
+| パラメータ | 型 | 説明 |
+| :--- | :--- | :--- |
+| （修飾子の入力） | Mixed | 検索対象。配列（`[1,2]`）、カンマ区切り文字列（`"1,2"`）、単一の値のいずれかを指定します（必須） |
+| needle | Mixed | 検索対象に含まれるかどうかを確認する値（必須） |
+
+**戻り値**
+
+検索対象に値が含まれる場合は `true`、含まれない場合は `false` を返します。
+
+#### 記載例
+
+```smarty
+{if $mng_plugin.slot.params.topics_group_id|array_comma_match:$topics_group_id}
+  ...
+{/if}
+```
+
+補足:
+
+- 数値と文字列は緩やかに比較されます（例: `"1"` は `1` と一致します）。
+- 検索対象が未設定の場合は、絞り込みなしとみなして `true` を返します。
+*/}
+
 ## array_key_exists
 
 配列にキーが存在するかどうかを確認します。PHP5互換のSmartyモディファイアです。
@@ -955,12 +986,12 @@ overwrite | Integer | 上書きフラグ（1: 既存の値を上書き / 0: 既�
 {$myVar} {* → "test" *}
 ```
 
-## copy_s3_temp_file <VersionLabel version="BETA" />
+## copy_s3_temp_file
 
-Files::temp_upload_urlでアップロードされた一時ファイルを、指定したパスへコピーします。
+一時アップロード用のエンドポイント（Files::create_temp_upload_url / Files::create_temp_upload_post / Files::temp_upload_url）でアップロードされた一時ファイルを、指定したパスへコピーします。
 
 :::info
-`file_id`には、自サイトのFiles::temp_upload_urlのレスポンスで返される一時ファイルID（`files/temp/kuroco/{site_key}/{uuid}`形式）のみ指定できます。それ以外のfile_idを指定した場合、コピーは実行されません。
+`file_id`には、自サイトの一時アップロード用エンドポイントのレスポンスで返される一時ファイルID（`files/temp/kuroco/{site_key}/{uuid}`または`files/temp/kuroco/{site_key}/{uuid}.{拡張子}`形式）のみ指定できます。それ以外のfile_id（エンドポイントの`storage`に`S3`を指定して取得したfile_idを含む）を指定した場合、コピーは実行されません。
 
 コピー先（`dest_path`）に指定できるのは、クラウドストレージパス（`/files/g/`、`/files/a/`）および`/files/temp/`以下のパスのみです。KurocoFilesのパス（`/files/user/`等）はコピー先としてサポートされていません。
 :::
@@ -969,7 +1000,7 @@ Files::temp_upload_urlでアップロードされた一時ファイルを、指�
 
 | Param | Type | Description |
 | :--- | :--- | :--- |
-| file_id | String | コピー元のfile_id。Files::temp_upload_urlのレスポンスで返される一時ファイルIDを指定します。(必須) |
+| file_id | String | コピー元のfile_id。一時アップロード用エンドポイントのレスポンスで返される一時ファイルIDを指定します。(必須) |
 | dest_path | String | コピー先のファイルパス（例: `/files/g/public/uploaded.png`）。(必須) |
 | status_var | String | コピー結果を格納する変数名（成功: `true` / 失敗: `false`） |
 
@@ -3533,7 +3564,8 @@ Slack連携を有効にし、Bot User OAuth Tokenを設定しておく必要が�
 ![Image from Gyazo](https://i.gyazo.com/734cfc5eda8daff4987e2717296861d9.png)
 
 :::info
-Slack連携の設定方法は[Slack](/ja/docs/management/slack/)を参照してください。
+Slack連携の設定方法は[Slack](/ja/docs/management/slack/)を参照してください。  
+Bot User OAuth Tokenの取得手順は[SlackアプリのBot User OAuth Tokenを取得してKurocoに設定する](/ja/docs/tutorials/create-slack-app-and-get-bot-token/)を参照してください。
 :::
 
 ## LINE

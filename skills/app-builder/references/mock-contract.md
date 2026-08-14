@@ -17,10 +17,47 @@
 > エンドポイント定義とコンテンツ定義を取得し、モック側を実物に合わせて訂正すること
 > （マッパーで差分を隠さない）。ブラウザでの確認手順は取らない。
 
+### 拡張項目のキー名は `ext_slug` で決める（付けない場合はサイト設定で2通りに分かれる）
+
+`ext_slug` を設定しない場合、拡張項目のキー名は**サイト単位で `ext_1` 形式（連番）と `ext_col_01` 形式（ゼロ埋め2桁）に分かれる**。**推測してはいけない。** Admin MCP の `whoami` が `site.topics_ext_key_format` でそのサイトの命名を返すので、そこで確認する。
+
+| `site.topics_ext_key_format` | キー名の例 |
+|-----------------------------|-----------|
+| `ext_<n>` | `ext_1`, `ext_2`, … |
+| `ext_col_<nn>` | `ext_col_01`, `ext_col_02`, … |
+
+**したがって、コンテンツ定義を作るときは必ず `ext_slug` を設定する。** スラッグを設定すればフロントAPIのキーはそのスラッグになり、この分岐そのものが起きない（フィールドを並べ替えても壊れない）。→ `/kuroco-content-structure-creation`
+
+- モックのキーは**そのエンドポイントの実レスポンス**に合わせる。フェーズ3の突き合わせで1項目ずつ確認する
+- `ext_slug` が無い既存定義を相手にする場合は、`whoami` の `topics_ext_key_format` でサイトの命名を確認し、**どの番号がどの項目かは `topics-describe`（グループ単位の正）で確定させる**。どちらの形式であれUIには持ち込まない（→ 原則2）
+- 4-4 の書き戻しで集約ファイルに入れるのは「実際のキー名 ↔ アプリ用フィールド名」の対応
+
+### レスポンスに出てこない標準項目に注意
+
+「標準機能で対応できる」ことと「その値がAPIレスポンスから読める」ことは別である。日付まわりは特に間違えやすい:
+
+| 項目 | レスポンスに出るか | 使い方 |
+|------|-----------------|--------|
+| `ymd` | **出る** | コンテンツの日付。「掲載日」「公開日」として画面に出すのはこれ |
+| `inst_ymdhi` / `update_ymdhi` | **出る** | 作成・更新日時（ISO8601） |
+| `open_flg` | **出る** | 公開状態 |
+| `open_type` / `open_sta_date` / `open_end_date` | **出ない**（実測で確認） | 予約公開・公開期間の**制御専用**。値を画面に表示することはできない |
+
+- **予約公開の日付を画面に出したい場合は `ymd` を使う。** 拡張項目を別に作る必要はない
+- `open_sta_date` は `open_type` が既定（`open`）のままだと**保存されない**。予約公開を設定するには `open_type: "sitei"` を併せて渡す
+- 一般則として、**「制御に使う設定値」がレスポンスに出ると仮定しない。** モックに入れた項目が実レスポンスに存在するかは、フェーズ3の突き合わせで1項目ずつ確認する
+
 ### 一覧（Topics::list）
+
+**成功レスポンスにも `errors` と `messages` が入る**（実測。空配列で返る）。モックにも必ず含めること — 省くと、実接続に切り替えた瞬間にこれらを参照するコードの挙動が変わる。
+
+> **`if (raw.errors)` と書いてはいけない。** 成功時の値は `[]` で、JavaScript では空配列は truthy。
+> 判定は `if (raw.errors?.length)` にする。
 
 ```json
 {
+  "errors": [],
+  "messages": [],
   "list": [
     {
       "topics_id": 1,
@@ -29,8 +66,8 @@
       "ymd": "2026-08-01",
       "contents_type": 1,
       "contents_type_nm": "カテゴリ名",
-      "ext_col_01": "拡張項目の値",
-      "ext_col_02": { "url": "https://.../image.jpg", "desc": "画像説明" }
+      "recipe_note": "拡張項目の値（ext_slug = recipe_note を設定した場合）",
+      "main_image": { "url": "https://.../image.jpg", "desc": "画像説明" }
     }
   ],
   "pageInfo": {
@@ -51,23 +88,25 @@
     "subject": "タイトル",
     "contents": "<p>本文HTML</p>",
     "ymd": "2026-08-01",
-    "ext_col_01": "..."
+    "recipe_note": "拡張項目の値（ext_slug = recipe_note）"
   }
 }
 ```
 
 ### 拡張項目のAPIレスポンス形（型別）
 
+キー名は `ext_slug` に設定した値になる（下表は例）。**見るべきは値の形**で、キー名は自分で決められる。
+
 | フィールド型 | レスポンス例 |
 |-------------|-------------|
-| text / textarea / wysiwyg | `"ext_col_01": "値"` |
-| number | `"ext_col_02": 100` |
-| date | `"ext_col_03": "2026-08-01"` |
-| select（単一） | `"ext_col_04": "選択肢キー"` |
-| checkbox（複数） | `"ext_col_05": ["a", "b"]` |
-| image / file | `"ext_col_06": { "id": "...", "url": "https://...", "desc": "" }` |
-| link | `"ext_col_07": { "url": "https://...", "title": "リンク名" }` |
-| relation | `"ext_col_08": { "topics_id": 123, "subject": "参照先タイトル" }` |
+| text / textarea / wysiwyg | `"lead_text": "値"` |
+| number | `"price": 100` |
+| date | `"published_on": "2026-08-01"` |
+| select（単一） | `"category_key": "選択肢キー"` |
+| checkbox（複数） | `"tags": ["a", "b"]` |
+| image / file | `"main_image": { "id": "...", "url": "https://...", "desc": "" }` |
+| link | `"external_link": { "url": "https://...", "title": "リンク名" }` |
+| relation | `"related_article": { "topics_id": 123, "subject": "参照先タイトル" }` |
 
 ### 認証（Authentication）
 
@@ -160,13 +199,16 @@ export interface Article {
   imageUrl: string | null
 }
 
-// lib/kuroco/mappers.ts — ext_col の対応はここに集約
+// lib/kuroco/mappers.ts — 拡張項目の対応はここに集約
 export const toArticle = (raw: any): Article => ({
   id: raw.topics_id,
   title: raw.subject,
   body: raw.contents,
   date: raw.ymd,
-  imageUrl: raw.ext_col_01?.url ?? null,  // バックエンド構築後に番号を確定
+  // コンテンツ定義で ext_slug（ここでは main_image）を設定しておき、スラッグで受ける。
+  // ext_slug 未設定の既存定義を相手にする場合のみ位置依存のキーになるので、
+  // whoami の site.topics_ext_key_format で形式を確認し、番号は topics-describe で確定させる。
+  imageUrl: raw.main_image?.url ?? null,
 })
 
 // composables/useKurocoApi.ts — モック/実APIの切り替え

@@ -43,7 +43,7 @@ ECの購入は、ログイン後に行う前提です。
 |注文者情報取得|profile|product_list.vue<br/>purchase.vue|
 |商品一覧取得|product-list|product_list.vue|
 |カートに追加|add-cart|product_list.vue|
-|カートの内容を取得|cart-items/{ec_cart_id}|product_list.vue <br/> purchase.vue|
+|カートの内容を取得|`cart-items/{ec_cart_id}`|product_list.vue <br/> purchase.vue|
 |商品を購入|purchase|purchase.vue|
 
 :::tip
@@ -275,7 +275,7 @@ filter機能を利用した検索にも対応しています。
 
 |項目   |内容  |
 | :--- | :--- |
-|パス|cart-items/{ec_cart_id} |
+|パス|`cart-items/{ec_cart_id}` |
 |カテゴリー|EC |
 |モデル|ECCart|
 |オペレーション|details|

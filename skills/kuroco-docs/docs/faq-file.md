@@ -27,28 +27,27 @@
 はい、ファイル(ファイルマネージャーから)を使用して他のコンテンツでアップロードしたファイルをコンテンツに添付できます。
 
 ## 参照元のファイル
-例えば、コンテンツ定義ID=48で以下のコンテンツ定義を持ち、コンテンツにファイルを設定しているとします。  
+例えば、コンテンツ定義ID=20で以下のコンテンツ定義を持ち、コンテンツにファイルを設定しているとします。  
 
 - コンテンツ定義
-  ![Image from Gyazo](https://t.gyazo.com/teams/diverta/d5eb8131cf0037cbb4a3a004340b05c8.png)
-  ![Image from Gyazo](https://t.gyazo.com/teams/diverta/2fea201c40b160edc54535a8f83c9d98.png)
+    ![Image from Gyazo](https://t.gyazo.com/teams/diverta/2166a46d48319b4be9ff0e349370e35d.png)
+    ![Image from Gyazo](https://t.gyazo.com/teams/diverta/80dc6cb851900dcaac6f8010f16b4d7e.png)
 
 - コンテンツ
-  ![Image from Gyazo](https://t.gyazo.com/teams/diverta/6e1ccbb5536a8277214f2cecf7088e0a.jpg)
+    ![Image from Gyazo](https://t.gyazo.com/teams/diverta/3f1f8bd4c5511c80cda94a1852abcfb0.png)
 
 ## パラメーターの設定
 このコンテンツを、他のコンテンツ定義の「ファイル(ファイルマネージャーから)」で利用したい場合は、以下のようにパラメータを設定します。  
 
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/63d08d6843c2d2c522d9e74a4aa5e9cb.png)
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/ad28f8306685f5827723bcdafeadab66.jpg)
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/f0673c0ff106fd2f28fb8ca02b6b44b1.png)
 
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/33891514f11f0dc2d1ae75dbdeec87e2.png)
-
-`topics_group_id:48`の「48」の部分はファイルの参照元になるコンテンツ定義のIDを入力してください。
+`topics_group_id:20`の「20」の部分はファイルの参照元になるコンテンツ定義のIDを入力してください。
 
 ## 使用方法
 前のステップでコンテンツ定義を設定したら、コンテンツ編集ページのファイル(ファイルマネージャーから)を通じてファイルを添付できます。
 
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/2058763a177fde3f8f631c28e50b7f4d.png)
+![Image from Gyazo](https://t.gyazo.com/teams/diverta/b9d581ad4481301d6f4cbce48bd72635.png)
 
 他のコンテンツ定義からのファイルは、読み取りや添付はできますが、更新や削除はできません。
 
@@ -335,6 +334,7 @@ KurocoにはPDFファイルの内容を解析する機能がないので、PDF�
 # ファイルマネージャーで利用できるファイルの種類を教えてください
 
 > 元ページ: `faq/what-file-formats-does-the-file-manager-support` ｜ 公式ページ: https://kuroco.app/ja/docs/faq/what-file-formats-does-the-file-manager-support/
+> 概要: 静的ファイル全般をご利用になれます。[画像最適化機能]も有効になっておりますので、画像ファイルではそちらもご活用ください
 
 <head>
     <link rel="canonical" href="https://kuroco.app/ja/docs/reference/what-file-formats-does-the-file-manager-support/" />

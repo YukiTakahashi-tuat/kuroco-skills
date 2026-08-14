@@ -139,6 +139,7 @@ kuroco_front.json については、[kuroco_front.jsonとは何ですか？](/ja
 # APIリクエスト制限の優先順位について教えてください
 
 > 元ページ: `faq/in-what-order-are-viewing-restrictions-applied` ｜ 公式ページ: https://kuroco.app/ja/docs/faq/in-what-order-are-viewing-restrictions-applied/
+> 概要: あるコンテンツ定義のコンテンツを返すAPIのレスポンス時にAPIリクエスト制限の優先順位は以下のようになります。
 
 あるコンテンツ定義のコンテンツを返すAPIのレスポンス時にAPIリクエスト制限の優先順位は以下のようになります。 
 ## APIリクエスト制限の優先順位  

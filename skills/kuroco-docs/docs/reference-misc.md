@@ -17,6 +17,7 @@
 # EC決済方法別設定
 
 > 元ページ: `reference/ec-paymet-setting` ｜ 公式ページ: https://kuroco.app/ja/docs/reference/ec-paymet-setting/
+> 概要: EC機能の支払方法設定から決済方法ごとの支払い方法を設定する際の、各項目について説明します。
 
 ## 概要
 EC機能の[支払方法設定](/ja/docs/management/ec-paymenttype-list/)から決済別の支払い方法を設定する際の各項目の説明です。
@@ -375,6 +376,15 @@ PostgreSQLのINT4形式なので、理論上は、-2147483647 から 2147483647
     仮にAPIレスポンスに300msかかるエンドポイントを想定すると、0.3秒の間に200以上のリクエストを受けることになり、ほとんどのお客様は制限にかかることはありません
   - キャッシュしているAPIアクセス：同時接続数:制限なし
 
+#### 管理API・Admin MCPの書き込みリクエスト
+- 管理API（`/direct/rcms_api/admin_api/`）とAdmin MCP（`/direct/rcms_api/admin_mcp/`）への書き込みリクエストは、サイト毎に2秒あたり8リクエストまでです。制限を超えると429エラーが返ります（`Retry-After`ヘッダで再試行可能になるまでの秒数を返します）。
+  - 読み取りリクエストはこの制限の対象外です（上記の同時接続数の制限は別途適用されます）。
+  - MCPクライアントは1つの指示を複数のツール呼び出しに展開して並列で送信することがあるため、書き込みは1件ずつ送信するか、1回の呼び出しで複数件を処理する一括操作をご利用ください。
+- 1回の呼び出しで処理できる件数は200件まで、`async=true`でジョブとして登録する場合は1ジョブで100,000件までです。
+  :::info
+  - [MCPサーバリファレンス](/ja/docs/reference/mcp-server/#制限事項)
+  :::
+
 #### エンドポイント数
 - 無制限・ただし、1,000個以内を推奨
 
@@ -554,6 +564,12 @@ Vue.jsプラグインの設定方法については、下記のチュートリ�
 `group_id` を設定しない場合、プラグインはすべてのログインユーザーに表示されます。
 
 スロット固有のパラメータと組み合わせることも可能です。たとえば、コンテンツ構造ID 1 の編集画面でグループ2のメンバーにのみ表示する場合: `topics_group_id=1&group_id=2`
+
+<!--
+`topics_group_id` / `inquiry_id` の複数指定対応は実装中のため、リリース後に以下の記述を有効化してください（Kuroco-opendev#12848）。
+また、スロット固有のパラメータ `topics_group_id` と `inquiry_id` も、`group_id` と同様に配列形式（`topics_group_id[]=1&topics_group_id[]=2`）またはカンマ区切り（`topics_group_id=1,2`）で複数指定できます。複数指定した場合、指定したいずれかのコンテンツ定義／フォームでプラグインが表示されます。
+各スロットパラメータ表の `topics_group_id` / `inquiry_id` の行にも、複数指定の値・例（`topics_group_id[]=1&topics_group_id[]=2`、`topics_group_id=1,2` など）を追記してください。
+-->
 
 ### コンテンツ
 
@@ -933,6 +949,7 @@ Kurocoでは、親サイトと子サイト間でサイトデータを同期で�
 # WAF 検出タイプ
 
 > 元ページ: `reference/waf-detection-type` ｜ 公式ページ: https://kuroco.app/ja/docs/reference/waf-detection-type/
+> 概要: Kuroco EdgeのWAFが出力する検出タイプの一覧です。各シグナルの Name、Tags、Description を掲載しています。
 
 ## 概要
 以下の情報は、さまざまなWAFタグに関する詳細を提供します:

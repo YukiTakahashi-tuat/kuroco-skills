@@ -399,6 +399,16 @@ Pull Requestの内容を確認してマージすることで、アクション�
 上記の条件以外の場合、Divertaが管理しているGitHubのリポジトリは使用できません。  
 GitHubリポジトリの作成はお客様にてお願いしており、必要に応じて弊社アカウントの招待をお願いいたします。
 
+## リポジトリ提供に関する注意事項
+
+- リポジトリに含まれるミドルウェアなどのセキュリティ対応は運用サポートには含まれません。
+- 簡易な修正等のアドバイスは可能ですが、エンジニアによる調査が必要なものなどは運用サポートには含まれません。
+- リポジトリ内のコードの所有者はお客様になります。
+
+:::caution
+リポジトリに含まれるミドルウェアなどのセキュリティ対応や、コードの修正に関しては、フロントエンドの開発会社様と保守契約をいただくなどをご検討ください。
+:::
+
 ## 参考:GitHubについて
 
 GitHubのプランについては下記をご確認ください。
@@ -411,6 +421,7 @@ GitHubのリポジトリ作成方法は下記をご確認ください。
 - [GitHub Docs -> リポジトリを作成する](https://docs.github.com/ja/get-started/quickstart/create-a-repo)
 
 ## 関連ドキュメント
+- [GitHubアカウントを持っていなくてもKurocoを利用できますか？](/ja/docs/faq/can-i-use-kuroco-without-a-github-account/)
 - [GitHub](/ja/docs/management/github/)
 - [GitHubからKurocoFrontへソースをデプロイする方法](/ja/docs/tutorials/connect-to-github-with-kuroco-front/)
 - [有償サポート](/ja/docs/about/paid-support/)

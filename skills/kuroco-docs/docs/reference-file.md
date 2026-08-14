@@ -153,6 +153,7 @@ SSGなどでこちらのURLを長期間使用していると有効期限切れ�
 # ファイルマネージャーで利用できるファイルの種類
 
 > 元ページ: `reference/what-file-formats-does-the-file-manager-support` ｜ 公式ページ: https://kuroco.app/ja/docs/reference/what-file-formats-does-the-file-manager-support/
+> 概要: 静的ファイル全般をご利用になれます。[画像最適化機能]も有効になっておりますので、画像ファイルではそちらもご活用ください
 
 ## 利用できるファイルについて
 静的ファイル全般をご利用になれます。[画像最適化機能](/ja/docs/reference/api-convert-image/)  も有効になっておりますので、画像ファイルではそちらもご活用ください。  

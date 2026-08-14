@@ -14,7 +14,6 @@
 - Kurocoのバッチ処理を利用する（`how-to-use-batch`）
 - Swagger UIを利用して、APIのセキュリティを確認する（`how-to-use-swagger-ui`）
 - エンドポイント設定後の注意点（`points-to-note-after-endpoint-configuration`）
-- 静的アクセストークンによるAPIアクセス制限の方法（`restricting-api-access-with-statictoken`）
 
 
 ---
@@ -429,6 +428,36 @@ SwaggerUI画面のRequest bodyに以下のように記載し、[Execute]をク�
 
 エラーメッセージがレスポンスされる事を確認できました。  
 
+## エンベロープなしのJSONを返す（show_contents）
+
+`request_api`/`request_api_post`のエンドポイントは、デフォルトではテンプレートでassignした`data`変数を`{"data": ...}`形式で返します。  
+エンドポイントの基本設定で`show_contents`を有効にすると、テンプレートが出力した文字列をJSONとして解釈し、その値がレスポンス全体になります（`{"data": ...}`のエンベロープなし）。  
+`data`のエンベロープを付けずに、任意の形のJSONをそのまま返したい場合に利用できます。
+
+### エンドポイントの設定を変更する
+
+エンドポイント一覧画面より、[GETエンドポイントを作成する](#getエンドポイントを作成する)で作成した`plain-custom-endpoint`の設定を開き、基本設定の`show_contents`を有効にしてエンドポイントを更新します。
+
+<!-- TODO: スクリーンショット: エンドポイント設定画面のshow_contentsチェックボックス -->
+
+### カスタム処理の内容を変更する
+
+`show_contents`が有効の場合、テンプレートはJSONを直接出力する必要があります。  
+なお、`{capture}`は囲んだ内容をその場に出力せず変数（`$smarty.capture.xxx`）に格納できるタグで、利用は必須ではありませんが、`show_contents`が無効の場合に[独自のスタブを設定する](/ja/docs/tutorials/setting-up-stubs-on-api-endpoints-using-custom-functions/)チュートリアルのように`data`変数を組み立てる際に利用すると便利です。ただし、テンプレートが何も出力せず`data`変数にassignするだけの書き方では、`show_contents`を有効にするとテンプレートの出力が空になり、レスポンスは`[]`になります。  
+出力が空の場合は`[]`が返り、[アプリケーションログ](/ja/docs/management/application-log-list/)にinfoログが記録されます。出力がJSONとして不正な場合は`Contents JSON error`のエラーになります。
+
+カスタム処理の実行内容フィールドに下記を記載し、[更新する]をクリックします。
+
+```smarty [ソースコード]
+{literal}{"status":"ok","items":[1,2,3]}{/literal}
+```
+
+SwaggerUI画面からこのエンドポイントを実行すると、出力したJSONがそのままレスポンス全体として返されます。
+
+```json
+{"status":"ok","items":[1,2,3]}
+```
+
 ## カスタム処理の実装例について
 
 以上でカスタム処理とAPIエンドポイントの紐付け方法の紹介を終わります。
@@ -754,6 +783,7 @@ write_file, date, put_fileの詳細は[Smartyプラグイン](/ja/docs/reference
 # カスタム処理を利用して、CSV出力されるデータ構造を変更する
 
 > 元ページ: `tutorials/how-to-implement-original-function-into-the-postprocess` ｜ 公式ページ: https://kuroco.app/ja/docs/tutorials/how-to-implement-original-function-into-the-postprocess/
+> 概要: カスタム処理を利用して、APIがCSV形式で出力する記事一覧データに、管理画面の編集ページへのURLを追加する方法を説明します。
 
 ## 概要
 カスタム処理を使用して、APIが標準で出力するデータを加工できます。
@@ -2296,302 +2326,3 @@ GroupAuthもしくはMemberCustomSearchAuthを選択すると、APIの使用時�
 - [エンドポイントの設定方法](/ja/docs/tutorials/configure-endpoint/)
 - [Swagger UIを利用して、APIのセキュリティを確認する](/ja/docs/tutorials/how-to-use-swagger-ui/)
 - [エンドポイント 設定項目一覧](/ja/docs/reference/endpoint-settings/)
-
-
----
-
-# 静的アクセストークンによるAPIアクセス制限の方法
-
-> 元ページ: `tutorials/restricting-api-access-with-statictoken` ｜ 公式ページ: https://kuroco.app/ja/docs/tutorials/restricting-api-access-with-statictoken/
-
-## KurocoのAPIセキュリティについて
-KurocoのAPIセキュリティは下記５つから選択できます。
-- 無し
-- 静的アクセストークン
-- 動的アクセストークン
-- Cookie
-- 特権付き静的トークン
-
-一時的な開発用APIを作成してテストをする場合や、完全にオープンなデータを利用する場合は「無し」を設定できます。
-
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/6f01c6328767339b23838b18a0940dbd.png)
-
-しかしながら、APIのセキュリティ設定を「無し」にしてしまうと誰でもAPIが利用できるようになり、外部から無差別にAPIリクエストを受け付けることが可能になります。  
-
-この状態が想定通りではない場合、静的アクセストークン機能を利用することである程度の制限をかけることができます。  
-今回は静的アクセストークンを利用してアクセス制限をかける方法を説明します。
-
-:::caution
-静的アクセストークンの文字列は公開サイトのネットワーク通信やJSファイル内の記述を参照することで外部からも閲覧可能な情報となります。その為、セキュアな情報に対する制限をかけたい場合は静的アクセストークンではなく動的アクセストークン・Cookie制限によるログイン認証やAPIに閲覧グループによる制限をかける形で対応をしてください。
-:::
-
-## 静的アクセストークンによるAPIアクセス制限方法
-静的アクセストークンによるAPIアクセス制限の方法を説明します。
-
-### 1. KurocoのAPIのセキュリティを設定する
-任意のAPI一覧ページから[セキュリティ]をクリックします。
-
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/d4def3cf4d3594707701c3052ef09d2b.png)
-
-「セキュリティ」を静的アクセストークンに変更し、[保存する]をクリックします。
-
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/2bcf006b2a9598350d7a2993419ae44d.png)
-
-### 2.静的アクセストークンを発行する
-API一覧ページから[Swagger UI]をクリックします。
-
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/e5b6af39026c75af192d5a329d647591.png)
-
-Swagger画面の上部にある 「静的アクセストークン」 の「有効期限」より有効期限を設定し、[生成する]をクリックします。
-
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/7115b681f876864bce2fb483e6b27046.png)
-
-トークンが発行されます。後ほど利用するのでコピーしておいてください。
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/06518b76d5caa7a90a1a2809e56ee0d2.png)
-
-以上でKuroco管理画面での操作は完了です。  
-
-### 3. APIアクセスの設定
-
-一例としてNuxt3とNext.jsのコードを記載しています。  
-
-:::info
-本チュートリアルでは以下のバージョンでコードを書いています。
-- Nuxt3: v3.14.0
-- Next.js: v15.0.3 (Using App Router)
-:::
-
-まず、チュートリアルで必要なパッケージをインストールします：
-
-**Nuxt3:**
-
-Nuxt 3では追加のパッケージのインストールは不要です。
-
-**Next.js:**
-
-```bash title="terminal"
-npm install axios
-```
-
-
-### 4. 環境変数の設定
-
-**Nuxt3:**
-
-```plaintext title=".env"
-NUXT_STATIC_TOKEN=YOUR_STATIC_TOKEN_HERE
-NUXT_PUBLIC_API_BASE_URL=https://your-api-endpoint.com
-```
-
-**Next.js:**
-
-```plaintext title=".env"
-STATIC_TOKEN=YOUR_STATIC_TOKEN_HERE
-NEXT_PUBLIC_API_URL=https://your-api-endpoint.com
-```
-
-
-:::caution 注意
-`NUXT_PUBLIC_`/`NEXT_PUBLIC_`プレフィックスがつく環境変数は、クライアントサイドで参照可能になります。詳細は下記のリンクをご確認ください。
-- [Nuxt 3 Documents - runtime-config](https://nuxt.com/docs/guide/going-further/runtime-config)
-- [Next.js Documents - environment-variables](https://nextjs.org/docs/app/building-your-application/configuring/environment-variables)
-:::
-
-
-### 5. 設定ファイルの更新
-
-**Nuxt3:**
-
-```ts title="nuxt.config.ts"
-export default defineNuxtConfig({
-  runtimeConfig: {
-    public: {
-      staticToken: process.env.NUXT_STATIC_TOKEN,
-      publicApiBaseUrl: process.env.NUXT_PUBLIC_API_BASE_URL
-    }
-  }
-})
-```
-
-**Next.js:**
-
-```ts title="next.config.js"
-/** @type {import('next').NextConfig} */
-const nextConfig = {
-  env: {
-    STATIC_TOKEN: process.env.STATIC_TOKEN
-  }
-}
-
-module.exports = nextConfig
-```
-
-
-### 6. APIのリクエストヘッダーに静的アクセストークンを設定する
-
-**Nuxt3:**
-
-```ts title="/plugins/fetch.ts"
-export default defineNuxtPlugin(() => {
-  const config = useRuntimeConfig()
-
-  return {
-    provide: {
-      customFetch: (url: string, options = {}) => {
-        return useFetch(url, {
-          baseURL: config.public.apiBase as string,
-          headers: {
-            'x-rcms-api-access-token': config.public.staticToken as string
-          },
-          ...options
-        })
-      }
-    }
-  }
-})
-```
-
-:::info
-Kurocoビギナーズガイドでは `plugins` の利用方法はカバーしていませんが、この機会に公式ドキュメントでぜひ触れてみてください。
-- [Nuxt 3 Documents - plugins](https://nuxt.com/docs/guide/directory-structure/plugins)
-:::
-
-**Next.js:**
-
-```ts title="/lib/axios.ts"
-import axios from 'axios'
-
-export const api = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_API_URL,
-  headers: {
-    'x-rcms-api-access-token': process.env.STATIC_TOKEN
-  }
-})
-```
-
-
-### 7. APIの使用例
-
-**Nuxt3:**
-
-```markup title="/pages/example.vue"
-<script setup>
-// 基本的な使用例
-const { $customFetch } = useNuxtApp()
-const { data: response } = await $customFetch('/api/endpoint');
-
-// 個別にヘッダーを上書きする例
-const { $customFetch } = useNuxtApp()
-const { data: customData } = await $customFetch('/api/endpoint', {
-  headers: {
-    'x-rcms-api-access-token': 'different-token'
-  }
-}
-</script>
-<template>
-  <div>
-    <div v-if="pending">Loading...</div>
-    <div v-else>
-      <pre>{{ data }}</pre>
-    </div>
-  </div>
-</template>
-```
-
-**Next.js:**
-
-```tsx title="/app/example.tsx"
-// APIクライアントを使用する場合
-import { api } from '@/lib/axios'
-
-export default function Page() {
-  const [data, setData] = useState(null)
-
-  useEffect(() => {
-    const fetchData = async () => {
-      const response = await api.get('/api/endpoint')
-      setData(response.data)
-    }
-    fetchData()
-  }, [])
-
-  return <div>{/* データの表示 */}</div>
-}
-
-// または組み込みfetchを使用する場合
-async function getData() {
-  const res = await fetch('https://api-endpoint.com/api/endpoint', {
-    headers: {
-      'x-rcms-api-access-token': process.env.STATIC_TOKEN
-    }
-  })
-  return res.json()
-}
-
-// App RouterのServer Componentで使用する場合
-export default async function Page() {
-  const data = await getData()
-  return <div>{/* データの表示 */}</div>
-}
-```
-
-:::info
-- Nuxt 3: `useFetch`/`$fetch`を使用し、自動的にヘッダーに静的トークンが付与される例を紹介しました。
-- Next.js: `fetch`または`axios`を使用し、リクエストヘッダーに静的トークンを設定する例を紹介しました。
-:::
-
-:::tip
-- リクエストヘッダーに、`X-RCMS-API-ACCESS-TOKEN` をキーとして静的アクセストークンを設定し、リクエストを送信することでデータ取得が可能です。
-:::
-
-:::caution
-・プロジェクトにあわせて、実際には `.env` や `.env.local` など別ファイルに記述することをお勧めします。  環境変数のファイルは必ず`.gitignore`に追加し、機密情報をリポジトリにコミットしないようにしてください。
-:::
-
-以上で静的アクセストークンによるAPIアクセス制限の設定が完了です。
-
-## 特権付き静的トークンによるAPIアクセス制限方法
-
-特権付き静的トークンは、静的アクセストークンと同様のトークン認証ですが、トークン生成時に特定のメンバーを指定します。  
-指定したメンバーの権限でリクエストが実行されるため、ログインや動的トークン生成のフローを経ることなく、メンバーの権限に基づいたAPIリクエスト制限のあるエンドポイントにアクセスできます。  
-サーバー間通信で、特定のメンバーの権限でAPIにアクセスする必要がある場合などに利用します。
-
-リクエストヘッダーへのトークンの設定方法やフロントエンドからの利用方法は静的アクセストークンと同じです。ここでは、静的アクセストークンと異なる管理画面での操作を説明します。
-
-### 1. セキュリティを特権付き静的トークンに設定する
-API画面より、セキュリティの[設定]をクリックし、「セキュリティ」を[特権付き静的トークン]に変更して[更新する]をクリックします。
-
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/994681867a09d0c4e40b3d9cc07ea1c7.png)
-
-### 2. 特権付き静的トークンを発行する
-API情報画面の[特権付き静的トークン]の[生成する]をクリックし、表示されたダイアログで以下の項目を指定します。
-- **有効期限**: トークンの有効期限を指定します。
-- **メモ**: 任意のメモを入力できます。
-- **メンバーID**: トークンに紐付けるメンバーのIDを指定します。このメンバーの権限でAPIリクエストが実行されます。
-
-![Image from Gyazo](https://t.gyazo.com/teams/diverta/c4bab79743ba750a3dbe2006283426fd.png)
-
-値を入力したら[生成する]をクリックします。トークンが発行されるので、後ほど利用するのでコピーしておいてください。
-
-### 3. APIアクセスの設定
-リクエストヘッダーへの特権付き静的トークンの設定方法は、静的アクセストークンと同じです。  
-上記「3. APIアクセスの設定」〜「7. APIの使用例」のコードで、環境変数に設定するトークンの値を特権付き静的トークンの値に置き換えることで、そのまま利用できます。  
-リクエストヘッダーには、静的アクセストークンと同様に `X-RCMS-API-ACCESS-TOKEN` をキーとしてトークンを設定します。
-
-:::caution
-特権付き静的トークンは、指定したメンバーの権限でリクエストを実行します。そのため、適切な権限を持つメンバーを指定してトークンを生成してください。  
-また、静的アクセストークンと同様にトークンの文字列が流出するリスクがあるため、トークンの更新を想定したシステム構成にし、機密情報をリポジトリにコミットしないようにしてください。
-:::
-
-以上で特権付き静的トークンによるAPIアクセス制限の設定が完了です。
-
-## 参考
-- [API Security](/ja/docs/management/api-security/)
-- [Swagger UIを利用して、APIのセキュリティを確認する](/ja/docs/tutorials/how-to-use-swagger-ui/)
-
-## 関連ドキュメント
-- [API セキュリティ](/ja/docs/management/api-security/)
-- [Swagger UIを利用して、APIのセキュリティを確認する](/ja/docs/tutorials/how-to-use-swagger-ui/)
-- [ログイン画面を構築する](/ja/docs/tutorials/integrate-login/)
-- [エンドポイント設定後の注意点](/ja/docs/tutorials/points-to-note-after-endpoint-configuration/)
-- [静的アクセストークンの有効期限が切れる前に通知は届きますか？](/ja/docs/faq/notification-before-static-access-token-expires/)

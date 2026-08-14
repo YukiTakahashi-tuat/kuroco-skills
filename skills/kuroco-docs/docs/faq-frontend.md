@@ -11,6 +11,7 @@
 - 時間指定でサイトをメンテナンス表示にできますか？（`can-i-schedule-site-to-display-maintenance-at-specific-time`）
 - KurocoFront以外のホスティングサービスにWebhookを送信できますか？（`can-i-send-a-deploy-webhook-to-external-hosting-services`）
 - 効果測定タグ(コンバージョンタグ)は利用できますか？（`can-i-use-conversion-tracking-tags`）
+- GitHubアカウントを持っていなくてもKurocoを利用できますか？（`can-i-use-kuroco-without-a-github-account`）
 - Nuxt.jsのSSGでページ内リンクされていないページを生成することはできますか？（`can-i-use-nuxt-js-ssg-to-generate-pages-that-are-not-linked-in-the-page`）
 - Nuxt.jsのSSGを使用してAPIコール回数を削減できますか？（`can-i-use-nuxt-js-ssg-to-reduce-api-calls`）
 - GitHubサードパーティ製のアプリを利用して問題ないでしょうか？（`can-i-use-third-party-github-applications`）
@@ -421,6 +422,37 @@ endpointのURLは[Vercelのドキュメント](https://vercel.com/docs/deploy-ho
 - [フォーム基本設定](/ja/docs/management/inquiry-basic-settings/)
 - [フォーム画面を構築する](/ja/docs/tutorials/setting-up-inquiry-forms/)
 - [Nuxt.jsでGoogleAnalytics4(GA4)をどのように設定すればいいですか？](/ja/docs/faq/how-do-i-set-up-google-analytics-4-in-nuxtjs/)
+
+
+---
+
+# GitHubアカウントを持っていなくてもKurocoを利用できますか？
+
+> 元ページ: `faq/can-i-use-kuroco-without-a-github-account` ｜ 公式ページ: https://kuroco.app/ja/docs/faq/can-i-use-kuroco-without-a-github-account/
+> 概要: ご利用いただけます。運用サポートをご契約いただくと、ディバータのGitHubリポジトリをご利用いただけます。GitHubを使わずにデプロイする方法もありますが、コードを管理する場所自体は必要です。
+
+ご利用いただけます。運用サポートをご契約いただくと、ディバータのGitHubリポジトリをご利用いただけます。
+
+GitHubを使わずにデプロイする方法もありますが、コードを管理する場所自体は必要です。
+
+:::info
+GitHubを使わないデプロイ方法については、[GitHubを使用せずにKurocoFrontにデプロイできますか？](/ja/docs/faq/can-i-deploy-kurocofront-without-using-github/)をご覧ください。
+:::
+
+特別なご指定がない場合、基本的にはGitHubでコードを管理いただくことになります。
+
+## コードを管理する方法
+
+- お客様でリポジトリを作成し、制作を依頼する
+- 制作会社様にリポジトリを管理いただき、サイトを作成いただく
+- ディバータのリポジトリを利用する（[利用条件はこちら](/ja/docs/faq/is-it-possible-to-use-a-diverta-managed-github-repository/)）
+
+## 関連ドキュメント
+
+- [Diverta管理のGitHubリポジトリを使用することは可能ですか？](/ja/docs/faq/is-it-possible-to-use-a-diverta-managed-github-repository/)
+- [GitHubを使用せずにKurocoFrontにデプロイできますか？](/ja/docs/faq/can-i-deploy-kurocofront-without-using-github/)
+- [有償サポート](/ja/docs/about/paid-support/)
+- [KurocoFrontについて](/ja/docs/about/kurocofront/)
 
 
 ---
@@ -1304,7 +1336,7 @@ Next.js:`/public`
 |項目|説明|設定例|
 |:-------|:-------|:-------|
 |source|リダイレクト対象URIを正規表現で記述します。`()`でキャプチャグループを指定できます。|^/old_articles/([^/]+?)/|
-|destination|リダイレクト先を記述します。`$1`などでsourceのキャプチャグループを参照できます。status:302:を先頭にセットすると302リダイレクトになります。status:404をセットすると404エラーになる特別な挙動が設定可能です。 |/new_articles/$1/|
+|destination|リダイレクト先を記述します。`$1`などでsourceのキャプチャグループを参照できます。何も指定しない場合は301リダイレクトになります。status:302:を先頭にセットすると302リダイレクトになります。status:404をセットすると404エラーになる特別な挙動が設定可能です。 |/new_articles/$1/|
  
 ".*"の時のみ、ファイルの存在がしない時のみ動作する挙動になります。  
 複数設定可能です。  

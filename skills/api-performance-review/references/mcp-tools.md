@@ -57,7 +57,7 @@ API アクセスログを**エンドポイント単位に集計**して返す。
 | `filters` | `{"filter": "...", "order": "..."}` を JSON 文字列にしたもの（`filter` + `sort` の代替） |
 | `sort` | `hit` / `execution_time` / `execution_time_additional` / `body_size` |
 | `desc` | `true` で降順 |
-| `perPage`（既定100） / `pageID` | ページング。**`cnt` は宣言されておらず拒否される**（api_log-list とは非対称） |
+| `cnt`（既定100） / `pageID` | ページング。**`perPage` は宣言されておらず拒否される**（inputSchema が `additionalProperties: false` のため、未宣言の引数はエラーになる） |
 
 `columns` は**無い**（列の絞り込みはできない）。
 logs モジュールでは CSV ダウンロードとログ削除が MCP に公開されていないため、
@@ -104,7 +104,7 @@ API アクセスログの**生ログ**（1行 = 1リクエスト）。
 | `timestamp_start` / `timestamp_end` | **必須**。`YYYY-MM-DD HH:MM`。**直近12時間以内の範囲のみ** |
 | `filter` / `filters` | api_analytics と同じ形式（→ [フィルタ式の書き方](#フィルタ式の書き方)）。仮想カラム `keyword` は URL 検索にマッピングされている |
 | `sort` / `desc` | ソート可能: `timestamp`（既定 desc）・`execution_time`・`body_size`。`desc` は boolean / 文字列いずれも可 |
-| `cnt`（既定100） / `perPage` / `pageID` | ページング。`perPage` は `cnt` の別名で、**どちらも使える** |
+| `cnt`（既定100） / `pageID` | ページング。**`perPage` は存在しない。** `api_analytics-list` と同じで、ページ件数の引数は `cnt` だけ |
 | `columns` | 返す列を絞る（ログ行は横に広いので必ず使う） |
 
 **MCP 専用のコストガード**（管理画面には無い制限）が 2 段でかかる。`logs` モジュールの
@@ -152,13 +152,25 @@ API アクセスログの**生ログ**（1行 = 1リクエスト）。
 `api` リソースのツールは 1 MODE = 1 ツールで、**MODE はサーバー側で自動的に付与される**。
 引数に `MODE` を書く必要はない（書いても無視される）。
 
-`api-list_uri` の各 `uri_data` には**設定と直近8日間の実績が同居している**:
+返却の外形は次のとおり。注目するのは `uri_data` 側で、`uri_method`（メソッドのパラメータ定義）は
+本スキルの調査には使わない:
+
+```
+{ "uri_list": [ { "uri_data": {...}, "uri_method": {...} }, ... ] }
+```
+
+キャッシュ設定と利用実績を持つのはこのツールだけ（`api-openapi_data` には含まれない）。
+**何らかの理由で取得できなかった場合は、そのAPIのキャッシュ設定を「未確認」としてレポートに明記する。**
+確認できなかったエンドポイントを黙って対象外にすると、「TTL未設定のエンドポイントは無い」と
+読める結論になってしまう。
+
+`uri_data` には**設定と直近8日間の実績が同居している**:
 
 | フィールド | 内容 |
 |-----------|------|
 | `api_uri_id` / `api_uri` / `http_method` | エンドポイントの識別 |
 | `model_classpath` / `model_method` | 例: `Topics` / `list` |
-| `cache_settings` | JSON。`maxage`（秒。未設定または 0 はキャッシュ無効）、`cache_by_group` |
+| `cache_settings` | **JSON 文字列**で、形が一定しない。「キャッシュ無効」の表現が複数ある: `"[]"`（空配列）/ `null`（更新系エンドポイントは設定欄自体が無い）/ `"{}"` / `{"maxage": 0}`（明示的に0）。**`maxage` キーの有無で分岐する前に、パースして4形すべてを「無効」として扱う**。有効なのは `maxage` が1以上のときだけ。`cache_by_group` も同じオブジェクト内 |
 | `rate_settings` | `limit_req` / `limit_slot` |
 | `api_count` | 直近8日間の非キャッシュリクエスト数。`"1,234hits"` 形式、実績なしは `"-"` |
 | `cached_api_count` | 直近8日間のキャッシュ済みリクエスト数。同上 |
