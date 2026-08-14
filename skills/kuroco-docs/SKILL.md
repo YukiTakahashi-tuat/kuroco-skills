@@ -2,8 +2,8 @@
 name: kuroco-docs
 metadata:
   author: Diverta inc.
-  version: "2.1.0"
-  lastUpdated: "2026-08-12"
+  version: "2.1.1"
+  lastUpdated: "2026-08-14"
 description: Kuroco公式ドキュメント（チュートリアル・リファレンス・管理画面ガイド・FAQ）をスキル同梱のファイルから検索・参照する。Kurocoの機能の使い方、設定方法、仕様、トラブルシューティングなど、公式ドキュメントに基づく正確な情報が必要なときに使用。
 ---
 
@@ -102,7 +102,7 @@ cat ${CLAUDE_SKILL_DIR}/docs/INDEX.md
 ドキュメントはプラグインのアップデートと一緒に更新されます。
 
 ```
-/plugin marketplace update kuroco-skills
+/plugin marketplace update diverta-kuroco-skills
 ```
 
 統合ファイルの再生成手順（メンテナ向け）は `scripts/consolidate_docs.py` のdocstringを参照してください。

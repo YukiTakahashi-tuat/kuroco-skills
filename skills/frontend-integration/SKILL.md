@@ -2,8 +2,8 @@
 name: kuroco-frontend-integration
 metadata:
   author: Diverta inc.
-  version: "2.1.2"
-  lastUpdated: "2026-08-12"
+  version: "2.1.3"
+  lastUpdated: "2026-08-14"
 description: KurocoとVite / Nuxt.js / Next.jsなどフロントエンドフレームワークの統合パターン。SPA / SSG / SSRでのコンテンツ表示、ログイン画面・会員登録・認証状態管理の実装（Cookie認証・動的アクセストークン）、サードパーティCookie問題の回避、XSS対策、KurocoFrontへのデプロイ（kuroco_front.json、GitHub連携、Admin MCP直接デプロイ）をカバー。フロントエンドからのKuroco連携、認証状態の管理、静的生成・動的ルート、デプロイに関する質問で使用。
 ---
 

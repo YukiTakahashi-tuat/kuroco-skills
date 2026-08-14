@@ -48,7 +48,7 @@
 ```json
 // tool: api_analytics-list
 { "timestamp_start": "<開始 YYYY-MM-DD HH:MM>", "timestamp_end": "<終了 YYYY-MM-DD HH:MM>",
-  "filter": "cache_status = \"MISS\"", "sort": "hit", "desc": true, "perPage": 50 }
+  "filter": "cache_status = \"MISS\"", "sort": "hit", "desc": true, "cnt": 50 }
 ```
 
 続けて、MISS の多い URI について直近12時間の生ログを見る。
@@ -139,7 +139,7 @@ URI の組み立てパターンを見る。
 ```json
 // tool: api_analytics-list
 { "timestamp_start": "<開始>", "timestamp_end": "<終了>",
-  "filter": "status >= 400", "sort": "hit", "desc": true, "perPage": 50 }
+  "filter": "status >= 400", "sort": "hit", "desc": true, "cnt": 50 }
 ```
 
 該当 URI の実際のクエリ文字列は生ログ（`uri` 列）で確認する。
@@ -237,7 +237,7 @@ UA に `bot` / `spider` / `crawler` を含む比率、`geo_country_code` の分�
 ```json
 // tool: api_analytics-list
 { "timestamp_start": "<開始>", "timestamp_end": "<終了>",
-  "sort": "execution_time_additional", "desc": true, "perPage": 50 }
+  "sort": "execution_time_additional", "desc": true, "cnt": 50 }
 ```
 
 **判定基準**

@@ -2,8 +2,8 @@
 
 出典: [APIのキャッシュについて](https://kuroco.app/ja/docs/reference/api-cache/) /
 [APIキャッシュクリアのタイミングと範囲](https://kuroco.app/ja/docs/reference/cache-clear-operation/)。
-同梱ドキュメント: `../kuroco-docs/docs/reference-api-1.md`（`api-cache`）,
-`../kuroco-docs/docs/reference-api-1.md`（`cache-clear-operation`）。
+同梱ドキュメント: `../../kuroco-docs/docs/reference-api-1.md`（`api-cache`）,
+`../../kuroco-docs/docs/reference-api-1.md`（`cache-clear-operation`）。
 
 ---
 

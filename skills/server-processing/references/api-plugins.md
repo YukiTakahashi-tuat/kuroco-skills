@@ -103,10 +103,12 @@
 ```smarty
 {* トピックス一覧を取得 *}
 {api_method var="output" model="Topics" method="list" request_params=$req_params}
-{* トピックス詳細を取得 *}
-{api_method var="detail" model="Topics" method="details" method_params=['topics_id' => 123]}
+{* トピックス詳細を取得（method_params は配列変数を組み立ててから渡す） *}
+{assign_array var="detail_params" keys="topics_id" values="123"}
+{api_method var="detail" model="Topics" method="details" method_params=$detail_params}
 {* メンバー情報を取得 *}
-{api_method var="member" model="Member" method="details" method_params=['member_id' => 456]}
+{assign_array var="member_params" keys="member_id" values="456"}
+{api_method var="member" model="Member" method="details" method_params=$member_params}
 {* バージョンを指定 *}
 {api_method var="output" model="Topics" method="list" version=2 request_params=$params}
 {* 言語を指定してリクエスト *}
@@ -286,7 +288,7 @@ Array of category objects assigned to the specified variable.
 {assign_topics_categories group_id=1 var='categories'}
 <select name="category_id">
   <option value="">Select Category</option>
-  {foreach $categories as $cat}
+  {foreach from=$categories item=cat}
     <option value="{$cat.topics_category_id}">{$cat.topics_category_nm}</option>
   {/foreach}
 </select>
@@ -323,7 +325,7 @@ Array of category objects assigned to the specified variable.
 ```smarty
 {assign_topics_category_list topics_group_id=1 var='categories'}
 <nav class="category-nav">
-  {foreach $categories as $cat}
+  {foreach from=$categories item=cat}
     <a href="/topics/category/{$cat.topics_category_id}/">{$cat.topics_category_nm}</a>
   {/foreach}
 </nav>
@@ -360,7 +362,7 @@ Array of tag objects assigned to the specified variable.
 ```smarty
 {assign_tag_list category_id=2 var='genre_tags'}
 <div class="tag-cloud">
-  {foreach $genre_tags as $tag}
+  {foreach from=$genre_tags item=tag}
     <a href="/tag/{$tag.tag_id}/" class="tag">
       {$tag.tag_nm}
       <span class="count">({$tag.open_contents_cnt})</span>
@@ -401,7 +403,7 @@ Array of tag category objects assigned to the specified variable.
 {assign_tag_category_list var='categories'}
 <select name="tag_category">
   <option value="">All Categories</option>
-  {foreach $categories as $cat}
+  {foreach from=$categories item=cat}
     <option value="{$cat.tag_category_id}">{$cat.tag_category_nm}</option>
   {/foreach}
 </select>
@@ -442,7 +444,7 @@ Array of comment objects assigned to the specified variable.
 {assign_comment_list module_id=$topics.topics_id module_type='topics' cnt=10 var='comment_list'}
 {if $comment_list}
   <h3>Comments ({$comment_list|@count})</h3>
-  {foreach $comment_list as $comment}
+  {foreach from=$comment_list item=comment}
     <div class="comment">
       <p>{$comment.comment|escape|nl2br}</p>
       <small>{$comment.insert_date}</small>
@@ -484,7 +486,7 @@ Array of comment objects assigned to the specified variable.
 
 ```smarty
 {assign_new_comment_list module_id=$topics.topics_id module_type='topics' cnt=5 var='comments'}
-{foreach $comments as $comment}
+{foreach from=$comments item=comment}
   <div class="comment">
     <strong>{$comment.name1}</strong>
     <p>{$comment.comment|escape|nl2br}</p>
@@ -614,7 +616,7 @@ Array of related topics objects assigned to the specified variable.
 {if $related}
   <h3>Related Articles</h3>
   <ul>
-  {foreach $related as $rel}
+  {foreach from=$related item=rel}
     <li><a href="/topics/{$rel.topics_id}/">{$rel.subject}</a></li>
   {/foreach}
   </ul>
@@ -654,7 +656,7 @@ Array of tag objects assigned to the specified variable.
 {assign_relation_tag_list module="topics" module_id=$topics.topics_id var="tags"}
 {if $tags}
   <div class="tags">
-    {foreach $tags as $tag}
+    {foreach from=$tags item=tag}
       <a href="/tag/{$tag.tag_id}/" class="tag">{$tag.tag_nm}</a>
     {/foreach}
   </div>
@@ -821,7 +823,7 @@ Group name string assigned to the specified variable.
 {assign_group_nm group_id=100 var='group_name'}
 <p>Group: {$group_name}</p>
 {assign_group_nm id=$member.group_id var='member_group'}
-{foreach $members as $member}
+{foreach from=$members item=member}
   {assign_group_nm id=$member.group_id var='grp_nm'}
   <tr>
     <td>{$member.name1}</td>

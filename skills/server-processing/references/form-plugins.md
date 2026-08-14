@@ -306,7 +306,7 @@ HTML string containing pagination navigation elements.
 {pager info=$pageInfo}
 {pager info=$pageInfo msg="No results found."}
 {if $topics_list}
-  {foreach $topics_list as $topic}
+  {foreach from=$topics_list item=topic}
     <article>{$topic.subject}</article>
   {/foreach}
   {pager info=$pageInfo}

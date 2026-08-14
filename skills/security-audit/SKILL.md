@@ -2,8 +2,8 @@
 name: kuroco-security-audit
 metadata:
   author: Diverta inc.
-  version: "1.1.0"
-  lastUpdated: "2026-08-12"
+  version: "1.1.1"
+  lastUpdated: "2026-08-14"
 description: >
   Kurocoサイトのセキュリティ設定を Admin MCP 経由で読み取り、チェックリストに照らして
   リスクを診断・報告する**読み取り専用**スキル。設定の変更は一切行わない。

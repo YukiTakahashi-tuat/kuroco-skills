@@ -2,7 +2,7 @@
 name: kuroco-admin-mcp
 metadata:
   author: Diverta inc.
-  version: "1.5.0"
+  version: "1.5.1"
   lastUpdated: "2026-08-14"
 description: Kuroco Admin MCP（管理MCPサーバー）の接続設定・認証・ツール利用を支援する。AIエージェントからKurocoの管理操作を行う際の推奨手段で、OAuth 2.0 / CIMDによる認証、スコープ設計（mcp:admin / mcp:tools.all / mcp:tools.write / mcp:tools.read の4レベルと、作業ごとに必要なレベル）、whoamiによる実効権限の確認、Claude Desktop・claude.ai・Claude Codeからの接続設定、ツールの使い方をカバー。MCP経由での管理画面操作、Issuer URLやprotected resource metadataの設定、MCPツールが見えない・権限不足で書き込めない等のトラブルシュートに使用。
 ---
@@ -25,8 +25,8 @@ OAuth 2.0 に準拠しており、追加ツールのインストール不要で�
 
 > **公式リファレンス:** [MCP クライアント設定リファレンス](https://kuroco.app/ja/docs/reference/mcp-client-configuration/)
 > 仕様は活発に更新されているため、接続手順の最終確認は公式ドキュメントを参照すること。
-> 同梱の kuroco-docs スキルからも参照できる: `../kuroco-docs/docs/reference-mcp-ai.md`（`mcp-server`）（MCP サーバ）
-> / `reference/mcp-client-configuration.md`（クライアント設定）
+> 同梱の kuroco-docs スキルからも参照できる: `../kuroco-docs/docs/reference-mcp-ai.md` 内の
+> `mcp-server`（MCP サーバ）/ `mcp-client-configuration`（クライアント設定）の各ページ
 
 **類似機能との区別（混同注意）:**
 
@@ -48,7 +48,8 @@ POST https://<site_key>.g.kuroco.app/direct/rcms_api/admin_mcp/x/<module>[,<modu
 |-----|------|
 | `.../admin_mcp/x/all` | 全モジュールの全ツール |
 | `.../admin_mcp/x/all/readonly` | 全モジュール・読み取り専用 |
-| `.../admin_mcp/x/topics_group_5` | 特定コンテンツ定義のみ |
+| `.../admin_mcp/x/topics_group_5` | 特定コンテンツ定義のレコード操作のみ |
+| `.../admin_mcp/x/topics_group` | グループ定義（TopicsGroup）のCRUD |
 | `.../admin_mcp/x/member,topics_group_5` | 複数モジュール（カンマ区切り） |
 | `.../admin_mcp/?MODE=tools` | 利用可能モジュール一覧（REST, GET） |
 
@@ -68,9 +69,11 @@ POST https://<site_key>.g.kuroco.app/direct/rcms_api/admin_mcp/x/<module>[,<modu
 - モジュール識別子は小文字英数字とアンダースコアのみ（`^[a-z][a-z0-9_]*$`）。
   カンマ区切りの順序に機能上の意味はないが、URL 表記は audience として扱われるため
   一度登録した表記を固定すること。
-- `topics` 単独指定は**発見専用**で、コンテンツの実操作には `topics_group_<N>` の指定が必要。
-  発見専用スコープではグループ定義系ツール（`topics_group-list` 等）のみが公開され、
-  レコード操作ツール・`topics-describe`・`files-create-upload` は現れない。
+- topics まわりは**3つの識別子を使い分ける**:
+  - `topics_group_<N>` — グループNにスコープした**コンテンツ（レコード）の実操作**
+  - `topics_group` — **グループ定義（TopicsGroup）自体のCRUD**（`topics_group-create` / `-list` / `-update` / `-delete`）
+  - `topics` 単独指定 — **discovery専用**（グループ制約なしの同等表現）。ツールの呼び出しは拒否されるため、
+    実操作には使えない。レコード操作は `topics_group_<N>`、グループ定義の操作は `topics_group` を指定する
 
 ---
 

@@ -304,7 +304,9 @@ For type='vue': Vue component mount points. For type='css': link tags for CSS.
 ```smarty
 {mng_plugin_wrapper mng_plugins=$mng_plugins slot_name='head' type='css'}
 {mng_plugin_wrapper mng_plugins=$mng_plugins slot_name='list_main_top' type='vue' build_mode='webpack'}
-{mng_plugin_wrapper mng_plugins=$mng_plugins slot_name='edit_form' type='vue' build_mode='webpack' props_data=['module_id' => $id]}
+{assign_array var='props' values=''}
+{append var='props' index='module_id' value=$id}
+{mng_plugin_wrapper mng_plugins=$mng_plugins slot_name='edit_form' type='vue' build_mode='webpack' props_data=$props}
 ```
 
 ### Notes

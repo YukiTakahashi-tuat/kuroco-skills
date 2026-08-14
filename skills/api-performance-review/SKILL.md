@@ -2,8 +2,8 @@
 name: kuroco-api-performance-review
 metadata:
   author: Diverta inc.
-  version: "1.1.0"
-  lastUpdated: "2026-08-12"
+  version: "1.1.1"
+  lastUpdated: "2026-08-14"
 description: Kuroco の API パフォーマンスとコストを Admin MCP の読み取りツール（usage-get / api_analytics-list / api_log-list / api-list_uri）で調査し、キャッシュ設定を中心とした改善提案をまとめる。利用料が急に増えた、APIリクエスト課金が高い、キャッシュヒット率が低い、MISS/PASS が多い、特定エンドポイントのリクエストが急増した、レスポンスが遅い・実行時間が長い、CDN転送量が増えた、クローラーの負荷を調べたい、といったコスト・パフォーマンスの原因調査とレポート作成に使用する。
 ---
 
