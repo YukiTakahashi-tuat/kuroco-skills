@@ -2,7 +2,7 @@
 name: kuroco-api-content
 metadata:
   author: Diverta inc.
-  version: "1.4.4"
+  version: "1.4.5"
   lastUpdated: "2026-08-14"
 description: KurocoのAPI設計とコンテンツ管理のベストプラクティス。エンドポイント設計、認証（Cookie・動的トークン・静的アクセストークン）、CORS、流量制限、キャッシュ、エラーハンドリング（401/403/429）と、Topics APIによるコンテンツのCRUD操作（list / details / insert / update / delete / bulk_upsert）、フィルタークエリ、ページネーション、多言語対応（langs_open_flg）、拡張項目（ext_col）、ファイルアップロード・CSVインポート、ECポイントの操作（ECPoint）をカバー。KurocoのAPI呼び出し実装、ログインAPI・トークン認証の実装、認証・権限エラーの解決、コンテンツの取得・作成・更新・削除・絞り込みに関する質問で使用。
 ---
@@ -304,7 +304,23 @@ APIのセキュリティ設定は管理画面だけでなく、**Admin MCP経由
 | リアルタイム性が必要 | キャッシュなし | 0 |
 | 認証が必要なAPI | キャッシュなし | 0 |
 
-**重要**: コンテンツ・メンバー等のデータ更新時、キャッシュは自動クリアされます。
+**重要**: コンテンツ・メンバー等のデータ更新時、キャッシュは自動クリアされます。**クリアされる範囲はデータの種類ごとに決まっている**ため、下記を把握しておくとキャッシュ期間を長めに設定しても安全かどうかを判断しやすい。
+
+### Topicsのキャッシュクリア範囲
+
+| 操作 | クリアされる範囲 |
+|------|----------------|
+| Topics（`insert` / `update` / `delete` / `accept` / `bulk_upsert` / `increment`） | 同じコンテンツ定義グループ（TopicsGroup）に紐づく全エンドポイント。**`Topics::details`のみ、更新されたコンテンツIDのキャッシュだけがクリアされる** |
+| コンテンツカテゴリ（新規作成・更新・削除） | 同じコンテンツ定義グループに紐づく全エンドポイント。**`Topics::details`は対象外**（カテゴリの変更ではdetails側はクリアされない） |
+| フォーム（`InquiryForm` の insert/update/delete、回答CSVアップロード） | 同じフォームIDに紐づく全エンドポイント |
+| コメント（`Comment` の insert/update/delete） | モデルカテゴリ「アクティビティ」に紐づく全エンドポイント＋紐づけ先のコンテンツ定義グループに紐づくエンドポイント |
+| お気に入り（`Favorite` の insert/delete） | 対象モデルカテゴリの全エンドポイント＋対象コンテンツのコンテンツ定義に紐づく`Topics::list`エンドポイント |
+| メンバー（`Member` の insert/update） | モデルカテゴリ「メンバー」「認証」に紐づく全エンドポイント |
+| マスタ（update/delete） | 同じマスタIDに紐づく全エンドポイント |
+
+**上記以外の操作では自動クリアされない。** プロキシ経由・取り込み用のカスタムSmarty処理など、標準のTopics API以外の経路でデータを更新する場合は自動クリアの対象外なので、Smartyプラグイン `purge_cdn_cache` でクリア範囲・タイミングを明示的に指定する（例: `Favorite::insert`の後処理で`Topics::details`のキャッシュを削除）。急ぎクリアしたい場合はエンドポイント一覧の「キャッシュクリアする」ボタンで手動クリアもできる。
+
+出典: `../kuroco-docs/docs/reference-api-1.md`（`cache-clear-operation`）
 
 ### キャッシュヘッダー
 
@@ -746,6 +762,7 @@ AIエージェント（Claude Desktop / claude.ai / Claude Code 等のMCPクラ�
 - `../kuroco-docs/docs/tutorials-auth-member-3.md`（`login`） - ログイン実装
 - `../kuroco-docs/docs/tutorials-api-custom-1.md`（`restricting-api-access-with-statictoken`） - StaticToken認証
 - `../kuroco-docs/docs/reference-api-1.md`（`api-cache`） - APIキャッシュ
+- `../kuroco-docs/docs/reference-api-1.md`（`cache-clear-operation`） - APIキャッシュクリアのタイミングと範囲
 - `../kuroco-docs/docs/reference-api-3.md`（`filter-query`） - フィルタークエリ
 - `../kuroco-docs/docs/about.md`（`security`） - プラットフォームセキュリティ概要
 - `../kuroco-docs/docs/faq-member.md`（`in-what-order-are-viewing-restrictions-applied`） - 閲覧制限の優先順序
