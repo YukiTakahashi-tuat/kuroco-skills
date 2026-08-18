@@ -20,7 +20,7 @@ AIエージェントはセッション開始時に各スキルの `name` と `de
 ## 実行方法
 
 ```bash
-# 全132ケース（8並列、所要15〜20分。132回のclaude呼び出しが発生する点に注意）
+# 全133ケース（8並列、所要15〜20分。133回のclaude呼び出しが発生する点に注意）
 python3 tests/skill-trigger/run_tests.py
 
 # 特定ケースのみ（description調整後の確認に）
@@ -32,12 +32,12 @@ python3 tests/skill-trigger/run_tests.py --resume
 
 終了コード: 全ケース成功で `0`、失敗ありで `1`。
 
-## ケース構成（cases.json・全132問）
+## ケース構成（cases.json・全133問）
 
 | IDプレフィックス | 対象スキル | 件数 |
 |------------------|-----------|------|
 | `a*` | api-content | 20 |
-| `b*` | app-builder | 8 |
+| `b*` | app-builder | 9 |
 | `s*` | server-processing | 18 |
 | `f*` | frontend-integration | 15 |
 | `d*` | kuroco-docs | 10 |

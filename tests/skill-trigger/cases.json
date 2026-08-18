@@ -196,6 +196,13 @@
   ]
  },
  {
+  "id": "b09",
+  "prompt": "Kurocoで社内の購買管理システムを作ってください。申請から承認・発注まで一元管理したい",
+  "expect": [
+   "app-builder"
+  ]
+ },
+ {
   "id": "s01",
   "prompt": "KurocoのSmartyでforeachループを書く方法",
   "expect": [
