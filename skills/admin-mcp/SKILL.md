@@ -4,7 +4,7 @@ metadata:
   author: Diverta inc.
   version: "1.5.1"
   lastUpdated: "2026-08-14"
-description: Kuroco Admin MCP（管理MCPサーバー）の接続設定・認証・ツール利用を支援する。AIエージェントからKurocoの管理操作を行う際の推奨手段で、OAuth 2.0 / CIMDによる認証、スコープ設計（mcp:admin / mcp:tools.all / mcp:tools.write / mcp:tools.read の4レベルと、作業ごとに必要なレベル）、whoamiによる実効権限の確認、Claude Desktop・claude.ai・Claude Codeからの接続設定、ツールの使い方をカバー。MCP経由での管理画面操作、Issuer URLやprotected resource metadataの設定、MCPツールが見えない・権限不足で書き込めない等のトラブルシュートに使用。
+description: Kuroco Admin MCP（管理MCPサーバー）の接続設定・認証・ツール利用を支援する。AIエージェントからKurocoの管理操作を行う際の推奨手段で、OAuth 2.0 / CIMDによる認証、スコープ設計（mcp:admin / mcp:tools.all / mcp:tools.write / mcp:tools.read の4レベルと、作業ごとに必要なレベル）、whoamiによる実効権限の確認、Claude、Codex、ChatGPT Web / Workからの接続設定、ツールの使い方をカバー。MCP経由での管理画面操作、Issuer URLやprotected resource metadataの設定、MCPツールが見えない・権限不足で書き込めない等のトラブルシュートに使用。
 ---
 
 # Kuroco Admin MCP Skill
@@ -209,6 +209,26 @@ Admin MCP 用認可サーバーの権限は個別スコープ選択ではなく*
 - チーム利用や権限分離が必要な場合は、既定の `Admin MCP (default)` を変更せず
   用途ごとに専用の認可サーバーを作成する運用を推奨
 
+### 利用クライアントと接続範囲を識別する
+
+接続手順へ進む前に、システムから明示されたクライアント情報またはユーザーの説明から利用環境を
+識別する。全クライアントで使える自動判定機能があるとは仮定しない。情報がなく、手順の選択に
+影響する場合だけ、利用中のクライアントまたは接続したい範囲を一度確認する。
+
+| 利用環境・接続したい範囲 | 使用する手順 |
+|---|---|
+| Claude Code | 下記の[Claude Code](#claude-code) |
+| Claude Web / Desktop / Mobile | 下記の[Claude（Web / Desktop / Mobile）](#claudeweb--desktop--mobile) |
+| ChatGPT Desktop内のCodex / Codex CLI / IDE拡張 | [references/codex.md](references/codex.md) の「Codexホストへ直接接続」 |
+| ChatGPT Web / Work | [references/codex.md](references/codex.md) の「ChatGPT Web / Workへプラグインとして登録」 |
+
+異なるクライアントの手順を混在させない。たとえば、Codex CLI利用者にデスクトップ画面の
+操作を求めたり、ChatGPT Desktop利用者に理由なくCLIコマンドの実行を求めたりしない。
+
+OAuthクライアント登録方式を選べる場合は **CIMDを第一候補**にする。CIMDが利用できないことを
+具体的なエラーまたは認可サーバーのメタデータで確認する前に、DCRや専用OAuthクライアントの
+新規作成へ切り替えない。手動クライアント作成は最後の代替手段とし、実行前にユーザーの承認を得る。
+
 ### Claude Code
 
 CIMD 有効時（推奨・設定最小）:
@@ -247,9 +267,11 @@ claude mcp add --transport http kuroco \
 2. MCP URL にエンドポイントを入力
 3. CIMD 有効時は **Connect** で自動完了。手動登録時は Advanced settings で認証情報を入力
 
-### ChatGPT（Developer mode）
+### Codex / ChatGPT Web・Work
 
-MCP エンドポイントを入力。CIMD 有効時はそのまま接続、手動登録時はプロンプトで認証情報を入力。
+Codexホストへの直接接続、Kurocoのベータ版確認、ChatGPT Web / Workへのプラグイン登録は
+[references/codex.md](references/codex.md) を読む。OpenAI製品のUIとCLIは変化し得るため、
+実行時点のCodex CLI `--help` と公式OpenAI Docsも確認する。
 
 ---
 
