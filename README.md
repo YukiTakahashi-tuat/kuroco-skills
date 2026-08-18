@@ -21,7 +21,7 @@ Agent Skills は `SKILL.md` を中心としたファイルベースの標準仕�
 | **kuroco-docs** | Kuroco公式ドキュメントの検索・参照 |
 | **kuroco-app-builder** | アプリ・サイトをゼロから丸ごと構築するワークフロー（フロントエンド先行のモックファースト → コンテンツ定義 → API → 実データ接続 → デプロイ） |
 | **kuroco-api-content** | API設計・認証（Cookie/Token/StaticToken）、CORS、コンテンツCRUD、フィルタークエリ |
-| **kuroco-frontend-integration** | Vite/Nuxt.js/Next.js統合、SPA/SSG/SSR、認証実装、KurocoFrontデプロイ |
+| **kuroco-frontend-integration** | Vite/Nuxt.js/Next.js統合、認証実装、KurocoFront、CodexでのSites選択・公開 |
 | **kuroco-server-processing** | Smartyプラグイン・構文リファレンス（205プラグイン）、バッチ処理、Webhook、トリガー |
 | **kuroco-admin-mcp** | Admin MCP（管理MCPサーバー、AIエージェントからの管理操作の推奨手段）の接続設定、OAuth/CIMD認証、スコープ、ツール利用 |
 | **kuroco-content-structure-creation** | MCPツールによるコンテンツ定義（TopicsGroup）の作成、フィールドタイプリファレンス |
@@ -169,7 +169,7 @@ Agent Skills is a filesystem-based standard built around `SKILL.md`, supported b
 | **kuroco-docs** | Search and reference Kuroco official documentation |
 | **kuroco-app-builder** | End-to-end app/site building workflow (frontend-first mock prototyping → content structures → API → live data → deploy) |
 | **kuroco-api-content** | API design, authentication (Cookie/Token/StaticToken), CORS, content CRUD, filter queries |
-| **kuroco-frontend-integration** | Vite/Nuxt.js/Next.js integration, SPA/SSG/SSR, authentication, KurocoFront deployment |
+| **kuroco-frontend-integration** | Vite/Nuxt.js/Next.js integration, authentication, KurocoFront, and the Codex Sites choice |
 | **kuroco-server-processing** | Smarty plugin & syntax reference (205 plugins), batch processing, webhooks, triggers |
 | **kuroco-admin-mcp** | Admin MCP server (recommended way for AI agents to perform admin operations): connection setup, OAuth/CIMD authentication, scopes, tool usage |
 | **kuroco-content-structure-creation** | Content Structure (TopicsGroup) creation via MCP tool, field type reference |
@@ -313,7 +313,7 @@ kuroco-skills/
 │   ├── kuroco-docs/             # Documentation search + official docs (bundled)
 │   ├── app-builder/             # End-to-end app building workflow (frontend-first)
 │   ├── api-content/             # API patterns + Content CRUD
-│   ├── frontend-integration/    # Vite/Nuxt/Next.js integration + KurocoFront deployment
+│   ├── frontend-integration/    # Frontend integration + KurocoFront/Codex Sites routing
 │   ├── server-processing/       # Smarty plugin reference + Batch & webhook
 │   ├── admin-mcp/               # Admin MCP connection, OAuth/CIMD, scopes
 │   ├── content-structure-design/    # Content structure design decisions (before creation)

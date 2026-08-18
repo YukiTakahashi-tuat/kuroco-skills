@@ -4,16 +4,39 @@ metadata:
   author: Diverta inc.
   version: "2.1.3"
   lastUpdated: "2026-08-14"
-description: KurocoとVite / Nuxt.js / Next.jsなどフロントエンドフレームワークの統合パターン。SPA / SSG / SSRでのコンテンツ表示、ログイン画面・会員登録・認証状態管理の実装（Cookie認証・動的アクセストークン）、サードパーティCookie問題の回避、XSS対策、KurocoFrontへのデプロイ（kuroco_front.json、GitHub連携、Admin MCP直接デプロイ）をカバー。フロントエンドからのKuroco連携、認証状態の管理、静的生成・動的ルート、デプロイに関する質問で使用。
+description: Kurocoを使うフロントエンドの実装先選択と統合パターン。Claude Codeでは別指定がなければKurocoFrontを使い、Codexの新規構築ではKurocoFrontとCodex Sitesの特徴・現在の制約を比較してユーザーに選んでもらう。既存サイト変更では現在の実装先を維持する。Vite / Nuxt.js / Next.js、SPA / SSG / SSR、認証状態管理、Cookie・動的アクセストークン、CORS、XSS対策、公開後確認を扱う。
 ---
 
 # Kuroco フロントエンド統合パターン
 
-Kuroco HeadlessCMSとVite/Nuxt.js/Next.jsなどのフロントエンドフレームワークの統合パターン、およびKurocoFrontへのデプロイ。
+Kuroco HeadlessCMSとフロントエンドを統合し、実行中のクライアントとサイトの用途に合う実装先へ公開する。
 
 **ドキュメント参照**: `/kuroco-docs` スキルを使用してKuroco公式ドキュメントを検索・参照できます。
 
 **チュートリアル**: フロントエンドのデプロイ手順やサンプルサイトの構築方法は [Kurocoサンプルサイトチュートリアル](https://kuroco.app/ja/docs/tutorials/kuroco-sample-site/) を参照してください。
+
+## 最初に実装先を決める
+
+まず新規構築か既存サイト変更かを判定し、現在の実行クライアントがCodexかClaude Codeかを確認する。
+
+| 条件 | 動作 |
+|---|---|
+| 既存サイト変更 | 現在のホスティング先を維持する。ユーザーが移行を依頼した場合だけ選び直す |
+| Claude Codeで新規構築 | ユーザーから別指定がなければ、質問せずKurocoFrontへ進む |
+| Codexで新規構築 | データ構造、API、認証、秘密情報要件を確定した後、実装前にKurocoFrontとCodex Sitesを比較し、ユーザーに選んでもらう |
+
+Codexで比較する際は、次の要点を短く提示する。
+
+- **KurocoFront**: 継続運用、一般公開、Kuroco API・認証を含む本番サイト向け。
+- **Codex Sites**: 試作、短期検証、ChatGPTワークスペース内でのレビューに向く。機能、共有範囲、API接続可否は変化し得るため、その時点で利用可能なSitesスキルと公式情報を確認する。
+- 特権トークン、サーバー側秘密情報、書き込み権限、複雑な認証が必要なら、Codex Sitesから実APIへ接続しない。モックのみで試すかKurocoFrontを選ぶ。
+
+選択後は該当するreferenceだけを読む。
+
+- KurocoFront: [references/kuroco-front.md](references/kuroco-front.md)
+- Codex Sites: [references/codex-sites.md](references/codex-sites.md)
+
+選択を得るまでは実装を開始しない。比較を「今後決める事項」の一覧に置くだけで終えず、計画の末尾で「KurocoFrontとCodex Sitesのどちらで進めますか」と直接質問する。判断材料が不足している場合は、不足項目と影響を示して設計へ戻る。
 
 ## 目次
 
@@ -24,6 +47,7 @@ Kuroco HeadlessCMSとVite/Nuxt.js/Next.jsなどのフロントエンドフレー
 - [Nuxt.js統合](#nuxtjs統合) → 詳細は [references/nuxt.md](references/nuxt.md)
 - [Next.js統合](#nextjs統合) → 詳細は [references/nextjs.md](references/nextjs.md)
 - [KurocoFront統合](#kurocofront統合)
+- [実装先別reference](#最初に実装先を決める)
 
 ## サポートフレームワーク
 
