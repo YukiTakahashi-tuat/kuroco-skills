@@ -35,6 +35,17 @@ Agent Skills は `SKILL.md` を中心としたファイルベースの標準仕�
 
 利用するクライアントに応じて選んでください。**スキルはクライアント間で自動同期されません。** 複数の環境で使う場合はそれぞれに導入します。
 
+#### Codex：リポジトリスキルとして利用
+
+Codexはプロジェクト内の `.agents/skills/` 配下からスキルを認識します。このリポジトリでは `.agents/skills/kuroco-*` が `skills/` の共有スキルを指す相対シンボリックリンクになっているため、クローンしたリポジトリをCodexで開けば利用できます。
+
+```bash
+git clone https://github.com/diverta/kuroco-skills.git
+cd kuroco-skills
+```
+
+Codexで明示的に呼ぶ場合は `$kuroco-app-builder`、`$kuroco-admin-mcp` のように `$` を付けます。関連する依頼では暗黙に選択される場合もあります。Claude Codeの `/kuroco-skills:app-builder` とは呼び出し表記が異なりますが、参照する `SKILL.md` は同じです。
+
 #### Claude Code：プラグインとして導入（推奨）
 
 マーケットプレイスの登録とプラグインのインストールは**2ステップ**です。
@@ -183,6 +194,17 @@ Agent Skills is a filesystem-based standard built around `SKILL.md`, supported b
 
 Pick the method for your client. **Skills do not sync across clients** — install separately in each environment where you want them.
 
+#### Codex: use as repository skills
+
+Codex discovers project skills under `.agents/skills/`. In this repository, `.agents/skills/kuroco-*` contains relative symlinks to the shared skills under `skills/`, so open the cloned repository in Codex to use them.
+
+```bash
+git clone https://github.com/diverta/kuroco-skills.git
+cd kuroco-skills
+```
+
+Invoke a Codex skill explicitly as `$kuroco-app-builder` or `$kuroco-admin-mcp`. Claude Code uses plugin commands such as `/kuroco-skills:app-builder`; both clients read the same canonical `SKILL.md` files.
+
 #### Claude Code: install as a plugin (recommended)
 
 Adding the marketplace and installing the plugin are **two separate steps**:
@@ -309,6 +331,7 @@ kuroco-skills/
 ├── .claude-plugin/
 │   ├── marketplace.json         # Marketplace catalog
 │   └── plugin.json              # Plugin metadata
+├── .agents/skills/              # Codex discovery links to the canonical skills
 ├── skills/
 │   ├── kuroco-docs/             # Documentation search + official docs (bundled)
 │   ├── app-builder/             # End-to-end app building workflow (frontend-first)
