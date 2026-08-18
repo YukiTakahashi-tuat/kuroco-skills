@@ -92,7 +92,11 @@ def invoked_skills(case_id):
             ev = json.loads(line)
         except json.JSONDecodeError:
             continue
-        for block in ((ev.get("message") or {}).get("content") or []):
+        msg = ev.get("message")
+        if not isinstance(msg, dict):
+            # system/permission_denied などは message が文字列で来る
+            continue
+        for block in (msg.get("content") or []):
             if (
                 isinstance(block, dict)
                 and block.get("type") == "tool_use"
@@ -102,6 +106,14 @@ def invoked_skills(case_id):
     return skills
 
 
+def normalize(skill):
+    """`kuroco-skills:app-builder` のようなプラグイン名前空間付きの呼び出しを
+    ディレクトリ名だけに揃える。テスト用プロジェクトにコピーしたスキルと、
+    実行環境に導入済みのプラグイン版が同名で並ぶため、どちらで発動しても
+    同じスキルとして扱う。"""
+    return skill.rsplit(":", 1)[-1] if skill else skill
+
+
 def report(cases):
     fails = []
     stats = defaultdict(lambda: [0, 0])
@@ -109,7 +121,7 @@ def report(cases):
         skills = invoked_skills(c["id"])
         got = skills[0] if skills else None
         want = c["expect"]
-        ok = (got in want) if want else (got is None)
+        ok = (normalize(got) in {normalize(w) for w in want}) if want else (got is None)
         group = c["id"][0]
         stats[group][0] += ok
         stats[group][1] += 1
