@@ -1,0 +1,4 @@
+interface:
+  display_name: "Kuroco Content Structure Design"
+  short_description: "実装開始前にKurocoのコンテンツ構造と責務を設計"
+  default_prompt: "Use $kuroco-content-structure-design to design the Kuroco content structure before implementation."

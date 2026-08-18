@@ -15,11 +15,7 @@ description: Kuroco公式ドキュメント（チュートリアル・リファ�
 
 ドキュメントはこのスキルに同梱されています。場所は次のとおり:
 
-```
-${CLAUDE_SKILL_DIR}/docs/
-```
-
-`${CLAUDE_SKILL_DIR}` が展開されない環境では、この SKILL.md と同じディレクトリにある `docs/` を指します。
+この `SKILL.md` と同じディレクトリにある `docs/` を使用します。以下の例では、このスキルのディレクトリを基準にした相対パスとして `docs/` と表記します。クライアント固有の環境変数や、リポジトリ内の固定パスには依存しないでください。
 
 同梱ドキュメントは配布時点のスナップショットです。**記載が古い可能性がある場合や、同梱ドキュメントに該当項目が見つからない場合は、公式サイト（https://kuroco.app/ja/docs/ ）を確認してください。** スキルパッケージを更新すると同梱ドキュメントも最新になります（更新手順は導入方法によって異なるため、リポジトリの README を参照）。
 
@@ -52,16 +48,16 @@ ${CLAUDE_SKILL_DIR}/docs/
 
 ```
 # キーワードで検索（ファイル特定）
-Grep: pattern="エンドポイント" path="${CLAUDE_SKILL_DIR}/docs/"
+Grep: pattern="エンドポイント" path="docs/"
 
 # 行番号付きで内容を確認 → その行から Read で該当セクションを読む
-Grep: pattern="フィルタークエリ" path="${CLAUDE_SKILL_DIR}/docs/" output_mode="content" -n=true
+Grep: pattern="フィルタークエリ" path="docs/" output_mode="content" -n=true
 
 # 元ページのslugがわかっている場合（各ページ見出し直下に slug が記載されている）
-Grep: pattern="how-to-use-batch" path="${CLAUDE_SKILL_DIR}/docs/"
+Grep: pattern="how-to-use-batch" path="docs/"
 
 # ファイル名で分類を絞る
-Grep: pattern="ログイン" path="${CLAUDE_SKILL_DIR}/docs/" glob="tutorials-*.md"
+Grep: pattern="ログイン" path="docs/" glob="tutorials-*.md"
 ```
 
 統合ファイルは大きいため、**全文Readせず、Grepの行番号 → Read（offset/limit指定）**で必要なセクションのみ読むのが効率的です。ページの区切りは `# ` 見出しです。
@@ -69,7 +65,7 @@ Grep: pattern="ログイン" path="${CLAUDE_SKILL_DIR}/docs/" glob="tutorials-*.
 ### 方法2: INDEX.mdでファイル一覧を確認
 
 ```bash
-cat ${CLAUDE_SKILL_DIR}/docs/INDEX.md
+cat docs/INDEX.md
 ```
 
 どの統合ファイルに何ページ収録されているかの一覧が確認できます。各統合ファイルの冒頭には収録ページの目次（タイトルとslug）があります。

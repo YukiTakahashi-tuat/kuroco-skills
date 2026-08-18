@@ -1,0 +1,4 @@
+interface:
+  display_name: "Kuroco External Integration Design"
+  short_description: "Kurocoと外部システムの安全な連携方式と責務を設計"
+  default_prompt: "Use $kuroco-external-integration-design to design this Kuroco external-system integration."

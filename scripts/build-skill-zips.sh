@@ -45,7 +45,8 @@ for skill_dir in skills/*/; do
   (
     cd "$skill_dir"
     zip -rq "$zip_path" . \
-      -x ".DS_Store" -x "*/.DS_Store" -x ".git*"
+      -x ".DS_Store" -x "*/.DS_Store" -x ".git*" \
+      -x "agents/openai.yaml"
   )
 
   built+=("${name}.zip")

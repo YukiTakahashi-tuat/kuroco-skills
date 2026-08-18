@@ -1,0 +1,4 @@
+interface:
+  display_name: "Kuroco Content Structure Creation"
+  short_description: "設計済みのKurocoコンテンツ定義を承認後に安全に作成"
+  default_prompt: "Use $kuroco-content-structure-creation to create the approved Kuroco content structures."
